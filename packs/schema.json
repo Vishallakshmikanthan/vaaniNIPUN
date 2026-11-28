@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LanguagePack",
+  "type": "object",
+  "required": ["code", "name", "script", "dir", "status"],
+  "properties": {
+    "code": { "type": "string" },
+    "name": { "type": "string" },
+    "script": { "type": "string" },
+    "dir": { "type": "string", "enum": ["ltr", "rtl"] },
+    "status": { "type": "string", "enum": ["beta", "reviewed", "production"] }
+  }
+}
