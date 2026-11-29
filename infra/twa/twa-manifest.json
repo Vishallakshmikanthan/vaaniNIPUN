@@ -1,0 +1,30 @@
+{
+  "packageId": "in.vaaninipun.classroom.twa",
+  "host": "vaaninipun.in",
+  "name": "VaaniNIPUN Classroom",
+  "launcherName": "VaaniNIPUN",
+  "display": "standalone",
+  "themeColor": "#141413",
+  "navigationColor": "#F7F5F0",
+  "backgroundColor": "#F7F5F0",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://vaaninipun.in/manifest.webmanifest",
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "vaaninipun-pilot"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "New Reading Assessment",
+      "shortName": "Assess",
+      "url": "/?mode=assess"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "enableSiteSettingsShortcut": true,
+  "orientation": "portrait"
+}
