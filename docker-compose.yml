@@ -6,8 +6,14 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=sqlite:////data/app.db
-      - AUDIO_RETENTION_DAYS=0
+      - DATABASE_URL=${DATABASE_URL:-sqlite:////data/app.db}
+      - AUDIO_RETENTION_DAYS=${AUDIO_RETENTION_DAYS:-0}
+      - ASR_PROVIDER=${ASR_PROVIDER:-webspeech}
+      - WHISPER_URL=${WHISPER_URL:-}
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - BHASHINI_API_KEY=${BHASHINI_API_KEY:-}
+    tmpfs:
+      - /tmp:size=128m,mode=1777
     volumes:
       - ./data:/data
 
@@ -19,3 +25,33 @@ services:
       - "3000:3000"
     depends_on:
       - api
+
+  # Optional Production Profile: Dual-Pass Speech Worker in RAM tmpfs + Redis Queue (MOD-05)
+  redis:
+    image: redis:7.4-alpine
+    profiles: ["speech", "prod"]
+
+  speech-worker:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    profiles: ["speech", "prod"]
+    command: ["python", "apps/speech-worker/worker.py"]
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - AUDIO_RETENTION_DAYS=0
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    depends_on:
+      - redis
+
+  # Optional Production Profile: PostgreSQL 16 with `ltree` Row-Level Security (MOD-07b)
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres", "prod"]
+    environment:
+      - POSTGRES_USER=vaani
+      - POSTGRES_PASSWORD=vaani_local_dev
+      - POSTGRES_DB=vaaninipun
+    volumes:
+      - ./apps/api/migrations/001_postgres_ltree_rls.sql:/docker-entrypoint-initdb.d/001_rls.sql:ro

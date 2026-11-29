@@ -1,4 +1,4 @@
-name: CI
+name: VaaniNIPUN CI Gatekeeper (MOD-01)
 
 on:
   push:
@@ -7,18 +7,44 @@ on:
     branches: [ main ]
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
+
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Install dependencies
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r apps/api/requirements.txt
-      - name: Check API health endpoint
+          pip install -r apps/api/requirements.txt pytest ruff
+
+      - name: Validate all 12 Indic Language Packs (MOD-02)
+        env:
+          PYTHONPATH: packages/engine:.
+        run: python -m vaani_engine.validate_packs
+
+      - name: Run Python Engine Parity & API/RLS/DPDP Integration Tests
+        env:
+          PYTHONPATH: packages/engine:.
+        run: pytest packages/engine/tests/test_engine_parity.py apps/api/tests/test_api_integration.py -v
+
+      - name: Run Reproducible Evaluation Harness (MOD-12)
+        env:
+          PYTHONPATH: packages/engine:.
+        run: python -m eval.run --lang all --dataset pilot_synthetic_v1
+
+      - name: Install Workspace Node Dependencies & Test Isomorphic TS Engine
         run: |
-          python -c "import apps.api.main as main; print(main.app.title)"
+          npm install --no-audit --no-fund
+          npm run typecheck
+          npm run test:ts
+          npm run build
