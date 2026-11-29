@@ -114,7 +114,8 @@ async def security_headers_middleware(request: Request, call_next):
     if not request.url.path.startswith("/docs") and not request.url.path.startswith("/openapi"):
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; "
-            "img-src 'self' data:; font-src 'self' data:; connect-src 'self'"
+            "img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; "
+            "connect-src 'self' http://localhost:* http://127.0.0.1:* https://localhost"
         )
     return response
 
@@ -396,9 +397,9 @@ def api_get_pack(code_spec: str, response: Response):
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=f"Language pack '{code}' not found") from exc
 
-    etag = f'W/"{code}-{bundle["manifest"]["version"]}"'
+    etag = f'W/"{code}-{bundle["manifest"]["version"]}-v2"'
     response.headers["ETag"] = etag
-    response.headers["Cache-Control"] = "public, max-age=86400"
+    response.headers["Cache-Control"] = "no-cache, must-revalidate"
     return bundle
 
 

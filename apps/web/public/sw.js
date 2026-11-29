@@ -1,4 +1,4 @@
-const CACHE_NAME = "vaaninipun-shell-v2.1";
+const CACHE_NAME = "vaaninipun-shell-v2.3";
 const CORE_ASSETS = ["/", "/index.html", "/manifest.webmanifest", "/vad-worklet.js"];
 
 self.addEventListener("install", (event) => {
@@ -21,8 +21,8 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
 
-  // Never cache live dynamic API calls other than immutable static pack assets
-  if (url.pathname.startsWith("/v1/") && !url.pathname.startsWith("/v1/packs")) {
+  // Never intercept live dynamic API calls in SW (apiClient handles IndexedDB offline caching cleanly)
+  if (url.pathname.startsWith("/v1/")) {
     return;
   }
 
@@ -32,7 +32,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.startsWith("/v1/packs") || url.pathname.startsWith("/packs/") || url.origin === self.location.origin) {
+  if (url.pathname.startsWith("/packs/") || url.origin === self.location.origin) {
     event.respondWith(
       fetch(request)
         .then((resp) => {

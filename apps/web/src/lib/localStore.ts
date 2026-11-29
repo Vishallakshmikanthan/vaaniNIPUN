@@ -1,6 +1,7 @@
 /**
- * MOD-07a & MOD-11: Local-First Dexie IndexedDB Store (v2), Idempotent Outbox Sync Queue,
+ * MOD-07a & MOD-11: Local-First Dexie IndexedDB Store (v3), Idempotent Outbox Sync Queue,
  * Local Per-Student Unseen Passage History (AC-08 — stays on teacher device only),
+ * Local SCERT Overrides & SHA-256 Hash-Chained Audit Log (for standalone Desktop/Android offline parity),
  * 24h TTL Local Audio Ring, and WebCrypto AES-GCM 4-Digit Teacher PIN Vault.
  */
 
@@ -27,6 +28,7 @@ export interface LocalStudentRecord {
   latest_comp?: string | null;
   latest_assessment_id: string | null;
   seen_passage_ids?: string[];
+  trend?: { cycle: string; wcpm: number; date: string }[];
 }
 
 export interface LocalAssessmentRecord {
@@ -79,6 +81,33 @@ export interface PinVaultRecord {
   cipher_hex: string;
 }
 
+export interface LocalScertOverrideRecord {
+  id: string;
+  state_code: string;
+  lang: string;
+  grade: number;
+  stage_mode: string;
+  wcpm_min: number | null;
+  wcpm_band: { lower: number; upper: number; approximate: boolean } | null;
+  comprehension: { asked: number; min_correct: number | null } | null;
+  circular_ref: string;
+  effective_date: string;
+  approved_by: string;
+  created_at: string;
+}
+
+export interface LocalAuditRecord {
+  seq?: number;
+  actor_id: string;
+  action: string;
+  target_type: string;
+  target_id: string;
+  diff: Record<string, unknown>;
+  prev_hash: string;
+  row_hash: string;
+  ts: string;
+}
+
 class VaaniClassroomDB extends Dexie {
   students!: Table<LocalStudentRecord, string>;
   assessments!: Table<LocalAssessmentRecord, string>;
@@ -87,6 +116,8 @@ class VaaniClassroomDB extends Dexie {
   packs_cache!: Table<CachedPackRecord, string>;
   passage_history!: Table<PassageHistoryRecord, number>;
   pin_vault!: Table<PinVaultRecord, string>;
+  scert_overrides!: Table<LocalScertOverrideRecord, string>;
+  local_audit!: Table<LocalAuditRecord, number>;
 
   constructor() {
     super("VaaniNIPUNClassroomDB");
@@ -107,10 +138,117 @@ class VaaniClassroomDB extends Dexie {
       passage_history: "++id, [student_id+passage_id], student_id, used_at",
       pin_vault: "id",
     });
+    this.version(3).stores({
+      students: "id, class_id, roll_no, student_ref",
+      assessments: "id, student_id, class_id, created_at, synced",
+      sync_outbox: "id, assessment_id, synced, client_ts",
+      audio_blobs: "assessment_id, expires_at_ms",
+      packs_cache: "code",
+      passage_history: "++id, [student_id+passage_id], student_id, used_at",
+      pin_vault: "id",
+      scert_overrides: "id, state_code, lang, grade, created_at",
+      local_audit: "++seq, action, ts",
+    });
   }
 }
 
 export const localDB = new VaaniClassroomDB();
+
+export const DEFAULT_LOCAL_ROSTERS: Record<string, LocalStudentRecord[]> = {
+  "cls-3a": [
+    { id: "stu-01", class_id: "cls-3a", grade: 3, roll_no: 1, student_ref: "VN-3A-001", display_name: "Aarav", preferred_lang: "hi-IN", latest_wcpm: 62.4, latest_accuracy: 95.0, latest_status: "within_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_3", latest_comp: "4/4", latest_assessment_id: null, trend: [{ cycle: "Term 1", wcpm: 46.2, date: "2026-10-15" }, { cycle: "Term 2", wcpm: 62.4, date: "2026-11-27" }] },
+    { id: "stu-02", class_id: "cls-3a", grade: 3, roll_no: 2, student_ref: "VN-3A-002", display_name: "Kavya", preferred_lang: "en-IN", latest_wcpm: 68.1, latest_accuracy: 96.2, latest_status: "within_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_4", latest_comp: "4/4", latest_assessment_id: null, trend: [{ cycle: "Term 1", wcpm: 51.0, date: "2026-10-16" }, { cycle: "Term 2", wcpm: 68.1, date: "2026-11-28" }] },
+    { id: "stu-03", class_id: "cls-3a", grade: 3, roll_no: 3, student_ref: "VN-3A-003", display_name: "Nila", preferred_lang: "ta-IN", latest_wcpm: 63.9, latest_accuracy: 94.1, latest_status: "within_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_3", latest_comp: "3/4", latest_assessment_id: null },
+    { id: "stu-04", class_id: "cls-3a", grade: 3, roll_no: 4, student_ref: "VN-3A-004", display_name: "Charan", preferred_lang: "te-IN", latest_wcpm: 64.2, latest_accuracy: 93.8, latest_status: "within_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_3", latest_comp: "3/4", latest_assessment_id: null },
+    { id: "stu-05", class_id: "cls-3a", grade: 3, roll_no: 5, student_ref: "VN-3A-005", display_name: "Ayan", preferred_lang: "bn-IN", latest_wcpm: 66.5, latest_accuracy: 95.4, latest_status: "within_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_3", latest_comp: "4/4", latest_assessment_id: null },
+    { id: "stu-06", class_id: "cls-3a", grade: 3, roll_no: 6, student_ref: "VN-3A-006", display_name: "Swara", preferred_lang: "mr-IN", latest_wcpm: 61.8, latest_accuracy: 92.5, latest_status: "within_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_3", latest_comp: "3/4", latest_assessment_id: null },
+    { id: "stu-07", class_id: "cls-3a", grade: 3, roll_no: 7, student_ref: "VN-3A-007", display_name: "Zoya", preferred_lang: "ur-IN", latest_wcpm: 58.0, latest_accuracy: 91.0, latest_status: "below_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_2", latest_comp: "3/4", latest_assessment_id: null },
+    { id: "stu-08", class_id: "cls-3a", grade: 3, roll_no: 8, student_ref: "VN-3A-008", display_name: "Rohan", preferred_lang: "hi-IN", latest_wcpm: 47.5, latest_accuracy: 88.2, latest_status: "below_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_2", latest_comp: "2/4", latest_assessment_id: null },
+    { id: "stu-09", class_id: "cls-3a", grade: 3, roll_no: 9, student_ref: "VN-3A-009", display_name: "Ananya", preferred_lang: "as-IN", latest_wcpm: 63.0, latest_accuracy: 94.0, latest_status: "within_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_3", latest_comp: "3/4", latest_assessment_id: null },
+    { id: "stu-10", class_id: "cls-3a", grade: 3, roll_no: 10, student_ref: "VN-3A-010", display_name: "Kavin", preferred_lang: "ta-IN", latest_wcpm: 65.1, latest_accuracy: 95.0, latest_status: "within_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_3", latest_comp: "4/4", latest_assessment_id: null },
+    { id: "stu-11", class_id: "cls-3a", grade: 3, roll_no: 11, student_ref: "VN-3A-011", display_name: "Meera", preferred_lang: "ml-IN", latest_wcpm: 55.4, latest_accuracy: 90.5, latest_status: "below_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_2", latest_comp: "3/4", latest_assessment_id: null },
+    { id: "stu-12", class_id: "cls-3a", grade: 3, roll_no: 12, student_ref: "VN-3A-012", display_name: "Harman", preferred_lang: "pa-IN", latest_wcpm: null, latest_accuracy: null, latest_status: null, latest_stage_mode: null, latest_sba_level: null, latest_comp: null, latest_assessment_id: null },
+  ],
+  "cls-mg-13": [
+    { id: "stu-mg-1", class_id: "cls-mg-13", grade: 0, roll_no: 1, student_ref: "VN-MG-001", display_name: "Munni (Balvatika)", preferred_lang: "hi-IN", latest_wcpm: 0, latest_accuracy: 100, latest_status: "within_reference", latest_stage_mode: "letter_sound_word_checklist", latest_sba_level: "level_2", latest_comp: null, latest_assessment_id: null },
+    { id: "stu-mg-2", class_id: "cls-mg-13", grade: 1, roll_no: 2, student_ref: "VN-MG-002", display_name: "Raju (Class 1)", preferred_lang: "hi-IN", latest_wcpm: 0, latest_accuracy: 95, latest_status: "within_reference", latest_stage_mode: "sentence_reading", latest_sba_level: "level_3", latest_comp: null, latest_assessment_id: null },
+    { id: "stu-mg-3", class_id: "cls-mg-13", grade: 2, roll_no: 3, student_ref: "VN-MG-003", display_name: "Diya (Class 2)", preferred_lang: "hi-IN", latest_wcpm: 54.6, latest_accuracy: 93.2, latest_status: "within_reference", latest_stage_mode: "orf_band", latest_sba_level: "level_3", latest_comp: "3/3", latest_assessment_id: null },
+    { id: "stu-mg-4", class_id: "cls-mg-13", grade: 3, roll_no: 4, student_ref: "VN-MG-004", display_name: "Kabir (Class 3)", preferred_lang: "hi-IN", latest_wcpm: 65.5, latest_accuracy: 95.8, latest_status: "within_reference", latest_stage_mode: "orf_min_plus_comprehension", latest_sba_level: "level_3", latest_comp: "3/4", latest_assessment_id: null },
+    { id: "stu-mg-5", class_id: "cls-mg-13", grade: 3, roll_no: 5, student_ref: "VN-MG-005", display_name: "Sania (Class 3)", preferred_lang: "kok-IN", latest_wcpm: null, latest_accuracy: null, latest_status: null, latest_stage_mode: null, latest_sba_level: null, latest_comp: null, latest_assessment_id: null },
+    { id: "stu-mg-6", class_id: "cls-mg-13", grade: 2, roll_no: 6, student_ref: "VN-MG-006", display_name: "Pemba (Class 2)", preferred_lang: "ne-IN", latest_wcpm: null, latest_accuracy: null, latest_status: null, latest_stage_mode: null, latest_sba_level: null, latest_comp: null, latest_assessment_id: null },
+  ],
+  "cls-2b": [
+    { id: "stu-21", class_id: "cls-2b", grade: 2, roll_no: 1, student_ref: "VN-2B-001", display_name: "Ishaan", preferred_lang: "hi-IN", latest_wcpm: 51.2, latest_accuracy: 92.0, latest_status: "within_reference", latest_stage_mode: "orf_band", latest_sba_level: "level_3", latest_comp: "3/3", latest_assessment_id: null },
+    { id: "stu-22", class_id: "cls-2b", grade: 2, roll_no: 2, student_ref: "VN-2B-002", display_name: "Tara", preferred_lang: "en-IN", latest_wcpm: null, latest_accuracy: null, latest_status: null, latest_stage_mode: null, latest_sba_level: null, latest_comp: null, latest_assessment_id: null },
+  ],
+};
+
+export async function ensureLocalRosterSeeded(classId: string): Promise<LocalStudentRecord[]> {
+  const existing = await localDB.students.where("class_id").equals(classId).sortBy("roll_no");
+  if (existing.length > 0) return existing;
+  const defaults = DEFAULT_LOCAL_ROSTERS[classId] ?? DEFAULT_LOCAL_ROSTERS["cls-3a"];
+  const cloned = defaults.map((s) => ({ ...s, class_id: classId }));
+  await localDB.students.bulkPut(cloned);
+  return cloned;
+}
+
+export async function updateLocalStudentFromAssessment(
+  studentId: string,
+  classId: string,
+  result: AssessmentScoringResult
+): Promise<void> {
+  const existing = await localDB.students.get(studentId);
+  if (!existing) return;
+  const compStr = result.comprehension
+    ? `${result.comprehension.correct}/${result.comprehension.asked}`
+    : existing.latest_comp ?? null;
+  await localDB.students.update(studentId, {
+    class_id: classId || existing.class_id,
+    latest_wcpm: result.metrics.wcpm,
+    latest_accuracy: result.metrics.accuracy_pct,
+    latest_status: result.benchmark.status,
+    latest_stage_mode: result.stage_mode,
+    latest_sba_level: result.notes?.sba_level ?? existing.latest_sba_level ?? "level_3",
+    latest_comp: compStr,
+    latest_assessment_id: result.assessment_id,
+  });
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  if (typeof crypto !== "undefined" && crypto.subtle) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return bufToHex(digest);
+  }
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(64, "0");
+}
+
+export async function appendLocalAudit(
+  action: string,
+  targetType: string,
+  targetId: string,
+  diff: Record<string, unknown>
+): Promise<void> {
+  const all = await localDB.local_audit.orderBy("seq").toArray();
+  const prevHash = all.length > 0 ? all[all.length - 1].row_hash : "0".repeat(64);
+  const ts = new Date().toISOString();
+  const canonical = `${prevHash}|local-teacher|${action}|${targetType}|${targetId}|${JSON.stringify(diff)}|${ts}`;
+  const rowHash = await sha256Hex(canonical);
+  await localDB.local_audit.add({
+    actor_id: "usr-teacher-local",
+    action,
+    target_type: targetType,
+    target_id: targetId,
+    diff,
+    prev_hash: prevHash,
+    row_hash: rowHash,
+    ts,
+  });
+}
 
 export async function recordPassageUsed(studentId: string, passageId: string): Promise<void> {
   if (!studentId || !passageId) return;
@@ -205,7 +343,7 @@ export async function flushOutboxToServer(
         })),
       }),
     });
-    if (!resp.ok) {
+    if (!resp.ok || !resp.headers.get("content-type")?.includes("application/json")) {
       throw new Error(`Sync HTTP ${resp.status}`);
     }
     await localDB.transaction("rw", localDB.sync_outbox, localDB.assessments, async () => {

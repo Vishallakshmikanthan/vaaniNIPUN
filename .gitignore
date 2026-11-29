@@ -38,6 +38,13 @@ lerna-debug.log*
 .vite/
 apps/web/dist/
 apps/web/build/
+apps/desktop/web-dist/
+apps/desktop/release/
+apps/mobile/release/
+apps/mobile/android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/android/capacitor-cordova-android-plugins/build/
+apps/mobile/android/local.properties
 
 # Virtual Environments
 .venv/
