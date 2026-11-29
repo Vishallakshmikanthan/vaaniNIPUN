@@ -35,10 +35,11 @@ export type BenchmarkStatus =
 
 /** Official MoE NIPUN 4-Level SBA Progress Continuum [S1:p137]. */
 export type SbaProgressLevel = "level_1" | "level_2" | "level_3" | "level_4";
+export type ContentKind = "known_text" | "unknown_text";
 
 export type ComprehensionQuestionType = "literal" | "vocabulary" | "inference";
 export type ComprehensionMark = "understood" | "needs_prompt" | "not_yet";
-export type PassageReviewStatus = "draft_unreviewed" | "educator_reviewed";
+export type PassageReviewStatus = "draft_unreviewed" | "educator_reviewed" | "draft" | "teacher_reviewed" | "educator_signed_off";
 export type PassageStageKind = "balvatika" | "class1_sentences" | "passage";
 
 export type WordStatus =
@@ -81,7 +82,17 @@ export type SyncEventType =
   | "OBSERVATION_UPDATED"
   | "ASSESSMENT_APPROVED"
   | "CONSENT_RECORDED"
-  | "CONSENT_REVOKED";
+  | "CONSENT_REVOKED"
+  | "CLASS_CREATED"
+  | "CLASS_EDITED"
+  | "STUDENT_ADDED"
+  | "STUDENT_EDITED"
+  | "CONTENT_META_CREATED"
+  | "RUBRIC_RATED"
+  | "SUPPORT_PLAN_SAVED"
+  | "RECOMMENDATION_DECIDED"
+  | "ANECDOTAL_NOTE_ADDED"
+  | "STUDENT_MARKED_ABSENT";
 
 export type TeacherCommandIntent =
   | "SET_STUDENT"
@@ -270,6 +281,8 @@ export interface PassageItem {
   phrase_break_indices: number[];
   line_break_indices: number[];
   unknown_text_eligible: boolean;
+  content_kind?: ContentKind;
+  is_school_content?: boolean;
   review_status: PassageReviewStatus;
   ecl_codes: string[];
   questions: ComprehensionQuestion[];
@@ -467,6 +480,7 @@ export interface AssessmentScoringResult {
   stage_mode: StageAssessmentMode;
   mode: AssessmentMode;
   readiness_level: LanguageReadinessLevel;
+  content_kind?: ContentKind;
   is_practice: boolean;
   approved: boolean;
   override_count: number;
