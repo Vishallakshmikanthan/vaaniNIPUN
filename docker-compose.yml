@@ -26,7 +26,7 @@ services:
     depends_on:
       - api
 
-  # Optional Production Profile: Dual-Pass Speech Worker in RAM tmpfs + Redis Queue (MOD-05)
+  # Optional Production Profile: Async Speech Worker in RAM tmpfs + Redis Queue (MOD-05)
   redis:
     image: redis:7.4-alpine
     profiles: ["speech", "prod"]
