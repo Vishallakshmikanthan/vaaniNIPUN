@@ -13,7 +13,7 @@ const CHROME_CANDIDATES = [
 const executablePath = CHROME_CANDIDATES.find((p) => fs.existsSync(p));
 const outDir =
   process.env.SCREENSHOT_DIR ||
-  "C:\\Users\\Lenovo\\.gemini\\antigravity\\brain\\94815d80-3fce-4414-b7a5-2e341fcddf43";
+  path.resolve(process.cwd(), "data", "e2e_screenshots");
 const baseUrl = process.env.BASE_URL || "http://localhost:3000";
 
 fs.mkdirSync(outDir, { recursive: true });
@@ -35,125 +35,127 @@ page.on("console", (msg) => {
   if (msg.type() === "error") consoleErrors.push(msg.text());
 });
 
-console.log(`[E2E] Navigating to ${baseUrl}...`);
-await page.goto(baseUrl, { waitUntil: "networkidle" });
+const assertPath = (expectedPrefix) => {
+  const pathname = new URL(page.url()).pathname;
+  if (!pathname.startsWith(expectedPrefix)) {
+    throw new Error(`Expected URL pathname to start with '${expectedPrefix}', got '${pathname}'`);
+  }
+};
+
+console.log(`[E2E] 1. Navigating to ${baseUrl}/ ...`);
+await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
-await page.waitForTimeout(400);
+await page.waitForTimeout(450);
+
+const langOptionCount = await page
+  .locator('select[aria-label="Child Reading Language"] option')
+  .count();
+if (langOptionCount < 18) {
+  throw new Error(`Expected 18 Indian language packs in picker, found ${langOptionCount}`);
+}
 
 await page.screenshot({
-  path: path.join(outDir, "01_classroom_brief_home.png"),
+  path: path.join(outDir, "01_route_home_brief.png"),
   fullPage: true,
 });
-console.log("[E2E] Captured 01_classroom_brief_home.png");
+console.log("[E2E] Verified / (Classroom Brief + 8-card v2 Route Hub)");
 
-// Test UI language switch to Hindi and back to English
-await page.selectOption('select[aria-label="Teacher UI Language"]', "hi-IN");
-await page.waitForTimeout(250);
-const hindiNavVisible = await page.getByText("नया पठन आकलन").isVisible();
-if (!hindiNavVisible) {
-  throw new Error("Expected Hindi localized nav tab 'नया पठन आकलन' to be visible");
-}
-await page.selectOption('select[aria-label="Teacher UI Language"]', "en-IN");
-await page.waitForTimeout(200);
+// 2. Direct Route: /multigrade + hard reload check!
+await page.goto(`${baseUrl}/multigrade`, { waitUntil: "networkidle" });
+await page.reload({ waitUntil: "networkidle" });
+assertPath("/multigrade");
+await page.getByText(/ROUTE \/multigrade/i).first().waitFor({ timeout: 10000 });
+await page.screenshot({
+  path: path.join(outDir, "02_route_multigrade_hub.png"),
+  fullPage: true,
+});
+console.log("[E2E] Verified /multigrade (with hard browser reload)");
 
-// Select English (India) reading language & open Assessment Setup
+// 3. Switch to English & navigate to /assess/ready -> /assess/reading -> /assess/understanding -> /assess/observation -> /assess/report
 await page.selectOption('select[aria-label="Child Reading Language"]', "en-IN");
-await page.getByRole("button", { name: "New Assessment" }).click();
+await page.getByRole("link", { name: /Reading Observation/i }).click();
 await page.waitForTimeout(300);
-await page.screenshot({
-  path: path.join(outDir, "02_student_setup_and_passages.png"),
-  fullPage: true,
-});
-console.log("[E2E] Captured 02_student_setup_and_passages.png");
+assertPath("/assess/ready");
 
-// Open Calm Alabaster Child Reading Sheet
-await page.getByRole("button", { name: /Open Calm Child Reading Sheet/i }).click();
+await page.getByRole("button", { name: /Open Calm Child Sheet/i }).click();
 await page.waitForTimeout(250);
-await page.screenshot({
-  path: path.join(outDir, "03_calm_child_reading_sheet.png"),
-  fullPage: true,
-});
-console.log("[E2E] Captured 03_calm_child_reading_sheet.png");
+assertPath("/assess/reading");
 
-// Run 1-Click Sample Demo (fast animation into Teacher Review)
-await page.getByRole("button", { name: /Run 1-Click Sample Reading/i }).first().click();
-await page.getByText(/EXPLAINABLE WORD EVIDENCE/i).waitFor({ timeout: 15000 });
-await page.waitForTimeout(300);
-await page.screenshot({
-  path: path.join(outDir, "04_teacher_review_word_chips.png"),
-  fullPage: true,
-});
-console.log("[E2E] Captured 04_teacher_review_word_chips.png");
+await page
+  .getByRole("button", { name: /Preview Sample Demo Instead|Play Sample Demo Reading/i })
+  .first()
+  .click();
+await page.getByText(/Ask Aloud & Mark Understanding/i).waitFor({ timeout: 15000 });
+assertPath("/assess/understanding");
 
-// Trigger Hinglish Voice Override via Floating Voice Dock
-await page.getByRole("button", { name: /Forest sahi bola tha approve karo/i }).click();
-await page.waitForTimeout(450);
-const undoOneVisible = await page.getByRole("button", { name: /Undo.*\(1\)/i }).isVisible();
-if (!undoOneVisible) {
-  throw new Error("Expected Undo Override (1) after Hinglish voice override on 'forest'");
+const understoodBtns = page.getByRole("button", { name: /✓ Understood/i });
+const qCount = await understoodBtns.count();
+for (let i = 0; i < Math.min(3, qCount); i += 1) {
+  await understoodBtns.nth(i).click();
 }
+if (qCount >= 4) {
+  await page.getByRole("button", { name: /◐ Needs Prompt/i }).nth(3).click();
+}
+await page
+  .getByRole("button", { name: /Continue to Teacher Observation Review/i })
+  .click();
+await page.getByText(/WORD EVIDENCE & 1-TAP OVERRIDE/i).waitFor({ timeout: 10000 });
+assertPath("/assess/observation");
 
-// Capture updated Review screen after Voice Override, then Teacher Verify & Lock Score
-await page.getByRole("button", { name: /Teacher Verify/i }).click();
+await page.getByRole("button", { name: /Correct$/i }).first().click();
 await page.waitForTimeout(300);
-await page.screenshot({
-  path: path.join(outDir, "05_indic_report_card.png"),
-  fullPage: true,
-});
-console.log("[E2E] Captured 05_indic_report_card.png");
+await page.getByRole("button", { name: /Level III/i }).click();
+await page.getByRole("button", { name: /Verify & HPC Card/i }).click();
+await page.getByText(/Parent PTM Slip \(Abhibhavak/i).first().waitFor({ timeout: 10000 });
+assertPath("/assess/report");
+console.log("[E2E] Verified /assess/ready -> /reading -> /understanding -> /observation -> /report");
 
-// Roster & Instructional Akshara Bottleneck Heatmap
-await page.getByRole("button", { name: "Roster & Insights" }).click();
-await page.waitForTimeout(450);
-await page.screenshot({
-  path: path.join(outDir, "06_roster_and_akshara_heatmap.png"),
-  fullPage: true,
-});
-console.log("[E2E] Captured 06_roster_and_akshara_heatmap.png");
+// 4. Direct Route: /spot-check (auto-draws 3 ARP random students!)
+await page.getByRole("link", { name: /Spot Check/i }).click();
+await page.waitForTimeout(500);
+assertPath("/spot-check");
+await page.getByText(/SHIKSHA MP & PALLI PAARVAI PATTERN/i).first().waitFor({ timeout: 10000 });
+console.log("[E2E] Verified /spot-check (auto-drawn 3-student mentoring check)");
 
-// Switch to BRP Role (k >= 10 k-anonymity guard)
-await page.selectOption('select[aria-label="Active Persona Role"]', "crp_brp");
-await page.waitForTimeout(450);
-await page.screenshot({
-  path: path.join(outDir, "07_brp_k_anonymity_guard.png"),
-  fullPage: true,
-});
-console.log("[E2E] Captured 07_brp_k_anonymity_guard.png");
-await page.selectOption('select[aria-label="Active Persona Role"]', "teacher");
-await page.waitForTimeout(250);
-
-// Language Packs & ASR Provider Matrix (select Hindi to show Devanagari equivalences)
-await page.getByRole("button", { name: "Language Packs" }).click();
+// 5. Direct Route: /roster (Blackboard Drill & BRP k >= 10)
+await page.getByRole("link", { name: /Roster & Drill/i }).click();
 await page.waitForTimeout(400);
-await page.screenshot({
-  path: path.join(outDir, "08_language_packs_and_providers.png"),
-  fullPage: true,
-});
-console.log("[E2E] Captured 08_language_packs_and_providers.png");
+assertPath("/roster");
 
-// DPDP Privacy & SHA-256 Hash-Chained Audit Ledger
-await page.getByRole("button", { name: "Privacy & Audit" }).click();
+// 6. Deep-linked Wave 2 Language Route: /languages/as-IN
+await page.goto(`${baseUrl}/languages/as-IN`, { waitUntil: "networkidle" });
+assertPath("/languages/as-IN");
+await page.getByRole("heading", { name: /Assamese/i }).waitFor({ timeout: 10000 });
+console.log("[E2E] Verified /languages/as-IN deep link");
+
+// 7. Dedicated SCERT & ASR Route: /scert
+await page.getByRole("link", { name: /SCERT & ASR/i }).click();
+await page.waitForTimeout(400);
+assertPath("/scert");
+await page.getByText(/Active Benchmark Scope & SCERT Circular Registry/i).waitFor({ timeout: 10000 });
+console.log("[E2E] Verified /scert");
+
+// 8. Dedicated NIPUN & 7 PDFs Route: /nipun + hard reload
+await page.getByRole("link", { name: /NIPUN & PDFs/i }).click();
 await page.waitForTimeout(450);
-const chainVerified = await page.getByText(/CHAIN VERIFIED/i).isVisible();
-if (!chainVerified) {
-  throw new Error("Expected SHA-256 CHAIN VERIFIED badge on Privacy & Audit screen");
-}
+assertPath("/nipun");
+await page.reload({ waitUntil: "networkidle" });
+await page.getByText(/7 PDFs Preserved in Repo/i).first().waitFor({ timeout: 10000 });
 await page.screenshot({
-  path: path.join(outDir, "09_dpdp_privacy_and_audit_chain.png"),
+  path: path.join(outDir, "03_route_nipun_pdfs_and_schema.png"),
   fullPage: true,
 });
-console.log("[E2E] Captured 09_dpdp_privacy_and_audit_chain.png");
+console.log("[E2E] Verified /nipun (7 PDFs + Open Schema + hard reload)");
 
-// Android Classroom Phone Mobile Viewport Check (390px)
-await page.setViewportSize({ width: 390, height: 844 });
-await page.getByRole("button", { name: "Classroom Brief" }).click();
-await page.selectOption('select[aria-label="Child Reading Language"]', "hi-IN");
-await page.waitForTimeout(350);
-await page.screenshot({
-  path: path.join(outDir, "10_mobile_390px_classroom_brief.png"),
-  fullPage: false,
-});
-console.log("[E2E] Captured 10_mobile_390px_classroom_brief.png");
+// 9. Privacy & Audit Chain Route: /privacy
+await page.getByRole("link", { name: /Privacy & Audit/i }).click();
+await page.waitForTimeout(450);
+assertPath("/privacy");
+const chainVerified = await page.getByText(/CHAIN VERIFIED/i).first().isVisible();
+if (!chainVerified) {
+  throw new Error("Expected SHA-256 CHAIN VERIFIED badge on /privacy");
+}
+console.log("[E2E] Verified /privacy");
 
 await browser.close();
 
@@ -162,4 +164,6 @@ if (consoleErrors.length > 0) {
   process.exit(1);
 }
 
-console.log("PASS: All 10 Playwright E2E classroom journeys & visual captures succeeded with 0 console errors!");
+console.log(
+  "PASS: All multi-route URLs (/, /multigrade, /assess/*, /spot-check, /roster, /languages/as-IN, /scert, /nipun, /privacy) verified with 0 console errors!"
+);

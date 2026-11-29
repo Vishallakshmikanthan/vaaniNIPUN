@@ -1,139 +1,194 @@
 {
+  "report_type": "synthetic_determinism_and_parity_check",
   "dataset": "pilot_synthetic_v1",
-  "honesty_disclaimer": "Evaluated on scripted synthetic classroom fixtures with known miscues and stopwatch variance. Real consented primary-school child speech will have higher recognizer error and must be measured in Phase-1 school pilots before making accuracy claims.",
-  "languages_evaluated": 12,
-  "overall_wcpm_mae": 0.78,
-  "bland_altman_95_loa": {
-    "mean_bias": -0.18,
-    "lower": -2.4,
-    "upper": 2.03
+  "honesty_disclaimer": "This report checks algorithmic determinism and engine parity on scripted synthetic fixtures only. It is NOT an accuracy measurement on real child speech. Real primary-school child WER/AER and teacher inter-rater agreement must be measured during consented Phase-1 school pilots (L3 readiness).",
+  "languages_checked": 18,
+  "synthetic_wcpm_stopwatch_mae": 0.2,
+  "bland_altman_95_loa_synthetic": {
+    "mean_bias": -0.19,
+    "lower": -0.48,
+    "upper": 0.09
   },
-  "benchmark_cohens_kappa": 1.0,
-  "miscue_metrics": {
-    "omitted": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0
-    },
-    "substituted": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0
-    },
-    "self_corrected": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0
-    }
-  },
-  "by_language": [
+  "per_language": [
     {
       "lang": "bn-IN",
       "name": "Bengali",
       "script": "Beng",
-      "passages_evaluated": 2,
-      "pre_review_disagreement_pct": 0.0,
-      "akshara_disagreement_pct": 0.0,
-      "wcpm_mae_pre_override": 0.5
+      "wave": "wave_1",
+      "readiness_level": "L1",
+      "story_passages_checked": 6,
+      "amber_verify_rate_pct": 2.31,
+      "synthetic_stopwatch_delta_mae": 0.12
     },
     {
       "lang": "en-IN",
       "name": "English (India)",
       "script": "Latn",
-      "passages_evaluated": 3,
-      "pre_review_disagreement_pct": 0.74,
-      "akshara_disagreement_pct": 0.44,
-      "wcpm_mae_pre_override": 0.5
+      "wave": "wave_1",
+      "readiness_level": "L2",
+      "story_passages_checked": 6,
+      "amber_verify_rate_pct": 2.17,
+      "synthetic_stopwatch_delta_mae": 0.15
     },
     {
       "lang": "hi-IN",
       "name": "Hindi",
       "script": "Deva",
-      "passages_evaluated": 3,
-      "pre_review_disagreement_pct": 0.83,
-      "akshara_disagreement_pct": 0.38,
-      "wcpm_mae_pre_override": 1.47
+      "wave": "wave_1",
+      "readiness_level": "L2",
+      "story_passages_checked": 6,
+      "amber_verify_rate_pct": 1.39,
+      "synthetic_stopwatch_delta_mae": 0.02
     },
     {
       "lang": "mr-IN",
       "name": "Marathi",
       "script": "Deva",
-      "passages_evaluated": 2,
-      "pre_review_disagreement_pct": 1.72,
-      "akshara_disagreement_pct": 0.63,
-      "wcpm_mae_pre_override": 0.5
+      "wave": "wave_1",
+      "readiness_level": "L1",
+      "story_passages_checked": 6,
+      "amber_verify_rate_pct": 2.7,
+      "synthetic_stopwatch_delta_mae": 0.25
     },
     {
       "lang": "ta-IN",
       "name": "Tamil",
       "script": "Taml",
-      "passages_evaluated": 2,
-      "pre_review_disagreement_pct": 0.0,
-      "akshara_disagreement_pct": 0.0,
-      "wcpm_mae_pre_override": 0.9
+      "wave": "wave_1",
+      "readiness_level": "L1",
+      "story_passages_checked": 6,
+      "amber_verify_rate_pct": 2.3,
+      "synthetic_stopwatch_delta_mae": 0.4
     },
     {
       "lang": "te-IN",
       "name": "Telugu",
       "script": "Telu",
-      "passages_evaluated": 2,
-      "pre_review_disagreement_pct": 0.0,
-      "akshara_disagreement_pct": 0.0,
-      "wcpm_mae_pre_override": 0.7
+      "wave": "wave_1",
+      "readiness_level": "L1",
+      "story_passages_checked": 6,
+      "amber_verify_rate_pct": 2.14,
+      "synthetic_stopwatch_delta_mae": 0.27
     },
     {
       "lang": "gu-IN",
       "name": "Gujarati",
       "script": "Gujr",
-      "passages_evaluated": 1,
-      "pre_review_disagreement_pct": 0.0,
-      "akshara_disagreement_pct": 0.0,
-      "wcpm_mae_pre_override": 0.3
+      "wave": "wave_1",
+      "readiness_level": "L0",
+      "story_passages_checked": 4,
+      "amber_verify_rate_pct": 3.7,
+      "synthetic_stopwatch_delta_mae": 0.2
     },
     {
       "lang": "kn-IN",
       "name": "Kannada",
       "script": "Knda",
-      "passages_evaluated": 1,
-      "pre_review_disagreement_pct": 0.0,
-      "akshara_disagreement_pct": 0.0,
-      "wcpm_mae_pre_override": 1.0
+      "wave": "wave_1",
+      "readiness_level": "L0",
+      "story_passages_checked": 4,
+      "amber_verify_rate_pct": 2.45,
+      "synthetic_stopwatch_delta_mae": 0.35
     },
     {
       "lang": "ml-IN",
       "name": "Malayalam",
       "script": "Mlym",
-      "passages_evaluated": 1,
-      "pre_review_disagreement_pct": 0.0,
-      "akshara_disagreement_pct": 0.0,
-      "wcpm_mae_pre_override": 2.1
+      "wave": "wave_1",
+      "readiness_level": "L0",
+      "story_passages_checked": 4,
+      "amber_verify_rate_pct": 2.13,
+      "synthetic_stopwatch_delta_mae": 0.35
     },
     {
       "lang": "or-IN",
       "name": "Odia",
       "script": "Orya",
-      "passages_evaluated": 1,
-      "pre_review_disagreement_pct": 4.0,
-      "akshara_disagreement_pct": 1.45,
-      "wcpm_mae_pre_override": 0.4
+      "wave": "wave_1",
+      "readiness_level": "L0",
+      "story_passages_checked": 4,
+      "amber_verify_rate_pct": 1.71,
+      "synthetic_stopwatch_delta_mae": 0.18
     },
     {
       "lang": "pa-IN",
       "name": "Punjabi",
       "script": "Guru",
-      "passages_evaluated": 1,
-      "pre_review_disagreement_pct": 3.57,
-      "akshara_disagreement_pct": 1.61,
-      "wcpm_mae_pre_override": 0.1
+      "wave": "wave_1",
+      "readiness_level": "L0",
+      "story_passages_checked": 4,
+      "amber_verify_rate_pct": 1.63,
+      "synthetic_stopwatch_delta_mae": 0.05
     },
     {
       "lang": "ur-IN",
       "name": "Urdu",
       "script": "Arab",
-      "passages_evaluated": 1,
-      "pre_review_disagreement_pct": 3.03,
-      "akshara_disagreement_pct": 1.65,
-      "wcpm_mae_pre_override": 0.7
+      "wave": "wave_1",
+      "readiness_level": "L1",
+      "story_passages_checked": 4,
+      "amber_verify_rate_pct": 1.25,
+      "synthetic_stopwatch_delta_mae": 0.15
+    },
+    {
+      "lang": "as-IN",
+      "name": "Assamese",
+      "script": "Beng",
+      "wave": "wave_2",
+      "readiness_level": "L0",
+      "story_passages_checked": 2,
+      "amber_verify_rate_pct": 1.61,
+      "synthetic_stopwatch_delta_mae": 0.15
+    },
+    {
+      "lang": "brx-IN",
+      "name": "Bodo",
+      "script": "Deva",
+      "wave": "wave_2",
+      "readiness_level": "L0",
+      "story_passages_checked": 2,
+      "amber_verify_rate_pct": 2.86,
+      "synthetic_stopwatch_delta_mae": 0.35
+    },
+    {
+      "lang": "doi-IN",
+      "name": "Dogri",
+      "script": "Deva",
+      "wave": "wave_2",
+      "readiness_level": "L0",
+      "story_passages_checked": 2,
+      "amber_verify_rate_pct": 1.31,
+      "synthetic_stopwatch_delta_mae": 0.0
+    },
+    {
+      "lang": "kok-IN",
+      "name": "Konkani",
+      "script": "Deva",
+      "wave": "wave_2",
+      "readiness_level": "L0",
+      "story_passages_checked": 2,
+      "amber_verify_rate_pct": 2.65,
+      "synthetic_stopwatch_delta_mae": 0.2
+    },
+    {
+      "lang": "mai-IN",
+      "name": "Maithili",
+      "script": "Deva",
+      "wave": "wave_2",
+      "readiness_level": "L0",
+      "story_passages_checked": 2,
+      "amber_verify_rate_pct": 1.54,
+      "synthetic_stopwatch_delta_mae": 0.2
+    },
+    {
+      "lang": "ne-IN",
+      "name": "Nepali",
+      "script": "Deva",
+      "wave": "wave_2",
+      "readiness_level": "L0",
+      "story_passages_checked": 2,
+      "amber_verify_rate_pct": 1.69,
+      "synthetic_stopwatch_delta_mae": 0.25
     }
   ]
 }
