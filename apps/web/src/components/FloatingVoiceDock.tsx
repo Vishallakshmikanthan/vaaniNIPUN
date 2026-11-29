@@ -40,7 +40,7 @@ export const FloatingVoiceDock: React.FC<FloatingVoiceDockProps> = ({
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRec) {
       // Fallback: populate first sample command so judge without mic can still test 1-tap
-      const fallbackCmd = pack.commands.sample_commands?.[0] ?? "Class 3 section B roll 14 Aarav";
+      const fallbackCmd = pack.commands?.sample_commands?.[0] ?? "Class 3 section B roll 14 Aarav";
       runCommand(fallbackCmd);
       return;
     }
@@ -66,7 +66,7 @@ export const FloatingVoiceDock: React.FC<FloatingVoiceDockProps> = ({
     rec.start();
   };
 
-  const samples = pack.commands.sample_commands ?? [];
+  const samples = pack.commands?.sample_commands ?? [];
 
   return (
     <div className="no-print mx-auto mt-6 w-full max-w-3xl">

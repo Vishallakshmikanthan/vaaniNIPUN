@@ -179,13 +179,29 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
       navigate(targetPath);
     }
   };
-  const [grade, setGrade] = useState<number>(initialStudent?.grade ?? 3);
+  const queryParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
+  const urlStudentId = queryParams.get("student");
+  const urlGradeParam = queryParams.get("grade");
+  const resolvedStudent = useMemo(
+    () =>
+      initialStudent ??
+      (urlStudentId ? roster.find((s) => s.id === urlStudentId) ?? null : null),
+    [initialStudent, urlStudentId, roster]
+  );
+
+  const initialGradeVal =
+    resolvedStudent?.grade ??
+    (urlGradeParam !== null && !Number.isNaN(Number(urlGradeParam)) ? Number(urlGradeParam) : 3);
+
+  const [grade, setGrade] = useState<number>(initialGradeVal);
   const [section, setSection] = useState<string>("A");
-  const [rollNo, setRollNo] = useState<number>(initialStudent?.roll_no ?? 1);
-  const [studentName, setStudentName] = useState<string>(initialStudent?.display_name ?? "Aarav");
-  const [studentId, setStudentId] = useState<string>(initialStudent?.id ?? "stu-01");
+  const [rollNo, setRollNo] = useState<number>(resolvedStudent?.roll_no ?? 1);
+  const [studentName, setStudentName] = useState<string>(
+    resolvedStudent?.display_name ?? resolvedStudent?.student_ref ?? "Aarav"
+  );
+  const [studentId, setStudentId] = useState<string>(resolvedStudent?.id ?? "stu-01");
   const [selectedPassageId, setSelectedPassageId] = useState<string>(
-    pack.passages.find((p) => p.grade === (initialStudent?.grade ?? 3))?.id ?? pack.passages[0]?.id ?? ""
+    pack.passages.find((p) => p.grade === initialGradeVal)?.id ?? pack.passages[0]?.id ?? ""
   );
   const [seenPassageIds, setSeenPassageIds] = useState<Set<string>>(new Set());
   const [isPractice, setIsPractice] = useState<boolean>(false);
@@ -243,26 +259,33 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
 
   // Sync student -> auto-select unseen passage for their exact grade & language (AC-08!)
   useEffect(() => {
-    if (initialStudent) {
-      setGrade(initialStudent.grade ?? 3);
-      setRollNo(initialStudent.roll_no);
-      setStudentName(initialStudent.display_name || initialStudent.student_ref);
-      setStudentId(initialStudent.id);
+    if (resolvedStudent) {
+      setGrade(resolvedStudent.grade ?? 3);
+      setRollNo(resolvedStudent.roll_no);
+      setStudentName(resolvedStudent.display_name || resolvedStudent.student_ref);
+      setStudentId(resolvedStudent.id);
+    } else if (urlGradeParam !== null && !Number.isNaN(Number(urlGradeParam))) {
+      setGrade(Number(urlGradeParam));
+    } else {
+      setGrade(3);
+      setRollNo(1);
+      setStudentName("Aarav");
+      setStudentId("stu-01");
     }
-  }, [initialStudent]);
+  }, [resolvedStudent, urlGradeParam]);
 
   useEffect(() => {
     let active = true;
-    const srvSeen = initialStudent?.seen_passage_ids ?? [];
+    const srvSeen = resolvedStudent?.seen_passage_ids ?? [];
     void selectNextUnseenPassage(studentId, pack, grade, srvSeen).then(({ passage: nextP, seenSet }) => {
-      if (!active) return;
+      if (!active || !nextP) return;
       setSelectedPassageId(nextP.id);
       setSeenPassageIds(seenSet);
     });
     return () => {
       active = false;
     };
-  }, [pack.manifest.code, grade, studentId, initialStudent]);
+  }, [pack.manifest.code, grade, studentId, resolvedStudent]);
 
   // Adjust default capture tier cleanly when language pack readiness changes
   useEffect(() => {
@@ -287,10 +310,14 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
     window.scrollTo(0, 0);
   }, [stage]);
 
-  const passage: PassageItem = useMemo(
-    () => pack.passages.find((p) => p.id === selectedPassageId) ?? pack.passages[0],
-    [pack.passages, selectedPassageId]
-  );
+  const passage: PassageItem = useMemo(() => {
+    const targetG = grade >= 4 ? 3 : grade;
+    return (
+      pack.passages.find((p) => p.id === selectedPassageId && p.grade === targetG) ??
+      pack.passages.find((p) => p.grade === targetG) ??
+      pack.passages[0]
+    );
+  }, [pack.passages, selectedPassageId, grade]);
 
   const gradePassages = useMemo(() => {
     const targetG = grade >= 4 ? 3 : grade;
@@ -299,9 +326,11 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
   }, [pack.passages, grade]);
 
   const passageWords = useMemo(
-    () => passage.text.trim().split(/\s+/).filter(Boolean),
-    [passage.text]
+    () => (passage?.text || "").trim().split(/\s+/).filter(Boolean),
+    [passage?.text]
   );
+
+  const passageQuestions = useMemo(() => passage?.questions ?? [], [passage]);
 
   const benchForGrade = useMemo(
     () => pack.benchmarks.find((b) => b.grade === grade) ?? pack.benchmarks[0],
@@ -591,7 +620,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
       setUndoStack([]);
       setResult(scored);
       setSelectedWordIdx(0);
-      setStage(passage.questions.length > 0 && !isPractice ? "UNDERSTANDING" : "OBSERVATION");
+      setStage(passageQuestions.length > 0 && !isPractice ? "UNDERSTANDING" : "OBSERVATION");
       onAssessmentSaved();
       return;
     }
@@ -630,7 +659,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
       setUndoStack([]);
       setResult(scored);
       setSelectedWordIdx(0);
-      setStage(passage.questions.length > 0 && !isPractice ? "UNDERSTANDING" : "OBSERVATION");
+      setStage(passageQuestions.length > 0 && !isPractice ? "UNDERSTANDING" : "OBSERVATION");
       onAssessmentSaved();
     }
   };
@@ -808,7 +837,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
               const enabled =
                 s === "READY" ||
                 s === "READING" ||
-                (s === "UNDERSTANDING" && Boolean(result) && passage.questions.length > 0) ||
+                (s === "UNDERSTANDING" && Boolean(result) && passageQuestions.length > 0) ||
                 ((s === "OBSERVATION" || s === "REPORT") && Boolean(result));
               return (
                 <button
@@ -1029,7 +1058,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#6B6860]">
-                    [ UNKNOWN-TEXT BANK · {pack.manifest.code} · {benchForGrade?.stage_mode.replaceAll("_", " ")} ]
+                    [ UNKNOWN-TEXT BANK · {pack.manifest.code} · {(benchForGrade?.stage_mode || "orf_min_plus_comprehension").replaceAll("_", " ")} ]
                   </div>
                   <h2 className="mt-1 font-editorial text-3xl text-[#141413]">
                     {grade === 0
@@ -1094,7 +1123,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                           <span className="rounded-full bg-black/[0.06] px-2 py-0.5">
                             {p.sentence_count} sentences
                           </span>
-                          {p.questions.length > 0 && (
+                          {(p.questions?.length ?? 0) > 0 && (
                             <span className="rounded-full bg-sky-100 px-2 py-0.5 text-sky-900">
                               {p.questions.length} Qs
                             </span>
@@ -1462,7 +1491,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                     >
                       <Square className="h-5 w-5 fill-current" />
                       <span>
-                        {passage.questions.length > 0 && !isPractice
+                        {passageQuestions.length > 0 && !isPractice
                           ? "Finish Reading → Ask Understanding Questions"
                           : "Finish & Open Observation Review"}
                       </span>
@@ -1498,13 +1527,13 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                 <div className="font-mono-tech text-[10px] uppercase text-[#6B6860]">MARKED UNDERSTOOD</div>
                 <div className="text-2xl font-extrabold text-[#141413]">
                   {Object.values(compMarks).filter((m) => m === "understood").length} /{" "}
-                  {passage.questions.length}
+                  {passageQuestions.length}
                 </div>
               </div>
             </div>
 
             <div className="mt-5 space-y-4">
-              {passage.questions.map((qItem, idx) => {
+              {passageQuestions.map((qItem, idx) => {
                 const chosen = compMarks[qItem.id];
                 const hint = compHints[qItem.id];
                 return (
@@ -1669,7 +1698,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                   </div>
                 </div>
 
-                {passage.questions.length > 0 && (
+                {passageQuestions.length > 0 && (
                   <div>
                     <div className="font-mono-tech text-[10px] uppercase text-[#6B6860]">
                       UNDERSTANDING
