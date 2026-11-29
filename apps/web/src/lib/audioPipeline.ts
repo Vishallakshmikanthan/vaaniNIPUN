@@ -22,6 +22,19 @@ export interface PrecheckResult {
   recommendation: string;
 }
 
+export function hasLiveSpeechRecognitionSupport(): boolean {
+  if (typeof window === "undefined") return false;
+  const w = window as any;
+  if (w.VaaniAndroidSpeech?.isAvailable) {
+    try {
+      if (w.VaaniAndroidSpeech.isAvailable()) return true;
+    } catch {
+      // ignore bridge check error
+    }
+  }
+  return Boolean(w.SpeechRecognition || w.webkitSpeechRecognition);
+}
+
 export async function runAmbientNoisePrecheck(durationMs = 1200): Promise<PrecheckResult> {
   if (!navigator.mediaDevices?.getUserMedia) {
     return {
@@ -92,6 +105,9 @@ export class ClassroomAudioSession {
   private chunks: BlobPart[] = [];
   private segments: SpeechSegment[] = [];
   private recognition: any = null;
+  private usingNativeAndroidBridge = false;
+  private sessionStartMs = 0;
+  private lastSegmentStartMs: number | null = null;
   private interimTranscript = "";
   private finalTranscript = "";
   private isActive = false;
@@ -107,6 +123,54 @@ export class ClassroomAudioSession {
     this.interimTranscript = "";
     this.finalTranscript = "";
     this.isActive = true;
+    this.usingNativeAndroidBridge = false;
+    this.sessionStartMs = performance.now();
+    this.lastSegmentStartMs = null;
+
+    const nativeBridge = typeof window !== "undefined" ? (window as any).VaaniAndroidSpeech : null;
+    if (params.enableWebSpeech && nativeBridge?.startListening) {
+      // On Android APK, native SpeechRecognizer requires exclusive mic access (getUserMedia blocks it with ERROR_AUDIO)
+      this.usingNativeAndroidBridge = true;
+      (window as any).__onVaaniAndroidSpeech = (chunk: string, isFinal: boolean, rmsDb: number) => {
+        if (!this.isActive && !isFinal) return;
+        const nowRel = Math.round(performance.now() - this.sessionStartMs);
+        if (typeof rmsDb === "number" && !chunk) {
+          const approxDb = Math.max(-58, Math.min(-6, Math.round((-42 + rmsDb * 2.8) * 10) / 10));
+          const prob = Math.max(0, Math.min(1, (rmsDb + 2) / 12));
+          params.onTelemetry({
+            nowMs: nowRel,
+            db: approxDb,
+            noiseFloorDb: -45,
+            voiceProb: prob,
+            isSpeaking: rmsDb > 1.5,
+            clipped: rmsDb > 11.5,
+          });
+          return;
+        }
+        if (chunk) {
+          if (this.lastSegmentStartMs === null) {
+            this.lastSegmentStartMs = Math.max(0, nowRel - 350);
+          }
+          if (isFinal) {
+            this.finalTranscript = `${this.finalTranscript} ${chunk}`.trim();
+            this.interimTranscript = "";
+            this.segments.push({
+              start_ms: this.lastSegmentStartMs,
+              end_ms: Math.max(this.lastSegmentStartMs + 250, nowRel),
+            });
+            this.lastSegmentStartMs = null;
+          } else {
+            this.interimTranscript = chunk;
+          }
+          params.onTranscript?.(
+            `${this.finalTranscript} ${this.interimTranscript}`.trim(),
+            isFinal
+          );
+        }
+      };
+      nativeBridge.startListening(params.langBcp47, true);
+      return;
+    }
 
     this.stream = await navigator.mediaDevices.getUserMedia({
       audio: {
@@ -199,12 +263,32 @@ export class ClassroomAudioSession {
     transcript: string;
   }> {
     this.isActive = false;
+
+    if (this.usingNativeAndroidBridge) {
+      const nativeBridge = typeof window !== "undefined" ? (window as any).VaaniAndroidSpeech : null;
+      try {
+        nativeBridge?.stopListening?.();
+      } catch {
+        // ignore
+      }
+      await new Promise((r) => setTimeout(r, 380));
+      (window as any).__onVaaniAndroidSpeech = undefined;
+      return {
+        opusBlob: new Blob([], { type: "audio/webm;codecs=opus" }),
+        sizeBytes: 0,
+        segments: this.segments,
+        transcript: `${this.finalTranscript} ${this.interimTranscript}`.trim(),
+      };
+    }
+
     if (this.recognition) {
       try {
         this.recognition.stop();
       } catch {
         // ignore
       }
+      // Allow pending WebSpeech `onresult` event to flush before reading transcript
+      await new Promise((r) => setTimeout(r, 250));
     }
 
     const opusBlob = await new Promise<Blob>((resolve) => {

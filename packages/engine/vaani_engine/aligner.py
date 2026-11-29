@@ -61,7 +61,7 @@ def align_reading(
     ]
 
     del_cost = 0.88
-    ins_cost = 0.88
+    ins_cost = 0.92
 
     dp = [[0.0] * (m + 1) for _ in range(n + 1)]
     back = [[""] * (m + 1) for _ in range(n + 1)]
@@ -76,7 +76,7 @@ def align_reading(
     for i in range(1, n + 1):
         for j in range(1, m + 1):
             d = dist_matrix[i - 1][j - 1]
-            sub_cost = 0.0 if d == 0.0 else (d * 0.92 if d <= 0.48 else 1.02)
+            sub_cost = 0.0 if d == 0.0 else (d * 0.85 if d <= 0.34 else 0.80)
             c_match = dp[i - 1][j - 1] + sub_cost
             c_del = dp[i - 1][j] + del_cost
             c_ins = dp[i][j - 1] + ins_cost
@@ -171,7 +171,7 @@ def align_reading(
                     status = "correct"
             elif d <= 0.18 and (gop is None or gop >= 0.62):
                 status = "correct"
-            elif 0.18 < d <= 0.46 or (gop is not None and 0.35 <= gop <= 0.65):
+            elif 0.18 < d <= 0.34 or (gop is not None and 0.35 <= gop <= 0.65):
                 status = "uncertain"
             else:
                 status = "substituted"
@@ -208,12 +208,15 @@ def align_reading(
             aligned_map[next_idx].is_repetition = True
             continue
 
-        # Self-correction: partial/near attempt immediately before a correct word at `next_idx`
-        if next_idx in aligned_map and aligned_map[next_idx].status_auto in ("correct", "uncertain"):
+        # Self-correction: partial/near attempt immediately before a genuinely correct word at `next_idx`
+        if next_idx in aligned_map and aligned_map[next_idx].status_auto == "correct":
             target_norm = aligned_map[next_idx].norm_key
             partial_match = (
                 len(h_norm) >= 1
-                and (target_norm.startswith(h_norm[: max(1, len(h_norm) - 1)]) or phon_distance(hw.text, aligned_map[next_idx].expected, pack) <= 0.68)
+                and (
+                    target_norm.startswith(h_norm[: max(1, len(h_norm) - 1)])
+                    or phon_distance(hw.text, aligned_map[next_idx].expected, pack) <= 0.35
+                )
             )
             if partial_match:
                 aligned_map[next_idx].status_auto = "self_corrected"

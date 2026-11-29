@@ -308,7 +308,7 @@ export function alignReading(
   );
 
   const delCost = 0.88;
-  const insCost = 0.88;
+  const insCost = 0.92;
 
   const dp: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
   const back: string[][] = Array.from({ length: n + 1 }, () => new Array<string>(m + 1).fill(""));
@@ -325,7 +325,7 @@ export function alignReading(
   for (let i = 1; i <= n; i++) {
     for (let j = 1; j <= m; j++) {
       const d = distMatrix[i - 1][j - 1];
-      const subCost = d === 0.0 ? 0.0 : d <= 0.48 ? d * 0.92 : 1.02;
+      const subCost = d === 0.0 ? 0.0 : d <= 0.34 ? d * 0.85 : 0.80;
       const cMatch = dp[i - 1][j - 1] + subCost;
       const cDel = dp[i - 1][j] + delCost;
       const cIns = dp[i][j - 1] + insCost;
@@ -434,7 +434,7 @@ export function alignReading(
         status = gop !== null && gop >= 0.35 && gop <= 0.6 ? "uncertain" : "correct";
       } else if (d <= 0.18 && (gop === null || gop >= 0.62)) {
         status = "correct";
-      } else if ((d > 0.18 && d <= 0.46) || (gop !== null && gop >= 0.35 && gop <= 0.65)) {
+      } else if ((d > 0.18 && d <= 0.34) || (gop !== null && gop >= 0.35 && gop <= 0.65)) {
         status = "uncertain";
       } else {
         status = "substituted";
@@ -478,15 +478,12 @@ export function alignReading(
       nextWord.is_repetition = true;
       continue;
     }
-    if (
-      nextWord &&
-      (nextWord.status_auto === "correct" || nextWord.status_auto === "uncertain")
-    ) {
+    if (nextWord && nextWord.status_auto === "correct") {
       const prefixLen = Math.max(1, ins.hNorm.length - 1);
       const isPartial =
         ins.hNorm.length >= 1 &&
         (nextWord.norm_key.startsWith(ins.hNorm.slice(0, prefixLen)) ||
-          phonDistance(ins.rw.text, nextWord.expected, pack) <= 0.68);
+          phonDistance(ins.rw.text, nextWord.expected, pack) <= 0.35);
       if (isPartial) {
         nextWord.status_auto = "self_corrected";
         nextWord.status_final = "self_corrected";
@@ -716,9 +713,10 @@ export function computeMetricsAndBenchmark(
     .filter((w) => w.status_final === "correct" || w.status_final === "self_corrected")
     .reduce((acc, w) => acc + w.akshara_count, 0);
   const aksharasPerMin = Math.round(((correctAksharas / elapsedSec) * 60) * 10) / 10;
+  const accuracyDenom = wordsAttempted + insertions.length;
   const accuracyPct =
-    wordsAttempted > 0
-      ? Math.round(((wordsCorrect / Math.max(1, wordsAttempted)) * 100) * 10) / 10
+    accuracyDenom > 0
+      ? Math.round(((wordsCorrect / Math.max(1, accuracyDenom)) * 100) * 10) / 10
       : 0.0;
 
   const stageMode = benchRow.stage_mode;

@@ -36,6 +36,13 @@
         </provider>
     </application>
 
+    <!-- Android 11+ (API 30+) package visibility for native SpeechRecognizer -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />

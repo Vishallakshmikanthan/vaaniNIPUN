@@ -53,6 +53,7 @@ import {
 } from "../lib/schoolApi";
 import {
   ClassroomAudioSession,
+  hasLiveSpeechRecognitionSupport,
   replayWordAudioSlice,
   runAmbientNoisePrecheck,
   type PrecheckResult,
@@ -220,9 +221,9 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
   }>({ accuracy: 3, speed: 3, expression: 3, comprehension: 3 });
   const [rubricMeta, setRubricMeta] = useState<any | null>(null);
 
-  // Smart default capture mode: L0 languages default to Manual Tap Running-Record!
-  const [mode, setMode] = useState<AssessmentMode>(
-    pack.profile?.readiness_level === "L2" ? "webspeech" : "manual"
+  // Default to Voice Mic ("webspeech") across all languages whenever browser or native Android ASR is available
+  const [mode, setMode] = useState<AssessmentMode>(() =>
+    hasLiveSpeechRecognitionSupport() ? "webspeech" : "manual"
   );
 
   // Live reading & L0 running-record state
@@ -323,10 +324,10 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
     }
   }, [stage, result?.assessment_id, simulateOffline]);
 
-  // Adjust default capture tier cleanly when language pack readiness changes
+  // Keep voice-first mic capture active across language switches whenever live speech recognition is supported
   useEffect(() => {
     if (mode !== "simulator") {
-      setMode(pack.profile?.readiness_level === "L2" ? "webspeech" : "manual");
+      setMode(hasLiveSpeechRecognitionSupport() ? "webspeech" : "manual");
     }
   }, [pack.manifest.code]);
 
@@ -613,7 +614,23 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
     return recWords;
   };
 
-  const finishActiveReading = async () => {
+  const finishActiveReading = async (manualZeroOverride = false) => {
+    // Guard L0 Manual Tap mode against accidental 0-tap 100% completion
+    if (
+      mode === "manual" &&
+      grade > 0 &&
+      !manualZeroOverride &&
+      lastWordIdx === null &&
+      Object.keys(manualMarks).length === 0
+    ) {
+      clearTimers();
+      setSettingCutoff(true);
+      setHonestNotice(
+        "L0 Tap Mode is manual (no speech-to-text): tap the LAST word the child read in the passage below (or choose '✓ Child Read All Words' / '✕ 0 Words Read'), then tap Finish."
+      );
+      return;
+    }
+
     clearTimers();
     setIsRecording(false);
     const durMs = Math.max(2000, elapsedSec * 1000);
@@ -644,7 +661,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
     }
 
     if (mode === "manual") {
-      const recWords = buildManualRecognizedWords(durMs);
+      const recWords = manualZeroOverride ? [] : buildManualRecognizedWords(durMs);
       const scored = await scoreReadingSession({
         assessmentId: assessmentIdRef.current,
         studentId,
@@ -674,10 +691,10 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
       audioSessionRef.current = null;
 
       const trimmed = captured.transcript.trim();
-      // AC-13 STRICT HONESTY: NEVER silently inject passage.simulator.words!
-      if (!trimmed && mode === "webspeech") {
+      // STRICT SCORING HONESTY: NEVER inject passage words or 100% manual words when transcript is empty!
+      if (!trimmed) {
         setHonestNotice(
-          "No speech tokens were captured by browser speech recognition (offline, ambient noise, or unsupported locale). Opened L0 Manual Review so you can verify words honestly."
+          "No spoken words were recognized from the microphone (0% accuracy). Check microphone permission and speak clearly in the selected reading language, or use L0 Live Teacher Tap mode."
         );
       }
 
@@ -690,10 +707,10 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
         grade,
         stateCode: activeStateCode,
         transcript: trimmed || undefined,
-        recognizedWords: trimmed ? undefined : buildManualRecognizedWords(durMs),
+        recognizedWords: trimmed ? undefined : [],
         segments: captured.segments,
         durationMs: durMs,
-        mode: trimmed ? mode : "manual",
+        mode,
         notes: buildCurrentNotes(),
         isPractice,
         opusBlob: captured.opusBlob,
@@ -710,10 +727,37 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
   };
 
   const captureSpokenAnswerHint = (qId: string) => {
+    const langCode = pack.manifest.asr.webspeech || pack.manifest.code;
+    const androidSpeech = (window as any).VaaniAndroidSpeech;
+    if (androidSpeech && typeof androidSpeech.isAvailable === "function" && androidSpeech.isAvailable()) {
+      setListeningQId(qId);
+      const prevResult = (window as any).__vaaniOnAndroidSpeechResult;
+      const prevError = (window as any).__vaaniOnAndroidSpeechError;
+      const restore = () => {
+        (window as any).__vaaniOnAndroidSpeechResult = prevResult;
+        (window as any).__vaaniOnAndroidSpeechError = prevError;
+      };
+      (window as any).__vaaniOnAndroidSpeechResult = (spoken: string, isFinal: boolean) => {
+        if (spoken && spoken.trim()) {
+          setCompHints((prev) => ({ ...prev, [qId]: spoken.trim() }));
+        }
+        if (isFinal) {
+          setListeningQId(null);
+          restore();
+        }
+      };
+      (window as any).__vaaniOnAndroidSpeechError = () => {
+        setListeningQId(null);
+        restore();
+      };
+      androidSpeech.startListening(langCode, false);
+      return;
+    }
+
     const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRec) return;
     const rec = new SpeechRec();
-    rec.lang = pack.manifest.asr.webspeech || pack.manifest.code;
+    rec.lang = langCode;
     rec.interimResults = false;
     setListeningQId(qId);
     rec.onresult = (e: any) => {
@@ -1033,8 +1077,8 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                       },
                       {
                         id: "webspeech",
-                        title: "Mic + Browser Speech",
-                        sub: pack.profile?.readiness_level === "L2" ? "Read-speech tested (vendor cloud)" : "Untested locale · falls back to L0",
+                        title: "Mic + Live Speech",
+                        sub: "Live voice speech-to-text alignment",
                       },
                       {
                         id: "dual_pass",
@@ -1370,6 +1414,12 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                     " (L0 Tap Running-Record: 1 tap ✕ Omitted · 2 taps ⇄ Substituted · 3 taps ↺ Self-Corrected)"}
                 </p>
 
+                {honestNotice && (
+                  <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-center text-xs font-medium text-amber-950">
+                    {honestNotice}
+                  </div>
+                )}
+
                 {/* L0 Manual Running-Record Cutoff Toolbar */}
                 {mode === "manual" && isRecording && (
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
@@ -1386,6 +1436,24 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                         : lastWordIdx !== null
                           ? `Last word marked: #${lastWordIdx + 1} (Tap to change)`
                           : "Mark Last Word Read (60s Cutoff)"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLastWordIdx(passageWords.length - 1);
+                        setSettingCutoff(false);
+                        setHonestNotice(null);
+                      }}
+                      className="rounded-full border border-emerald-700/30 bg-emerald-50 px-3.5 py-1.5 font-semibold text-emerald-900 transition hover:bg-emerald-100"
+                    >
+                      ✓ Child Read All Words
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void finishActiveReading(true)}
+                      className="rounded-full border border-rose-700/30 bg-rose-50 px-3.5 py-1.5 font-semibold text-rose-900 transition hover:bg-rose-100"
+                    >
+                      ✕ 0 Words Read
                     </button>
                   </div>
                 )}
@@ -1558,6 +1626,11 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
       {/* ================= STAGE 3: UNDERSTANDING / COMPREHENSION STEP (WP-02 / AC-04) ================= */}
       {stage === "UNDERSTANDING" && result && (
         <div className="mx-auto max-w-4xl space-y-5">
+          {honestNotice && (
+            <div className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-950">
+              {honestNotice}
+            </div>
+          )}
           <div className="rounded-[32px] border border-black/[0.08] bg-white p-6 shadow-xs sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.06] pb-4">
               <div>
@@ -1697,14 +1770,13 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
 
           {/* Disaggregated Observation Header (non-sticky on mobile / APK for full reading scrollability) */}
           <div
-            className={`${
-              typeof window !== "undefined" &&
+            className={`${typeof window !== "undefined" &&
               (Boolean((window as any).Capacitor?.isNativePlatform?.()) ||
                 (window as any).Capacitor?.getPlatform?.() === "android" ||
                 /;\s*wv\)|Capacitor/i.test(navigator.userAgent))
-                ? "relative"
-                : "relative lg:sticky lg:top-[68px]"
-            } z-30 rounded-[26px] border border-black/[0.09] bg-white/95 p-4 shadow-md backdrop-blur-md sm:p-5`}
+              ? "relative"
+              : "relative lg:sticky lg:top-[68px]"
+              } z-30 rounded-[26px] border border-black/[0.09] bg-white/95 p-4 shadow-md backdrop-blur-md sm:p-5`}
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-4 sm:gap-6">

@@ -1055,7 +1055,24 @@ def backfill_cycles_and_demo_accounts(db: Session) -> None:
             )
         )
     t1 = db.get(UserModel, "usr-teacher-01")
-    if t1 and not t1.username:
+    if not t1:
+        db.add(
+            UserModel(
+                id="usr-teacher-01",
+                org_id="sch-bharatpur-01",
+                org_path=sch.org_path,
+                role="teacher",
+                username="sunita",
+                password_hash=hash_password("Vaani@2026"),
+                must_change_password=False,
+                language="hi-IN",
+                phone_hash=hashlib.sha256(b"9876543210").hexdigest(),
+                display_name="Smt. Sunita Verma (FLN Teacher)",
+                status="active",
+                is_demo=True,
+            )
+        )
+    elif not t1.username:
         t1.username = "sunita"
         t1.password_hash = hash_password("Vaani@2026")
         t1.language = "hi-IN"
@@ -1081,7 +1098,24 @@ def backfill_cycles_and_demo_accounts(db: Session) -> None:
         )
 
     brp = db.get(UserModel, "usr-brp-01")
-    if brp and not brp.username:
+    if not brp and db.get(OrgModel, "blk-01"):
+        db.add(
+            UserModel(
+                id="usr-brp-01",
+                org_id="blk-01",
+                org_path="in_state.dist_01.blk_sevapuri",
+                role="crp_brp",
+                username="brp_mishra",
+                password_hash=hash_password("Vaani@2026"),
+                must_change_password=False,
+                language="en-IN",
+                phone_hash=hashlib.sha256(b"9876500001").hexdigest(),
+                display_name="Shri R.K. Mishra (Block Resource Person)",
+                status="active",
+                is_demo=True,
+            )
+        )
+    elif brp and not brp.username:
         brp.username = "brp_mishra"
         brp.password_hash = hash_password("Vaani@2026")
         brp.is_demo = True

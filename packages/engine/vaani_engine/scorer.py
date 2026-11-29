@@ -235,8 +235,9 @@ def compute_metrics_and_benchmark(
         w.akshara_count for w in attempted_words if w.status_final in ("correct", "self_corrected")
     )
     aksharas_per_min = round((correct_aksharas / elapsed_sec) * 60.0, 1)
+    accuracy_denom = words_attempted + len(insertions)
     accuracy_pct = (
-        round((words_correct / max(1, words_attempted)) * 100.0, 1) if words_attempted > 0 else 0.0
+        round((words_correct / max(1, accuracy_denom)) * 100.0, 1) if accuracy_denom > 0 else 0.0
     )
 
     stage_mode: StageAssessmentMode = bench_row["stage_mode"]

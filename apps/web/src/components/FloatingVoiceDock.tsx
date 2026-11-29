@@ -36,6 +36,25 @@ export const FloatingVoiceDock: React.FC<FloatingVoiceDockProps> = ({
   };
 
   const toggleVoiceCapture = () => {
+    const nativeBridge = typeof window !== "undefined" ? (window as any).VaaniAndroidSpeech : null;
+    if (nativeBridge?.startListening) {
+      if (listening) {
+        nativeBridge.stopListening?.();
+        setListening(false);
+        return;
+      }
+      setListening(true);
+      (window as any).__onVaaniAndroidSpeech = (spoken: string, isFinal: boolean) => {
+        if (isFinal && spoken) {
+          setListening(false);
+          (window as any).__onVaaniAndroidSpeech = undefined;
+          runCommand(spoken);
+        }
+      };
+      nativeBridge.startListening(pack.manifest.asr.webspeech || pack.manifest.code, false);
+      return;
+    }
+
     const SpeechRec =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRec) {

@@ -225,3 +225,57 @@ def test_multilingual_student_slot_parsing() -> None:
     assert parsed.slots.section == "B"
     assert parsed.slots.roll_no == 49
     assert parsed.slots.passage_level == 2
+
+
+def test_random_and_empty_speech_never_produce_100_pct_accuracy() -> None:
+    cases = [
+        ("en-IN", "pizza burger rocket laptop batman"),
+        ("hi-IN", "मोटरसाइकिल कंप्यूटर अंतरिक्ष टेलीविजन क्रिकेट"),
+        ("ta-IN", "கணினி விண்வெளி தொலைக்காட்சி கிரிக்கெட் விமானம்"),
+        ("bn-IN", "কম্পিউটার মহাকাশ টেলিভিশন ক্রিকেট মোটরসাইকেল"),
+    ]
+    for code, random_speech in cases:
+        pack = load_pack(code)
+        c3_pas = next(p for p in pack["passages"] if p["grade"] == 3)
+
+        res_random = score_assessment(
+            assessment_id=f"rand-{code}",
+            student_id="s-rand",
+            passage_id=c3_pas["id"],
+            pack=pack,
+            transcript=random_speech,
+            duration_ms=10000,
+            mode="webspeech",
+        )
+        assert res_random.metrics.words_correct == 0, f"{code} random speech matched words!"
+        assert res_random.metrics.accuracy_pct == 0.0, f"{code} random speech gave {res_random.metrics.accuracy_pct}%"
+        assert res_random.metrics.wcpm == 0.0
+
+        res_empty = score_assessment(
+            assessment_id=f"empty-{code}",
+            student_id="s-empty",
+            passage_id=c3_pas["id"],
+            pack=pack,
+            recognized_words=[],
+            duration_ms=10000,
+            mode="webspeech",
+        )
+        assert res_empty.metrics.words_correct == 0
+        assert res_empty.metrics.accuracy_pct == 0.0
+        assert res_empty.metrics.wcpm == 0.0
+
+    en = load_pack("en-IN")
+    en_c3 = next(p for p in en["passages"] if p["grade"] == 3)
+    first_word = en_c3["text"].split()[0]
+    res_mixed = score_assessment(
+        assessment_id="mixed-en",
+        student_id="s-mix",
+        passage_id=en_c3["id"],
+        pack=en,
+        transcript=f"{first_word} pizza burger rocket laptop",
+        duration_ms=10000,
+        mode="webspeech",
+    )
+    assert res_mixed.metrics.words_correct == 1
+    assert res_mixed.metrics.accuracy_pct == 20.0
+

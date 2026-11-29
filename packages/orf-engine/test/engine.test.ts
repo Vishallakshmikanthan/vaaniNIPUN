@@ -136,4 +136,54 @@ assert.equal(studentCmd.slots.grade, 3);
 assert.equal(studentCmd.slots.section, "B");
 assert.equal(studentCmd.slots.roll_no, 49);
 
+// 7. Regression guard: random speech, mixed wrong speech, and empty speech NEVER produce 100% accuracy
+const bnPack = loadPackFS("bn-IN");
+const randomCases: Array<[LanguagePackBundle, string]> = [
+  [enPack, "pizza burger rocket laptop batman"],
+  [hiPack, "मोटरसाइकिल कंप्यूटर अंतरिक्ष टेलीविजन क्रिकेट"],
+  [taPack, "கணினி விண்வெளி தொலைக்காட்சி கிரிக்கெட் விமானம்"],
+  [bnPack, "কম্পিউটার মহাকাশ টেলিভিশন ক্রিকেট মোটরসাইকেল"],
+];
+for (const [pBundle, randomSpeech] of randomCases) {
+  const pas = pBundle.passages.find((p) => p.grade === 3)!;
+  const randScored = scoreAssessment({
+    assessmentId: `ts-rand-${pBundle.manifest.code}`,
+    studentId: "stu-rand",
+    passageId: pas.id,
+    pack: pBundle,
+    transcript: randomSpeech,
+    durationMs: 10000,
+    mode: "webspeech",
+  });
+  assert.equal(randScored.metrics.words_correct, 0, `${pBundle.manifest.code} random speech must have 0 correct`);
+  assert.equal(randScored.metrics.accuracy_pct, 0.0, `${pBundle.manifest.code} random speech must have 0% accuracy`);
+  assert.equal(randScored.metrics.wcpm, 0.0);
+
+  const emptyScored = scoreAssessment({
+    assessmentId: `ts-empty-${pBundle.manifest.code}`,
+    studentId: "stu-empty",
+    passageId: pas.id,
+    pack: pBundle,
+    recognizedWords: [],
+    durationMs: 10000,
+    mode: "webspeech",
+  });
+  assert.equal(emptyScored.metrics.words_correct, 0);
+  assert.equal(emptyScored.metrics.accuracy_pct, 0.0);
+  assert.equal(emptyScored.metrics.wcpm, 0.0);
+}
+
+const firstEnWord = c3Pas.text.split(/\s+/)[0]!;
+const mixedScored = scoreAssessment({
+  assessmentId: "ts-mixed-en",
+  studentId: "stu-mix",
+  passageId: c3Pas.id,
+  pack: enPack,
+  transcript: `${firstEnWord} pizza burger rocket laptop`,
+  durationMs: 10000,
+  mode: "webspeech",
+});
+assert.equal(mixedScored.metrics.words_correct, 1);
+assert.equal(mixedScored.metrics.accuracy_pct, 20.0);
+
 console.log("PASS: @vaani/orf-engine v2 isomorphic unit & NIPUN alignment checks succeeded.");
