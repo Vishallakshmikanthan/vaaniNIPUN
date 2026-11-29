@@ -20,10 +20,12 @@ jobs:
         run: python -m vaani_engine.validate_packs
       - name: Alignment Hygiene Gate (Banned Claims, Citations & Mirror — AC-01, AC-11, AC-14)
         run: python scripts/check_alignment_hygiene.py
-      - name: Python Engine Parity & FastAPI v2 Integration Tests
+      - name: Python Engine Parity, School Platform SP-01..SP-16 & RLS Tests
         env:
           PYTHONPATH: packages/engine:.
-        run: pytest packages/engine/tests/test_engine_parity.py apps/api/tests/test_api_integration.py -v
+        run: |
+          pytest packages/engine/tests apps/api/tests -v
+          python scripts/backup_and_restore_rehearsal.py
       - name: Synthetic Determinism Check (MOD-12)
         env:
           PYTHONPATH: packages/engine:.

@@ -29,6 +29,9 @@ console.log("[mobile] Syncing Capacitor web bundle into Android project...");
 execSync("npx cap sync android", { cwd: mobileDir, stdio: "inherit", env });
 
 console.log("[mobile] Building Android APK via Gradle...");
+if (process.platform !== "win32") {
+  fs.chmodSync(path.join(androidDir, "gradlew"), 0o755);
+}
 const gradleCmd = process.platform === "win32" ? "gradlew.bat assembleDebug" : "./gradlew assembleDebug";
 execSync(gradleCmd, { cwd: androidDir, stdio: "inherit", env });
 

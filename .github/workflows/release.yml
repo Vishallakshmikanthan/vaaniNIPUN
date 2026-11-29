@@ -1,0 +1,90 @@
+name: Release VaaniNIPUN (.exe & .apk)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-exe:
+    name: Build Windows Standalone Desktop (.exe)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Monorepo & Desktop Dependencies
+        run: |
+          npm install
+          npm --prefix apps/desktop install
+      - name: Package Windows x64 Standalone App (VaaniNIPUN.exe)
+        run: npm run desktop:build
+      - name: Create Portable Zip Archive (VaaniNIPUN-win32-x64-portable.zip)
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "apps/desktop/release/VaaniNIPUN-win32-x64/*" -DestinationPath "apps/desktop/release/VaaniNIPUN-win32-x64-portable.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe-bundle
+          path: apps/desktop/release/VaaniNIPUN-win32-x64-portable.zip
+
+  build-android-apk:
+    name: Build Android Standalone Mobile (.apk)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+      - name: Install Monorepo & Mobile Dependencies
+        run: |
+          npm install
+          npm --prefix apps/mobile install
+      - name: Build Capacitor Android APK (VaaniNIPUN-v2.0.apk)
+        run: npm run mobile:apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk-bundle
+          path: apps/mobile/release/VaaniNIPUN-v2.0.apk
+
+  publish-release:
+    name: Publish GitHub Release Assets
+    needs: [build-windows-exe, build-android-apk]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Generate SHA-256 Checksums
+        working-directory: release-assets
+        run: sha256sum VaaniNIPUN-win32-x64-portable.zip VaaniNIPUN-v2.0.apk > SHA256SUMS.txt
+      - name: Create GitHub Release & Upload Binaries
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "VaaniNIPUN ${{ github.ref_name }} — Voice-First Classroom & School Platform"
+          generate_release_notes: true
+          body: |
+            ## VaaniNIPUN ${{ github.ref_name }} (Team VibeSync — Build for Bharat)
+
+            **Voice-First, Akshara-Aware Oral Reading Fluency & NIPUN Bharat School Observation Platform** across **18 Indian Languages** (`0`-day child audio retention, offline-first sync, zero secret keys required).
+
+            ### Included Release Binaries
+            - **`VaaniNIPUN-v2.0.apk`** — Standalone Android classroom mobile app (Capacitor + offline `@vaani/orf-engine` + all 18 Indian language packs & Indic fonts bundled).
+            - **`VaaniNIPUN-win32-x64-portable.zip`** — Standalone Windows x64 desktop app (`VaaniNIPUN.exe` inside; unzip and run directly with zero installation required).
+            - **`SHA256SUMS.txt`** — Cryptographic SHA-256 checksums for binary verification.
+          files: |
+            release-assets/VaaniNIPUN-v2.0.apk
+            release-assets/VaaniNIPUN-win32-x64-portable.zip
+            release-assets/SHA256SUMS.txt
