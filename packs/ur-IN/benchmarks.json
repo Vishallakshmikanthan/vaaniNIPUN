@@ -1,77 +1,242 @@
 [
   {
     "lang": "ur-IN",
-    "grade": 1,
-    "state": "NATIONAL_DEFAULT",
-    "wcpm_min": 20,
-    "wcpm_approaching": 16,
-    "accuracy_min": 90.0,
+    "grade": 0,
+    "state": "NATIONAL_REFERENCE",
+    "stage_mode": "letter_sound_word_checklist",
+    "scope": "nipun_lakshya",
+    "wcpm_min": null,
+    "wcpm_band": null,
+    "comprehension": null,
+    "checklist_criteria": "Recognises letters and corresponding sounds; reads simple words of at least 2 to 3 aksharas.",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
+    ],
     "hesitation_ms": 3000,
     "max_duration_sec": 60,
+    "duration_assumption_note": "No timed reading protocol for Balvatika; qualitative observation checklist only.",
     "count_insertions_as_errors": false,
-    "source": "NIPUN Bharat FLN Assessment Guidelines (MoE / NCERT Reference Framework — verify state SCERT circular before pilot lock)",
-    "source_date": "2022-07-05",
-    "status": "provisional",
-    "approved_by": null
+    "language_specific_value": "pending",
+    "status": "national_reference",
+    "source_refs": [
+      {
+        "source": "S1",
+        "pdf_page": 199,
+        "printed_page": 197
+      },
+      {
+        "source": "S4",
+        "slide": 11
+      }
+    ],
+    "source_conflicts": [],
+    "approved_by": null,
+    "circular_ref": null,
+    "effective_date": null
+  },
+  {
+    "lang": "ur-IN",
+    "grade": 1,
+    "state": "NATIONAL_REFERENCE",
+    "stage_mode": "sentence_reading",
+    "scope": "nipun_lakshya",
+    "wcpm_min": null,
+    "wcpm_band": null,
+    "comprehension": null,
+    "checklist_criteria": "Reads small sentences consisting of at least 4-5 simple words in an age-appropriate unknown text.",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "hesitation_ms": 3000,
+    "max_duration_sec": 60,
+    "duration_assumption_note": "No WCPM target is stated for Class 1 in S1/S2/S4; sentence-reading observation only.",
+    "count_insertions_as_errors": false,
+    "language_specific_value": "pending",
+    "status": "national_reference",
+    "source_refs": [
+      {
+        "source": "S1",
+        "pdf_page": 200,
+        "printed_page": 198
+      },
+      {
+        "source": "S4",
+        "slide": 11
+      }
+    ],
+    "source_conflicts": [],
+    "approved_by": null,
+    "circular_ref": null,
+    "effective_date": null
   },
   {
     "lang": "ur-IN",
     "grade": 2,
-    "state": "NATIONAL_DEFAULT",
-    "wcpm_min": 35,
-    "wcpm_approaching": 27,
-    "accuracy_min": 90.0,
+    "state": "NATIONAL_REFERENCE",
+    "stage_mode": "orf_band",
+    "scope": "nipun_lakshya",
+    "wcpm_min": null,
+    "wcpm_band": {
+      "lower": 45,
+      "upper": 60,
+      "approximate": true
+    },
+    "comprehension": {
+      "asked": 3,
+      "min_correct": null
+    },
+    "checklist_criteria": "Reads age-appropriate unknown text of 8-10 sentences with simple words at approximately 45-60 WCPM with comprehension and clarity.",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
     "hesitation_ms": 3000,
     "max_duration_sec": 60,
+    "duration_assumption_note": "60-second timed window is a configurable operational assumption (not specified in S1/S2/S4).",
     "count_insertions_as_errors": false,
-    "source": "NIPUN Bharat FLN Assessment Guidelines (MoE / NCERT Reference Framework — verify state SCERT circular before pilot lock)",
-    "source_date": "2022-07-05",
-    "status": "provisional",
-    "approved_by": null
+    "language_specific_value": "pending",
+    "status": "national_reference",
+    "source_refs": [
+      {
+        "source": "S1",
+        "pdf_page": 200,
+        "printed_page": 198
+      },
+      {
+        "source": "S2",
+        "pdf_page": 12
+      },
+      {
+        "source": "S4",
+        "slide": 11
+      },
+      {
+        "source": "S1",
+        "pdf_page": 199,
+        "printed_page": 197
+      }
+    ],
+    "source_conflicts": [
+      {
+        "id": "SC-CLASS2-WPM",
+        "description": "An illustrative story in the Executive Summary says Class 2 children should read about 30-35 words per minute correctly. The Lakshya table, the booklet and the slide deck say approximately 45-60.",
+        "ref": {
+          "source": "S1",
+          "pdf_page": 16,
+          "printed_page": 14
+        },
+        "resolution": "Default to the Lakshya table (three Tier-A sources agree). Record the conflict in the benchmark row's source_conflicts field until SCERT confirms the state operative value."
+      }
+    ],
+    "approved_by": null,
+    "circular_ref": null,
+    "effective_date": null
   },
   {
     "lang": "ur-IN",
     "grade": 3,
-    "state": "NATIONAL_DEFAULT",
-    "wcpm_min": 45,
-    "wcpm_approaching": 35,
-    "accuracy_min": 93.0,
+    "state": "NATIONAL_REFERENCE",
+    "stage_mode": "orf_min_plus_comprehension",
+    "scope": "nipun_lakshya",
+    "wcpm_min": 60,
+    "wcpm_band": null,
+    "comprehension": {
+      "asked": 4,
+      "min_correct": 3
+    },
+    "checklist_criteria": "Reads at least 60 WCPM correctly (depending on language) from an unknown 8-10 sentence text and answers at least 3 of 4 comprehension questions.",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
     "hesitation_ms": 3000,
     "max_duration_sec": 60,
+    "duration_assumption_note": "60-second timed window is a configurable operational assumption (not specified in S1/S2/S4).",
     "count_insertions_as_errors": false,
-    "source": "NIPUN Bharat FLN Assessment Guidelines (MoE / NCERT Reference Framework — verify state SCERT circular before pilot lock)",
-    "source_date": "2022-07-05",
-    "status": "provisional",
-    "approved_by": null
+    "language_specific_value": "pending",
+    "status": "national_reference",
+    "source_refs": [
+      {
+        "source": "S1",
+        "pdf_page": 201,
+        "printed_page": 199
+      },
+      {
+        "source": "S2",
+        "pdf_page": 13
+      },
+      {
+        "source": "S4",
+        "slide": 11
+      },
+      {
+        "source": "S1",
+        "pdf_page": 199,
+        "printed_page": 197
+      }
+    ],
+    "source_conflicts": [],
+    "approved_by": null,
+    "circular_ref": null,
+    "effective_date": null
   },
   {
     "lang": "ur-IN",
     "grade": 4,
-    "state": "NATIONAL_DEFAULT",
-    "wcpm_min": 60,
-    "wcpm_approaching": 47,
-    "accuracy_min": 93.0,
+    "state": "NATIONAL_REFERENCE",
+    "stage_mode": "observation_only",
+    "scope": "outside_nipun_lakshya",
+    "wcpm_min": null,
+    "wcpm_band": null,
+    "comprehension": null,
+    "checklist_criteria": "Catch-up reading observation — outside published NIPUN Lakshya (which covers Balvatika to Grade 3).",
+    "ecl_codes": [],
     "hesitation_ms": 3000,
     "max_duration_sec": 60,
+    "duration_assumption_note": "60-second timed window is a configurable operational assumption (not specified in S1/S2/S4).",
     "count_insertions_as_errors": false,
-    "source": "NIPUN Bharat FLN Assessment Guidelines (MoE / NCERT Reference Framework — verify state SCERT circular before pilot lock)",
-    "source_date": "2022-07-05",
-    "status": "provisional",
-    "approved_by": null
+    "language_specific_value": "pending",
+    "status": "national_reference",
+    "source_refs": [
+      {
+        "source": "S4",
+        "slide": 7
+      }
+    ],
+    "source_conflicts": [],
+    "approved_by": null,
+    "circular_ref": null,
+    "effective_date": null
   },
   {
     "lang": "ur-IN",
     "grade": 5,
-    "state": "NATIONAL_DEFAULT",
-    "wcpm_min": 75,
-    "wcpm_approaching": 58,
-    "accuracy_min": 93.0,
+    "state": "NATIONAL_REFERENCE",
+    "stage_mode": "observation_only",
+    "scope": "outside_nipun_lakshya",
+    "wcpm_min": null,
+    "wcpm_band": null,
+    "comprehension": null,
+    "checklist_criteria": "Catch-up reading observation — outside published NIPUN Lakshya (which covers Balvatika to Grade 3).",
+    "ecl_codes": [],
     "hesitation_ms": 3000,
     "max_duration_sec": 60,
+    "duration_assumption_note": "60-second timed window is a configurable operational assumption (not specified in S1/S2/S4).",
     "count_insertions_as_errors": false,
-    "source": "NIPUN Bharat FLN Assessment Guidelines (MoE / NCERT Reference Framework — verify state SCERT circular before pilot lock)",
-    "source_date": "2022-07-05",
-    "status": "provisional",
-    "approved_by": null
+    "language_specific_value": "pending",
+    "status": "national_reference",
+    "source_refs": [
+      {
+        "source": "S4",
+        "slide": 7
+      }
+    ],
+    "source_conflicts": [],
+    "approved_by": null,
+    "circular_ref": null,
+    "effective_date": null
   }
 ]

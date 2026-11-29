@@ -1,0 +1,34 @@
+{
+  "code": "gon-IN",
+  "readiness_level": "L0",
+  "readiness_summary": "L0 Manual-Assist template for tribal/community mother-tongue classrooms (works offline without ASR).",
+  "script": "Deva",
+  "direction": "ltr",
+  "orthographic_complexity_note": "Confirm local state script (Devanagari / Odia / Telugu / Ol Chiki) with community educators before pilot.",
+  "orthographic_complexity_refs": [
+    {
+      "source": "S1",
+      "pdf_page": 264,
+      "printed_page": 262
+    }
+  ],
+  "positional_voicing": false,
+  "akshara_counting_rule": "Unicode NFC grapheme clusters.",
+  "bundled_fonts": [
+    "Noto Sans Devanagari",
+    "Plus Jakarta Sans"
+  ],
+  "asr_verification": [
+    {
+      "provider": "manual_tap_running_record",
+      "lang_code": "gon-IN",
+      "status": "manual_fallback",
+      "tested_date": "2026-11-29",
+      "note": "Primary Day-1 offline mode for low-resource mother-tongue classrooms."
+    }
+  ],
+  "benchmark_status": "national_reference_pending",
+  "native_reviewer": null,
+  "review_date": null,
+  "wave": "community_mle"
+}

@@ -1,186 +1,2032 @@
 [
   {
-    "id": "kn-g2-male",
+    "id": "kn-g0-akshara",
     "lang": "kn-IN",
-    "grade": 2,
+    "grade": 0,
     "level": 1,
-    "title": "ಚಿಟ್ಟೆಯ ತೋಟ",
-    "title_en": "Butterfly Garden",
-    "text": "ಬೆಳಿಗ್ಗೆ ಬಿಸಿಲು ಮೆಲ್ಲಗೆ ಮೂಡಿತು. ಕಾವೇರಿ ತನ್ನ ಮನೆಯ ಮುಂದಿನ ಹೂವಿನ ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕಿದಳು. ಬಣ್ಣದ ಚಿಟ್ಟೆ ಮಲ್ಲಿಗೆ ಹೂವಿನ ಮೇಲೆ ಕುಳಿತಿತು. ತಂಪಾದ ಗಾಳಿ ಬೀಸಿದಾಗ ಎಲೆಗಳು ಅಲುಗಾಡಿದವು.",
-    "word_count": 23,
-    "akshara_count": 73,
-    "conjunct_ratio": 0.082,
-    "phrase_break_indices": [
-      3,
-      11,
-      17,
-      22
+    "stage_kind": "balvatika",
+    "title": "ಅಕ್ಷರಗಳು ಮತ್ತು ಸರಳ ಪದಗಳು",
+    "title_en": "Letters & Simple Words",
+    "text": "ಕಮಲ ಮರ ನದಿ ಮನೆ ಹೂವು ಹಣ್ಣು",
+    "sentences": [
+      "ಕಮಲ ಮರ ನದಿ ಮನೆ ಹೂವು ಹಣ್ಣು"
     ],
-    "line_break_indices": [
-      7,
-      15
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 13,
+    "conjunct_ratio": 0.077,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
     ],
-    "comprehension_prompt": "ಕಾವೇರಿ ಗಿಡಗಳಿಗೆ ಏನು ಹಾಕಿದಳು?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "ಅ",
+        "ಆ",
+        "ಕ",
+        "ಮ",
+        "ಲ",
+        "ನ",
+        "ರ",
+        "ಪ"
+      ],
+      "simple_words": [
+        "ಕಮಲ",
+        "ಮರ",
+        "ನದಿ",
+        "ಮನೆ",
+        "ಹೂವು",
+        "ಹಣ್ಣು"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "Kannada Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 20260,
-      "transcript": "ಬೆಳಿಗ್ಗೆ ಬಿಸಿಲು ಮೆಲ್ಲಗೆ ಮೂಡಿತು ಕಾವೇರಿ ತನ್ನ ಮನೆಯ ಮುಂದಿನ ಹೂವಿನಾ ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕಿದಳು ಬಣ್ಣದ ಚಿಟ್ಟೆ ಹೂವಿನ ಮೇಲೆ ಕುಳಿತಿತು ತಂಪಾದ ಗಾಳಿ ಬೀಸಿದಾಗ ಎಲೆಗಳು ಅಲುಗಾಡಿದವು",
+      "label": "Kannada Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 4025,
+      "transcript": "ಕಮಲ ಮರ ನದಿ ಮನೆ ಹೂವು ಹಣ್ಣು",
       "words": [
         {
-          "text": "ಬೆಳಿಗ್ಗೆ",
+          "text": "ಕಮಲ",
           "start_ms": 320,
           "end_ms": 925,
           "gop_score": 0.93
         },
         {
-          "text": "ಬಿಸಿಲು",
+          "text": "ಮರ",
           "start_ms": 1005,
-          "end_ms": 1610,
+          "end_ms": 1495,
           "gop_score": 0.93
         },
         {
-          "text": "ಮೆಲ್ಲಗೆ",
-          "start_ms": 1690,
-          "end_ms": 2295,
+          "text": "ನದಿ",
+          "start_ms": 1575,
+          "end_ms": 2065,
           "gop_score": 0.93
         },
         {
-          "text": "ಮೂಡಿತು",
-          "start_ms": 2375,
-          "end_ms": 2980,
+          "text": "ಮನೆ",
+          "start_ms": 2145,
+          "end_ms": 2635,
           "gop_score": 0.93
         },
         {
-          "text": "ಕಾವೇರಿ",
-          "start_ms": 3420,
-          "end_ms": 4025,
+          "text": "ಹೂವು",
+          "start_ms": 2715,
+          "end_ms": 3205,
           "gop_score": 0.93
         },
         {
-          "text": "ತನ್ನ",
-          "start_ms": 4105,
-          "end_ms": 4595,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಮನೆಯ",
-          "start_ms": 4675,
-          "end_ms": 5280,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಮುಂದಿನ",
-          "start_ms": 5360,
-          "end_ms": 5965,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಹೂವಿನಾ",
-          "start_ms": 6045,
-          "end_ms": 6710,
-          "gop_score": 0.54
-        },
-        {
-          "text": "ಗಿಡಗಳಿಗೆ",
-          "start_ms": 6790,
-          "end_ms": 7625,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ನೀರು",
-          "start_ms": 7705,
-          "end_ms": 8195,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಹಾಕಿದಳು",
-          "start_ms": 8275,
-          "end_ms": 8995,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಬಣ್ಣದ",
-          "start_ms": 9435,
-          "end_ms": 10040,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಚಿಟ್ಟೆ",
-          "start_ms": 10120,
-          "end_ms": 10610,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಹೂವಿನ",
-          "start_ms": 13790,
-          "end_ms": 14395,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಮೇಲೆ",
-          "start_ms": 14475,
-          "end_ms": 14965,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಕುಳಿತಿತು",
-          "start_ms": 15045,
-          "end_ms": 15765,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ತಂಪಾದ",
-          "start_ms": 16205,
-          "end_ms": 16810,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಗಾಳಿ",
-          "start_ms": 16890,
-          "end_ms": 17380,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಬೀಸಿದಾಗ",
-          "start_ms": 17460,
-          "end_ms": 18180,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಎಲೆಗಳು",
-          "start_ms": 18260,
-          "end_ms": 18980,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ಅಲುಗಾಡಿದವು",
-          "start_ms": 19060,
-          "end_ms": 20010,
+          "text": "ಹಣ್ಣು",
+          "start_ms": 3285,
+          "end_ms": 3775,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 2980
+          "end_ms": 3775
+        }
+      ]
+    }
+  },
+  {
+    "id": "kn-g1-gili",
+    "lang": "kn-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "ಪುಟ್ಟ ಗಿಳಿ",
+    "title_en": "Little Parrot",
+    "text": "ಹಸಿರು ಗಿಳಿ ಮರದ ಮೇಲೆ ಕುಳಿತಿದೆ. ಅದು ಸಿಹಿ ಮಾವಿನ ಹಣ್ಣು ತಿಂದಿತು. ಮಕ್ಕಳು ಗಿಳಿಯನ್ನು ನೋಡಿ ನಕ್ಕರು.",
+    "sentences": [
+      "ಹಸಿರು ಗಿಳಿ ಮರದ ಮೇಲೆ ಕುಳಿತಿದೆ.",
+      "ಅದು ಸಿಹಿ ಮಾವಿನ ಹಣ್ಣು ತಿಂದಿತು.",
+      "ಮಕ್ಕಳು ಗಿಳಿಯನ್ನು ನೋಡಿ ನಕ್ಕರು."
+    ],
+    "sentence_count": 3,
+    "word_count": 14,
+    "akshara_count": 38,
+    "conjunct_ratio": 0.105,
+    "phrase_break_indices": [
+      4,
+      9,
+      13
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ಗಿಳಿ ಏನು ತಿಂದಿತು?",
+        "prompt_en": "What did the parrot eat?",
+        "expected_answers": [
+          "ಮಾವಿನ ಹಣ್ಣು"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ಗಿಳಿ ಏನು ತಿಂದಿತು?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Kannada Demo Reading (Little Parrot)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 10830,
+      "transcript": "ಹಸಿರು ಗಿಳಿ ಮರದ ಮೇಲೆ ಕುಳಿತಿದೆ ಅದು ಸಿ ಸಿಹಿ ಮಾವಿನ ಹಣ್ಣು ತಿಂದಿತು ಮಕ್ಕಳು ಗಿಳಿಯನ್ನು ನೋಡಿ ನಕ್ಕರು",
+      "words": [
+        {
+          "text": "ಹಸಿರು",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
         },
         {
-          "start_ms": 3420,
-          "end_ms": 8995
+          "text": "ಗಿಳಿ",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
         },
         {
-          "start_ms": 9435,
-          "end_ms": 10690
+          "text": "ಮರದ",
+          "start_ms": 1575,
+          "end_ms": 2240,
+          "gop_score": 0.54
         },
         {
-          "start_ms": 13790,
-          "end_ms": 15765
+          "text": "ಮೇಲೆ",
+          "start_ms": 2320,
+          "end_ms": 2810,
+          "gop_score": 0.93
         },
         {
-          "start_ms": 16205,
-          "end_ms": 20010
+          "text": "ಕುಳಿತಿದೆ",
+          "start_ms": 2890,
+          "end_ms": 3610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅದು",
+          "start_ms": 4050,
+          "end_ms": 4540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸಿ",
+          "start_ms": 4620,
+          "end_ms": 4930,
+          "gop_score": 0.44
+        },
+        {
+          "text": "ಸಿಹಿ",
+          "start_ms": 5040,
+          "end_ms": 5530,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ಮಾವಿನ",
+          "start_ms": 5620,
+          "end_ms": 6225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹಣ್ಣು",
+          "start_ms": 6305,
+          "end_ms": 6795,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತಿಂದಿತು",
+          "start_ms": 6875,
+          "end_ms": 7480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಕ್ಕಳು",
+          "start_ms": 7920,
+          "end_ms": 8525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಗಿಳಿಯನ್ನು",
+          "start_ms": 8605,
+          "end_ms": 9325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನೋಡಿ",
+          "start_ms": 9405,
+          "end_ms": 9895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನಕ್ಕರು",
+          "start_ms": 9975,
+          "end_ms": 10580,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3610
+        },
+        {
+          "start_ms": 4050,
+          "end_ms": 7480
+        },
+        {
+          "start_ms": 7920,
+          "end_ms": 10580
+        }
+      ]
+    }
+  },
+  {
+    "id": "kn-g2-tota",
+    "lang": "kn-IN",
+    "grade": 2,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "ಶಾಲೆಯ ಹೂದೋಟ",
+    "title_en": "School Flower Garden",
+    "text": "ನಮ್ಮ ಶಾಲೆಯ ಮುಂದೆ ಸುಂದರ ಹೂದೋಟ ಇದೆ. ಅಲ್ಲಿ ಗುಲಾಬಿ ಮತ್ತು ಮಲ್ಲಿಗೆ ಗಿಡಗಳು ಬೆಳೆದಿವೆ. ಪ್ರತಿದಿನ ಬೆಳಗ್ಗೆ ರವಿ ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕುತ್ತಾನೆ. ಹಳದಿ ಚಿಟ್ಟೆ ಹೂವಿನ ಮೇಲೆ ಬಂದು ಕುಳಿತಿದೆ. ತಂಪಾದ ಗಾಳಿ ಬೀಸಿದಾಗ ಎಲೆಗಳು ಮೆಲ್ಲಗೆ ಅಲುಗಾಡಿದವು. ಶಿಕ್ಷಕರು ಮಕ್ಕಳಿಗೆ ಗಿಡಗಳ ಹೆಸರು ಹೇಳಿಕೊಟ್ಟರು. ಮಕ್ಕಳು ಹೂವುಗಳನ್ನು ಕೀಳದೆ ಪ್ರೀತಿಯಿಂದ ನೋಡಿದರು. ಹಸಿರು ತೋಟ ನೋಡಿ ಎಲ್ಲರಿಗೂ ಸಂತೋಷವಾಯಿತು.",
+    "sentences": [
+      "ನಮ್ಮ ಶಾಲೆಯ ಮುಂದೆ ಸುಂದರ ಹೂದೋಟ ಇದೆ.",
+      "ಅಲ್ಲಿ ಗುಲಾಬಿ ಮತ್ತು ಮಲ್ಲಿಗೆ ಗಿಡಗಳು ಬೆಳೆದಿವೆ.",
+      "ಪ್ರತಿದಿನ ಬೆಳಗ್ಗೆ ರವಿ ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕುತ್ತಾನೆ.",
+      "ಹಳದಿ ಚಿಟ್ಟೆ ಹೂವಿನ ಮೇಲೆ ಬಂದು ಕುಳಿತಿದೆ.",
+      "ತಂಪಾದ ಗಾಳಿ ಬೀಸಿದಾಗ ಎಲೆಗಳು ಮೆಲ್ಲಗೆ ಅಲುಗಾಡಿದವು.",
+      "ಶಿಕ್ಷಕರು ಮಕ್ಕಳಿಗೆ ಗಿಡಗಳ ಹೆಸರು ಹೇಳಿಕೊಟ್ಟರು.",
+      "ಮಕ್ಕಳು ಹೂವುಗಳನ್ನು ಕೀಳದೆ ಪ್ರೀತಿಯಿಂದ ನೋಡಿದರು.",
+      "ಹಸಿರು ತೋಟ ನೋಡಿ ಎಲ್ಲರಿಗೂ ಸಂತೋಷವಾಯಿತು."
+    ],
+    "sentence_count": 8,
+    "word_count": 45,
+    "akshara_count": 147,
+    "conjunct_ratio": 0.109,
+    "phrase_break_indices": [
+      5,
+      11,
+      17,
+      23,
+      29,
+      34,
+      39,
+      44
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ಗಿಡಗಳಿಗೆ ನೀರು ಯಾರು ಹಾಕುತ್ತಾರೆ?",
+        "prompt_en": "Who waters the plants?",
+        "expected_answers": [
+          "ರವಿ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "ಹೂದೋಟ ಎಂದರೆ ಏನು?",
+        "prompt_en": "What does 'hoodota' mean?",
+        "expected_answers": [
+          "ಹೂವಿನ ತೋಟ",
+          "ಬಗೀಚ"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "ಮಕ್ಕಳು ಹೂವುಗಳನ್ನು ಏಕೆ ಕೀಳಲಿಲ್ಲ?",
+        "prompt_en": "Why did children not pluck flowers?",
+        "expected_answers": [
+          "ಪ್ರೀತಿ",
+          "ಅಂದ ಹಾಳಾಗಬಾರದು"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ಗಿಡಗಳಿಗೆ ನೀರು ಯಾರು ಹಾಕುತ್ತಾರೆ?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Kannada Demo Reading (School Flower Garden)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 35715,
+      "transcript": "ನಮ್ಮ ಶಾಲೆಯ ಮುಂದೆ ಸುಂದರ ಹೂದೋಟ ಇದೆ ಅಲ ಅಲ್ಲಿ ಗುಲಾಬಿ ಮತ್ತು ಮಲ್ಲಿಗೆ ಗಿಡಗಳು ಬೆಳೆದಿವೆ ಪ್ರತಿದಿನ ಬೆಳಗ್ಗೆ ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕುತ್ತಾನೆ ಹಳದಿ ಚಿಟ್ಟೆ ಚಿಟ್ಟೆ ಹೂವಿನ ಮೇಲೆ ಬಂದು ಕುಳಿತಿದೆ ತಂಪಾದ ಗಾಳಿ ಬೀಸಿದಾಗ ಎಲೆಗಳು ಶಾಲೆಯ ಅಲುಗಾಡಿದವು ಶಿಕ್ಷಕರು ಮಕ್ಕಳಿಗೆ ಗಿಡಗಳ ಹೆಸರು ಹೇಳಿಕೊಟ್ಟರು ಮಕ್ಕಳು ಹೂವುಗಳನ್ನು ಕೀಳದೆ ಪ್ರೀತಿಯಿಂದ ನೋಡಿದರು ಹಸಿರು ತೋಟ ನೋಡಿ ಎಲ್ಲರಿಗೂ ಸಂತೋಷವಾಯಿತು",
+      "words": [
+        {
+          "text": "ನಮ್ಮ",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಶಾಲೆಯ",
+          "start_ms": 890,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮುಂದೆ",
+          "start_ms": 1575,
+          "end_ms": 2125,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ಸುಂದರ",
+          "start_ms": 2205,
+          "end_ms": 2810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೂದೋಟ",
+          "start_ms": 2890,
+          "end_ms": 3495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಇದೆ",
+          "start_ms": 3575,
+          "end_ms": 4065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅಲ",
+          "start_ms": 4505,
+          "end_ms": 4815,
+          "gop_score": 0.44
+        },
+        {
+          "text": "ಅಲ್ಲಿ",
+          "start_ms": 4925,
+          "end_ms": 5415,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ಗುಲಾಬಿ",
+          "start_ms": 5505,
+          "end_ms": 6110,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮತ್ತು",
+          "start_ms": 6190,
+          "end_ms": 6680,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಲ್ಲಿಗೆ",
+          "start_ms": 6760,
+          "end_ms": 7365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಗಿಡಗಳು",
+          "start_ms": 7445,
+          "end_ms": 8165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬೆಳೆದಿವೆ",
+          "start_ms": 8245,
+          "end_ms": 8965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪ್ರತಿದಿನ",
+          "start_ms": 9405,
+          "end_ms": 10125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬೆಳಗ್ಗೆ",
+          "start_ms": 10205,
+          "end_ms": 10810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಗಿಡಗಳಿಗೆ",
+          "start_ms": 10890,
+          "end_ms": 11725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನೀರು",
+          "start_ms": 11805,
+          "end_ms": 12295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹಾಕುತ್ತಾನೆ",
+          "start_ms": 12375,
+          "end_ms": 13095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹಳದಿ",
+          "start_ms": 13535,
+          "end_ms": 14140,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಚಿಟ್ಟೆ",
+          "start_ms": 14220,
+          "end_ms": 14670,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ಚಿಟ್ಟೆ",
+          "start_ms": 14780,
+          "end_ms": 15270,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ಹೂವಿನ",
+          "start_ms": 15355,
+          "end_ms": 15960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮೇಲೆ",
+          "start_ms": 16040,
+          "end_ms": 16530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬಂದು",
+          "start_ms": 16610,
+          "end_ms": 17100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕುಳಿತಿದೆ",
+          "start_ms": 17180,
+          "end_ms": 17900,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತಂಪಾದ",
+          "start_ms": 18340,
+          "end_ms": 18945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಗಾಳಿ",
+          "start_ms": 19025,
+          "end_ms": 19515,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬೀಸಿದಾಗ",
+          "start_ms": 19595,
+          "end_ms": 20315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಎಲೆಗಳು",
+          "start_ms": 20395,
+          "end_ms": 21115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಶಾಲೆಯ",
+          "start_ms": 21195,
+          "end_ms": 21800,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ಅಲುಗಾಡಿದವು",
+          "start_ms": 21895,
+          "end_ms": 22845,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಶಿಕ್ಷಕರು",
+          "start_ms": 23285,
+          "end_ms": 24005,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಕ್ಕಳಿಗೆ",
+          "start_ms": 24085,
+          "end_ms": 24805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಗಿಡಗಳ",
+          "start_ms": 24885,
+          "end_ms": 25605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೆಸರು",
+          "start_ms": 25685,
+          "end_ms": 26290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೇಳಿಕೊಟ್ಟರು",
+          "start_ms": 26370,
+          "end_ms": 27205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಕ್ಕಳು",
+          "start_ms": 27645,
+          "end_ms": 28250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೂವುಗಳನ್ನು",
+          "start_ms": 28330,
+          "end_ms": 29165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕೀಳದೆ",
+          "start_ms": 29245,
+          "end_ms": 29850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪ್ರೀತಿಯಿಂದ",
+          "start_ms": 29930,
+          "end_ms": 30650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನೋಡಿದರು",
+          "start_ms": 30730,
+          "end_ms": 31450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹಸಿರು",
+          "start_ms": 31890,
+          "end_ms": 32495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತೋಟ",
+          "start_ms": 32575,
+          "end_ms": 33065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನೋಡಿ",
+          "start_ms": 33145,
+          "end_ms": 33635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಎಲ್ಲರಿಗೂ",
+          "start_ms": 33715,
+          "end_ms": 34435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸಂತೋಷವಾಯಿತು",
+          "start_ms": 34515,
+          "end_ms": 35465,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4065
+        },
+        {
+          "start_ms": 4505,
+          "end_ms": 8965
+        },
+        {
+          "start_ms": 9405,
+          "end_ms": 13095
+        },
+        {
+          "start_ms": 13535,
+          "end_ms": 17900
+        },
+        {
+          "start_ms": 18340,
+          "end_ms": 22845
+        },
+        {
+          "start_ms": 23285,
+          "end_ms": 27205
+        },
+        {
+          "start_ms": 27645,
+          "end_ms": 31450
+        },
+        {
+          "start_ms": 31890,
+          "end_ms": 35465
+        }
+      ]
+    }
+  },
+  {
+    "id": "kn-g2-male",
+    "lang": "kn-IN",
+    "grade": 2,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "ಮಳೆಯ ದಿನದ ದೋಣಿ",
+    "title_en": "Rainy Day Paper Boat",
+    "text": "ಮಧ್ಯಾಹ್ನ ಆಕಾಶದಲ್ಲಿ ಕಪ್ಪು ಮೋಡಗಳು ಸೇರಿದವು. ಸ್ವಲ್ಪ ಹೊತ್ತಿನಲ್ಲಿ ಜೋರಾಗಿ ಮಳೆ ಸುರಿಯಿತು. ಅಂಗಳದಲ್ಲಿ ಮಳೆಯ ನೀರು ಚಿಕ್ಕ ಹಳ್ಳದಂತೆ ಹರಿಯಿತು. ಕಾವ್ಯ ಹಳೆಯ ಕಾಗದದಿಂದ ಪುಟ್ಟ ದೋಣಿ ಮಾಡಿದಳು. ಮಳೆ ನಿಂತ ಮೇಲೆ ಅವಳು ದೋಣಿಯನ್ನು ನೀರಿನಲ್ಲಿ ಬಿಟ್ಟಳು. ದೋಣಿ ನಿಧಾನವಾಗಿ ತೇಲುತ್ತಾ ಮುಂದೆ ಸಾಗಿತು. ಅವಳ ತಮ್ಮ ಕಿರಣ್ ಚಪ್ಪಾಳೆ ತಟ್ಟಿ ನಕ್ಕನು. ಆಕಾಶದಲ್ಲಿ ಸುಂದರ ಕಾಮನಬಿಲ್ಲು ಕಾಣಿಸಿಕೊಂಡಿತು.",
+    "sentences": [
+      "ಮಧ್ಯಾಹ್ನ ಆಕಾಶದಲ್ಲಿ ಕಪ್ಪು ಮೋಡಗಳು ಸೇರಿದವು.",
+      "ಸ್ವಲ್ಪ ಹೊತ್ತಿನಲ್ಲಿ ಜೋರಾಗಿ ಮಳೆ ಸುರಿಯಿತು.",
+      "ಅಂಗಳದಲ್ಲಿ ಮಳೆಯ ನೀರು ಚಿಕ್ಕ ಹಳ್ಳದಂತೆ ಹರಿಯಿತು.",
+      "ಕಾವ್ಯ ಹಳೆಯ ಕಾಗದದಿಂದ ಪುಟ್ಟ ದೋಣಿ ಮಾಡಿದಳು.",
+      "ಮಳೆ ನಿಂತ ಮೇಲೆ ಅವಳು ದೋಣಿಯನ್ನು ನೀರಿನಲ್ಲಿ ಬಿಟ್ಟಳು.",
+      "ದೋಣಿ ನಿಧಾನವಾಗಿ ತೇಲುತ್ತಾ ಮುಂದೆ ಸಾಗಿತು.",
+      "ಅವಳ ತಮ್ಮ ಕಿರಣ್ ಚಪ್ಪಾಳೆ ತಟ್ಟಿ ನಕ್ಕನು.",
+      "ಆಕಾಶದಲ್ಲಿ ಸುಂದರ ಕಾಮನಬಿಲ್ಲು ಕಾಣಿಸಿಕೊಂಡಿತು."
+    ],
+    "sentence_count": 8,
+    "word_count": 44,
+    "akshara_count": 141,
+    "conjunct_ratio": 0.163,
+    "phrase_break_indices": [
+      4,
+      9,
+      15,
+      21,
+      28,
+      33,
+      39,
+      43
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ಕಾವ್ಯ ದೋಣಿಯನ್ನು ಯಾವುದರಿಂದ ಮಾಡಿದಳು?",
+        "prompt_en": "What did Kavya make the boat from?",
+        "expected_answers": [
+          "ಕಾಗದ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "ಮಳೆ ನಿಂತ ಮೇಲೆ ಆಕಾಶದಲ್ಲಿ ಏನು ಕಾಣಿಸಿತು?",
+        "prompt_en": "What appeared in the sky?",
+        "expected_answers": [
+          "ಕಾಮನಬಿಲ್ಲು"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "ಕಿರಣ್ ಏಕೆ ಚಪ್ಪಾಳೆ ತಟ್ಟಿದನು?",
+        "prompt_en": "Why did Kiran clap?",
+        "expected_answers": [
+          "ಖುಷಿಯಾಯಿತು",
+          "ದೋಣಿ ತೇಲಿತು"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ಕಾವ್ಯ ದೋಣಿಯನ್ನು ಯಾವುದರಿಂದ ಮಾಡಿದಳು?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Kannada Demo Reading (Rainy Day Paper Boat)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 34455,
+      "transcript": "ಮಧ್ಯಾಹ್ನ ಆಕಾಶದಲ್ಲಿ ಕಪ್ಪು ಮೋಡಗಳು ಸೇರಿದವು ಸ್ವಲ್ಪ ಹೊತ್ತ ಹೊತ್ತಿನಲ್ಲಿ ಜೋರಾಗಿ ಮಳೆ ಸುರಿಯಿತು ಅಂಗಳದಲ್ಲಿ ಮಳೆಯ ನೀರು ಚಿಕ್ಕ ಹರಿಯಿತು ಕಾವ್ಯ ಹಳೆಯ ಕಾಗದದಿಂದ ಪುಟ್ಟ ಪುಟ್ಟ ದೋಣಿ ಮಾಡಿದಳು ಮಳೆ ನಿಂತ ಮೇಲೆ ಅವಳು ದೋಣಿಯನ್ನು ನೀರಿನಲ್ಲಿ ಆಕಾಶದಲ್ಲಿ ದೋಣಿ ನಿಧಾನವಾಗಿ ತೇಲುತ್ತಾ ಮುಂದೆ ಸಾಗಿತು ಅವಳ ತಮ್ಮ ಕಿರಣ್ ಚಪ್ಪಾಳೆ ತಟ್ಟಿ ನಕ್ಕನು ಆಕಾಶದಲ್ಲಿ ಸುಂದರ ಕಾಮನಬಿಲ್ಲು ಕಾಣಿಸಿಕೊಂಡಿತು",
+      "words": [
+        {
+          "text": "ಮಧ್ಯಾಹ್ನ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಆಕಾಶದಲ್ಲಿ",
+          "start_ms": 1005,
+          "end_ms": 1840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಪ್ಪು",
+          "start_ms": 1920,
+          "end_ms": 2470,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ಮೋಡಗಳು",
+          "start_ms": 2550,
+          "end_ms": 3270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸೇರಿದವು",
+          "start_ms": 3350,
+          "end_ms": 4070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸ್ವಲ್ಪ",
+          "start_ms": 4510,
+          "end_ms": 5000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೊತ್ತ",
+          "start_ms": 5080,
+          "end_ms": 5390,
+          "gop_score": 0.44
+        },
+        {
+          "text": "ಹೊತ್ತಿನಲ್ಲಿ",
+          "start_ms": 5500,
+          "end_ms": 6220,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ಜೋರಾಗಿ",
+          "start_ms": 6310,
+          "end_ms": 6915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಳೆ",
+          "start_ms": 6995,
+          "end_ms": 7485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸುರಿಯಿತು",
+          "start_ms": 7565,
+          "end_ms": 8285,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅಂಗಳದಲ್ಲಿ",
+          "start_ms": 8725,
+          "end_ms": 9560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಳೆಯ",
+          "start_ms": 9640,
+          "end_ms": 10245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನೀರು",
+          "start_ms": 10325,
+          "end_ms": 10815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಚಿಕ್ಕ",
+          "start_ms": 10895,
+          "end_ms": 11385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹರಿಯಿತು",
+          "start_ms": 11465,
+          "end_ms": 12185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಾವ್ಯ",
+          "start_ms": 12625,
+          "end_ms": 13115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹಳೆಯ",
+          "start_ms": 13195,
+          "end_ms": 13800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಾಗದದಿಂದ",
+          "start_ms": 13880,
+          "end_ms": 14715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪುಟ್ಟ",
+          "start_ms": 14795,
+          "end_ms": 15245,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ಪುಟ್ಟ",
+          "start_ms": 15355,
+          "end_ms": 15845,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ದೋಣಿ",
+          "start_ms": 15930,
+          "end_ms": 16420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಾಡಿದಳು",
+          "start_ms": 16500,
+          "end_ms": 17220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಳೆ",
+          "start_ms": 17660,
+          "end_ms": 18150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನಿಂತ",
+          "start_ms": 18230,
+          "end_ms": 18720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮೇಲೆ",
+          "start_ms": 18800,
+          "end_ms": 19290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅವಳು",
+          "start_ms": 19370,
+          "end_ms": 19975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ದೋಣಿಯನ್ನು",
+          "start_ms": 20055,
+          "end_ms": 20775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನೀರಿನಲ್ಲಿ",
+          "start_ms": 20855,
+          "end_ms": 21575,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಆಕಾಶದಲ್ಲಿ",
+          "start_ms": 21655,
+          "end_ms": 22260,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ದೋಣಿ",
+          "start_ms": 22715,
+          "end_ms": 23205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನಿಧಾನವಾಗಿ",
+          "start_ms": 23285,
+          "end_ms": 24120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತೇಲುತ್ತಾ",
+          "start_ms": 24200,
+          "end_ms": 24805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮುಂದೆ",
+          "start_ms": 24885,
+          "end_ms": 25375,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸಾಗಿತು",
+          "start_ms": 25455,
+          "end_ms": 26060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅವಳ",
+          "start_ms": 26500,
+          "end_ms": 27105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತಮ್ಮ",
+          "start_ms": 27185,
+          "end_ms": 27675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಿರಣ್",
+          "start_ms": 27755,
+          "end_ms": 28360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಚಪ್ಪಾಳೆ",
+          "start_ms": 28440,
+          "end_ms": 29045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತಟ್ಟಿ",
+          "start_ms": 29125,
+          "end_ms": 29615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನಕ್ಕನು",
+          "start_ms": 29695,
+          "end_ms": 30300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಆಕಾಶದಲ್ಲಿ",
+          "start_ms": 30740,
+          "end_ms": 31575,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸುಂದರ",
+          "start_ms": 31655,
+          "end_ms": 32260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಾಮನಬಿಲ್ಲು",
+          "start_ms": 32340,
+          "end_ms": 33175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಾಣಿಸಿಕೊಂಡಿತು",
+          "start_ms": 33255,
+          "end_ms": 34205,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4070
+        },
+        {
+          "start_ms": 4510,
+          "end_ms": 8285
+        },
+        {
+          "start_ms": 8725,
+          "end_ms": 12185
+        },
+        {
+          "start_ms": 12625,
+          "end_ms": 17220
+        },
+        {
+          "start_ms": 17660,
+          "end_ms": 22275
+        },
+        {
+          "start_ms": 22715,
+          "end_ms": 26060
+        },
+        {
+          "start_ms": 26500,
+          "end_ms": 30300
+        },
+        {
+          "start_ms": 30740,
+          "end_ms": 34205
+        }
+      ]
+    }
+  },
+  {
+    "id": "kn-g3-kere",
+    "lang": "kn-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "ಊರಿನ ಕೆರೆ ಮತ್ತು ಹಕ್ಕಿಗಳು",
+    "title_en": "Village Lake & Birds",
+    "text": "ನಮ್ಮ ಊರಿನ ಪಕ್ಕದಲ್ಲಿ ಶಾಂತವಾದ ದೊಡ್ಡ ಕೆರೆ ಇದೆ. ಬೆಳಗಿನ ಜಾವ ಬಿಳಿ ಕೊಕ್ಕರೆಗಳು ದಡದಲ್ಲಿ ನಿಲ್ಲುತ್ತವೆ. ಶಾಲೆಗೆ ಹೋಗುವ ಮಕ್ಕಳು ಕೆರೆಯ ದಾರಿಯಲ್ಲಿ ನಡೆಯುತ್ತಾರೆ. ಒಂದು ದಿನ ದಡದಲ್ಲಿ ಪ್ಲಾಸ್ಟಿಕ್ ಕಸ ಬಿದ್ದಿರುವುದನ್ನು ಆಶಾ ನೋಡಿದಳು. ನೀರು ಕೊಳಕಾಗುತ್ತದೆ ಎಂದು ಅವಳು ಸ್ನೇಹಿತರಿಗೆ ಹೇಳಿದಳು. ಶನಿವಾರ ಎಲ್ಲಾ ಮಕ್ಕಳು ಸೇರಿ ದಡವನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿದರು. ಅವರು ಕಸ ಹಾಕಬೇಡಿ ಎಂಬ ಫಲಕವನ್ನು ನೆಟ್ಟರು. ಊರಿನ ಹಿರಿಯರು ಮಕ್ಕಳ ಒಳ್ಳೆಯ ಕೆಲಸವನ್ನು ಹೊಗಳಿದರು. ಇಂದು ಆ ಕೆರೆ ಮತ್ತೆ ಸ್ವಚ್ಛವಾಗಿ ಮತ್ತು ಸುಂದರವಾಗಿದೆ.",
+    "sentences": [
+      "ನಮ್ಮ ಊರಿನ ಪಕ್ಕದಲ್ಲಿ ಶಾಂತವಾದ ದೊಡ್ಡ ಕೆರೆ ಇದೆ.",
+      "ಬೆಳಗಿನ ಜಾವ ಬಿಳಿ ಕೊಕ್ಕರೆಗಳು ದಡದಲ್ಲಿ ನಿಲ್ಲುತ್ತವೆ.",
+      "ಶಾಲೆಗೆ ಹೋಗುವ ಮಕ್ಕಳು ಕೆರೆಯ ದಾರಿಯಲ್ಲಿ ನಡೆಯುತ್ತಾರೆ.",
+      "ಒಂದು ದಿನ ದಡದಲ್ಲಿ ಪ್ಲಾಸ್ಟಿಕ್ ಕಸ ಬಿದ್ದಿರುವುದನ್ನು ಆಶಾ ನೋಡಿದಳು.",
+      "ನೀರು ಕೊಳಕಾಗುತ್ತದೆ ಎಂದು ಅವಳು ಸ್ನೇಹಿತರಿಗೆ ಹೇಳಿದಳು.",
+      "ಶನಿವಾರ ಎಲ್ಲಾ ಮಕ್ಕಳು ಸೇರಿ ದಡವನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿದರು.",
+      "ಅವರು ಕಸ ಹಾಕಬೇಡಿ ಎಂಬ ಫಲಕವನ್ನು ನೆಟ್ಟರು.",
+      "ಊರಿನ ಹಿರಿಯರು ಮಕ್ಕಳ ಒಳ್ಳೆಯ ಕೆಲಸವನ್ನು ಹೊಗಳಿದರು.",
+      "ಇಂದು ಆ ಕೆರೆ ಮತ್ತೆ ಸ್ವಚ್ಛವಾಗಿ ಮತ್ತು ಸುಂದರವಾಗಿದೆ."
+    ],
+    "sentence_count": 9,
+    "word_count": 58,
+    "akshara_count": 191,
+    "conjunct_ratio": 0.168,
+    "phrase_break_indices": [
+      6,
+      12,
+      18,
+      26,
+      32,
+      38,
+      44,
+      50,
+      57
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ಕೆರೆಯ ದಡದಲ್ಲಿ ಆಶಾ ಏನು ನೋಡಿದಳು?",
+        "prompt_en": "What did Asha see on the bank?",
+        "expected_answers": [
+          "ಪ್ಲಾಸ್ಟಿಕ್ ಕಸ",
+          "ಕಸ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "ಮಕ್ಕಳು ಯಾವ ದಿನ ಸ್ವಚ್ಛತೆ ಮಾಡಿದರು?",
+        "prompt_en": "Which day did children clean?",
+        "expected_answers": [
+          "ಶನಿವಾರ"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "ಫಲಕ ಎಂದರೆ ಏನು?",
+        "prompt_en": "What does 'phalaka' mean?",
+        "expected_answers": [
+          "ಬೋರ್ಡ್",
+          "ಸೂಚನಾ ಫಲಕ"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "ಹಿರಿಯರು ಮಕ್ಕಳನ್ನು ಏಕೆ ಹೊಗಳಿದರು?",
+        "prompt_en": "Why did elders praise the children?",
+        "expected_answers": [
+          "ಕೆರೆ ಸ್ವಚ್ಛ ಮಾಡಿದರು",
+          "ಒಳ್ಳೆಯ ಕೆಲಸ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ಕೆರೆಯ ದಡದಲ್ಲಿ ಆಶಾ ಏನು ನೋಡಿದಳು?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Kannada Demo Reading (Village Lake & Birds)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 45440,
+      "transcript": "ನಮ್ಮ ಊರಿನ ಪಕ್ಕದಲ್ಲಿ ಶಾಂತವಾದ ದೊಡ್ಡ ಕೆರೆ ಇ ಇದೆ ಬೆಳಗಿನ ಜಾವ ಬಿಳಿ ಕೊಕ್ಕರೆಗಳು ದಡದಲ್ಲಿ ನಿಲ್ಲುತ್ತವೆ ಶಾಲೆಗೆ ಮಕ್ಕಳು ಕೆರೆಯ ದಾರಿಯಲ್ಲಿ ನಡೆಯುತ್ತಾರೆ ಒಂದು ಒಂದು ದಿನ ದಡದಲ್ಲಿ ಪ್ಲಾಸ್ಟಿಕ್ ಕಸ ಬಿದ್ದಿರುವುದನ್ನು ಆಶಾ ನೋಡಿದಳು ನೀರು ಊರಿನ ಎಂದು ಅವಳು ಸ್ನೇಹಿತರಿಗೆ ಹೇಳಿದಳು ಶನಿವಾರ ಎಲ್ಲಾ ಮಕ್ಕಳು ಸೇರಿ ದಡವನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿದರು ಅವರು ಕಸ ಹಾಕಬೇಡಿ ಎಂಬ ಫಲಕವನ್ನು ನೆಟ್ಟರು ಊರಿನ ಹಿರಿಯರು ಮಕ್ಕಳ ಒಳ್ಳೆಯ ಕೆಲಸವನ್ನು ಹೊಗಳಿದರು ಇಂದು ಆ ಕೆರೆ ಮತ್ತೆ ಸ್ವಚ್ಛವಾಗಿ ಮತ್ತು ಸುಂದರವಾಗಿದೆ",
+      "words": [
+        {
+          "text": "ನಮ್ಮ",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಊರಿನ",
+          "start_ms": 890,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪಕ್ಕದಲ್ಲಿ",
+          "start_ms": 1575,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ಶಾಂತವಾದ",
+          "start_ms": 2435,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ದೊಡ್ಡ",
+          "start_ms": 3235,
+          "end_ms": 3725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕೆರೆ",
+          "start_ms": 3805,
+          "end_ms": 4295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಇ",
+          "start_ms": 4375,
+          "end_ms": 4685,
+          "gop_score": 0.44
+        },
+        {
+          "text": "ಇದೆ",
+          "start_ms": 4795,
+          "end_ms": 5285,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ಬೆಳಗಿನ",
+          "start_ms": 5735,
+          "end_ms": 6455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಜಾವ",
+          "start_ms": 6535,
+          "end_ms": 7025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬಿಳಿ",
+          "start_ms": 7105,
+          "end_ms": 7595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕೊಕ್ಕರೆಗಳು",
+          "start_ms": 7675,
+          "end_ms": 8510,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ದಡದಲ್ಲಿ",
+          "start_ms": 8590,
+          "end_ms": 9310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನಿಲ್ಲುತ್ತವೆ",
+          "start_ms": 9390,
+          "end_ms": 10110,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಶಾಲೆಗೆ",
+          "start_ms": 10550,
+          "end_ms": 11155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಕ್ಕಳು",
+          "start_ms": 11235,
+          "end_ms": 11840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕೆರೆಯ",
+          "start_ms": 11920,
+          "end_ms": 12525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ದಾರಿಯಲ್ಲಿ",
+          "start_ms": 12605,
+          "end_ms": 13325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನಡೆಯುತ್ತಾರೆ",
+          "start_ms": 13405,
+          "end_ms": 14240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಒಂದು",
+          "start_ms": 14680,
+          "end_ms": 15130,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ಒಂದು",
+          "start_ms": 15240,
+          "end_ms": 15730,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ದಿನ",
+          "start_ms": 15815,
+          "end_ms": 16305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ದಡದಲ್ಲಿ",
+          "start_ms": 16385,
+          "end_ms": 17105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪ್ಲಾಸ್ಟಿಕ್",
+          "start_ms": 17185,
+          "end_ms": 17790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಸ",
+          "start_ms": 17870,
+          "end_ms": 18360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬಿದ್ದಿರುವುದನ್ನು",
+          "start_ms": 18440,
+          "end_ms": 19390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಆಶಾ",
+          "start_ms": 19470,
+          "end_ms": 19960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನೋಡಿದಳು",
+          "start_ms": 20040,
+          "end_ms": 20760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನೀರು",
+          "start_ms": 21200,
+          "end_ms": 21690,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಊರಿನ",
+          "start_ms": 21770,
+          "end_ms": 22720,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ಎಂದು",
+          "start_ms": 22815,
+          "end_ms": 23305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅವಳು",
+          "start_ms": 23385,
+          "end_ms": 23990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸ್ನೇಹಿತರಿಗೆ",
+          "start_ms": 24070,
+          "end_ms": 24905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೇಳಿದಳು",
+          "start_ms": 24985,
+          "end_ms": 25705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಶನಿವಾರ",
+          "start_ms": 26145,
+          "end_ms": 26865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಎಲ್ಲಾ",
+          "start_ms": 26945,
+          "end_ms": 27435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಕ್ಕಳು",
+          "start_ms": 27515,
+          "end_ms": 28120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸೇರಿ",
+          "start_ms": 28200,
+          "end_ms": 28690,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ದಡವನ್ನು",
+          "start_ms": 28770,
+          "end_ms": 29490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸ್ವಚ್ಛಗೊಳಿಸಿದರು",
+          "start_ms": 29570,
+          "end_ms": 30635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅವರು",
+          "start_ms": 31075,
+          "end_ms": 31680,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಸ",
+          "start_ms": 31760,
+          "end_ms": 32250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹಾಕಬೇಡಿ",
+          "start_ms": 32330,
+          "end_ms": 33050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಎಂಬ",
+          "start_ms": 33130,
+          "end_ms": 33620,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಫಲಕವನ್ನು",
+          "start_ms": 33700,
+          "end_ms": 34535,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನೆಟ್ಟರು",
+          "start_ms": 34615,
+          "end_ms": 35220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಊರಿನ",
+          "start_ms": 35660,
+          "end_ms": 36265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹಿರಿಯರು",
+          "start_ms": 36345,
+          "end_ms": 37065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಕ್ಕಳ",
+          "start_ms": 37145,
+          "end_ms": 37750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಒಳ್ಳೆಯ",
+          "start_ms": 37830,
+          "end_ms": 38435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕೆಲಸವನ್ನು",
+          "start_ms": 38515,
+          "end_ms": 39350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೊಗಳಿದರು",
+          "start_ms": 39430,
+          "end_ms": 40265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಇಂದು",
+          "start_ms": 40705,
+          "end_ms": 41195,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಆ",
+          "start_ms": 41275,
+          "end_ms": 41650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕೆರೆ",
+          "start_ms": 41730,
+          "end_ms": 42220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮತ್ತೆ",
+          "start_ms": 42300,
+          "end_ms": 42790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸ್ವಚ್ಛವಾಗಿ",
+          "start_ms": 42870,
+          "end_ms": 43590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮತ್ತು",
+          "start_ms": 43670,
+          "end_ms": 44160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸುಂದರವಾಗಿದೆ",
+          "start_ms": 44240,
+          "end_ms": 45190,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 5295
+        },
+        {
+          "start_ms": 5735,
+          "end_ms": 10110
+        },
+        {
+          "start_ms": 10550,
+          "end_ms": 14240
+        },
+        {
+          "start_ms": 14680,
+          "end_ms": 20760
+        },
+        {
+          "start_ms": 21200,
+          "end_ms": 25705
+        },
+        {
+          "start_ms": 26145,
+          "end_ms": 30635
+        },
+        {
+          "start_ms": 31075,
+          "end_ms": 35220
+        },
+        {
+          "start_ms": 35660,
+          "end_ms": 40265
+        },
+        {
+          "start_ms": 40705,
+          "end_ms": 45190
+        }
+      ]
+    }
+  },
+  {
+    "id": "kn-g3-pustaka",
+    "lang": "kn-IN",
+    "grade": 3,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "ತರಗತಿಯ ಪುಸ್ತಕದ ಮೂಲೆ",
+    "title_en": "Classroom Book Corner",
+    "text": "ಮೂರನೇ ತರಗತಿಯಲ್ಲಿ ಹೊಸ ಕಥೆ ಪುಸ್ತಕಗಳ ಪೆಟ್ಟಿಗೆ ಬಂತು. ಅದರಲ್ಲಿ ಬಣ್ಣದ ಚಿತ್ರಗಳಿರುವ ನಲವತ್ತು ಪುಸ್ತಕಗಳು ಇದ್ದವು. ಪ್ರತಿ ಗುರುವಾರ ಮಕ್ಕಳು ತಮಗೆ ಇಷ್ಟವಾದ ಪುಸ್ತಕ ಆರಿಸುತ್ತಾರೆ. ಸುರೇಶ್ ಮೊದಲು ದೊಡ್ಡ ಪದಗಳನ್ನು ಓದಲು ಹಿಂಜರಿಯುತ್ತಿದ್ದನು. ಅವನ ಗೆಳತಿ ದೀಪಾ ಒತ್ತಕ್ಷರಗಳನ್ನು ಬಿಡಿಸಿ ಓದಲು ಕಲಿಸಿದಳು. ಇಬ್ಬರೂ ಪ್ರತಿದಿನ ಹತ್ತು ನಿಮಿಷ ಜೋರಾಗಿ ಕಥೆ ಓದಿದರು. ಸ್ವಲ್ಪ ದಿನಗಳಲ್ಲಿ ಸುರೇಶ್ ತಪ್ಪಿಲ್ಲದೆ ಓದಲು ಶುರುಮಾಡಿದನು. ಅವನು ಮನೆಗೆ ಹೋಗಿ ಅಜ್ಜಿಗೆ ಕಥೆ ಓದಿ ಹೇಳಿದನು. ಅಜ್ಜಿ ಸಂತೋಷಪಟ್ಟು ಅವನನ್ನು ತಬ್ಬಿಕೊಂಡರು.",
+    "sentences": [
+      "ಮೂರನೇ ತರಗತಿಯಲ್ಲಿ ಹೊಸ ಕಥೆ ಪುಸ್ತಕಗಳ ಪೆಟ್ಟಿಗೆ ಬಂತು.",
+      "ಅದರಲ್ಲಿ ಬಣ್ಣದ ಚಿತ್ರಗಳಿರುವ ನಲವತ್ತು ಪುಸ್ತಕಗಳು ಇದ್ದವು.",
+      "ಪ್ರತಿ ಗುರುವಾರ ಮಕ್ಕಳು ತಮಗೆ ಇಷ್ಟವಾದ ಪುಸ್ತಕ ಆರಿಸುತ್ತಾರೆ.",
+      "ಸುರೇಶ್ ಮೊದಲು ದೊಡ್ಡ ಪದಗಳನ್ನು ಓದಲು ಹಿಂಜರಿಯುತ್ತಿದ್ದನು.",
+      "ಅವನ ಗೆಳತಿ ದೀಪಾ ಒತ್ತಕ್ಷರಗಳನ್ನು ಬಿಡಿಸಿ ಓದಲು ಕಲಿಸಿದಳು.",
+      "ಇಬ್ಬರೂ ಪ್ರತಿದಿನ ಹತ್ತು ನಿಮಿಷ ಜೋರಾಗಿ ಕಥೆ ಓದಿದರು.",
+      "ಸ್ವಲ್ಪ ದಿನಗಳಲ್ಲಿ ಸುರೇಶ್ ತಪ್ಪಿಲ್ಲದೆ ಓದಲು ಶುರುಮಾಡಿದನು.",
+      "ಅವನು ಮನೆಗೆ ಹೋಗಿ ಅಜ್ಜಿಗೆ ಕಥೆ ಓದಿ ಹೇಳಿದನು.",
+      "ಅಜ್ಜಿ ಸಂತೋಷಪಟ್ಟು ಅವನನ್ನು ತಬ್ಬಿಕೊಂಡರು."
+    ],
+    "sentence_count": 9,
+    "word_count": 57,
+    "akshara_count": 200,
+    "conjunct_ratio": 0.17,
+    "phrase_break_indices": [
+      6,
+      12,
+      19,
+      25,
+      32,
+      39,
+      45,
+      52,
+      56
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ಮಕ್ಕಳು ಯಾವ ದಿನ ಪುಸ್ತಕ ಆರಿಸುತ್ತಾರೆ?",
+        "prompt_en": "Which day do children choose books?",
+        "expected_answers": [
+          "ಗುರುವಾರ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "ಸುರೇಶ್ ಯಾರಿಗೆ ಕಥೆ ಓದಿ ಹೇಳಿದನು?",
+        "prompt_en": "Who did Suresh read the story to?",
+        "expected_answers": [
+          "ಅಜ್ಜಿ"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "ಹಿಂಜರಿಯುವುದು ಎಂದರೆ ಏನು?",
+        "prompt_en": "What does 'hinjariyuvudu' mean?",
+        "expected_answers": [
+          "ಸಂಕೋಚ",
+          "ಭಯ"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "ಸುರೇಶ್ ಚೆನ್ನಾಗಿ ಓದಲು ಏನು ಸಹಾಯ ಮಾಡಿತು?",
+        "prompt_en": "What helped Suresh read well?",
+        "expected_answers": [
+          "ಪ್ರತಿದಿನ ಅಭ್ಯಾಸ",
+          "ದೀಪಾಳ ಸಹಾಯ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ಮಕ್ಕಳು ಯಾವ ದಿನ ಪುಸ್ತಕ ಆರಿಸುತ್ತಾರೆ?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Kannada Demo Reading (Classroom Book Corner)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 46365,
+      "transcript": "ಮೂರನೇ ತರಗತಿಯಲ್ಲಿ ಹೊಸ ಕಥೆ ಪುಸ್ತಕಗಳ ಪೆಟ್ಟಿಗೆ ಬಂ ಬಂತು ಅದರಲ್ಲಿ ಬಣ್ಣದ ಚಿತ್ರಗಳಿರುವ ನಲವತ್ತು ಪುಸ್ತಕಗಳು ಇದ್ದವು ಪ್ರತಿ ಮಕ್ಕಳು ತಮಗೆ ಇಷ್ಟವಾದ ಪುಸ್ತಕ ಆರಿಸುತ್ತಾರೆ ಆರಿಸುತ್ತಾರೆ ಸುರೇಶ್ ಮೊದಲು ದೊಡ್ಡ ಪದಗಳನ್ನು ಓದಲು ಹಿಂಜರಿಯುತ್ತಿದ್ದನು ಅವನ ಗೆಳತಿ ತರಗತಿಯಲ್ಲಿ ಒತ್ತಕ್ಷರಗಳನ್ನು ಬಿಡಿಸಿ ಓದಲು ಕಲಿಸಿದಳು ಇಬ್ಬರೂ ಪ್ರತಿದಿನ ಹತ್ತು ನಿಮಿಷ ಜೋರಾಗಿ ಕಥೆ ಓದಿದರು ಸ್ವಲ್ಪ ದಿನಗಳಲ್ಲಿ ಸುರೇಶ್ ತಪ್ಪಿಲ್ಲದೆ ಓದಲು ಶುರುಮಾಡಿದನು ಅವನು ಮನೆಗೆ ಹೋಗಿ ಅಜ್ಜಿಗೆ ಕಥೆ ಓದಿ ಹೇಳಿದನು ಅಜ್ಜಿ ಸಂತೋಷಪಟ್ಟು ಅವನನ್ನು ತಬ್ಬಿಕೊಂಡರು",
+      "words": [
+        {
+          "text": "ಮೂರನೇ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತರಗತಿಯಲ್ಲಿ",
+          "start_ms": 1005,
+          "end_ms": 1955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೊಸ",
+          "start_ms": 2035,
+          "end_ms": 2585,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ಕಥೆ",
+          "start_ms": 2665,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪುಸ್ತಕಗಳ",
+          "start_ms": 3235,
+          "end_ms": 4070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪೆಟ್ಟಿಗೆ",
+          "start_ms": 4150,
+          "end_ms": 4755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬಂ",
+          "start_ms": 4835,
+          "end_ms": 5145,
+          "gop_score": 0.44
+        },
+        {
+          "text": "ಬಂತು",
+          "start_ms": 5255,
+          "end_ms": 5745,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ಅದರಲ್ಲಿ",
+          "start_ms": 6195,
+          "end_ms": 6915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬಣ್ಣದ",
+          "start_ms": 6995,
+          "end_ms": 7600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಚಿತ್ರಗಳಿರುವ",
+          "start_ms": 7680,
+          "end_ms": 8630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನಲವತ್ತು",
+          "start_ms": 8710,
+          "end_ms": 9430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪುಸ್ತಕಗಳು",
+          "start_ms": 9510,
+          "end_ms": 10345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಇದ್ದವು",
+          "start_ms": 10425,
+          "end_ms": 11030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪ್ರತಿ",
+          "start_ms": 11470,
+          "end_ms": 11960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮಕ್ಕಳು",
+          "start_ms": 12040,
+          "end_ms": 12645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತಮಗೆ",
+          "start_ms": 12725,
+          "end_ms": 13330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಇಷ್ಟವಾದ",
+          "start_ms": 13410,
+          "end_ms": 14130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪುಸ್ತಕ",
+          "start_ms": 14210,
+          "end_ms": 14815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಆರಿಸುತ್ತಾರೆ",
+          "start_ms": 14895,
+          "end_ms": 15690,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ಆರಿಸುತ್ತಾರೆ",
+          "start_ms": 15800,
+          "end_ms": 16635,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ಸುರೇಶ್",
+          "start_ms": 17080,
+          "end_ms": 17685,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮೊದಲು",
+          "start_ms": 17765,
+          "end_ms": 18370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ದೊಡ್ಡ",
+          "start_ms": 18450,
+          "end_ms": 18940,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪದಗಳನ್ನು",
+          "start_ms": 19020,
+          "end_ms": 19855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಓದಲು",
+          "start_ms": 19935,
+          "end_ms": 20540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹಿಂಜರಿಯುತ್ತಿದ್ದನು",
+          "start_ms": 20620,
+          "end_ms": 21685,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅವನ",
+          "start_ms": 22125,
+          "end_ms": 22730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಗೆಳತಿ",
+          "start_ms": 22810,
+          "end_ms": 23415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತರಗತಿಯಲ್ಲಿ",
+          "start_ms": 23495,
+          "end_ms": 23985,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ಒತ್ತಕ್ಷರಗಳನ್ನು",
+          "start_ms": 24080,
+          "end_ms": 25145,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬಿಡಿಸಿ",
+          "start_ms": 25225,
+          "end_ms": 25830,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಓದಲು",
+          "start_ms": 25910,
+          "end_ms": 26515,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಲಿಸಿದಳು",
+          "start_ms": 26595,
+          "end_ms": 27430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಇಬ್ಬರೂ",
+          "start_ms": 27870,
+          "end_ms": 28475,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಪ್ರತಿದಿನ",
+          "start_ms": 28555,
+          "end_ms": 29275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹತ್ತು",
+          "start_ms": 29355,
+          "end_ms": 29845,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನಿಮಿಷ",
+          "start_ms": 29925,
+          "end_ms": 30530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಜೋರಾಗಿ",
+          "start_ms": 30610,
+          "end_ms": 31215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಥೆ",
+          "start_ms": 31295,
+          "end_ms": 31785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಓದಿದರು",
+          "start_ms": 31865,
+          "end_ms": 32585,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸ್ವಲ್ಪ",
+          "start_ms": 33025,
+          "end_ms": 33515,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ದಿನಗಳಲ್ಲಿ",
+          "start_ms": 33595,
+          "end_ms": 34430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸುರೇಶ್",
+          "start_ms": 34510,
+          "end_ms": 35115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತಪ್ಪಿಲ್ಲದೆ",
+          "start_ms": 35195,
+          "end_ms": 35915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಓದಲು",
+          "start_ms": 35995,
+          "end_ms": 36600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಶುರುಮಾಡಿದನು",
+          "start_ms": 36680,
+          "end_ms": 37630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅವನು",
+          "start_ms": 38070,
+          "end_ms": 38675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮನೆಗೆ",
+          "start_ms": 38755,
+          "end_ms": 39360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೋಗಿ",
+          "start_ms": 39440,
+          "end_ms": 39930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅಜ್ಜಿಗೆ",
+          "start_ms": 40010,
+          "end_ms": 40615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಥೆ",
+          "start_ms": 40695,
+          "end_ms": 41185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಓದಿ",
+          "start_ms": 41265,
+          "end_ms": 41755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೇಳಿದನು",
+          "start_ms": 41835,
+          "end_ms": 42555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅಜ್ಜಿ",
+          "start_ms": 42995,
+          "end_ms": 43485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಸಂತೋಷಪಟ್ಟು",
+          "start_ms": 43565,
+          "end_ms": 44400,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅವನನ್ನು",
+          "start_ms": 44480,
+          "end_ms": 45200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತಬ್ಬಿಕೊಂಡರು",
+          "start_ms": 45280,
+          "end_ms": 46115,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 5755
+        },
+        {
+          "start_ms": 6195,
+          "end_ms": 11030
+        },
+        {
+          "start_ms": 11470,
+          "end_ms": 16640
+        },
+        {
+          "start_ms": 17080,
+          "end_ms": 21685
+        },
+        {
+          "start_ms": 22125,
+          "end_ms": 27430
+        },
+        {
+          "start_ms": 27870,
+          "end_ms": 32585
+        },
+        {
+          "start_ms": 33025,
+          "end_ms": 37630
+        },
+        {
+          "start_ms": 38070,
+          "end_ms": 42555
+        },
+        {
+          "start_ms": 42995,
+          "end_ms": 46115
         }
       ]
     }

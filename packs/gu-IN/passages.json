@@ -1,33 +1,1212 @@
 [
   {
-    "id": "gu-g2-baug",
+    "id": "gu-g0-akshar",
+    "lang": "gu-IN",
+    "grade": 0,
+    "level": 1,
+    "stage_kind": "balvatika",
+    "title": "અક્ષરો અને સરળ શબ્દો",
+    "title_en": "Letters & Simple Words",
+    "text": "કમળ ઘર ફળ નળ મન રથ",
+    "sentences": [
+      "કમળ ઘર ફળ નળ મન રથ"
+    ],
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 13,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
+    ],
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "ક",
+        "મ",
+        "લ",
+        "ન",
+        "ર",
+        "સ",
+        "પ",
+        "ગ"
+      ],
+      "simple_words": [
+        "કમળ",
+        "ઘર",
+        "ફળ",
+        "નળ",
+        "મન",
+        "રથ"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Gujarati Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 4025,
+      "transcript": "કમળ ઘર ફળ નળ મન રથ",
+      "words": [
+        {
+          "text": "કમળ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ઘર",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ફળ",
+          "start_ms": 1575,
+          "end_ms": 2065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "નળ",
+          "start_ms": 2145,
+          "end_ms": 2635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "મન",
+          "start_ms": 2715,
+          "end_ms": 3205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "રથ",
+          "start_ms": 3285,
+          "end_ms": 3775,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3775
+        }
+      ]
+    }
+  },
+  {
+    "id": "gu-g1-patang",
+    "lang": "gu-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "લાલ પતંગ",
+    "title_en": "Red Kite",
+    "text": "રાજુ પાસે લાલ પતંગ છે. તે લીલા મેદાનમાં દોડે છે. પતંગ આકાશમાં ઊંચે ઊડે છે.",
+    "sentences": [
+      "રાજુ પાસે લાલ પતંગ છે.",
+      "તે લીલા મેદાનમાં દોડે છે.",
+      "પતંગ આકાશમાં ઊંચે ઊડે છે."
+    ],
+    "sentence_count": 3,
+    "word_count": 15,
+    "akshara_count": 32,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      4,
+      9,
+      14
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "રાજુ પાસે કેવો પતંગ છે?",
+        "prompt_en": "What colour is Raju's kite?",
+        "expected_answers": [
+          "લાલ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "રાજુ પાસે કેવો પતંગ છે?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Gujarati Demo Reading (Red Kite)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 10480,
+      "transcript": "રાજુ પાસે લાલ પતંગ છે તે લી લીલા મેદાનમાં દોડે છે પતંગ આકાશમાં ઊંચે ઊડે છે",
+      "words": [
+        {
+          "text": "રાજુ",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાસે",
+          "start_ms": 890,
+          "end_ms": 1380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "લાલ",
+          "start_ms": 1460,
+          "end_ms": 2010,
+          "gop_score": 0.54
+        },
+        {
+          "text": "પતંગ",
+          "start_ms": 2090,
+          "end_ms": 2695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છે",
+          "start_ms": 2775,
+          "end_ms": 3150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તે",
+          "start_ms": 3590,
+          "end_ms": 3965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "લી",
+          "start_ms": 4045,
+          "end_ms": 4355,
+          "gop_score": 0.44
+        },
+        {
+          "text": "લીલા",
+          "start_ms": 4465,
+          "end_ms": 4955,
+          "gop_score": 0.89
+        },
+        {
+          "text": "મેદાનમાં",
+          "start_ms": 5045,
+          "end_ms": 5765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દોડે",
+          "start_ms": 5845,
+          "end_ms": 6335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છે",
+          "start_ms": 6415,
+          "end_ms": 6790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પતંગ",
+          "start_ms": 7230,
+          "end_ms": 7835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આકાશમાં",
+          "start_ms": 7915,
+          "end_ms": 8635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ઊંચે",
+          "start_ms": 8715,
+          "end_ms": 9205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ઊડે",
+          "start_ms": 9285,
+          "end_ms": 9775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છે",
+          "start_ms": 9855,
+          "end_ms": 10230,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3150
+        },
+        {
+          "start_ms": 3590,
+          "end_ms": 6790
+        },
+        {
+          "start_ms": 7230,
+          "end_ms": 10230
+        }
+      ]
+    }
+  },
+  {
+    "id": "gu-g2-bag",
     "lang": "gu-IN",
     "grade": 2,
     "level": 1,
-    "title": "નિશાળનો બગીચો",
-    "title_en": "School Garden",
-    "text": "અમારી નિશાળમાં એક સુંદર બગીચો છે. સવારે બાળકો છોડને નિયમિત પાણી પાય છે. ગુલાબ અને ગલગોટાના ફૂલો ખીલી ઉઠ્યા છે. પતંગિયા ફૂલોની આસપાસ આનંદથી ઉડે છે.",
-    "word_count": 26,
-    "akshara_count": 69,
-    "conjunct_ratio": 0.014,
+    "stage_kind": "passage",
+    "title": "સવારનો બગીચો",
+    "title_en": "Morning Garden",
+    "text": "સવારનો મીઠો તડકો આંગણામાં ફેલાયો. હેતલે છોડને તાજું પાણી પાયું. ગુલાબ અને ગલગોટાનાં ફૂલો ખીલી ઊઠ્યાં. ત્યાં એક રંગીન પતંગિયું ઊડતું આવ્યું. હેતલ શાંતિથી તેની પાંખો જોવા લાગી. ઠંડો પવન વાયો એટલે પાંદડાં હલવા લાગ્યાં. દાદીએ હેતલને ગરમ દૂધ અને રોટલી આપી. હેતલ દફતર લઈને ખુશીથી શાળાએ ગઈ.",
+    "sentences": [
+      "સવારનો મીઠો તડકો આંગણામાં ફેલાયો.",
+      "હેતલે છોડને તાજું પાણી પાયું.",
+      "ગુલાબ અને ગલગોટાનાં ફૂલો ખીલી ઊઠ્યાં.",
+      "ત્યાં એક રંગીન પતંગિયું ઊડતું આવ્યું.",
+      "હેતલ શાંતિથી તેની પાંખો જોવા લાગી.",
+      "ઠંડો પવન વાયો એટલે પાંદડાં હલવા લાગ્યાં.",
+      "દાદીએ હેતલને ગરમ દૂધ અને રોટલી આપી.",
+      "હેતલ દફતર લઈને ખુશીથી શાળાએ ગઈ."
+    ],
+    "sentence_count": 8,
+    "word_count": 48,
+    "akshara_count": 128,
+    "conjunct_ratio": 0.031,
     "phrase_break_indices": [
-      5,
-      12,
-      19,
-      25
+      4,
+      9,
+      15,
+      21,
+      27,
+      34,
+      41,
+      47
     ],
     "line_break_indices": [
       7,
       15,
-      23
+      23,
+      31,
+      39
     ],
-    "comprehension_prompt": "બાળકો સવારે છોડને શું પાય છે?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "હેતલે કોને પાણી પાયું?",
+        "prompt_en": "What did Hetal water?",
+        "expected_answers": [
+          "છોડને",
+          "છોડ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "દફતર એટલે શું?",
+        "prompt_en": "What does 'daftar' mean?",
+        "expected_answers": [
+          "સ્કૂલ બેગ",
+          "થેલો"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "હેતલ શાંતિથી કેમ ઊભી રહી?",
+        "prompt_en": "Why did Hetal stand quietly?",
+        "expected_answers": [
+          "પતંગિયું ઊડી ન જાય"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "હેતલે કોને પાણી પાયું?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "Gujarati Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 17835,
-      "transcript": "અમારી નિશાળમાં એક સુંદર બગીચો છે સવારે બાળકો છોડને પાની પાણી પાય છે ગુલાબ અને ગલગોટાના ખીલી ઉઠ્યા છે પતંગિયા ફૂલોની આસપાસ આનંદથી ઉડે છે",
+      "label": "Gujarati Demo Reading (Morning Garden)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 34780,
+      "transcript": "સવારનો મીઠો તડકો આંગણામાં ફેલાયો હેતલે છો છોડને તાજું પાણી પાયું ગુલાબ અને ગલગોટાનાં ફૂલો ઊઠ્યાં ત્યાં એક રંગીન પતંગિયું પતંગિયું ઊડતું આવ્યું હેતલ શાંતિથી તેની પાંખો જોવા લાગી મીઠો પવન વાયો એટલે પાંદડાં હલવા લાગ્યાં દાદીએ હેતલને ગરમ દૂધ અને રોટલી આપી હેતલ દફતર લઈને ખુશીથી શાળાએ ગઈ",
+      "words": [
+        {
+          "text": "સવારનો",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "મીઠો",
+          "start_ms": 1120,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તડકો",
+          "start_ms": 1690,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "આંગણામાં",
+          "start_ms": 2435,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ફેલાયો",
+          "start_ms": 3235,
+          "end_ms": 3840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હેતલે",
+          "start_ms": 4280,
+          "end_ms": 4885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છો",
+          "start_ms": 4965,
+          "end_ms": 5275,
+          "gop_score": 0.44
+        },
+        {
+          "text": "છોડને",
+          "start_ms": 5385,
+          "end_ms": 5990,
+          "gop_score": 0.89
+        },
+        {
+          "text": "તાજું",
+          "start_ms": 6080,
+          "end_ms": 6570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાણી",
+          "start_ms": 6650,
+          "end_ms": 7140,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાયું",
+          "start_ms": 7220,
+          "end_ms": 7710,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ગુલાબ",
+          "start_ms": 8150,
+          "end_ms": 8755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "અને",
+          "start_ms": 8835,
+          "end_ms": 9325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ગલગોટાનાં",
+          "start_ms": 9405,
+          "end_ms": 10240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ફૂલો",
+          "start_ms": 10320,
+          "end_ms": 10810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ઊઠ્યાં",
+          "start_ms": 10890,
+          "end_ms": 11380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ત્યાં",
+          "start_ms": 11820,
+          "end_ms": 12195,
+          "gop_score": 0.93
+        },
+        {
+          "text": "એક",
+          "start_ms": 12275,
+          "end_ms": 12765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "રંગીન",
+          "start_ms": 12845,
+          "end_ms": 13450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પતંગિયું",
+          "start_ms": 13530,
+          "end_ms": 14210,
+          "gop_score": 0.86
+        },
+        {
+          "text": "પતંગિયું",
+          "start_ms": 14320,
+          "end_ms": 15040,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ઊડતું",
+          "start_ms": 15125,
+          "end_ms": 15730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આવ્યું",
+          "start_ms": 15810,
+          "end_ms": 16300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હેતલ",
+          "start_ms": 16740,
+          "end_ms": 17345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "શાંતિથી",
+          "start_ms": 17425,
+          "end_ms": 18030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તેની",
+          "start_ms": 18110,
+          "end_ms": 18600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાંખો",
+          "start_ms": 18680,
+          "end_ms": 19170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "જોવા",
+          "start_ms": 19250,
+          "end_ms": 19740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "લાગી",
+          "start_ms": 19820,
+          "end_ms": 20310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "મીઠો",
+          "start_ms": 20750,
+          "end_ms": 21240,
+          "gop_score": 0.31
+        },
+        {
+          "text": "પવન",
+          "start_ms": 21335,
+          "end_ms": 21940,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વાયો",
+          "start_ms": 22020,
+          "end_ms": 22510,
+          "gop_score": 0.93
+        },
+        {
+          "text": "એટલે",
+          "start_ms": 22590,
+          "end_ms": 23195,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાંદડાં",
+          "start_ms": 23275,
+          "end_ms": 23880,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હલવા",
+          "start_ms": 23960,
+          "end_ms": 24565,
+          "gop_score": 0.93
+        },
+        {
+          "text": "લાગ્યાં",
+          "start_ms": 24645,
+          "end_ms": 25135,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દાદીએ",
+          "start_ms": 25575,
+          "end_ms": 26180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હેતલને",
+          "start_ms": 26260,
+          "end_ms": 26980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ગરમ",
+          "start_ms": 27060,
+          "end_ms": 27665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દૂધ",
+          "start_ms": 27745,
+          "end_ms": 28235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "અને",
+          "start_ms": 28315,
+          "end_ms": 28805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "રોટલી",
+          "start_ms": 28885,
+          "end_ms": 29490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આપી",
+          "start_ms": 29570,
+          "end_ms": 30060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હેતલ",
+          "start_ms": 30500,
+          "end_ms": 31105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દફતર",
+          "start_ms": 31185,
+          "end_ms": 31905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "લઈને",
+          "start_ms": 31985,
+          "end_ms": 32590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ખુશીથી",
+          "start_ms": 32670,
+          "end_ms": 33275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "શાળાએ",
+          "start_ms": 33355,
+          "end_ms": 33960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ગઈ",
+          "start_ms": 34040,
+          "end_ms": 34530,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3840
+        },
+        {
+          "start_ms": 4280,
+          "end_ms": 7710
+        },
+        {
+          "start_ms": 8150,
+          "end_ms": 11380
+        },
+        {
+          "start_ms": 11820,
+          "end_ms": 16300
+        },
+        {
+          "start_ms": 16740,
+          "end_ms": 20310
+        },
+        {
+          "start_ms": 20750,
+          "end_ms": 25135
+        },
+        {
+          "start_ms": 25575,
+          "end_ms": 30060
+        },
+        {
+          "start_ms": 30500,
+          "end_ms": 34530
+        }
+      ]
+    }
+  },
+  {
+    "id": "gu-g2-varsad",
+    "lang": "gu-IN",
+    "grade": 2,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "વરસાદમાં કાગળની હોડી",
+    "title_en": "Paper Boat in Rain",
+    "text": "બપોરે આકાશમાં કાળાં વાદળો છવાઈ ગયાં. થોડી વારમાં ધોધમાર વરસાદ વરસવા લાગ્યો. ફળિયામાં પાણીની નાની નદી જેવું વહેવા લાગ્યું. દેવે જૂના કાગળમાંથી સુંદર હોડી બનાવી. વરસાદ ધીમો પડ્યો એટલે તે બહાર નીકળ્યો. તેણે પાણીમાં પોતાની પીળી હોડી તરતી મૂકી. હોડી હળવા પવનમાં આગળ વધવા લાગી. સાંજે આકાશમાં સુંદર મેઘધનુષ્ય દેખાયું.",
+    "sentences": [
+      "બપોરે આકાશમાં કાળાં વાદળો છવાઈ ગયાં.",
+      "થોડી વારમાં ધોધમાર વરસાદ વરસવા લાગ્યો.",
+      "ફળિયામાં પાણીની નાની નદી જેવું વહેવા લાગ્યું.",
+      "દેવે જૂના કાગળમાંથી સુંદર હોડી બનાવી.",
+      "વરસાદ ધીમો પડ્યો એટલે તે બહાર નીકળ્યો.",
+      "તેણે પાણીમાં પોતાની પીળી હોડી તરતી મૂકી.",
+      "હોડી હળવા પવનમાં આગળ વધવા લાગી.",
+      "સાંજે આકાશમાં સુંદર મેઘધનુષ્ય દેખાયું."
+    ],
+    "sentence_count": 8,
+    "word_count": 50,
+    "akshara_count": 140,
+    "conjunct_ratio": 0.036,
+    "phrase_break_indices": [
+      5,
+      11,
+      18,
+      24,
+      31,
+      38,
+      44,
+      49
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "દેવે શામાંથી હોડી બનાવી?",
+        "prompt_en": "What did Dev make the boat from?",
+        "expected_answers": [
+          "કાગળ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "સાંજે આકાશમાં શું દેખાયું?",
+        "prompt_en": "What appeared in the evening sky?",
+        "expected_answers": [
+          "મેઘધનુષ્ય"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "દેવ વરસાદ ધીમો પડ્યા પછી કેમ બહાર ગયો?",
+        "prompt_en": "Why did Dev wait for rain to slow?",
+        "expected_answers": [
+          "પલળી ન જાય"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "દેવે શામાંથી હોડી બનાવી?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Gujarati Demo Reading (Paper Boat in Rain)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 36610,
+      "transcript": "બપોરે આકાશમાં કાળાં વાદળો છવાઈ ગયાં થો થોડી વારમાં ધોધમાર વરસાદ વરસવા લાગ્યો ફળિયામાં પાણીની નદી જેવું વહેવા લાગ્યું દેવે દેવે જૂના કાગળમાંથી સુંદર હોડી બનાવી વરસાદ ધીમો પડ્યો આકાશમાં તે બહાર નીકળ્યો તેણે પાણીમાં પોતાની પીળી હોડી તરતી મૂકી હોડી હળવા પવનમાં આગળ વધવા લાગી સાંજે આકાશમાં સુંદર મેઘધનુષ્ય દેખાયું",
+      "words": [
+        {
+          "text": "બપોરે",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આકાશમાં",
+          "start_ms": 1005,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કાળાં",
+          "start_ms": 1805,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "વાદળો",
+          "start_ms": 2435,
+          "end_ms": 3040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છવાઈ",
+          "start_ms": 3120,
+          "end_ms": 3725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ગયાં",
+          "start_ms": 3805,
+          "end_ms": 4295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "થો",
+          "start_ms": 4735,
+          "end_ms": 5045,
+          "gop_score": 0.44
+        },
+        {
+          "text": "થોડી",
+          "start_ms": 5155,
+          "end_ms": 5645,
+          "gop_score": 0.89
+        },
+        {
+          "text": "વારમાં",
+          "start_ms": 5735,
+          "end_ms": 6340,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ધોધમાર",
+          "start_ms": 6420,
+          "end_ms": 7140,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વરસાદ",
+          "start_ms": 7220,
+          "end_ms": 7940,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વરસવા",
+          "start_ms": 8020,
+          "end_ms": 8740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "લાગ્યો",
+          "start_ms": 8820,
+          "end_ms": 9310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ફળિયામાં",
+          "start_ms": 9750,
+          "end_ms": 10470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાણીની",
+          "start_ms": 10550,
+          "end_ms": 11155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "નદી",
+          "start_ms": 11235,
+          "end_ms": 11725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "જેવું",
+          "start_ms": 11805,
+          "end_ms": 12295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વહેવા",
+          "start_ms": 12375,
+          "end_ms": 12980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "લાગ્યું",
+          "start_ms": 13060,
+          "end_ms": 13550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દેવે",
+          "start_ms": 13990,
+          "end_ms": 14440,
+          "gop_score": 0.86
+        },
+        {
+          "text": "દેવે",
+          "start_ms": 14550,
+          "end_ms": 15040,
+          "gop_score": 0.91
+        },
+        {
+          "text": "જૂના",
+          "start_ms": 15125,
+          "end_ms": 15615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કાગળમાંથી",
+          "start_ms": 15695,
+          "end_ms": 16530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "સુંદર",
+          "start_ms": 16610,
+          "end_ms": 17215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હોડી",
+          "start_ms": 17295,
+          "end_ms": 17785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "બનાવી",
+          "start_ms": 17865,
+          "end_ms": 18470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વરસાદ",
+          "start_ms": 18910,
+          "end_ms": 19630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ધીમો",
+          "start_ms": 19710,
+          "end_ms": 20200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પડ્યો",
+          "start_ms": 20280,
+          "end_ms": 20770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આકાશમાં",
+          "start_ms": 20850,
+          "end_ms": 21455,
+          "gop_score": 0.31
+        },
+        {
+          "text": "તે",
+          "start_ms": 21550,
+          "end_ms": 21925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "બહાર",
+          "start_ms": 22005,
+          "end_ms": 22610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "નીકળ્યો",
+          "start_ms": 22690,
+          "end_ms": 23295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તેણે",
+          "start_ms": 23735,
+          "end_ms": 24225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાણીમાં",
+          "start_ms": 24305,
+          "end_ms": 24910,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પોતાની",
+          "start_ms": 24990,
+          "end_ms": 25595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પીળી",
+          "start_ms": 25675,
+          "end_ms": 26165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હોડી",
+          "start_ms": 26245,
+          "end_ms": 26735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તરતી",
+          "start_ms": 26815,
+          "end_ms": 27420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "મૂકી",
+          "start_ms": 27500,
+          "end_ms": 27990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હોડી",
+          "start_ms": 28430,
+          "end_ms": 28920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હળવા",
+          "start_ms": 29000,
+          "end_ms": 29605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પવનમાં",
+          "start_ms": 29685,
+          "end_ms": 30405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આગળ",
+          "start_ms": 30485,
+          "end_ms": 31090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વધવા",
+          "start_ms": 31170,
+          "end_ms": 31775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "લાગી",
+          "start_ms": 31855,
+          "end_ms": 32345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "સાંજે",
+          "start_ms": 32785,
+          "end_ms": 33275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આકાશમાં",
+          "start_ms": 33355,
+          "end_ms": 34075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "સુંદર",
+          "start_ms": 34155,
+          "end_ms": 34760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "મેઘધનુષ્ય",
+          "start_ms": 34840,
+          "end_ms": 35675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દેખાયું",
+          "start_ms": 35755,
+          "end_ms": 36360,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4295
+        },
+        {
+          "start_ms": 4735,
+          "end_ms": 9310
+        },
+        {
+          "start_ms": 9750,
+          "end_ms": 13550
+        },
+        {
+          "start_ms": 13990,
+          "end_ms": 18470
+        },
+        {
+          "start_ms": 18910,
+          "end_ms": 23295
+        },
+        {
+          "start_ms": 23735,
+          "end_ms": 27990
+        },
+        {
+          "start_ms": 28430,
+          "end_ms": 32345
+        },
+        {
+          "start_ms": 32785,
+          "end_ms": 36360
+        }
+      ]
+    }
+  },
+  {
+    "id": "gu-g3-vachanalay",
+    "lang": "gu-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "શાળાનો વાંચન ખૂણો",
+    "title_en": "School Reading Corner",
+    "text": "અમારી શાળાના ત્રીજા ધોરણમાં નવો વાંચન ખૂણો બન્યો. દીવાલ પર ચિત્રોવાળી વાર્તાની ચોપડીઓ ગોઠવી હતી. દર શનિવારે બાળકો પોતાની મનપસંદ ચોપડી પસંદ કરે છે. ધ્રુવીને પક્ષીઓ અને તારાઓની વાર્તાઓ ખૂબ ગમે છે. તેનો મિત્ર કૃષ પહેલાં જોડાક્ષર વાંચતાં અટકતો હતો. ધ્રુવીએ તેને શબ્દો છૂટા પાડીને વાંચતાં શીખવ્યું. બંને રોજ દસ મિનિટ મોટેથી વાર્તા વાંચતાં હતાં. થોડા દિવસોમાં કૃષ સરસ રીતે આખી વાર્તા વાંચવા લાગ્યો. શિક્ષકે હસીને બંને મિત્રોને શાબાશી આપી.",
+    "sentences": [
+      "અમારી શાળાના ત્રીજા ધોરણમાં નવો વાંચન ખૂણો બન્યો.",
+      "દીવાલ પર ચિત્રોવાળી વાર્તાની ચોપડીઓ ગોઠવી હતી.",
+      "દર શનિવારે બાળકો પોતાની મનપસંદ ચોપડી પસંદ કરે છે.",
+      "ધ્રુવીને પક્ષીઓ અને તારાઓની વાર્તાઓ ખૂબ ગમે છે.",
+      "તેનો મિત્ર કૃષ પહેલાં જોડાક્ષર વાંચતાં અટકતો હતો.",
+      "ધ્રુવીએ તેને શબ્દો છૂટા પાડીને વાંચતાં શીખવ્યું.",
+      "બંને રોજ દસ મિનિટ મોટેથી વાર્તા વાંચતાં હતાં.",
+      "થોડા દિવસોમાં કૃષ સરસ રીતે આખી વાર્તા વાંચવા લાગ્યો.",
+      "શિક્ષકે હસીને બંને મિત્રોને શાબાશી આપી."
+    ],
+    "sentence_count": 9,
+    "word_count": 70,
+    "akshara_count": 185,
+    "conjunct_ratio": 0.092,
+    "phrase_break_indices": [
+      7,
+      14,
+      23,
+      31,
+      39,
+      46,
+      54,
+      63,
+      69
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "બાળકો કયા દિવસે ચોપડી પસંદ કરે છે?",
+        "prompt_en": "Which day do children pick books?",
+        "expected_answers": [
+          "શનિવારે"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "કૃષને કોણે મદદ કરી?",
+        "prompt_en": "Who helped Krish?",
+        "expected_answers": [
+          "ધ્રુવી"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "શાબાશી એટલે શું?",
+        "prompt_en": "What does 'shabashi' mean?",
+        "expected_answers": [
+          "વખાણ",
+          "બિરદાવવું"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "કૃષ સારું વાંચતાં કેવી રીતે શીખ્યો?",
+        "prompt_en": "How did Krish learn to read smoothly?",
+        "expected_answers": [
+          "રોજ મહાવરો",
+          "મિત્રની મદદ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "બાળકો કયા દિવસે ચોપડી પસંદ કરે છે?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Gujarati Demo Reading (School Reading Corner)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 48930,
+      "transcript": "અમારી શાળાના ત્રીજા ધોરણમાં નવો વાંચન ખૂ ખૂણો બન્યો દીવાલ પર ચિત્રોવાળી વાર્તાની ચોપડીઓ ગોઠવી દર શનિવારે બાળકો પોતાની મનપસંદ મનપસંદ ચોપડી પસંદ કરે છે ધ્રુવીને પક્ષીઓ અને તારાઓની શાળાના ખૂબ ગમે છે તેનો મિત્ર કૃષ પહેલાં જોડાક્ષર વાંચતાં અટકતો હતો ધ્રુવીએ તેને શબ્દો છૂટા પાડીને વાંચતાં શીખવ્યું બંને રોજ દસ મિનિટ મોટેથી વાર્તા વાંચતાં હતાં થોડા દિવસોમાં કૃષ સરસ રીતે આખી વાર્તા વાંચવા લાગ્યો શિક્ષકે હસીને બંને મિત્રોને શાબાશી આપી",
       "words": [
         {
           "text": "અમારી",
@@ -36,166 +1215,1053 @@
           "gop_score": 0.93
         },
         {
-          "text": "નિશાળમાં",
+          "text": "શાળાના",
           "start_ms": 1005,
-          "end_ms": 1725,
+          "end_ms": 1610,
           "gop_score": 0.93
         },
         {
-          "text": "એક",
-          "start_ms": 1805,
-          "end_ms": 2295,
+          "text": "ત્રીજા",
+          "start_ms": 1690,
+          "end_ms": 2240,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ધોરણમાં",
+          "start_ms": 2320,
+          "end_ms": 3040,
           "gop_score": 0.93
         },
         {
-          "text": "સુંદર",
-          "start_ms": 2375,
-          "end_ms": 2980,
+          "text": "નવો",
+          "start_ms": 3120,
+          "end_ms": 3610,
           "gop_score": 0.93
         },
         {
-          "text": "બગીચો",
-          "start_ms": 3060,
-          "end_ms": 3665,
+          "text": "વાંચન",
+          "start_ms": 3690,
+          "end_ms": 4295,
           "gop_score": 0.93
         },
         {
-          "text": "છે",
-          "start_ms": 3745,
-          "end_ms": 4120,
+          "text": "ખૂ",
+          "start_ms": 4375,
+          "end_ms": 4685,
+          "gop_score": 0.44
+        },
+        {
+          "text": "ખૂણો",
+          "start_ms": 4795,
+          "end_ms": 5285,
+          "gop_score": 0.89
+        },
+        {
+          "text": "બન્યો",
+          "start_ms": 5375,
+          "end_ms": 5865,
           "gop_score": 0.93
         },
         {
-          "text": "સવારે",
-          "start_ms": 4560,
-          "end_ms": 5165,
+          "text": "દીવાલ",
+          "start_ms": 6305,
+          "end_ms": 6910,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પર",
+          "start_ms": 6990,
+          "end_ms": 7480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ચિત્રોવાળી",
+          "start_ms": 7560,
+          "end_ms": 8280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વાર્તાની",
+          "start_ms": 8360,
+          "end_ms": 8965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ચોપડીઓ",
+          "start_ms": 9045,
+          "end_ms": 9765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ગોઠવી",
+          "start_ms": 9845,
+          "end_ms": 10450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દર",
+          "start_ms": 10530,
+          "end_ms": 11020,
+          "gop_score": 0.93
+        },
+        {
+          "text": "શનિવારે",
+          "start_ms": 11100,
+          "end_ms": 11820,
           "gop_score": 0.93
         },
         {
           "text": "બાળકો",
-          "start_ms": 5245,
-          "end_ms": 5850,
+          "start_ms": 11900,
+          "end_ms": 12505,
           "gop_score": 0.93
         },
         {
-          "text": "છોડને",
-          "start_ms": 5930,
-          "end_ms": 6535,
+          "text": "પોતાની",
+          "start_ms": 12585,
+          "end_ms": 13190,
           "gop_score": 0.93
         },
         {
-          "text": "પાની",
-          "start_ms": 6615,
-          "end_ms": 7395,
-          "gop_score": 0.57
+          "text": "મનપસંદ",
+          "start_ms": 13270,
+          "end_ms": 14065,
+          "gop_score": 0.86
         },
         {
-          "text": "પાણી",
-          "start_ms": 7475,
-          "end_ms": 7965,
+          "text": "મનપસંદ",
+          "start_ms": 14175,
+          "end_ms": 15010,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ચોપડી",
+          "start_ms": 15095,
+          "end_ms": 15700,
           "gop_score": 0.93
         },
         {
-          "text": "પાય",
-          "start_ms": 8045,
-          "end_ms": 8535,
+          "text": "પસંદ",
+          "start_ms": 15780,
+          "end_ms": 16385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કરે",
+          "start_ms": 16465,
+          "end_ms": 16955,
           "gop_score": 0.93
         },
         {
           "text": "છે",
-          "start_ms": 8615,
-          "end_ms": 8990,
+          "start_ms": 17035,
+          "end_ms": 17410,
           "gop_score": 0.93
         },
         {
-          "text": "ગુલાબ",
-          "start_ms": 9430,
-          "end_ms": 10035,
+          "text": "ધ્રુવીને",
+          "start_ms": 17850,
+          "end_ms": 18455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પક્ષીઓ",
+          "start_ms": 18535,
+          "end_ms": 19140,
           "gop_score": 0.93
         },
         {
           "text": "અને",
-          "start_ms": 10115,
-          "end_ms": 10605,
+          "start_ms": 19220,
+          "end_ms": 19710,
           "gop_score": 0.93
         },
         {
-          "text": "ગલગોટાના",
-          "start_ms": 10685,
-          "end_ms": 11520,
+          "text": "તારાઓની",
+          "start_ms": 19790,
+          "end_ms": 20510,
           "gop_score": 0.93
         },
         {
-          "text": "ખીલી",
-          "start_ms": 11600,
-          "end_ms": 12090,
+          "text": "શાળાના",
+          "start_ms": 20590,
+          "end_ms": 21195,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ખૂબ",
+          "start_ms": 21290,
+          "end_ms": 21780,
           "gop_score": 0.93
         },
         {
-          "text": "ઉઠ્યા",
-          "start_ms": 12170,
-          "end_ms": 12660,
-          "gop_score": 0.93
-        },
-        {
-          "text": "છે",
-          "start_ms": 12740,
-          "end_ms": 13115,
-          "gop_score": 0.93
-        },
-        {
-          "text": "પતંગિયા",
-          "start_ms": 13555,
-          "end_ms": 14275,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ફૂલોની",
-          "start_ms": 14355,
-          "end_ms": 14960,
-          "gop_score": 0.93
-        },
-        {
-          "text": "આસપાસ",
-          "start_ms": 15040,
-          "end_ms": 15760,
-          "gop_score": 0.93
-        },
-        {
-          "text": "આનંદથી",
-          "start_ms": 15840,
-          "end_ms": 16560,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ઉડે",
-          "start_ms": 16640,
-          "end_ms": 17130,
+          "text": "ગમે",
+          "start_ms": 21860,
+          "end_ms": 22350,
           "gop_score": 0.93
         },
         {
           "text": "છે",
-          "start_ms": 17210,
-          "end_ms": 17585,
+          "start_ms": 22430,
+          "end_ms": 22805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તેનો",
+          "start_ms": 23245,
+          "end_ms": 23735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "મિત્ર",
+          "start_ms": 23815,
+          "end_ms": 24305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કૃષ",
+          "start_ms": 24385,
+          "end_ms": 24875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પહેલાં",
+          "start_ms": 24955,
+          "end_ms": 25560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "જોડાક્ષર",
+          "start_ms": 25640,
+          "end_ms": 26360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વાંચતાં",
+          "start_ms": 26440,
+          "end_ms": 27045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "અટકતો",
+          "start_ms": 27125,
+          "end_ms": 27845,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હતો",
+          "start_ms": 27925,
+          "end_ms": 28415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ધ્રુવીએ",
+          "start_ms": 28855,
+          "end_ms": 29460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તેને",
+          "start_ms": 29540,
+          "end_ms": 30030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "શબ્દો",
+          "start_ms": 30110,
+          "end_ms": 30600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છૂટા",
+          "start_ms": 30680,
+          "end_ms": 31170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાડીને",
+          "start_ms": 31250,
+          "end_ms": 31855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વાંચતાં",
+          "start_ms": 31935,
+          "end_ms": 32540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "શીખવ્યું",
+          "start_ms": 32620,
+          "end_ms": 33225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "બંને",
+          "start_ms": 33665,
+          "end_ms": 34155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "રોજ",
+          "start_ms": 34235,
+          "end_ms": 34725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દસ",
+          "start_ms": 34805,
+          "end_ms": 35295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "મિનિટ",
+          "start_ms": 35375,
+          "end_ms": 35980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "મોટેથી",
+          "start_ms": 36060,
+          "end_ms": 36665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વાર્તા",
+          "start_ms": 36745,
+          "end_ms": 37235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વાંચતાં",
+          "start_ms": 37315,
+          "end_ms": 37920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હતાં",
+          "start_ms": 38000,
+          "end_ms": 38490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "થોડા",
+          "start_ms": 38930,
+          "end_ms": 39420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દિવસોમાં",
+          "start_ms": 39500,
+          "end_ms": 40220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કૃષ",
+          "start_ms": 40300,
+          "end_ms": 40790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "સરસ",
+          "start_ms": 40870,
+          "end_ms": 41475,
+          "gop_score": 0.93
+        },
+        {
+          "text": "રીતે",
+          "start_ms": 41555,
+          "end_ms": 42045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આખી",
+          "start_ms": 42125,
+          "end_ms": 42615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વાર્તા",
+          "start_ms": 42695,
+          "end_ms": 43185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વાંચવા",
+          "start_ms": 43265,
+          "end_ms": 43870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "લાગ્યો",
+          "start_ms": 43950,
+          "end_ms": 44440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "શિક્ષકે",
+          "start_ms": 44880,
+          "end_ms": 45485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હસીને",
+          "start_ms": 45565,
+          "end_ms": 46170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "બંને",
+          "start_ms": 46250,
+          "end_ms": 46740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "મિત્રોને",
+          "start_ms": 46820,
+          "end_ms": 47425,
+          "gop_score": 0.93
+        },
+        {
+          "text": "શાબાશી",
+          "start_ms": 47505,
+          "end_ms": 48110,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આપી",
+          "start_ms": 48190,
+          "end_ms": 48680,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 4120
+          "end_ms": 5865
         },
         {
-          "start_ms": 4560,
-          "end_ms": 8990
+          "start_ms": 6305,
+          "end_ms": 17410
         },
         {
-          "start_ms": 9430,
-          "end_ms": 13115
+          "start_ms": 17850,
+          "end_ms": 22805
         },
         {
-          "start_ms": 13555,
-          "end_ms": 17585
+          "start_ms": 23245,
+          "end_ms": 28415
+        },
+        {
+          "start_ms": 28855,
+          "end_ms": 33225
+        },
+        {
+          "start_ms": 33665,
+          "end_ms": 38490
+        },
+        {
+          "start_ms": 38930,
+          "end_ms": 44440
+        },
+        {
+          "start_ms": 44880,
+          "end_ms": 48680
+        }
+      ]
+    }
+  },
+  {
+    "id": "gu-g3-chakli",
+    "lang": "gu-IN",
+    "grade": 3,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "નાની ચકલી અને પાણીનો કુંડો",
+    "title_en": "Little Sparrow & Water Bowl",
+    "text": "ઉનાળામાં ગામમાં ખૂબ જ આકરો તડકો પડતો હતો. તળાવનું પાણી સૂકાઈ જવાથી પક્ષીઓ તરસ્યાં હતાં. એક નાની ચકલી આંગણાના લીમડા પર બેસીને ચીં-ચીં કરતી હતી. રિયાએ માટીનો નાનો કુંડો લાવીને તેમાં ઠંડું પાણી ભર્યું. તેણે કુંડો ઝાડના છાંયડા નીચે મૂકી દીધો. થોડી વારમાં ચકલી નીચે ઊતરી અને પાણી પીધું. બીજા દિવસે ત્યાં કબૂતર અને કાબર પણ આવ્યાં. રિયા રોજ સવારે કુંડો સાફ કરીને નવું પાણી ભરે છે. પક્ષીઓનો કલરવ સાંભળીને રિયાને ખૂબ આનંદ થાય છે.",
+    "sentences": [
+      "ઉનાળામાં ગામમાં ખૂબ જ આકરો તડકો પડતો હતો.",
+      "તળાવનું પાણી સૂકાઈ જવાથી પક્ષીઓ તરસ્યાં હતાં.",
+      "એક નાની ચકલી આંગણાના લીમડા પર બેસીને ચીં-ચીં કરતી હતી.",
+      "રિયાએ માટીનો નાનો કુંડો લાવીને તેમાં ઠંડું પાણી ભર્યું.",
+      "તેણે કુંડો ઝાડના છાંયડા નીચે મૂકી દીધો.",
+      "થોડી વારમાં ચકલી નીચે ઊતરી અને પાણી પીધું.",
+      "બીજા દિવસે ત્યાં કબૂતર અને કાબર પણ આવ્યાં.",
+      "રિયા રોજ સવારે કુંડો સાફ કરીને નવું પાણી ભરે છે.",
+      "પક્ષીઓનો કલરવ સાંભળીને રિયાને ખૂબ આનંદ થાય છે."
+    ],
+    "sentence_count": 9,
+    "word_count": 75,
+    "akshara_count": 186,
+    "conjunct_ratio": 0.032,
+    "phrase_break_indices": [
+      7,
+      14,
+      24,
+      33,
+      40,
+      48,
+      56,
+      66,
+      74
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63,
+      71
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "રિયાએ પાણી શામાં ભર્યું?",
+        "prompt_en": "What did Riya fill water in?",
+        "expected_answers": [
+          "માટીનો કુંડો",
+          "કુંડો"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "બીજા દિવસે બીજાં કયાં પક્ષી આવ્યાં?",
+        "prompt_en": "Which other birds came?",
+        "expected_answers": [
+          "કબૂતર",
+          "કાબર"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "આકરો તડકો એટલે કેવો તડકો?",
+        "prompt_en": "What does 'aakro tadko' mean?",
+        "expected_answers": [
+          "ખૂબ તેજ તડકો",
+          "કडक"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "રિયાએ કુંડો છાંયડા નીચે કેમ મૂક્યો?",
+        "prompt_en": "Why did Riya put the bowl in shade?",
+        "expected_answers": [
+          "પાણી ઠંડું રહે"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "રિયાએ પાણી શામાં ભર્યું?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Gujarati Demo Reading (Little Sparrow & Water Bowl)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 50515,
+      "transcript": "ઉનાળામાં ગામમાં ખૂબ જ આકરો તડકો પડ પડતો હતો તળાવનું પાણી સૂકાઈ જવાથી પક્ષીઓ તરસ્યાં એક નાની ચકલી આંગણાના લીમડા લીમડા પર બેસીને ચીંચીં કરતી હતી રિયાએ માટીનો નાનો ગામમાં લાવીને તેમાં ઠંડું પાણી ભર્યું તેણે કુંડો ઝાડના છાંયડા નીચે મૂકી દીધો થોડી વારમાં ચકલી નીચે ઊતરી અને પાણી પીધું બીજા દિવસે ત્યાં કબૂતર અને કાબર પણ આવ્યાં રિયા રોજ સવારે કુંડો સાફ કરીને નવું પાણી ભરે છે પક્ષીઓનો કલરવ સાંભળીને રિયાને ખૂબ આનંદ થાય છે",
+      "words": [
+        {
+          "text": "ઉનાળામાં",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ગામમાં",
+          "start_ms": 1120,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ખૂબ",
+          "start_ms": 1805,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "જ",
+          "start_ms": 2435,
+          "end_ms": 2810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આકરો",
+          "start_ms": 2890,
+          "end_ms": 3495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તડકો",
+          "start_ms": 3575,
+          "end_ms": 4180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પડ",
+          "start_ms": 4260,
+          "end_ms": 4570,
+          "gop_score": 0.44
+        },
+        {
+          "text": "પડતો",
+          "start_ms": 4680,
+          "end_ms": 5285,
+          "gop_score": 0.89
+        },
+        {
+          "text": "હતો",
+          "start_ms": 5375,
+          "end_ms": 5865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તળાવનું",
+          "start_ms": 6305,
+          "end_ms": 7025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાણી",
+          "start_ms": 7105,
+          "end_ms": 7595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "સૂકાઈ",
+          "start_ms": 7675,
+          "end_ms": 8280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "જવાથી",
+          "start_ms": 8360,
+          "end_ms": 8965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પક્ષીઓ",
+          "start_ms": 9045,
+          "end_ms": 9650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તરસ્યાં",
+          "start_ms": 9730,
+          "end_ms": 10335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "એક",
+          "start_ms": 10415,
+          "end_ms": 10905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "નાની",
+          "start_ms": 10985,
+          "end_ms": 11475,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ચકલી",
+          "start_ms": 11555,
+          "end_ms": 12160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આંગણાના",
+          "start_ms": 12240,
+          "end_ms": 12960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "લીમડા",
+          "start_ms": 13040,
+          "end_ms": 13605,
+          "gop_score": 0.86
+        },
+        {
+          "text": "લીમડા",
+          "start_ms": 13715,
+          "end_ms": 14320,
+          "gop_score": 0.91
+        },
+        {
+          "text": "પર",
+          "start_ms": 14405,
+          "end_ms": 14895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "બેસીને",
+          "start_ms": 14975,
+          "end_ms": 15580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ચીંચીં",
+          "start_ms": 15660,
+          "end_ms": 16150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કરતી",
+          "start_ms": 16230,
+          "end_ms": 16835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "હતી",
+          "start_ms": 16915,
+          "end_ms": 17405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "રિયાએ",
+          "start_ms": 17845,
+          "end_ms": 18450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "માટીનો",
+          "start_ms": 18530,
+          "end_ms": 19135,
+          "gop_score": 0.93
+        },
+        {
+          "text": "નાનો",
+          "start_ms": 19215,
+          "end_ms": 19705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ગામમાં",
+          "start_ms": 19785,
+          "end_ms": 20275,
+          "gop_score": 0.31
+        },
+        {
+          "text": "લાવીને",
+          "start_ms": 20370,
+          "end_ms": 20975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તેમાં",
+          "start_ms": 21055,
+          "end_ms": 21545,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ઠંડું",
+          "start_ms": 21625,
+          "end_ms": 22115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાણી",
+          "start_ms": 22195,
+          "end_ms": 22685,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ભર્યું",
+          "start_ms": 22765,
+          "end_ms": 23255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "તેણે",
+          "start_ms": 23695,
+          "end_ms": 24185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કુંડો",
+          "start_ms": 24265,
+          "end_ms": 24755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ઝાડના",
+          "start_ms": 24835,
+          "end_ms": 25440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છાંયડા",
+          "start_ms": 25520,
+          "end_ms": 26125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "નીચે",
+          "start_ms": 26205,
+          "end_ms": 26695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "મૂકી",
+          "start_ms": 26775,
+          "end_ms": 27265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દીધો",
+          "start_ms": 27345,
+          "end_ms": 27835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "થોડી",
+          "start_ms": 28275,
+          "end_ms": 28765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "વારમાં",
+          "start_ms": 28845,
+          "end_ms": 29450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ચકલી",
+          "start_ms": 29530,
+          "end_ms": 30135,
+          "gop_score": 0.93
+        },
+        {
+          "text": "નીચે",
+          "start_ms": 30215,
+          "end_ms": 30705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ઊતરી",
+          "start_ms": 30785,
+          "end_ms": 31390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "અને",
+          "start_ms": 31470,
+          "end_ms": 31960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાણી",
+          "start_ms": 32040,
+          "end_ms": 32530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પીધું",
+          "start_ms": 32610,
+          "end_ms": 33100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "બીજા",
+          "start_ms": 33540,
+          "end_ms": 34030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "દિવસે",
+          "start_ms": 34110,
+          "end_ms": 34715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ત્યાં",
+          "start_ms": 34795,
+          "end_ms": 35170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કબૂતર",
+          "start_ms": 35250,
+          "end_ms": 35970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "અને",
+          "start_ms": 36050,
+          "end_ms": 36540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કાબર",
+          "start_ms": 36620,
+          "end_ms": 37225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પણ",
+          "start_ms": 37305,
+          "end_ms": 37795,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આવ્યાં",
+          "start_ms": 37875,
+          "end_ms": 38365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "રિયા",
+          "start_ms": 38805,
+          "end_ms": 39295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "રોજ",
+          "start_ms": 39375,
+          "end_ms": 39865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "સવારે",
+          "start_ms": 39945,
+          "end_ms": 40550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કુંડો",
+          "start_ms": 40630,
+          "end_ms": 41120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "સાફ",
+          "start_ms": 41200,
+          "end_ms": 41690,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કરીને",
+          "start_ms": 41770,
+          "end_ms": 42375,
+          "gop_score": 0.93
+        },
+        {
+          "text": "નવું",
+          "start_ms": 42455,
+          "end_ms": 42945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાણી",
+          "start_ms": 43025,
+          "end_ms": 43515,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ભરે",
+          "start_ms": 43595,
+          "end_ms": 44085,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છે",
+          "start_ms": 44165,
+          "end_ms": 44540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પક્ષીઓનો",
+          "start_ms": 44980,
+          "end_ms": 45700,
+          "gop_score": 0.93
+        },
+        {
+          "text": "કલરવ",
+          "start_ms": 45780,
+          "end_ms": 46500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "સાંભળીને",
+          "start_ms": 46580,
+          "end_ms": 47300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "રિયાને",
+          "start_ms": 47380,
+          "end_ms": 47985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ખૂબ",
+          "start_ms": 48065,
+          "end_ms": 48555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આનંદ",
+          "start_ms": 48635,
+          "end_ms": 49240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "થાય",
+          "start_ms": 49320,
+          "end_ms": 49810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છે",
+          "start_ms": 49890,
+          "end_ms": 50265,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 5865
+        },
+        {
+          "start_ms": 6305,
+          "end_ms": 17405
+        },
+        {
+          "start_ms": 17845,
+          "end_ms": 23255
+        },
+        {
+          "start_ms": 23695,
+          "end_ms": 27835
+        },
+        {
+          "start_ms": 28275,
+          "end_ms": 33100
+        },
+        {
+          "start_ms": 33540,
+          "end_ms": 38365
+        },
+        {
+          "start_ms": 38805,
+          "end_ms": 44540
+        },
+        {
+          "start_ms": 44980,
+          "end_ms": 50265
         }
       ]
     }

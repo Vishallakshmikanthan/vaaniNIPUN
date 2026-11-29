@@ -1,29 +1,343 @@
 [
   {
-    "id": "ur-g2-subah",
+    "id": "ur-g0-huroof",
+    "lang": "ur-IN",
+    "grade": 0,
+    "level": 1,
+    "stage_kind": "balvatika",
+    "title": "حروف اور آسان الفاظ",
+    "title_en": "Letters & Simple Words",
+    "text": "عام گھر پھل جل کتاب تارا",
+    "sentences": [
+      "عام گھر پھل جل کتاب تارا"
+    ],
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 19,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
+    ],
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "ا",
+        "ب",
+        "پ",
+        "ت",
+        "ج",
+        "د",
+        "ر",
+        "س"
+      ],
+      "simple_words": [
+        "عام",
+        "گھر",
+        "پھل",
+        "جل",
+        "کتاب",
+        "تارا"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Urdu Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 4715,
+      "transcript": "عام گھر پھل جل کتاب تارا",
+      "words": [
+        {
+          "text": "عام",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "گھر",
+          "start_ms": 1005,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پھل",
+          "start_ms": 1690,
+          "end_ms": 2295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "جل",
+          "start_ms": 2375,
+          "end_ms": 2865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کتاب",
+          "start_ms": 2945,
+          "end_ms": 3665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تارا",
+          "start_ms": 3745,
+          "end_ms": 4465,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4465
+        }
+      ]
+    }
+  },
+  {
+    "id": "ur-g1-chidiya",
+    "lang": "ur-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "ننھی چڑیا",
+    "title_en": "Little Sparrow",
+    "text": "ننھی چڑیا باغ میں آئی۔ اس نے میٹھے دانے کھائے۔ پھر وہ خوشی سے اڑ گئی۔",
+    "sentences": [
+      "ننھی چڑیا باغ میں آئی۔",
+      "اس نے میٹھے دانے کھائے۔",
+      "پھر وہ خوشی سے اڑ گئی۔"
+    ],
+    "sentence_count": 3,
+    "word_count": 16,
+    "akshara_count": 54,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "چڑیا کہاں آئی؟",
+        "prompt_en": "Where did the sparrow come?",
+        "expected_answers": [
+          "باغ میں",
+          "باغ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "چڑیا کہاں آئی؟",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Urdu Demo Reading (Little Sparrow)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 12630,
+      "transcript": "ننھی چڑیا باغ میں آئی۔ اس ن نے میٹھے دانے کھائے۔ پھر وہ خوشی سے اڑ گئی۔",
+      "words": [
+        {
+          "text": "ننھی",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "چڑیا",
+          "start_ms": 1120,
+          "end_ms": 1840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "باغ",
+          "start_ms": 1920,
+          "end_ms": 2585,
+          "gop_score": 0.54
+        },
+        {
+          "text": "میں",
+          "start_ms": 2665,
+          "end_ms": 3270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آئی۔",
+          "start_ms": 3350,
+          "end_ms": 4070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اس",
+          "start_ms": 4150,
+          "end_ms": 4640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ن",
+          "start_ms": 4720,
+          "end_ms": 5030,
+          "gop_score": 0.44
+        },
+        {
+          "text": "نے",
+          "start_ms": 5140,
+          "end_ms": 5630,
+          "gop_score": 0.89
+        },
+        {
+          "text": "میٹھے",
+          "start_ms": 5720,
+          "end_ms": 6555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دانے",
+          "start_ms": 6635,
+          "end_ms": 7355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کھائے۔",
+          "start_ms": 7435,
+          "end_ms": 8385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پھر",
+          "start_ms": 8465,
+          "end_ms": 9070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "وہ",
+          "start_ms": 9150,
+          "end_ms": 9640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "خوشی",
+          "start_ms": 9720,
+          "end_ms": 10440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "سے",
+          "start_ms": 10520,
+          "end_ms": 11010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اڑ",
+          "start_ms": 11090,
+          "end_ms": 11580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "گئی۔",
+          "start_ms": 11660,
+          "end_ms": 12380,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 12380
+        }
+      ]
+    }
+  },
+  {
+    "id": "ur-g2-bagh",
     "lang": "ur-IN",
     "grade": 2,
     "level": 1,
-    "title": "صبح کا منظر",
-    "title_en": "Morning Scene",
-    "text": "صبح کا سورج چمکا اور باغ میں ٹھنڈی ہوا چلی۔ زویا نے چھوٹے پودوں کو صاف پانی دیا۔ شاخ پر بیٹھی چڑیا نے میٹھا گیت سنایا۔ پھر زویا خوشی خوشی اپنے اسکول گئی۔",
-    "word_count": 33,
-    "akshara_count": 121,
+    "stage_kind": "passage",
+    "title": "صبح کا باغ",
+    "title_en": "Morning Garden",
+    "text": "صبح کا سورج پہاڑی کے پیچھے سے نکلا۔ زویا نے آنگن میں لگے پودوں کو تازہ پانی دیا۔ گلاب اور گیندے کے پھول کھل اٹھے تھے۔ اتنے میں ایک پیلی تتلی پھول پر آ بیٹھی۔ زویا خاموشی سے اس کے رنگین پر دیکھنے لگی۔ ٹھنڈی ہوا چلی تو ہرے پتے آہستہ سے جھومے۔ دادی نے زویا کو گرم دودھ اور پراٹھا دیا۔ زویا اپنا بستہ اٹھا کر خوشی سے اسکول گئی۔",
+    "sentences": [
+      "صبح کا سورج پہاڑی کے پیچھے سے نکلا۔",
+      "زویا نے آنگن میں لگے پودوں کو تازہ پانی دیا۔",
+      "گلاب اور گیندے کے پھول کھل اٹھے تھے۔",
+      "اتنے میں ایک پیلی تتلی پھول پر آ بیٹھی۔",
+      "زویا خاموشی سے اس کے رنگین پر دیکھنے لگی۔",
+      "ٹھنڈی ہوا چلی تو ہرے پتے آہستہ سے جھومے۔",
+      "دادی نے زویا کو گرم دودھ اور پراٹھا دیا۔",
+      "زویا اپنا بستہ اٹھا کر خوشی سے اسکول گئی۔"
+    ],
+    "sentence_count": 8,
+    "word_count": 71,
+    "akshara_count": 253,
     "conjunct_ratio": 0.0,
     "phrase_break_indices": [],
     "line_break_indices": [
       7,
       15,
       23,
-      31
+      31,
+      39,
+      47,
+      55,
+      63
     ],
-    "comprehension_prompt": "زویا نے پودوں کو کیا دیا؟",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "زویا نے کن پودوں کو پانی دیا؟",
+        "prompt_en": "What did Zoya water?",
+        "expected_answers": [
+          "پودوں",
+          "گلاب",
+          "گیندے"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "بستہ کسے کہتے ہیں؟",
+        "prompt_en": "What is a 'basta'?",
+        "expected_answers": [
+          "اسکول بیگ",
+          "تھیلا"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "زویا خاموشی سے تتلی کو کیوں دیکھ رہی تھی؟",
+        "prompt_en": "Why was Zoya quiet?",
+        "expected_answers": [
+          "اڑ نہ جائے"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "زویا نے کن پودوں کو پانی دیا؟",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "Urdu Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 28730,
-      "transcript": "صبح کا سرج چمکا اور باغ میں ٹھنڈی ہوا چلی۔ زویا نے چھوٹے پودوں صاف پانی دیا۔ شاخ پر بیٹھی چڑیا نے نے میٹھا گیت سنایا۔ پھر زویا خوشی خوشی اپنے اسکول گئی۔",
+      "label": "Urdu Demo Reading (Morning Garden)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 54340,
+      "transcript": "صبح کا سورج پہاڑی کے پیچھے س سے نکلا۔ زویا نے آنگن میں لگے پودوں تازہ پانی دیا۔ گلاب اور اور گیندے کے پھول کھل اٹھے تھے۔ اتنے میں کا پیلی تتلی پھول پر آ بیٹھی۔ زویا خاموشی سے اس کے رنگین پر دیکھنے لگی۔ ٹھنڈی ہوا چلی تو ہرے پتے آہستہ سے جھومے۔ دادی نے زویا کو گرم دودھ اور پراٹھا دیا۔ زویا اپنا بستہ اٹھا کر خوشی سے اسکول گئی۔",
       "words": [
         {
           "text": "صبح",
@@ -38,200 +352,2236 @@
           "gop_score": 0.93
         },
         {
-          "text": "سرج",
+          "text": "سورج",
           "start_ms": 1575,
           "end_ms": 2355,
-          "gop_score": 0.53
+          "gop_score": 0.54
         },
         {
-          "text": "چمکا",
+          "text": "پہاڑی",
           "start_ms": 2435,
-          "end_ms": 3155,
+          "end_ms": 3270,
           "gop_score": 0.93
         },
         {
-          "text": "اور",
-          "start_ms": 3235,
+          "text": "کے",
+          "start_ms": 3350,
           "end_ms": 3840,
           "gop_score": 0.93
         },
         {
-          "text": "باغ",
+          "text": "پیچھے",
           "start_ms": 3920,
-          "end_ms": 4525,
+          "end_ms": 4755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "س",
+          "start_ms": 4835,
+          "end_ms": 5145,
+          "gop_score": 0.44
+        },
+        {
+          "text": "سے",
+          "start_ms": 5255,
+          "end_ms": 5745,
+          "gop_score": 0.89
+        },
+        {
+          "text": "نکلا۔",
+          "start_ms": 5835,
+          "end_ms": 6670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "زویا",
+          "start_ms": 6750,
+          "end_ms": 7470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نے",
+          "start_ms": 7550,
+          "end_ms": 8040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آنگن",
+          "start_ms": 8120,
+          "end_ms": 8840,
           "gop_score": 0.93
         },
         {
           "text": "میں",
-          "start_ms": 4605,
-          "end_ms": 5210,
+          "start_ms": 8920,
+          "end_ms": 9525,
           "gop_score": 0.93
         },
         {
-          "text": "ٹھنڈی",
-          "start_ms": 5290,
-          "end_ms": 6125,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ہوا",
-          "start_ms": 6205,
-          "end_ms": 6810,
-          "gop_score": 0.93
-        },
-        {
-          "text": "چلی۔",
-          "start_ms": 6890,
-          "end_ms": 7610,
-          "gop_score": 0.93
-        },
-        {
-          "text": "زویا",
-          "start_ms": 7690,
-          "end_ms": 8410,
-          "gop_score": 0.93
-        },
-        {
-          "text": "نے",
-          "start_ms": 8490,
-          "end_ms": 8980,
-          "gop_score": 0.93
-        },
-        {
-          "text": "چھوٹے",
-          "start_ms": 9060,
-          "end_ms": 9895,
+          "text": "لگے",
+          "start_ms": 9605,
+          "end_ms": 10210,
           "gop_score": 0.93
         },
         {
           "text": "پودوں",
-          "start_ms": 9975,
-          "end_ms": 10810,
+          "start_ms": 10290,
+          "end_ms": 11125,
           "gop_score": 0.93
         },
         {
-          "text": "صاف",
-          "start_ms": 13940,
-          "end_ms": 14545,
+          "text": "تازہ",
+          "start_ms": 11205,
+          "end_ms": 11925,
           "gop_score": 0.93
         },
         {
           "text": "پانی",
-          "start_ms": 14625,
-          "end_ms": 15345,
+          "start_ms": 12005,
+          "end_ms": 12725,
           "gop_score": 0.93
         },
         {
           "text": "دیا۔",
-          "start_ms": 15425,
-          "end_ms": 16145,
+          "start_ms": 12805,
+          "end_ms": 13525,
           "gop_score": 0.93
         },
         {
-          "text": "شاخ",
-          "start_ms": 16225,
-          "end_ms": 16830,
+          "text": "گلاب",
+          "start_ms": 13605,
+          "end_ms": 14325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اور",
+          "start_ms": 14405,
+          "end_ms": 14970,
+          "gop_score": 0.86
+        },
+        {
+          "text": "اور",
+          "start_ms": 15080,
+          "end_ms": 15685,
+          "gop_score": 0.91
+        },
+        {
+          "text": "گیندے",
+          "start_ms": 15770,
+          "end_ms": 16605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کے",
+          "start_ms": 16685,
+          "end_ms": 17175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پھول",
+          "start_ms": 17255,
+          "end_ms": 17975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کھل",
+          "start_ms": 18055,
+          "end_ms": 18660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اٹھے",
+          "start_ms": 18740,
+          "end_ms": 19460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تھے۔",
+          "start_ms": 19540,
+          "end_ms": 20260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اتنے",
+          "start_ms": 20340,
+          "end_ms": 21060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "میں",
+          "start_ms": 21140,
+          "end_ms": 21745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کا",
+          "start_ms": 21825,
+          "end_ms": 22430,
+          "gop_score": 0.31
+        },
+        {
+          "text": "پیلی",
+          "start_ms": 22525,
+          "end_ms": 23245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تتلی",
+          "start_ms": 23325,
+          "end_ms": 24045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پھول",
+          "start_ms": 24125,
+          "end_ms": 24845,
           "gop_score": 0.93
         },
         {
           "text": "پر",
-          "start_ms": 16910,
-          "end_ms": 17400,
+          "start_ms": 24925,
+          "end_ms": 25415,
           "gop_score": 0.93
         },
         {
-          "text": "بیٹھی",
-          "start_ms": 17480,
-          "end_ms": 18315,
+          "text": "آ",
+          "start_ms": 25495,
+          "end_ms": 25870,
           "gop_score": 0.93
         },
         {
-          "text": "چڑیا",
-          "start_ms": 18395,
-          "end_ms": 19115,
-          "gop_score": 0.93
-        },
-        {
-          "text": "نے",
-          "start_ms": 19195,
-          "end_ms": 19645,
-          "gop_score": 0.86
-        },
-        {
-          "text": "نے",
-          "start_ms": 19755,
-          "end_ms": 20245,
-          "gop_score": 0.91
-        },
-        {
-          "text": "میٹھا",
-          "start_ms": 20330,
-          "end_ms": 21165,
-          "gop_score": 0.93
-        },
-        {
-          "text": "گیت",
-          "start_ms": 21245,
-          "end_ms": 21850,
-          "gop_score": 0.93
-        },
-        {
-          "text": "سنایا۔",
-          "start_ms": 21930,
-          "end_ms": 22880,
-          "gop_score": 0.93
-        },
-        {
-          "text": "پھر",
-          "start_ms": 22960,
-          "end_ms": 23565,
+          "text": "بیٹھی۔",
+          "start_ms": 25950,
+          "end_ms": 26900,
           "gop_score": 0.93
         },
         {
           "text": "زویا",
-          "start_ms": 23645,
-          "end_ms": 24365,
+          "start_ms": 26980,
+          "end_ms": 27700,
+          "gop_score": 0.93
+        },
+        {
+          "text": "خاموشی",
+          "start_ms": 27780,
+          "end_ms": 28730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "سے",
+          "start_ms": 28810,
+          "end_ms": 29300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اس",
+          "start_ms": 29380,
+          "end_ms": 29870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کے",
+          "start_ms": 29950,
+          "end_ms": 30440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "رنگین",
+          "start_ms": 30520,
+          "end_ms": 31355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پر",
+          "start_ms": 31435,
+          "end_ms": 31925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دیکھنے",
+          "start_ms": 32005,
+          "end_ms": 32955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "لگی۔",
+          "start_ms": 33035,
+          "end_ms": 33755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ٹھنڈی",
+          "start_ms": 33835,
+          "end_ms": 34670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہوا",
+          "start_ms": 34750,
+          "end_ms": 35355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "چلی",
+          "start_ms": 35435,
+          "end_ms": 36040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تو",
+          "start_ms": 36120,
+          "end_ms": 36610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہرے",
+          "start_ms": 36690,
+          "end_ms": 37295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پتے",
+          "start_ms": 37375,
+          "end_ms": 37980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آہستہ",
+          "start_ms": 38060,
+          "end_ms": 38895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "سے",
+          "start_ms": 38975,
+          "end_ms": 39465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "جھومے۔",
+          "start_ms": 39545,
+          "end_ms": 40495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دادی",
+          "start_ms": 40575,
+          "end_ms": 41295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نے",
+          "start_ms": 41375,
+          "end_ms": 41865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "زویا",
+          "start_ms": 41945,
+          "end_ms": 42665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کو",
+          "start_ms": 42745,
+          "end_ms": 43235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "گرم",
+          "start_ms": 43315,
+          "end_ms": 43920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دودھ",
+          "start_ms": 44000,
+          "end_ms": 44720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اور",
+          "start_ms": 44800,
+          "end_ms": 45405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پراٹھا",
+          "start_ms": 45485,
+          "end_ms": 46435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دیا۔",
+          "start_ms": 46515,
+          "end_ms": 47235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "زویا",
+          "start_ms": 47315,
+          "end_ms": 48035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اپنا",
+          "start_ms": 48115,
+          "end_ms": 48835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بستہ",
+          "start_ms": 48915,
+          "end_ms": 49635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اٹھا",
+          "start_ms": 49715,
+          "end_ms": 50435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کر",
+          "start_ms": 50515,
+          "end_ms": 51005,
           "gop_score": 0.93
         },
         {
           "text": "خوشی",
-          "start_ms": 24445,
-          "end_ms": 25165,
+          "start_ms": 51085,
+          "end_ms": 51805,
           "gop_score": 0.93
         },
         {
-          "text": "خوشی",
-          "start_ms": 25245,
-          "end_ms": 25965,
-          "gop_score": 0.93
-        },
-        {
-          "text": "اپنے",
-          "start_ms": 26045,
-          "end_ms": 26765,
+          "text": "سے",
+          "start_ms": 51885,
+          "end_ms": 52375,
           "gop_score": 0.93
         },
         {
           "text": "اسکول",
-          "start_ms": 26845,
-          "end_ms": 27680,
+          "start_ms": 52455,
+          "end_ms": 53290,
           "gop_score": 0.93
         },
         {
           "text": "گئی۔",
-          "start_ms": 27760,
-          "end_ms": 28480,
+          "start_ms": 53370,
+          "end_ms": 54090,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 10890
+          "end_ms": 54090
+        }
+      ]
+    }
+  },
+  {
+    "id": "ur-g2-barish",
+    "lang": "ur-IN",
+    "grade": 2,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "بارش کی کاغذی کشتی",
+    "title_en": "Rainy Paper Boat",
+    "text": "دوپہر میں آسمان پر کالے بادل چھا گئے۔ تھوڑی دیر میں رم جھم بارش شروع ہو گئی۔ آنگن میں بارش کا پانی جمع ہو گیا۔ عمر نے پرانے کاغذ سے چھوٹی کشتی بنائی۔ بارش ہلکی ہوئی تو اس نے کشتی پانی میں چھوڑی۔ ہوا کے جھونکے سے کشتی آگے تیرنے لگی۔ اس کی بہن ثنا نے تالیاں بجا کر خوشی منائی۔ شام کو آسمان میں رنگین قوس قزح نظر آئی۔",
+    "sentences": [
+      "دوپہر میں آسمان پر کالے بادل چھا گئے۔",
+      "تھوڑی دیر میں رم جھم بارش شروع ہو گئی۔",
+      "آنگن میں بارش کا پانی جمع ہو گیا۔",
+      "عمر نے پرانے کاغذ سے چھوٹی کشتی بنائی۔",
+      "بارش ہلکی ہوئی تو اس نے کشتی پانی میں چھوڑی۔",
+      "ہوا کے جھونکے سے کشتی آگے تیرنے لگی۔",
+      "اس کی بہن ثنا نے تالیاں بجا کر خوشی منائی۔",
+      "شام کو آسمان میں رنگین قوس قزح نظر آئی۔"
+    ],
+    "sentence_count": 8,
+    "word_count": 70,
+    "akshara_count": 245,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "عمر نے کس چیز سے کشتی بنائی؟",
+        "prompt_en": "What did Umar make the boat from?",
+        "expected_answers": [
+          "کاغذ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "شام کو آسمان میں کیا نظر آیا؟",
+        "prompt_en": "What appeared in the sky?",
+        "expected_answers": [
+          "قوس قزح",
+          "دھنک"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "ثنا نے تالیاں کیوں بجائیں؟",
+        "prompt_en": "Why did Sana clap?",
+        "expected_answers": [
+          "خوشی ہوئی",
+          "کشتی تیری"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "عمر نے کس چیز سے کشتی بنائی؟",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Urdu Demo Reading (Rainy Paper Boat)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 52965,
+      "transcript": "دوپہر میں آسمان پر کالے بادل چ چھا گئے۔ تھوڑی دیر میں رم جھم بارش ہو گئی۔ آنگن میں بارش بارش کا پانی جمع ہو گیا۔ عمر نے پرانے میں سے چھوٹی کشتی بنائی۔ بارش ہلکی ہوئی تو اس نے کشتی پانی میں چھوڑی۔ ہوا کے جھونکے سے کشتی آگے تیرنے لگی۔ اس کی بہن ثنا نے تالیاں بجا کر خوشی منائی۔ شام کو آسمان میں رنگین قوس قزح نظر آئی۔",
+      "words": [
+        {
+          "text": "دوپہر",
+          "start_ms": 320,
+          "end_ms": 1155,
+          "gop_score": 0.93
         },
         {
-          "start_ms": 13940,
-          "end_ms": 28480
+          "text": "میں",
+          "start_ms": 1235,
+          "end_ms": 1840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آسمان",
+          "start_ms": 1920,
+          "end_ms": 2815,
+          "gop_score": 0.54
+        },
+        {
+          "text": "پر",
+          "start_ms": 2895,
+          "end_ms": 3385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کالے",
+          "start_ms": 3465,
+          "end_ms": 4185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بادل",
+          "start_ms": 4265,
+          "end_ms": 4985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "چ",
+          "start_ms": 5065,
+          "end_ms": 5375,
+          "gop_score": 0.44
+        },
+        {
+          "text": "چھا",
+          "start_ms": 5485,
+          "end_ms": 6090,
+          "gop_score": 0.89
+        },
+        {
+          "text": "گئے۔",
+          "start_ms": 6180,
+          "end_ms": 6900,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تھوڑی",
+          "start_ms": 6980,
+          "end_ms": 7815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دیر",
+          "start_ms": 7895,
+          "end_ms": 8500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "میں",
+          "start_ms": 8580,
+          "end_ms": 9185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "رم",
+          "start_ms": 9265,
+          "end_ms": 9755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "جھم",
+          "start_ms": 9835,
+          "end_ms": 10440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بارش",
+          "start_ms": 10520,
+          "end_ms": 11240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہو",
+          "start_ms": 11320,
+          "end_ms": 11810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "گئی۔",
+          "start_ms": 11890,
+          "end_ms": 12610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آنگن",
+          "start_ms": 12690,
+          "end_ms": 13410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "میں",
+          "start_ms": 13490,
+          "end_ms": 14095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بارش",
+          "start_ms": 14175,
+          "end_ms": 14855,
+          "gop_score": 0.86
+        },
+        {
+          "text": "بارش",
+          "start_ms": 14965,
+          "end_ms": 15685,
+          "gop_score": 0.91
+        },
+        {
+          "text": "کا",
+          "start_ms": 15770,
+          "end_ms": 16260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پانی",
+          "start_ms": 16340,
+          "end_ms": 17060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "جمع",
+          "start_ms": 17140,
+          "end_ms": 17745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہو",
+          "start_ms": 17825,
+          "end_ms": 18315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "گیا۔",
+          "start_ms": 18395,
+          "end_ms": 19115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "عمر",
+          "start_ms": 19195,
+          "end_ms": 19800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نے",
+          "start_ms": 19880,
+          "end_ms": 20370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پرانے",
+          "start_ms": 20450,
+          "end_ms": 21285,
+          "gop_score": 0.93
+        },
+        {
+          "text": "میں",
+          "start_ms": 21365,
+          "end_ms": 22085,
+          "gop_score": 0.31
+        },
+        {
+          "text": "سے",
+          "start_ms": 22180,
+          "end_ms": 22670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "چھوٹی",
+          "start_ms": 22750,
+          "end_ms": 23585,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کشتی",
+          "start_ms": 23665,
+          "end_ms": 24385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بنائی۔",
+          "start_ms": 24465,
+          "end_ms": 25415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بارش",
+          "start_ms": 25495,
+          "end_ms": 26215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہلکی",
+          "start_ms": 26295,
+          "end_ms": 27015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہوئی",
+          "start_ms": 27095,
+          "end_ms": 27815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تو",
+          "start_ms": 27895,
+          "end_ms": 28385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اس",
+          "start_ms": 28465,
+          "end_ms": 28955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نے",
+          "start_ms": 29035,
+          "end_ms": 29525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کشتی",
+          "start_ms": 29605,
+          "end_ms": 30325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پانی",
+          "start_ms": 30405,
+          "end_ms": 31125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "میں",
+          "start_ms": 31205,
+          "end_ms": 31810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "چھوڑی۔",
+          "start_ms": 31890,
+          "end_ms": 32840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہوا",
+          "start_ms": 32920,
+          "end_ms": 33525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کے",
+          "start_ms": 33605,
+          "end_ms": 34095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "جھونکے",
+          "start_ms": 34175,
+          "end_ms": 35125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "سے",
+          "start_ms": 35205,
+          "end_ms": 35695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کشتی",
+          "start_ms": 35775,
+          "end_ms": 36495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آگے",
+          "start_ms": 36575,
+          "end_ms": 37180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تیرنے",
+          "start_ms": 37260,
+          "end_ms": 38095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "لگی۔",
+          "start_ms": 38175,
+          "end_ms": 38895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اس",
+          "start_ms": 38975,
+          "end_ms": 39465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کی",
+          "start_ms": 39545,
+          "end_ms": 40035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بہن",
+          "start_ms": 40115,
+          "end_ms": 40720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ثنا",
+          "start_ms": 40800,
+          "end_ms": 41405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نے",
+          "start_ms": 41485,
+          "end_ms": 41975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تالیاں",
+          "start_ms": 42055,
+          "end_ms": 43005,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بجا",
+          "start_ms": 43085,
+          "end_ms": 43690,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کر",
+          "start_ms": 43770,
+          "end_ms": 44260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "خوشی",
+          "start_ms": 44340,
+          "end_ms": 45060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "منائی۔",
+          "start_ms": 45140,
+          "end_ms": 46090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "شام",
+          "start_ms": 46170,
+          "end_ms": 46775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کو",
+          "start_ms": 46855,
+          "end_ms": 47345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آسمان",
+          "start_ms": 47425,
+          "end_ms": 48260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "میں",
+          "start_ms": 48340,
+          "end_ms": 48945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "رنگین",
+          "start_ms": 49025,
+          "end_ms": 49860,
+          "gop_score": 0.93
+        },
+        {
+          "text": "قوس",
+          "start_ms": 49940,
+          "end_ms": 50545,
+          "gop_score": 0.93
+        },
+        {
+          "text": "قزح",
+          "start_ms": 50625,
+          "end_ms": 51230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نظر",
+          "start_ms": 51310,
+          "end_ms": 51915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آئی۔",
+          "start_ms": 51995,
+          "end_ms": 52715,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 52715
+        }
+      ]
+    }
+  },
+  {
+    "id": "ur-g3-kitab",
+    "lang": "ur-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "اسکول کا کتاب گھر",
+    "title_en": "The School Book Corner",
+    "text": "تیسری جماعت میں ایک نیا مطالعہ کا کونہ بنایا گیا۔ وہاں رنگین تصویروں والی کہانیوں کی کتابیں رکھی تھیں۔ ہر ہفتے بچے اپنی پسند کی نئی کتاب چنتے ہیں۔ فرح کو پرندوں اور ستاروں کی کہانیاں بہت پسند ہیں۔ اس کا دوست بلال پہلے نئے الفاظ پڑھنے میں جھجکتا تھا۔ فرح نے اسے حروف ملا کر پڑھنے کا آسان طریقہ بتایا۔ دونوں روزانہ دس منٹ مل کر بلند آواز سے پڑھتے۔ جلد ہی بلال بغیر رکے پوری کہانی پڑھنے لگا۔ استاد نے مسکرا کر دونوں دوستوں کی تعریف کی۔",
+    "sentences": [
+      "تیسری جماعت میں ایک نیا مطالعہ کا کونہ بنایا گیا۔",
+      "وہاں رنگین تصویروں والی کہانیوں کی کتابیں رکھی تھیں۔",
+      "ہر ہفتے بچے اپنی پسند کی نئی کتاب چنتے ہیں۔",
+      "فرح کو پرندوں اور ستاروں کی کہانیاں بہت پسند ہیں۔",
+      "اس کا دوست بلال پہلے نئے الفاظ پڑھنے میں جھجکتا تھا۔",
+      "فرح نے اسے حروف ملا کر پڑھنے کا آسان طریقہ بتایا۔",
+      "دونوں روزانہ دس منٹ مل کر بلند آواز سے پڑھتے۔",
+      "جلد ہی بلال بغیر رکے پوری کہانی پڑھنے لگا۔",
+      "استاد نے مسکرا کر دونوں دوستوں کی تعریف کی۔"
+    ],
+    "sentence_count": 9,
+    "word_count": 89,
+    "akshara_count": 344,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63,
+      71,
+      79,
+      87
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "بچے کب نئی کتاب چنتے ہیں؟",
+        "prompt_en": "When do children pick books?",
+        "expected_answers": [
+          "ہر ہفتے",
+          "ہفتہ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "بلال کی مدد کس نے کی؟",
+        "prompt_en": "Who helped Bilal?",
+        "expected_answers": [
+          "فرح"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "بلند آواز کا کیا مطلب ہے؟",
+        "prompt_en": "What does 'buland aawaz' mean?",
+        "expected_answers": [
+          "اونچی آواز",
+          "زور سے"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "بلال اچھا پڑھنا کیسے سیکھ گیا؟",
+        "prompt_en": "How did Bilal improve?",
+        "expected_answers": [
+          "روزانہ مشق",
+          "دوست کی مدد"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "بچے کب نئی کتاب چنتے ہیں؟",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Urdu Demo Reading (The School Book Corner)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 70235,
+      "transcript": "تیسری جماعت میں ایک نیا مطالعہ ک کا کونہ بنایا گیا۔ وہاں رنگین تصویروں والی کی کتابیں رکھی تھیں۔ ہر ہر ہفتے بچے اپنی پسند کی نئی کتاب چنتے جماعت فرح کو پرندوں اور ستاروں کی کہانیاں بہت پسند ہیں۔ اس کا دوست بلال پہلے نئے الفاظ پڑھنے میں جھجکتا تھا۔ فرح نے اسے حروف ملا کر پڑھنے کا آسان طریقہ بتایا۔ دونوں روزانہ دس منٹ مل کر بلند آواز سے پڑھتے۔ جلد ہی بلال بغیر رکے پوری کہانی پڑھنے لگا۔ استاد نے مسکرا کر دونوں دوستوں کی تعریف کی۔",
+      "words": [
+        {
+          "text": "تیسری",
+          "start_ms": 320,
+          "end_ms": 1155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "جماعت",
+          "start_ms": 1235,
+          "end_ms": 2070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "میں",
+          "start_ms": 2150,
+          "end_ms": 2815,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ایک",
+          "start_ms": 2895,
+          "end_ms": 3500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نیا",
+          "start_ms": 3580,
+          "end_ms": 4185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "مطالعہ",
+          "start_ms": 4265,
+          "end_ms": 5215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ک",
+          "start_ms": 5295,
+          "end_ms": 5605,
+          "gop_score": 0.44
+        },
+        {
+          "text": "کا",
+          "start_ms": 5715,
+          "end_ms": 6205,
+          "gop_score": 0.89
+        },
+        {
+          "text": "کونہ",
+          "start_ms": 6295,
+          "end_ms": 7015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بنایا",
+          "start_ms": 7095,
+          "end_ms": 7930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "گیا۔",
+          "start_ms": 8010,
+          "end_ms": 8730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "وہاں",
+          "start_ms": 8810,
+          "end_ms": 9530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "رنگین",
+          "start_ms": 9610,
+          "end_ms": 10445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تصویروں",
+          "start_ms": 10525,
+          "end_ms": 11590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "والی",
+          "start_ms": 11670,
+          "end_ms": 12390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کی",
+          "start_ms": 12470,
+          "end_ms": 12960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کتابیں",
+          "start_ms": 13040,
+          "end_ms": 13990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "رکھی",
+          "start_ms": 14070,
+          "end_ms": 14790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تھیں۔",
+          "start_ms": 14870,
+          "end_ms": 15705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہر",
+          "start_ms": 15785,
+          "end_ms": 16235,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ہر",
+          "start_ms": 16345,
+          "end_ms": 16835,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ہفتے",
+          "start_ms": 16920,
+          "end_ms": 17640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بچے",
+          "start_ms": 17720,
+          "end_ms": 18325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اپنی",
+          "start_ms": 18405,
+          "end_ms": 19125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پسند",
+          "start_ms": 19205,
+          "end_ms": 19925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کی",
+          "start_ms": 20005,
+          "end_ms": 20495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نئی",
+          "start_ms": 20575,
+          "end_ms": 21180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کتاب",
+          "start_ms": 21260,
+          "end_ms": 21980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "چنتے",
+          "start_ms": 22060,
+          "end_ms": 22780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "جماعت",
+          "start_ms": 22860,
+          "end_ms": 23580,
+          "gop_score": 0.31
+        },
+        {
+          "text": "فرح",
+          "start_ms": 23675,
+          "end_ms": 24280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کو",
+          "start_ms": 24360,
+          "end_ms": 24850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پرندوں",
+          "start_ms": 24930,
+          "end_ms": 25880,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اور",
+          "start_ms": 25960,
+          "end_ms": 26565,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ستاروں",
+          "start_ms": 26645,
+          "end_ms": 27595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کی",
+          "start_ms": 27675,
+          "end_ms": 28165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کہانیاں",
+          "start_ms": 28245,
+          "end_ms": 29310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بہت",
+          "start_ms": 29390,
+          "end_ms": 29995,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پسند",
+          "start_ms": 30075,
+          "end_ms": 30795,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہیں۔",
+          "start_ms": 30875,
+          "end_ms": 31595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اس",
+          "start_ms": 31675,
+          "end_ms": 32165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کا",
+          "start_ms": 32245,
+          "end_ms": 32735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دوست",
+          "start_ms": 32815,
+          "end_ms": 33535,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بلال",
+          "start_ms": 33615,
+          "end_ms": 34335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پہلے",
+          "start_ms": 34415,
+          "end_ms": 35135,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نئے",
+          "start_ms": 35215,
+          "end_ms": 35820,
+          "gop_score": 0.93
+        },
+        {
+          "text": "الفاظ",
+          "start_ms": 35900,
+          "end_ms": 36735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پڑھنے",
+          "start_ms": 36815,
+          "end_ms": 37650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "میں",
+          "start_ms": 37730,
+          "end_ms": 38335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "جھجکتا",
+          "start_ms": 38415,
+          "end_ms": 39365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تھا۔",
+          "start_ms": 39445,
+          "end_ms": 40165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "فرح",
+          "start_ms": 40245,
+          "end_ms": 40850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نے",
+          "start_ms": 40930,
+          "end_ms": 41420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اسے",
+          "start_ms": 41500,
+          "end_ms": 42105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "حروف",
+          "start_ms": 42185,
+          "end_ms": 42905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ملا",
+          "start_ms": 42985,
+          "end_ms": 43590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کر",
+          "start_ms": 43670,
+          "end_ms": 44160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پڑھنے",
+          "start_ms": 44240,
+          "end_ms": 45075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کا",
+          "start_ms": 45155,
+          "end_ms": 45645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آسان",
+          "start_ms": 45725,
+          "end_ms": 46445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "طریقہ",
+          "start_ms": 46525,
+          "end_ms": 47360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بتایا۔",
+          "start_ms": 47440,
+          "end_ms": 48390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دونوں",
+          "start_ms": 48470,
+          "end_ms": 49305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "روزانہ",
+          "start_ms": 49385,
+          "end_ms": 50335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دس",
+          "start_ms": 50415,
+          "end_ms": 50905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "منٹ",
+          "start_ms": 50985,
+          "end_ms": 51590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "مل",
+          "start_ms": 51670,
+          "end_ms": 52160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کر",
+          "start_ms": 52240,
+          "end_ms": 52730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بلند",
+          "start_ms": 52810,
+          "end_ms": 53530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آواز",
+          "start_ms": 53610,
+          "end_ms": 54330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "سے",
+          "start_ms": 54410,
+          "end_ms": 54900,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پڑھتے۔",
+          "start_ms": 54980,
+          "end_ms": 55930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "جلد",
+          "start_ms": 56010,
+          "end_ms": 56615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہی",
+          "start_ms": 56695,
+          "end_ms": 57185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بلال",
+          "start_ms": 57265,
+          "end_ms": 57985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بغیر",
+          "start_ms": 58065,
+          "end_ms": 58785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "رکے",
+          "start_ms": 58865,
+          "end_ms": 59470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پوری",
+          "start_ms": 59550,
+          "end_ms": 60270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کہانی",
+          "start_ms": 60350,
+          "end_ms": 61185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پڑھنے",
+          "start_ms": 61265,
+          "end_ms": 62100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "لگا۔",
+          "start_ms": 62180,
+          "end_ms": 62900,
+          "gop_score": 0.93
+        },
+        {
+          "text": "استاد",
+          "start_ms": 62980,
+          "end_ms": 63815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نے",
+          "start_ms": 63895,
+          "end_ms": 64385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "مسکرا",
+          "start_ms": 64465,
+          "end_ms": 65300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کر",
+          "start_ms": 65380,
+          "end_ms": 65870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دونوں",
+          "start_ms": 65950,
+          "end_ms": 66785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دوستوں",
+          "start_ms": 66865,
+          "end_ms": 67815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کی",
+          "start_ms": 67895,
+          "end_ms": 68385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تعریف",
+          "start_ms": 68465,
+          "end_ms": 69300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کی۔",
+          "start_ms": 69380,
+          "end_ms": 69985,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 69985
+        }
+      ]
+    }
+  },
+  {
+    "id": "ur-g3-parinde",
+    "lang": "ur-IN",
+    "grade": 3,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "گرمی میں پرندوں کے لیے پانی",
+    "title_en": "Water for Birds in Summer",
+    "text": "مئی کے مہینے میں گاؤں میں تیز دھوپ پڑ رہی تھی۔ تالاب کا پانی کم ہونے سے پرندے پیاسے تھے۔ نیم کے درخت پر بیٹھی ایک چڑیا چہچہا رہی تھی۔ عائشہ نے مٹی کا صاف پیالہ لا کر ٹھنڈا پانی بھرا۔ اس نے پیالہ درخت کے سائے میں رکھ دیا۔ کچھ دیر بعد چڑیا نیچے اتری اور پانی پیا۔ اگلے دن کبوتر اور گلہری بھی وہاں آنے لگے۔ عائشہ ہر صبح پیالہ دھو کر تازہ پانی بھرتی ہے۔ پرندوں کی خوشی دیکھ کر عائشہ کا دل خوش ہو جاتا ہے۔",
+    "sentences": [
+      "مئی کے مہینے میں گاؤں میں تیز دھوپ پڑ رہی تھی۔",
+      "تالاب کا پانی کم ہونے سے پرندے پیاسے تھے۔",
+      "نیم کے درخت پر بیٹھی ایک چڑیا چہچہا رہی تھی۔",
+      "عائشہ نے مٹی کا صاف پیالہ لا کر ٹھنڈا پانی بھرا۔",
+      "اس نے پیالہ درخت کے سائے میں رکھ دیا۔",
+      "کچھ دیر بعد چڑیا نیچے اتری اور پانی پیا۔",
+      "اگلے دن کبوتر اور گلہری بھی وہاں آنے لگے۔",
+      "عائشہ ہر صبح پیالہ دھو کر تازہ پانی بھرتی ہے۔",
+      "پرندوں کی خوشی دیکھ کر عائشہ کا دل خوش ہو جاتا ہے۔"
+    ],
+    "sentence_count": 9,
+    "word_count": 90,
+    "akshara_count": 311,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63,
+      71,
+      79,
+      87
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "عائشہ نے پانی کس برتن میں رکھا؟",
+        "prompt_en": "What did Ayesha put water in?",
+        "expected_answers": [
+          "مٹی کا پیالہ",
+          "پیالہ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "اگلے دن اور کون آیا؟",
+        "prompt_en": "Who else came the next day?",
+        "expected_answers": [
+          "کبوتر",
+          "گلہری"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "سایہ کا کیا مطلب ہے؟",
+        "prompt_en": "What does 'saaya' mean?",
+        "expected_answers": [
+          "چھاؤں"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "عائشہ نے پیالہ سائے میں کیوں رکھا؟",
+        "prompt_en": "Why did Ayesha put it in the shade?",
+        "expected_answers": [
+          "پانی ٹھنڈا رہے"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "عائشہ نے پانی کس برتن میں رکھا؟",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Urdu Demo Reading (Water for Birds in Summer)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 67585,
+      "transcript": "مئی کے مہینے میں گاؤں میں ت تیز دھوپ پڑ رہی تھی۔ تالاب کا پانی ہونے سے پرندے پیاسے تھے۔ تھے۔ نیم کے درخت پر بیٹھی ایک چڑیا چہچہا کے تھی۔ عائشہ نے مٹی کا صاف پیالہ لا کر ٹھنڈا پانی بھرا۔ اس نے پیالہ درخت کے سائے میں رکھ دیا۔ کچھ دیر بعد چڑیا نیچے اتری اور پانی پیا۔ اگلے دن کبوتر اور گلہری بھی وہاں آنے لگے۔ عائشہ ہر صبح پیالہ دھو کر تازہ پانی بھرتی ہے۔ پرندوں کی خوشی دیکھ کر عائشہ کا دل خوش ہو جاتا ہے۔",
+      "words": [
+        {
+          "text": "مئی",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کے",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "مہینے",
+          "start_ms": 1575,
+          "end_ms": 2470,
+          "gop_score": 0.54
+        },
+        {
+          "text": "میں",
+          "start_ms": 2550,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "گاؤں",
+          "start_ms": 3235,
+          "end_ms": 3955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "میں",
+          "start_ms": 4035,
+          "end_ms": 4640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ت",
+          "start_ms": 4720,
+          "end_ms": 5030,
+          "gop_score": 0.44
+        },
+        {
+          "text": "تیز",
+          "start_ms": 5140,
+          "end_ms": 5745,
+          "gop_score": 0.89
+        },
+        {
+          "text": "دھوپ",
+          "start_ms": 5835,
+          "end_ms": 6555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پڑ",
+          "start_ms": 6635,
+          "end_ms": 7125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "رہی",
+          "start_ms": 7205,
+          "end_ms": 7810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تھی۔",
+          "start_ms": 7890,
+          "end_ms": 8610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تالاب",
+          "start_ms": 8690,
+          "end_ms": 9525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کا",
+          "start_ms": 9605,
+          "end_ms": 10095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پانی",
+          "start_ms": 10175,
+          "end_ms": 10895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہونے",
+          "start_ms": 10975,
+          "end_ms": 11695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "سے",
+          "start_ms": 11775,
+          "end_ms": 12265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پرندے",
+          "start_ms": 12345,
+          "end_ms": 13180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پیاسے",
+          "start_ms": 13260,
+          "end_ms": 14095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تھے۔",
+          "start_ms": 14175,
+          "end_ms": 14855,
+          "gop_score": 0.86
+        },
+        {
+          "text": "تھے۔",
+          "start_ms": 14965,
+          "end_ms": 15685,
+          "gop_score": 0.91
+        },
+        {
+          "text": "نیم",
+          "start_ms": 15770,
+          "end_ms": 16375,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کے",
+          "start_ms": 16455,
+          "end_ms": 16945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "درخت",
+          "start_ms": 17025,
+          "end_ms": 17745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پر",
+          "start_ms": 17825,
+          "end_ms": 18315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بیٹھی",
+          "start_ms": 18395,
+          "end_ms": 19230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ایک",
+          "start_ms": 19310,
+          "end_ms": 19915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "چڑیا",
+          "start_ms": 19995,
+          "end_ms": 20715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "چہچہا",
+          "start_ms": 20795,
+          "end_ms": 21630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کے",
+          "start_ms": 21710,
+          "end_ms": 22315,
+          "gop_score": 0.31
+        },
+        {
+          "text": "تھی۔",
+          "start_ms": 22410,
+          "end_ms": 23130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "عائشہ",
+          "start_ms": 23210,
+          "end_ms": 24045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نے",
+          "start_ms": 24125,
+          "end_ms": 24615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "مٹی",
+          "start_ms": 24695,
+          "end_ms": 25300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کا",
+          "start_ms": 25380,
+          "end_ms": 25870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "صاف",
+          "start_ms": 25950,
+          "end_ms": 26555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پیالہ",
+          "start_ms": 26635,
+          "end_ms": 27470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "لا",
+          "start_ms": 27550,
+          "end_ms": 28040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کر",
+          "start_ms": 28120,
+          "end_ms": 28610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ٹھنڈا",
+          "start_ms": 28690,
+          "end_ms": 29525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پانی",
+          "start_ms": 29605,
+          "end_ms": 30325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بھرا۔",
+          "start_ms": 30405,
+          "end_ms": 31240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اس",
+          "start_ms": 31320,
+          "end_ms": 31810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نے",
+          "start_ms": 31890,
+          "end_ms": 32380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پیالہ",
+          "start_ms": 32460,
+          "end_ms": 33295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "درخت",
+          "start_ms": 33375,
+          "end_ms": 34095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کے",
+          "start_ms": 34175,
+          "end_ms": 34665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "سائے",
+          "start_ms": 34745,
+          "end_ms": 35465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "میں",
+          "start_ms": 35545,
+          "end_ms": 36150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "رکھ",
+          "start_ms": 36230,
+          "end_ms": 36835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دیا۔",
+          "start_ms": 36915,
+          "end_ms": 37635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کچھ",
+          "start_ms": 37715,
+          "end_ms": 38320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دیر",
+          "start_ms": 38400,
+          "end_ms": 39005,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بعد",
+          "start_ms": 39085,
+          "end_ms": 39690,
+          "gop_score": 0.93
+        },
+        {
+          "text": "چڑیا",
+          "start_ms": 39770,
+          "end_ms": 40490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "نیچے",
+          "start_ms": 40570,
+          "end_ms": 41290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اتری",
+          "start_ms": 41370,
+          "end_ms": 42090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اور",
+          "start_ms": 42170,
+          "end_ms": 42775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پانی",
+          "start_ms": 42855,
+          "end_ms": 43575,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پیا۔",
+          "start_ms": 43655,
+          "end_ms": 44375,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اگلے",
+          "start_ms": 44455,
+          "end_ms": 45175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دن",
+          "start_ms": 45255,
+          "end_ms": 45745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کبوتر",
+          "start_ms": 45825,
+          "end_ms": 46660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "اور",
+          "start_ms": 46740,
+          "end_ms": 47345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "گلہری",
+          "start_ms": 47425,
+          "end_ms": 48260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بھی",
+          "start_ms": 48340,
+          "end_ms": 48945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "وہاں",
+          "start_ms": 49025,
+          "end_ms": 49745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "آنے",
+          "start_ms": 49825,
+          "end_ms": 50430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "لگے۔",
+          "start_ms": 50510,
+          "end_ms": 51230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "عائشہ",
+          "start_ms": 51310,
+          "end_ms": 52145,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہر",
+          "start_ms": 52225,
+          "end_ms": 52715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "صبح",
+          "start_ms": 52795,
+          "end_ms": 53400,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پیالہ",
+          "start_ms": 53480,
+          "end_ms": 54315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دھو",
+          "start_ms": 54395,
+          "end_ms": 55000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کر",
+          "start_ms": 55080,
+          "end_ms": 55570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "تازہ",
+          "start_ms": 55650,
+          "end_ms": 56370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پانی",
+          "start_ms": 56450,
+          "end_ms": 57170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "بھرتی",
+          "start_ms": 57250,
+          "end_ms": 58085,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہے۔",
+          "start_ms": 58165,
+          "end_ms": 58770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "پرندوں",
+          "start_ms": 58850,
+          "end_ms": 59800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کی",
+          "start_ms": 59880,
+          "end_ms": 60370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "خوشی",
+          "start_ms": 60450,
+          "end_ms": 61170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دیکھ",
+          "start_ms": 61250,
+          "end_ms": 61970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کر",
+          "start_ms": 62050,
+          "end_ms": 62540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "عائشہ",
+          "start_ms": 62620,
+          "end_ms": 63455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "کا",
+          "start_ms": 63535,
+          "end_ms": 64025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "دل",
+          "start_ms": 64105,
+          "end_ms": 64595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "خوش",
+          "start_ms": 64675,
+          "end_ms": 65280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہو",
+          "start_ms": 65360,
+          "end_ms": 65850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "جاتا",
+          "start_ms": 65930,
+          "end_ms": 66650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ہے۔",
+          "start_ms": 66730,
+          "end_ms": 67335,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 67335
         }
       ]
     }

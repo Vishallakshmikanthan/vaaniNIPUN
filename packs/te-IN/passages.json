@@ -1,34 +1,323 @@
 [
   {
-    "id": "te-g2-cheruvu",
+    "id": "te-g0-aksharam",
+    "lang": "te-IN",
+    "grade": 0,
+    "level": 1,
+    "stage_kind": "balvatika",
+    "title": "అక్షరాలు మరియు సరళ పదాలు",
+    "title_en": "Letters & Simple Words",
+    "text": "కమలం పలక వనం నది పండు మంచం",
+    "sentences": [
+      "కమలం పలక వనం నది పండు మంచం"
+    ],
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 14,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
+    ],
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "అ",
+        "ఆ",
+        "క",
+        "మ",
+        "ల",
+        "ప",
+        "న",
+        "ర"
+      ],
+      "simple_words": [
+        "కమలం",
+        "పలక",
+        "వనం",
+        "నది",
+        "పండు",
+        "మంచం"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Telugu Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 4140,
+      "transcript": "కమలం పలక వనం నది పండు మంచం",
+      "words": [
+        {
+          "text": "కమలం",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పలక",
+          "start_ms": 1005,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వనం",
+          "start_ms": 1690,
+          "end_ms": 2180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నది",
+          "start_ms": 2260,
+          "end_ms": 2750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పండు",
+          "start_ms": 2830,
+          "end_ms": 3320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మంచం",
+          "start_ms": 3400,
+          "end_ms": 3890,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3890
+        }
+      ]
+    }
+  },
+  {
+    "id": "te-g1-pilli",
+    "lang": "te-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "చిన్న పిల్లి",
+    "title_en": "Little Kitten",
+    "text": "తెల్ల పిల్లి ఇంటికి వచ్చింది. అది గిన్నెలో పాలు తాగింది. పిల్లి ఆనందంగా ఆడుకుంది.",
+    "sentences": [
+      "తెల్ల పిల్లి ఇంటికి వచ్చింది.",
+      "అది గిన్నెలో పాలు తాగింది.",
+      "పిల్లి ఆనందంగా ఆడుకుంది."
+    ],
+    "sentence_count": 3,
+    "word_count": 11,
+    "akshara_count": 30,
+    "conjunct_ratio": 0.167,
+    "phrase_break_indices": [
+      3,
+      7,
+      10
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "పిల్లి ఏమి తాగింది?",
+        "prompt_en": "What did the kitten drink?",
+        "expected_answers": [
+          "పాలు"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "పిల్లి ఏమి తాగింది?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Telugu Demo Reading (Little Kitten)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 8400,
+      "transcript": "తెల్ల పిల్లి ఇంటికి వచ్చింది అది గిన్నెలో పాలు తాగింది పిల్లి ఆనందంగా ఆడుకుంది",
+      "words": [
+        {
+          "text": "తెల్ల",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పిల్లి",
+          "start_ms": 890,
+          "end_ms": 1380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఇంటికి",
+          "start_ms": 1460,
+          "end_ms": 2065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వచ్చింది",
+          "start_ms": 2145,
+          "end_ms": 2750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అది",
+          "start_ms": 3190,
+          "end_ms": 3680,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గిన్నెలో",
+          "start_ms": 3760,
+          "end_ms": 4365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పాలు",
+          "start_ms": 4445,
+          "end_ms": 4935,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తాగింది",
+          "start_ms": 5015,
+          "end_ms": 5620,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పిల్లి",
+          "start_ms": 6060,
+          "end_ms": 6550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆనందంగా",
+          "start_ms": 6630,
+          "end_ms": 7350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆడుకుంది",
+          "start_ms": 7430,
+          "end_ms": 8150,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 2750
+        },
+        {
+          "start_ms": 3190,
+          "end_ms": 5620
+        },
+        {
+          "start_ms": 6060,
+          "end_ms": 8150
+        }
+      ]
+    }
+  },
+  {
+    "id": "te-g2-tota",
     "lang": "te-IN",
     "grade": 2,
     "level": 1,
-    "title": "చెరువు గట్టున",
-    "title_en": "By the Village Pond",
-    "text": "మా ఊరి చివర పెద్ద చెరువు ఉంది. ఉదయాన్నే తెల్లని కొంగలు నీటిలో చేపల కోసం చూస్తాయి. చరణ్ తన తాతయ్యతో కలిసి చెరువు గట్టున నడిచాడు. చల్లని గాలికి తామర పూలు మెల్లగా ఊగాయి. సాయంత్రం పక్షులు గూళ్లకు తిరిగి వెళ్లాయి.",
-    "word_count": 31,
-    "akshara_count": 88,
-    "conjunct_ratio": 0.136,
+    "stage_kind": "passage",
+    "title": "మామిడి తోట",
+    "title_en": "The Mango Orchard",
+    "text": "మా ఊరి చివర పెద్ద మామిడి తోట ఉంది. ఆదివారం చరణ్ తన తాతయ్యతో తోటకు వెళ్ళాడు. చెట్లపై పచ్చని కాయలు గుత్తులుగా వేలాడుతున్నాయి. చల్లని గాలికి ఆకులు మెల్లగా కదులుతున్నాయి. ఒక కొమ్మపై రెండు పచ్చని చిలుకలు కూర్చున్నాయి. తాతయ్య కింద పడిన పండు మామిడిని తీశాడు. చరణ్ ఆ తియ్యని పండును శుభ్రంగా కడిగి తిన్నాడు. సాయంత్రం ఇద్దరూ పాటలు పాడుకుంటూ ఇంటికి వచ్చారు.",
+    "sentences": [
+      "మా ఊరి చివర పెద్ద మామిడి తోట ఉంది.",
+      "ఆదివారం చరణ్ తన తాతయ్యతో తోటకు వెళ్ళాడు.",
+      "చెట్లపై పచ్చని కాయలు గుత్తులుగా వేలాడుతున్నాయి.",
+      "చల్లని గాలికి ఆకులు మెల్లగా కదులుతున్నాయి.",
+      "ఒక కొమ్మపై రెండు పచ్చని చిలుకలు కూర్చున్నాయి.",
+      "తాతయ్య కింద పడిన పండు మామిడిని తీశాడు.",
+      "చరణ్ ఆ తియ్యని పండును శుభ్రంగా కడిగి తిన్నాడు.",
+      "సాయంత్రం ఇద్దరూ పాటలు పాడుకుంటూ ఇంటికి వచ్చారు."
+    ],
+    "sentence_count": 8,
+    "word_count": 48,
+    "akshara_count": 144,
+    "conjunct_ratio": 0.146,
     "phrase_break_indices": [
-      5,
+      6,
       12,
-      19,
-      25,
-      30
+      17,
+      22,
+      28,
+      34,
+      41,
+      47
     ],
     "line_break_indices": [
       7,
       15,
-      23
+      23,
+      31,
+      39
     ],
-    "comprehension_prompt": "చరణ్ ఎవరితో కలిసి నడిచాడు?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "చరణ్ ఎవరితో తోటకు వెళ్ళాడు?",
+        "prompt_en": "Who did Charan go with?",
+        "expected_answers": [
+          "తాతయ్య"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "గుత్తులుగా అంటే ఏమిటి?",
+        "prompt_en": "What does 'guttuluga' mean?",
+        "expected_answers": [
+          "గుంపుగా",
+          "కలిసి"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "చరణ్ పండును ఎందుకు కడిగి తిన్నాడు?",
+        "prompt_en": "Why did Charan wash the mango?",
+        "expected_answers": [
+          "శుభ్రత",
+          "మట్టి పోవడానికి"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "చరణ్ ఎవరితో తోటకు వెళ్ళాడు?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "Telugu Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 25445,
-      "transcript": "మా ఊరి చివర పెద్ద చెరువు ఉంది ఉదయాన్నే తెల్లని కొంగ నీటిలో చేపల కోసం చూస్తాయి చరణ్ తన తాతయ్యతో చెరువు గట్టున నడిచాడు చల్లని తామ గాలికి తామర పూలు మెల్లగా ఊగాయి సాయంత్రం పక్షులు గూళ్లకు తిరిగి వెళ్లాయి",
+      "label": "Telugu Demo Reading (The Mango Orchard)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 36390,
+      "transcript": "మా ఊరి చివర పెద్ద మామిడి తోట ఉం ఉంది ఆదివారం చరణ్ తన తాతయ్యతో తోటకు వెళ్ళాడు చెట్లపై కాయలు గుత్తులుగా వేలాడుతున్నాయి చల్లని గాలికి గాలికి ఆకులు మెల్లగా కదులుతున్నాయి ఒక కొమ్మపై రెండు పచ్చని చిలుకలు ఊరి తాతయ్య కింద పడిన పండు మామిడిని తీశాడు చరణ్ ఆ తియ్యని పండును శుభ్రంగా కడిగి తిన్నాడు సాయంత్రం ఇద్దరూ పాటలు పాడుకుంటూ ఇంటికి వచ్చారు",
       "words": [
         {
           "text": "మా",
@@ -45,202 +334,1675 @@
         {
           "text": "చివర",
           "start_ms": 1345,
-          "end_ms": 1950,
-          "gop_score": 0.93
+          "end_ms": 2010,
+          "gop_score": 0.54
         },
         {
           "text": "పెద్ద",
-          "start_ms": 2030,
-          "end_ms": 2520,
+          "start_ms": 2090,
+          "end_ms": 2580,
           "gop_score": 0.93
         },
         {
-          "text": "చెరువు",
-          "start_ms": 2600,
-          "end_ms": 3205,
+          "text": "మామిడి",
+          "start_ms": 2660,
+          "end_ms": 3265,
           "gop_score": 0.93
+        },
+        {
+          "text": "తోట",
+          "start_ms": 3345,
+          "end_ms": 3835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉం",
+          "start_ms": 3915,
+          "end_ms": 4225,
+          "gop_score": 0.44
         },
         {
           "text": "ఉంది",
-          "start_ms": 3285,
-          "end_ms": 3775,
-          "gop_score": 0.93
+          "start_ms": 4335,
+          "end_ms": 4825,
+          "gop_score": 0.89
         },
         {
-          "text": "ఉదయాన్నే",
-          "start_ms": 4215,
-          "end_ms": 4935,
-          "gop_score": 0.93
-        },
-        {
-          "text": "తెల్లని",
-          "start_ms": 5015,
-          "end_ms": 5620,
-          "gop_score": 0.93
-        },
-        {
-          "text": "కొంగ",
-          "start_ms": 5700,
-          "end_ms": 6365,
-          "gop_score": 0.5
-        },
-        {
-          "text": "నీటిలో",
-          "start_ms": 6445,
-          "end_ms": 7050,
-          "gop_score": 0.93
-        },
-        {
-          "text": "చేపల",
-          "start_ms": 7130,
-          "end_ms": 7735,
-          "gop_score": 0.93
-        },
-        {
-          "text": "కోసం",
-          "start_ms": 7815,
-          "end_ms": 8305,
-          "gop_score": 0.93
-        },
-        {
-          "text": "చూస్తాయి",
-          "start_ms": 8385,
-          "end_ms": 8990,
+          "text": "ఆదివారం",
+          "start_ms": 5275,
+          "end_ms": 5995,
           "gop_score": 0.93
         },
         {
           "text": "చరణ్",
-          "start_ms": 9430,
-          "end_ms": 10035,
+          "start_ms": 6075,
+          "end_ms": 6680,
           "gop_score": 0.93
         },
         {
           "text": "తన",
-          "start_ms": 10115,
-          "end_ms": 10605,
+          "start_ms": 6760,
+          "end_ms": 7250,
           "gop_score": 0.93
         },
         {
           "text": "తాతయ్యతో",
-          "start_ms": 10685,
-          "end_ms": 11405,
+          "start_ms": 7330,
+          "end_ms": 8050,
           "gop_score": 0.93
         },
         {
-          "text": "చెరువు",
-          "start_ms": 14535,
-          "end_ms": 15140,
+          "text": "తోటకు",
+          "start_ms": 8130,
+          "end_ms": 8735,
           "gop_score": 0.93
         },
         {
-          "text": "గట్టున",
-          "start_ms": 15220,
-          "end_ms": 15825,
+          "text": "వెళ్ళాడు",
+          "start_ms": 8815,
+          "end_ms": 9420,
           "gop_score": 0.93
         },
         {
-          "text": "నడిచాడు",
-          "start_ms": 15905,
-          "end_ms": 16625,
+          "text": "చెట్లపై",
+          "start_ms": 9860,
+          "end_ms": 10465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కాయలు",
+          "start_ms": 10545,
+          "end_ms": 11150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గుత్తులుగా",
+          "start_ms": 11230,
+          "end_ms": 11950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వేలాడుతున్నాయి",
+          "start_ms": 12030,
+          "end_ms": 12980,
           "gop_score": 0.93
         },
         {
           "text": "చల్లని",
-          "start_ms": 17065,
-          "end_ms": 17670,
+          "start_ms": 13420,
+          "end_ms": 14025,
           "gop_score": 0.93
-        },
-        {
-          "text": "తామ",
-          "start_ms": 17750,
-          "end_ms": 18060,
-          "gop_score": 0.44
         },
         {
           "text": "గాలికి",
-          "start_ms": 18170,
-          "end_ms": 18775,
-          "gop_score": 0.89
+          "start_ms": 14105,
+          "end_ms": 14670,
+          "gop_score": 0.86
         },
         {
-          "text": "తామర",
-          "start_ms": 18865,
-          "end_ms": 19470,
-          "gop_score": 0.93
+          "text": "గాలికి",
+          "start_ms": 14780,
+          "end_ms": 15385,
+          "gop_score": 0.91
         },
         {
-          "text": "పూలు",
-          "start_ms": 19550,
-          "end_ms": 20040,
+          "text": "ఆకులు",
+          "start_ms": 15470,
+          "end_ms": 16075,
           "gop_score": 0.93
         },
         {
           "text": "మెల్లగా",
-          "start_ms": 20120,
-          "end_ms": 20725,
+          "start_ms": 16155,
+          "end_ms": 16760,
           "gop_score": 0.93
         },
         {
-          "text": "ఊగాయి",
-          "start_ms": 20805,
-          "end_ms": 21410,
+          "text": "కదులుతున్నాయి",
+          "start_ms": 16840,
+          "end_ms": 17790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఒక",
+          "start_ms": 18230,
+          "end_ms": 18720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కొమ్మపై",
+          "start_ms": 18800,
+          "end_ms": 19405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రెండు",
+          "start_ms": 19485,
+          "end_ms": 19975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పచ్చని",
+          "start_ms": 20055,
+          "end_ms": 20660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చిలుకలు",
+          "start_ms": 20740,
+          "end_ms": 21460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఊరి",
+          "start_ms": 21540,
+          "end_ms": 22260,
+          "gop_score": 0.31
+        },
+        {
+          "text": "తాతయ్య",
+          "start_ms": 22715,
+          "end_ms": 23320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కింద",
+          "start_ms": 23400,
+          "end_ms": 23890,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పడిన",
+          "start_ms": 23970,
+          "end_ms": 24575,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పండు",
+          "start_ms": 24655,
+          "end_ms": 25145,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మామిడిని",
+          "start_ms": 25225,
+          "end_ms": 25945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తీశాడు",
+          "start_ms": 26025,
+          "end_ms": 26630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చరణ్",
+          "start_ms": 27070,
+          "end_ms": 27675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆ",
+          "start_ms": 27755,
+          "end_ms": 28130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తియ్యని",
+          "start_ms": 28210,
+          "end_ms": 28815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పండును",
+          "start_ms": 28895,
+          "end_ms": 29500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "శుభ్రంగా",
+          "start_ms": 29580,
+          "end_ms": 30185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కడిగి",
+          "start_ms": 30265,
+          "end_ms": 30870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తిన్నాడు",
+          "start_ms": 30950,
+          "end_ms": 31555,
           "gop_score": 0.93
         },
         {
           "text": "సాయంత్రం",
-          "start_ms": 21850,
-          "end_ms": 22455,
+          "start_ms": 31995,
+          "end_ms": 32600,
           "gop_score": 0.93
         },
         {
-          "text": "పక్షులు",
-          "start_ms": 22535,
-          "end_ms": 23140,
+          "text": "ఇద్దరూ",
+          "start_ms": 32680,
+          "end_ms": 33285,
           "gop_score": 0.93
         },
         {
-          "text": "గూళ్లకు",
-          "start_ms": 23220,
-          "end_ms": 23825,
+          "text": "పాటలు",
+          "start_ms": 33365,
+          "end_ms": 33970,
           "gop_score": 0.93
         },
         {
-          "text": "తిరిగి",
-          "start_ms": 23905,
-          "end_ms": 24510,
+          "text": "పాడుకుంటూ",
+          "start_ms": 34050,
+          "end_ms": 34770,
           "gop_score": 0.93
         },
         {
-          "text": "వెళ్లాయి",
-          "start_ms": 24590,
-          "end_ms": 25195,
+          "text": "ఇంటికి",
+          "start_ms": 34850,
+          "end_ms": 35455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వచ్చారు",
+          "start_ms": 35535,
+          "end_ms": 36140,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 3775
+          "end_ms": 4835
         },
         {
-          "start_ms": 4215,
-          "end_ms": 8990
+          "start_ms": 5275,
+          "end_ms": 9420
         },
         {
-          "start_ms": 9430,
-          "end_ms": 11485
+          "start_ms": 9860,
+          "end_ms": 12980
         },
         {
-          "start_ms": 14535,
-          "end_ms": 16625
+          "start_ms": 13420,
+          "end_ms": 17790
         },
         {
-          "start_ms": 17065,
-          "end_ms": 21410
+          "start_ms": 18230,
+          "end_ms": 22275
         },
         {
-          "start_ms": 21850,
-          "end_ms": 25195
+          "start_ms": 22715,
+          "end_ms": 26630
+        },
+        {
+          "start_ms": 27070,
+          "end_ms": 31555
+        },
+        {
+          "start_ms": 31995,
+          "end_ms": 36140
+        }
+      ]
+    }
+  },
+  {
+    "id": "te-g2-vaana",
+    "lang": "te-IN",
+    "grade": 2,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "వానలో కాగితపు పడవ",
+    "title_en": "Paper Boat in the Rain",
+    "text": "ఆకాశంలో నల్లని మబ్బులు తొందరగా చేరాయి. కాసేపటికి చల్లని వాన చినుకులు పడ్డాయి. రాణి కిటికీలోంచి బయట పడుతున్న వానను చూసింది. ఆమె పాత కాగితంతో చిన్న పడవ చేసింది. వాన తగ్గాక ఇంటి ముందు నీటిలో పడవ వదిలింది. పడవ చిన్న అలలపై తేలుతూ ముందుకు సాగింది. పక్కింటి రాము కూడా తన పడవ తెచ్చాడు. ఇద్దరు స్నేహితులు నవ్వుతూ పడవల పందెం చూశారు.",
+    "sentences": [
+      "ఆకాశంలో నల్లని మబ్బులు తొందరగా చేరాయి.",
+      "కాసేపటికి చల్లని వాన చినుకులు పడ్డాయి.",
+      "రాణి కిటికీలోంచి బయట పడుతున్న వానను చూసింది.",
+      "ఆమె పాత కాగితంతో చిన్న పడవ చేసింది.",
+      "వాన తగ్గాక ఇంటి ముందు నీటిలో పడవ వదిలింది.",
+      "పడవ చిన్న అలలపై తేలుతూ ముందుకు సాగింది.",
+      "పక్కింటి రాము కూడా తన పడవ తెచ్చాడు.",
+      "ఇద్దరు స్నేహితులు నవ్వుతూ పడవల పందెం చూశారు."
+    ],
+    "sentence_count": 8,
+    "word_count": 47,
+    "akshara_count": 141,
+    "conjunct_ratio": 0.092,
+    "phrase_break_indices": [
+      4,
+      9,
+      15,
+      21,
+      28,
+      34,
+      40,
+      46
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "రాణి దేనితో పడవ చేసింది?",
+        "prompt_en": "What did Rani make the boat from?",
+        "expected_answers": [
+          "కాగితం"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "రాణితో ఎవరు ఆడారు?",
+        "prompt_en": "Who played with Rani?",
+        "expected_answers": [
+          "రాము"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "వాన తగ్గాక బయటకు ఎందుకు వెళ్ళింది?",
+        "prompt_en": "Why did she go out after rain slowed?",
+        "expected_answers": [
+          "తడవకుండా"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "రాణి దేనితో పడవ చేసింది?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Telugu Demo Reading (Paper Boat in the Rain)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 35590,
+      "transcript": "ఆకాశంలో నల్లని మబ్బులు తొందరగా చేరాయి కాసేపటికి చల్ చల్లని వాన చినుకులు పడ్డాయి రాణి కిటికీలోంచి బయట పడుతున్న చూసింది ఆమె పాత కాగితంతో చిన్న చిన్న పడవ చేసింది వాన తగ్గాక ఇంటి ముందు నీటిలో పడవ నల్లని పడవ చిన్న అలలపై తేలుతూ ముందుకు సాగింది పక్కింటి రాము కూడా తన పడవ తెచ్చాడు ఇద్దరు స్నేహితులు నవ్వుతూ పడవల పందెం చూశారు",
+      "words": [
+        {
+          "text": "ఆకాశంలో",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నల్లని",
+          "start_ms": 1120,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మబ్బులు",
+          "start_ms": 1805,
+          "end_ms": 2470,
+          "gop_score": 0.54
+        },
+        {
+          "text": "తొందరగా",
+          "start_ms": 2550,
+          "end_ms": 3270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చేరాయి",
+          "start_ms": 3350,
+          "end_ms": 3955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కాసేపటికి",
+          "start_ms": 4395,
+          "end_ms": 5230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చల్",
+          "start_ms": 5310,
+          "end_ms": 5620,
+          "gop_score": 0.44
+        },
+        {
+          "text": "చల్లని",
+          "start_ms": 5730,
+          "end_ms": 6335,
+          "gop_score": 0.89
+        },
+        {
+          "text": "వాన",
+          "start_ms": 6425,
+          "end_ms": 6915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చినుకులు",
+          "start_ms": 6995,
+          "end_ms": 7715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పడ్డాయి",
+          "start_ms": 7795,
+          "end_ms": 8400,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రాణి",
+          "start_ms": 8840,
+          "end_ms": 9330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కిటికీలోంచి",
+          "start_ms": 9410,
+          "end_ms": 10245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బయట",
+          "start_ms": 10325,
+          "end_ms": 10930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పడుతున్న",
+          "start_ms": 11010,
+          "end_ms": 11730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చూసింది",
+          "start_ms": 11810,
+          "end_ms": 12415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆమె",
+          "start_ms": 12855,
+          "end_ms": 13345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పాత",
+          "start_ms": 13425,
+          "end_ms": 13915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కాగితంతో",
+          "start_ms": 13995,
+          "end_ms": 14715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చిన్న",
+          "start_ms": 14795,
+          "end_ms": 15245,
+          "gop_score": 0.86
+        },
+        {
+          "text": "చిన్న",
+          "start_ms": 15355,
+          "end_ms": 15845,
+          "gop_score": 0.91
+        },
+        {
+          "text": "పడవ",
+          "start_ms": 15930,
+          "end_ms": 16535,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చేసింది",
+          "start_ms": 16615,
+          "end_ms": 17220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వాన",
+          "start_ms": 17660,
+          "end_ms": 18150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తగ్గాక",
+          "start_ms": 18230,
+          "end_ms": 18835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఇంటి",
+          "start_ms": 18915,
+          "end_ms": 19405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ముందు",
+          "start_ms": 19485,
+          "end_ms": 19975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నీటిలో",
+          "start_ms": 20055,
+          "end_ms": 20660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పడవ",
+          "start_ms": 20740,
+          "end_ms": 21345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నల్లని",
+          "start_ms": 21425,
+          "end_ms": 22145,
+          "gop_score": 0.31
+        },
+        {
+          "text": "పడవ",
+          "start_ms": 22600,
+          "end_ms": 23205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చిన్న",
+          "start_ms": 23285,
+          "end_ms": 23775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అలలపై",
+          "start_ms": 23855,
+          "end_ms": 24575,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తేలుతూ",
+          "start_ms": 24655,
+          "end_ms": 25260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ముందుకు",
+          "start_ms": 25340,
+          "end_ms": 25945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "సాగింది",
+          "start_ms": 26025,
+          "end_ms": 26630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పక్కింటి",
+          "start_ms": 27070,
+          "end_ms": 27675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రాము",
+          "start_ms": 27755,
+          "end_ms": 28245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కూడా",
+          "start_ms": 28325,
+          "end_ms": 28815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తన",
+          "start_ms": 28895,
+          "end_ms": 29385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పడవ",
+          "start_ms": 29465,
+          "end_ms": 30070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తెచ్చాడు",
+          "start_ms": 30150,
+          "end_ms": 30755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఇద్దరు",
+          "start_ms": 31195,
+          "end_ms": 31800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "స్నేహితులు",
+          "start_ms": 31880,
+          "end_ms": 32600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నవ్వుతూ",
+          "start_ms": 32680,
+          "end_ms": 33285,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పడవల",
+          "start_ms": 33365,
+          "end_ms": 34085,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పందెం",
+          "start_ms": 34165,
+          "end_ms": 34655,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చూశారు",
+          "start_ms": 34735,
+          "end_ms": 35340,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3955
+        },
+        {
+          "start_ms": 4395,
+          "end_ms": 8400
+        },
+        {
+          "start_ms": 8840,
+          "end_ms": 12415
+        },
+        {
+          "start_ms": 12855,
+          "end_ms": 17220
+        },
+        {
+          "start_ms": 17660,
+          "end_ms": 22160
+        },
+        {
+          "start_ms": 22600,
+          "end_ms": 26630
+        },
+        {
+          "start_ms": 27070,
+          "end_ms": 30755
+        },
+        {
+          "start_ms": 31195,
+          "end_ms": 35340
+        }
+      ]
+    }
+  },
+  {
+    "id": "te-g2-santhe",
+    "lang": "te-IN",
+    "grade": 2,
+    "level": 3,
+    "stage_kind": "passage",
+    "title": "గ్రామ సంత",
+    "title_en": "The Village Market",
+    "text": "బుధవారం మా గ్రామంలో చిన్న సంత జరుగుతుంది. లత తన అమ్మతో కలిసి సంతకు వెళ్ళింది. అక్కడ తాజా కూరగాయలు మరియు పండ్లు ఉన్నాయి. అమ్మ అరటిపండ్లు మరియు బెండకాయలు కొన్నది. లత ఒక దుకాణంలో మట్టి పిచ్చుక బొమ్మ చూసింది. అమ్మ ఆమెకు ఆ అందమైన మట్టి బొమ్మ కొనిచ్చింది. తిరిగి వస్తూ ఇద్దరూ చెరుకు రసం తాగారు. లత ఇంటికి వచ్చి బొమ్మను తన బల్లపై పెట్టింది.",
+    "sentences": [
+      "బుధవారం మా గ్రామంలో చిన్న సంత జరుగుతుంది.",
+      "లత తన అమ్మతో కలిసి సంతకు వెళ్ళింది.",
+      "అక్కడ తాజా కూరగాయలు మరియు పండ్లు ఉన్నాయి.",
+      "అమ్మ అరటిపండ్లు మరియు బెండకాయలు కొన్నది.",
+      "లత ఒక దుకాణంలో మట్టి పిచ్చుక బొమ్మ చూసింది.",
+      "అమ్మ ఆమెకు ఆ అందమైన మట్టి బొమ్మ కొనిచ్చింది.",
+      "తిరిగి వస్తూ ఇద్దరూ చెరుకు రసం తాగారు.",
+      "లత ఇంటికి వచ్చి బొమ్మను తన బల్లపై పెట్టింది."
+    ],
+    "sentence_count": 8,
+    "word_count": 50,
+    "akshara_count": 139,
+    "conjunct_ratio": 0.165,
+    "phrase_break_indices": [
+      5,
+      11,
+      17,
+      22,
+      29,
+      36,
+      42,
+      49
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "సంత ఏ రోజు జరుగుతుంది?",
+        "prompt_en": "Which day is the market held?",
+        "expected_answers": [
+          "బుధవారం"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "తాజా అంటే అర్థం ఏమిటి?",
+        "prompt_en": "What does 'taaja' mean?",
+        "expected_answers": [
+          "కొత్త",
+          "ఫ్రెష్"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "లతకు మట్టి బొమ్మ ఎందుకు నచ్చింది?",
+        "prompt_en": "Why did Latha like the clay bird?",
+        "expected_answers": [
+          "అందంగా ఉంది"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "సంత ఏ రోజు జరుగుతుంది?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Telugu Demo Reading (The Village Market)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 36495,
+      "transcript": "బుధవారం మా గ్రామంలో చిన్న సంత జరుగుతుంది ల లత తన అమ్మతో కలిసి సంతకు వెళ్ళింది అక్కడ తాజా మరియు పండ్లు ఉన్నాయి అమ్మ అరటిపండ్లు అరటిపండ్లు మరియు బెండకాయలు కొన్నది లత ఒక దుకాణంలో మట్టి పిచ్చుక మా చూసింది అమ్మ ఆమెకు ఆ అందమైన మట్టి బొమ్మ కొనిచ్చింది తిరిగి వస్తూ ఇద్దరూ చెరుకు రసం తాగారు లత ఇంటికి వచ్చి బొమ్మను తన బల్లపై పెట్టింది",
+      "words": [
+        {
+          "text": "బుధవారం",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మా",
+          "start_ms": 1120,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గ్రామంలో",
+          "start_ms": 1575,
+          "end_ms": 2240,
+          "gop_score": 0.54
+        },
+        {
+          "text": "చిన్న",
+          "start_ms": 2320,
+          "end_ms": 2810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "సంత",
+          "start_ms": 2890,
+          "end_ms": 3380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "జరుగుతుంది",
+          "start_ms": 3460,
+          "end_ms": 4295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ల",
+          "start_ms": 4735,
+          "end_ms": 5045,
+          "gop_score": 0.44
+        },
+        {
+          "text": "లత",
+          "start_ms": 5155,
+          "end_ms": 5645,
+          "gop_score": 0.89
+        },
+        {
+          "text": "తన",
+          "start_ms": 5735,
+          "end_ms": 6225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అమ్మతో",
+          "start_ms": 6305,
+          "end_ms": 6910,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కలిసి",
+          "start_ms": 6990,
+          "end_ms": 7595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "సంతకు",
+          "start_ms": 7675,
+          "end_ms": 8280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వెళ్ళింది",
+          "start_ms": 8360,
+          "end_ms": 8965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అక్కడ",
+          "start_ms": 9405,
+          "end_ms": 10010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తాజా",
+          "start_ms": 10090,
+          "end_ms": 10580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మరియు",
+          "start_ms": 10660,
+          "end_ms": 11265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పండ్లు",
+          "start_ms": 11345,
+          "end_ms": 11835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉన్నాయి",
+          "start_ms": 11915,
+          "end_ms": 12520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అమ్మ",
+          "start_ms": 12960,
+          "end_ms": 13450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అరటిపండ్లు",
+          "start_ms": 13530,
+          "end_ms": 14325,
+          "gop_score": 0.86
+        },
+        {
+          "text": "అరటిపండ్లు",
+          "start_ms": 14435,
+          "end_ms": 15270,
+          "gop_score": 0.91
+        },
+        {
+          "text": "మరియు",
+          "start_ms": 15355,
+          "end_ms": 15960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బెండకాయలు",
+          "start_ms": 16040,
+          "end_ms": 16875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కొన్నది",
+          "start_ms": 16955,
+          "end_ms": 17560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "లత",
+          "start_ms": 18000,
+          "end_ms": 18490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఒక",
+          "start_ms": 18570,
+          "end_ms": 19060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "దుకాణంలో",
+          "start_ms": 19140,
+          "end_ms": 19860,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మట్టి",
+          "start_ms": 19940,
+          "end_ms": 20430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పిచ్చుక",
+          "start_ms": 20510,
+          "end_ms": 21115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మా",
+          "start_ms": 21195,
+          "end_ms": 21685,
+          "gop_score": 0.31
+        },
+        {
+          "text": "చూసింది",
+          "start_ms": 21780,
+          "end_ms": 22385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అమ్మ",
+          "start_ms": 22825,
+          "end_ms": 23315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆమెకు",
+          "start_ms": 23395,
+          "end_ms": 24000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆ",
+          "start_ms": 24080,
+          "end_ms": 24455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అందమైన",
+          "start_ms": 24535,
+          "end_ms": 25255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మట్టి",
+          "start_ms": 25335,
+          "end_ms": 25825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బొమ్మ",
+          "start_ms": 25905,
+          "end_ms": 26395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కొనిచ్చింది",
+          "start_ms": 26475,
+          "end_ms": 27195,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తిరిగి",
+          "start_ms": 27635,
+          "end_ms": 28240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వస్తూ",
+          "start_ms": 28320,
+          "end_ms": 28810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఇద్దరూ",
+          "start_ms": 28890,
+          "end_ms": 29495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చెరుకు",
+          "start_ms": 29575,
+          "end_ms": 30180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రసం",
+          "start_ms": 30260,
+          "end_ms": 30750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తాగారు",
+          "start_ms": 30830,
+          "end_ms": 31435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "లత",
+          "start_ms": 31875,
+          "end_ms": 32365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఇంటికి",
+          "start_ms": 32445,
+          "end_ms": 33050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వచ్చి",
+          "start_ms": 33130,
+          "end_ms": 33620,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బొమ్మను",
+          "start_ms": 33700,
+          "end_ms": 34305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తన",
+          "start_ms": 34385,
+          "end_ms": 34875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బల్లపై",
+          "start_ms": 34955,
+          "end_ms": 35560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పెట్టింది",
+          "start_ms": 35640,
+          "end_ms": 36245,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4295
+        },
+        {
+          "start_ms": 4735,
+          "end_ms": 8965
+        },
+        {
+          "start_ms": 9405,
+          "end_ms": 12520
+        },
+        {
+          "start_ms": 12960,
+          "end_ms": 17560
+        },
+        {
+          "start_ms": 18000,
+          "end_ms": 22385
+        },
+        {
+          "start_ms": 22825,
+          "end_ms": 27195
+        },
+        {
+          "start_ms": 27635,
+          "end_ms": 31435
+        },
+        {
+          "start_ms": 31875,
+          "end_ms": 36245
+        }
+      ]
+    }
+  },
+  {
+    "id": "te-g3-cheruvu",
+    "lang": "te-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "ఊరి చెరువు కథ",
+    "title_en": "Story of the Village Pond",
+    "text": "రామాపురం గ్రామంలో అందమైన పెద్ద చెరువు ఉంది. వర్షాకాలంలో ఆ చెరువు నిండుగా నీటితో కళకళలాడుతుంది. ఉదయం వేళ తెల్లని కొంగలు గట్టుపై నిలబడి ఉంటాయి. పాఠశాల పిల్లలు చెరువు కట్టపై నడుస్తూ బడికి వెళ్తారు. ఒకరోజు ప్లాస్టిక్ కవర్లు గట్టుపై పడి ఉండటం సుమ చూసింది. నీరు కలుషితం అవుతుందని ఆమె తన ఉపాధ్యాయుడికి చెప్పింది. శనివారం పిల్లలందరూ కలిసి గట్టును శుభ్రం చేశారు. చెత్త వేయవద్దని రంగుల బోర్డు కూడా రాసి పెట్టారు. ఆ రోజు నుండి గ్రామ ప్రజలందరూ చెరువును జాగ్రత్తగా కాపాడుతున్నారు.",
+    "sentences": [
+      "రామాపురం గ్రామంలో అందమైన పెద్ద చెరువు ఉంది.",
+      "వర్షాకాలంలో ఆ చెరువు నిండుగా నీటితో కళకళలాడుతుంది.",
+      "ఉదయం వేళ తెల్లని కొంగలు గట్టుపై నిలబడి ఉంటాయి.",
+      "పాఠశాల పిల్లలు చెరువు కట్టపై నడుస్తూ బడికి వెళ్తారు.",
+      "ఒకరోజు ప్లాస్టిక్ కవర్లు గట్టుపై పడి ఉండటం సుమ చూసింది.",
+      "నీరు కలుషితం అవుతుందని ఆమె తన ఉపాధ్యాయుడికి చెప్పింది.",
+      "శనివారం పిల్లలందరూ కలిసి గట్టును శుభ్రం చేశారు.",
+      "చెత్త వేయవద్దని రంగుల బోర్డు కూడా రాసి పెట్టారు.",
+      "ఆ రోజు నుండి గ్రామ ప్రజలందరూ చెరువును జాగ్రత్తగా కాపాడుతున్నారు."
+    ],
+    "sentence_count": 9,
+    "word_count": 62,
+    "akshara_count": 196,
+    "conjunct_ratio": 0.138,
+    "phrase_break_indices": [
+      5,
+      11,
+      18,
+      25,
+      33,
+      40,
+      46,
+      53,
+      61
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "చెరువు గట్టుపై సుమ ఏమి చూసింది?",
+        "prompt_en": "What did Suma see on the bank?",
+        "expected_answers": [
+          "ప్లాస్టిక్ కవర్లు",
+          "చెత్త"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "పిల్లలు ఏ రోజు చెరువు గట్టును శుభ్రం చేశారు?",
+        "prompt_en": "Which day did children clean the bank?",
+        "expected_answers": [
+          "శనివారం"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "కలుషితం అంటే ఏమిటి?",
+        "prompt_en": "What does 'kalushitam' mean?",
+        "expected_answers": [
+          "మురికి",
+          "పాడవ్వడం"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "పిల్లలు బోర్డు ఎందుకు రాసి పెట్టారు?",
+        "prompt_en": "Why did children put up a board?",
+        "expected_answers": [
+          "చెత్త వేయకుండా",
+          "అవగాహన"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "చెరువు గట్టుపై సుమ ఏమి చూసింది?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Telugu Demo Reading (Story of the Village Pond)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 47605,
+      "transcript": "రామాపురం గ్రామంలో అందమైన పెద్ద చెరువు ఉంది వర్షా వర్షాకాలంలో ఆ చెరువు నిండుగా నీటితో కళకళలాడుతుంది ఉదయం వేళ కొంగలు గట్టుపై నిలబడి ఉంటాయి పాఠశాల పాఠశాల పిల్లలు చెరువు కట్టపై నడుస్తూ బడికి వెళ్తారు ఒకరోజు ప్లాస్టిక్ గ్రామంలో గట్టుపై పడి ఉండటం సుమ చూసింది నీరు కలుషితం అవుతుందని ఆమె తన ఉపాధ్యాయుడికి చెప్పింది శనివారం పిల్లలందరూ కలిసి గట్టును శుభ్రం చేశారు చెత్త వేయవద్దని రంగుల బోర్డు కూడా రాసి పెట్టారు ఆ రోజు నుండి గ్రామ ప్రజలందరూ చెరువును జాగ్రత్తగా కాపాడుతున్నారు",
+      "words": [
+        {
+          "text": "రామాపురం",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గ్రామంలో",
+          "start_ms": 1120,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అందమైన",
+          "start_ms": 1805,
+          "end_ms": 2585,
+          "gop_score": 0.54
+        },
+        {
+          "text": "పెద్ద",
+          "start_ms": 2665,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చెరువు",
+          "start_ms": 3235,
+          "end_ms": 3840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉంది",
+          "start_ms": 3920,
+          "end_ms": 4410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వర్షా",
+          "start_ms": 4850,
+          "end_ms": 5160,
+          "gop_score": 0.44
+        },
+        {
+          "text": "వర్షాకాలంలో",
+          "start_ms": 5270,
+          "end_ms": 6105,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ఆ",
+          "start_ms": 6195,
+          "end_ms": 6570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చెరువు",
+          "start_ms": 6650,
+          "end_ms": 7255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నిండుగా",
+          "start_ms": 7335,
+          "end_ms": 7940,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నీటితో",
+          "start_ms": 8020,
+          "end_ms": 8625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కళకళలాడుతుంది",
+          "start_ms": 8705,
+          "end_ms": 9885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉదయం",
+          "start_ms": 10325,
+          "end_ms": 10930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వేళ",
+          "start_ms": 11010,
+          "end_ms": 11500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కొంగలు",
+          "start_ms": 11580,
+          "end_ms": 12185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గట్టుపై",
+          "start_ms": 12265,
+          "end_ms": 12870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నిలబడి",
+          "start_ms": 12950,
+          "end_ms": 13670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉంటాయి",
+          "start_ms": 13750,
+          "end_ms": 14355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పాఠశాల",
+          "start_ms": 14795,
+          "end_ms": 15475,
+          "gop_score": 0.86
+        },
+        {
+          "text": "పాఠశాల",
+          "start_ms": 15585,
+          "end_ms": 16305,
+          "gop_score": 0.91
+        },
+        {
+          "text": "పిల్లలు",
+          "start_ms": 16390,
+          "end_ms": 16995,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చెరువు",
+          "start_ms": 17075,
+          "end_ms": 17680,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కట్టపై",
+          "start_ms": 17760,
+          "end_ms": 18365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నడుస్తూ",
+          "start_ms": 18445,
+          "end_ms": 19050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బడికి",
+          "start_ms": 19130,
+          "end_ms": 19735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వెళ్తారు",
+          "start_ms": 19815,
+          "end_ms": 20420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఒకరోజు",
+          "start_ms": 20860,
+          "end_ms": 21580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ప్లాస్టిక్",
+          "start_ms": 21660,
+          "end_ms": 22265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గ్రామంలో",
+          "start_ms": 22345,
+          "end_ms": 22950,
+          "gop_score": 0.31
+        },
+        {
+          "text": "గట్టుపై",
+          "start_ms": 23045,
+          "end_ms": 23650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పడి",
+          "start_ms": 23730,
+          "end_ms": 24220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉండటం",
+          "start_ms": 24300,
+          "end_ms": 24905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "సుమ",
+          "start_ms": 24985,
+          "end_ms": 25475,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చూసింది",
+          "start_ms": 25555,
+          "end_ms": 26160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నీరు",
+          "start_ms": 26600,
+          "end_ms": 27090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కలుషితం",
+          "start_ms": 27170,
+          "end_ms": 27890,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అవుతుందని",
+          "start_ms": 27970,
+          "end_ms": 28805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆమె",
+          "start_ms": 28885,
+          "end_ms": 29375,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తన",
+          "start_ms": 29455,
+          "end_ms": 29945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉపాధ్యాయుడికి",
+          "start_ms": 30025,
+          "end_ms": 30975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చెప్పింది",
+          "start_ms": 31055,
+          "end_ms": 31660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "శనివారం",
+          "start_ms": 32100,
+          "end_ms": 32820,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పిల్లలందరూ",
+          "start_ms": 32900,
+          "end_ms": 33735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కలిసి",
+          "start_ms": 33815,
+          "end_ms": 34420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గట్టును",
+          "start_ms": 34500,
+          "end_ms": 35105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "శుభ్రం",
+          "start_ms": 35185,
+          "end_ms": 35675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చేశారు",
+          "start_ms": 35755,
+          "end_ms": 36360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చెత్త",
+          "start_ms": 36800,
+          "end_ms": 37290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వేయవద్దని",
+          "start_ms": 37370,
+          "end_ms": 38205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రంగుల",
+          "start_ms": 38285,
+          "end_ms": 38890,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బోర్డు",
+          "start_ms": 38970,
+          "end_ms": 39460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కూడా",
+          "start_ms": 39540,
+          "end_ms": 40030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రాసి",
+          "start_ms": 40110,
+          "end_ms": 40600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పెట్టారు",
+          "start_ms": 40680,
+          "end_ms": 41285,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆ",
+          "start_ms": 41725,
+          "end_ms": 42100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రోజు",
+          "start_ms": 42180,
+          "end_ms": 42670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నుండి",
+          "start_ms": 42750,
+          "end_ms": 43240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గ్రామ",
+          "start_ms": 43320,
+          "end_ms": 43810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ప్రజలందరూ",
+          "start_ms": 43890,
+          "end_ms": 44725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చెరువును",
+          "start_ms": 44805,
+          "end_ms": 45525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "జాగ్రత్తగా",
+          "start_ms": 45605,
+          "end_ms": 46325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కాపాడుతున్నారు",
+          "start_ms": 46405,
+          "end_ms": 47355,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4410
+        },
+        {
+          "start_ms": 4850,
+          "end_ms": 9885
+        },
+        {
+          "start_ms": 10325,
+          "end_ms": 14355
+        },
+        {
+          "start_ms": 14795,
+          "end_ms": 20420
+        },
+        {
+          "start_ms": 20860,
+          "end_ms": 26160
+        },
+        {
+          "start_ms": 26600,
+          "end_ms": 31660
+        },
+        {
+          "start_ms": 32100,
+          "end_ms": 36360
+        },
+        {
+          "start_ms": 36800,
+          "end_ms": 41285
+        },
+        {
+          "start_ms": 41725,
+          "end_ms": 47355
         }
       ]
     }
@@ -250,216 +2012,1010 @@
     "lang": "te-IN",
     "grade": 3,
     "level": 2,
-    "title": "కొత్త బొమ్మల పుస్తకం",
-    "title_en": "The New Picture Book",
-    "text": "శనివారం పాఠశాలలో ఉపాధ్యాయురాలు పిల్లలకు రంగురంగుల బొమ్మల పుస్తకాలు పంచారు. అనన్య ఏనుగు మరియు కుందేలు కథను ఆసక్తిగా చదివింది. కథలోని ప్రతి పేజీలో అందమైన అడవి చిత్రాలు ఉన్నాయి. తరగతిలోని పిల్లలందరూ చప్పట్లు కొట్టి ఆనందించారు.",
-    "word_count": 27,
-    "akshara_count": 100,
-    "conjunct_ratio": 0.13,
+    "stage_kind": "passage",
+    "title": "బడి గ్రంథాలయం",
+    "title_en": "The School Reading Corner",
+    "text": "మా బడిలో కొత్తగా పుస్తకాల మూల ఏర్పాటు చేశారు. రంగురంగుల బొమ్మల పుస్తకాలు వరుసగా అమర్చారు. ప్రతి గురువారం పిల్లలు తమకు నచ్చిన కథ ఎంచుకుంటారు. రవి ముందుగా పెద్ద పదాలు చదవడానికి కొంచెం భయపడేవాడు. అతని స్నేహితురాలు సీత అతనితో కలిసి చదవడం ప్రారంభించింది. కష్టమైన పదం వస్తే అక్షరాలు విడదీసి చదివేవారు. రెండు వారాలలో రవి స్పష్టంగా కథ చదవడం నేర్చుకున్నాడు. ఆయన తన నానమ్మకు కూడా ఆ కథను చదివి వినిపించాడు. నానమ్మ సంతోషంతో రవిని మెచ్చుకుంది.",
+    "sentences": [
+      "మా బడిలో కొత్తగా పుస్తకాల మూల ఏర్పాటు చేశారు.",
+      "రంగురంగుల బొమ్మల పుస్తకాలు వరుసగా అమర్చారు.",
+      "ప్రతి గురువారం పిల్లలు తమకు నచ్చిన కథ ఎంచుకుంటారు.",
+      "రవి ముందుగా పెద్ద పదాలు చదవడానికి కొంచెం భయపడేవాడు.",
+      "అతని స్నేహితురాలు సీత అతనితో కలిసి చదవడం ప్రారంభించింది.",
+      "కష్టమైన పదం వస్తే అక్షరాలు విడదీసి చదివేవారు.",
+      "రెండు వారాలలో రవి స్పష్టంగా కథ చదవడం నేర్చుకున్నాడు.",
+      "ఆయన తన నానమ్మకు కూడా ఆ కథను చదివి వినిపించాడు.",
+      "నానమ్మ సంతోషంతో రవిని మెచ్చుకుంది."
+    ],
+    "sentence_count": 9,
+    "word_count": 58,
+    "akshara_count": 191,
+    "conjunct_ratio": 0.115,
     "phrase_break_indices": [
-      7,
-      14,
-      21,
-      26
+      6,
+      11,
+      18,
+      25,
+      32,
+      38,
+      45,
+      53,
+      57
     ],
     "line_break_indices": [
       7,
       15,
-      23
+      23,
+      31,
+      39,
+      47,
+      55
     ],
-    "comprehension_prompt": "అనన్య ఏ కథను చదివింది?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "పిల్లలు ఏ రోజు పుస్తకాలు ఎంచుకుంటారు?",
+        "prompt_en": "Which day do children pick books?",
+        "expected_answers": [
+          "గురువారం"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "రవికి ఎవరు సహాయం చేశారు?",
+        "prompt_en": "Who helped Ravi?",
+        "expected_answers": [
+          "సీత"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "స్పష్టంగా అంటే ఏమిటి?",
+        "prompt_en": "What does 'spashtanga' mean?",
+        "expected_answers": [
+          "తేటగా",
+          "సరిగ్గా"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "రవి ఎలా చదవడం నేర్చుకున్నాడు?",
+        "prompt_en": "How did Ravi learn to read well?",
+        "expected_answers": [
+          "రోజూ సాధన",
+          "అక్షరాలు విడదీసి"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "పిల్లలు ఏ రోజు పుస్తకాలు ఎంచుకుంటారు?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "Telugu Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 22945,
-      "transcript": "శనివారం పాఠశాలలో ఉపాధ్యాయురాలు పిల్లలకు రంగురంగుల బొమ్మ పుస్తకాలు పంచారు అనన్య ఏనుగు మరియు కుందేలు కథను కథను ఆసక్తిగా చదివింది కథలోని ప్రతి పేజీలో అందమైన అడవి చిత్రాలు ఉన్నాయి తరగతిలోని పిల్లలందరూ చప్పట్లు కొట్టి ఆనందించారు",
+      "label": "Telugu Demo Reading (The School Reading Corner)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 45440,
+      "transcript": "మా బడిలో కొత్తగా పుస్తకాల మూల ఏర్పాటు చేశ చేశారు రంగురంగుల బొమ్మల పుస్తకాలు వరుసగా అమర్చారు ప్రతి గురువారం తమకు నచ్చిన కథ ఎంచుకుంటారు రవి రవి ముందుగా పెద్ద పదాలు చదవడానికి కొంచెం భయపడేవాడు అతని స్నేహితురాలు బడిలో అతనితో కలిసి చదవడం ప్రారంభించింది కష్టమైన పదం వస్తే అక్షరాలు విడదీసి చదివేవారు రెండు వారాలలో రవి స్పష్టంగా కథ చదవడం నేర్చుకున్నాడు ఆయన తన నానమ్మకు కూడా ఆ కథను చదివి వినిపించాడు నానమ్మ సంతోషంతో రవిని మెచ్చుకుంది",
       "words": [
         {
-          "text": "శనివారం",
+          "text": "మా",
           "start_ms": 320,
-          "end_ms": 1040,
+          "end_ms": 695,
           "gop_score": 0.93
         },
         {
-          "text": "పాఠశాలలో",
-          "start_ms": 1120,
-          "end_ms": 1955,
+          "text": "బడిలో",
+          "start_ms": 775,
+          "end_ms": 1380,
           "gop_score": 0.93
         },
         {
-          "text": "ఉపాధ్యాయురాలు",
-          "start_ms": 2035,
-          "end_ms": 2985,
+          "text": "కొత్తగా",
+          "start_ms": 1460,
+          "end_ms": 2125,
+          "gop_score": 0.54
+        },
+        {
+          "text": "పుస్తకాల",
+          "start_ms": 2205,
+          "end_ms": 2925,
           "gop_score": 0.93
         },
         {
-          "text": "పిల్లలకు",
-          "start_ms": 3065,
-          "end_ms": 3785,
+          "text": "మూల",
+          "start_ms": 3005,
+          "end_ms": 3495,
           "gop_score": 0.93
+        },
+        {
+          "text": "ఏర్పాటు",
+          "start_ms": 3575,
+          "end_ms": 4180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చేశ",
+          "start_ms": 4260,
+          "end_ms": 4570,
+          "gop_score": 0.44
+        },
+        {
+          "text": "చేశారు",
+          "start_ms": 4680,
+          "end_ms": 5285,
+          "gop_score": 0.89
         },
         {
           "text": "రంగురంగుల",
-          "start_ms": 3865,
-          "end_ms": 4700,
+          "start_ms": 5735,
+          "end_ms": 6570,
           "gop_score": 0.93
         },
         {
-          "text": "బొమ్మ",
-          "start_ms": 4780,
-          "end_ms": 5385,
-          "gop_score": 0.35
+          "text": "బొమ్మల",
+          "start_ms": 6650,
+          "end_ms": 7255,
+          "gop_score": 0.93
         },
         {
           "text": "పుస్తకాలు",
-          "start_ms": 5480,
-          "end_ms": 6200,
+          "start_ms": 7335,
+          "end_ms": 8055,
           "gop_score": 0.93
         },
         {
-          "text": "పంచారు",
-          "start_ms": 6280,
-          "end_ms": 6885,
+          "text": "వరుసగా",
+          "start_ms": 8135,
+          "end_ms": 8855,
           "gop_score": 0.93
         },
         {
-          "text": "అనన్య",
-          "start_ms": 7325,
-          "end_ms": 7930,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ఏనుగు",
-          "start_ms": 8010,
-          "end_ms": 8615,
-          "gop_score": 0.93
-        },
-        {
-          "text": "మరియు",
-          "start_ms": 8695,
-          "end_ms": 9300,
-          "gop_score": 0.93
-        },
-        {
-          "text": "కుందేలు",
-          "start_ms": 9380,
-          "end_ms": 9985,
-          "gop_score": 0.93
-        },
-        {
-          "text": "కథను",
-          "start_ms": 10065,
-          "end_ms": 10630,
-          "gop_score": 0.86
-        },
-        {
-          "text": "కథను",
-          "start_ms": 10740,
-          "end_ms": 11345,
-          "gop_score": 0.91
-        },
-        {
-          "text": "ఆసక్తిగా",
-          "start_ms": 11430,
-          "end_ms": 12150,
-          "gop_score": 0.93
-        },
-        {
-          "text": "చదివింది",
-          "start_ms": 12230,
-          "end_ms": 12950,
-          "gop_score": 0.93
-        },
-        {
-          "text": "కథలోని",
-          "start_ms": 13390,
-          "end_ms": 14110,
+          "text": "అమర్చారు",
+          "start_ms": 8935,
+          "end_ms": 9655,
           "gop_score": 0.93
         },
         {
           "text": "ప్రతి",
-          "start_ms": 14190,
-          "end_ms": 14680,
+          "start_ms": 10095,
+          "end_ms": 10585,
           "gop_score": 0.93
         },
         {
-          "text": "పేజీలో",
-          "start_ms": 14760,
-          "end_ms": 15365,
+          "text": "గురువారం",
+          "start_ms": 10665,
+          "end_ms": 11385,
           "gop_score": 0.93
         },
         {
-          "text": "అందమైన",
-          "start_ms": 15445,
-          "end_ms": 16165,
+          "text": "తమకు",
+          "start_ms": 11465,
+          "end_ms": 12070,
           "gop_score": 0.93
         },
         {
-          "text": "అడవి",
-          "start_ms": 16245,
-          "end_ms": 16850,
+          "text": "నచ్చిన",
+          "start_ms": 12150,
+          "end_ms": 12755,
           "gop_score": 0.93
         },
         {
-          "text": "చిత్రాలు",
-          "start_ms": 16930,
-          "end_ms": 17535,
+          "text": "కథ",
+          "start_ms": 12835,
+          "end_ms": 13325,
           "gop_score": 0.93
         },
         {
-          "text": "ఉన్నాయి",
-          "start_ms": 17615,
-          "end_ms": 18220,
+          "text": "ఎంచుకుంటారు",
+          "start_ms": 13405,
+          "end_ms": 14240,
           "gop_score": 0.93
         },
         {
-          "text": "తరగతిలోని",
-          "start_ms": 18660,
-          "end_ms": 19610,
+          "text": "రవి",
+          "start_ms": 14680,
+          "end_ms": 15130,
+          "gop_score": 0.86
+        },
+        {
+          "text": "రవి",
+          "start_ms": 15240,
+          "end_ms": 15730,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ముందుగా",
+          "start_ms": 15815,
+          "end_ms": 16420,
           "gop_score": 0.93
         },
         {
-          "text": "పిల్లలందరూ",
-          "start_ms": 19690,
-          "end_ms": 20525,
+          "text": "పెద్ద",
+          "start_ms": 16500,
+          "end_ms": 16990,
           "gop_score": 0.93
         },
         {
-          "text": "చప్పట్లు",
-          "start_ms": 20605,
-          "end_ms": 21210,
+          "text": "పదాలు",
+          "start_ms": 17070,
+          "end_ms": 17675,
           "gop_score": 0.93
         },
         {
-          "text": "కొట్టి",
-          "start_ms": 21290,
-          "end_ms": 21780,
+          "text": "చదవడానికి",
+          "start_ms": 17755,
+          "end_ms": 18705,
           "gop_score": 0.93
         },
         {
-          "text": "ఆనందించారు",
-          "start_ms": 21860,
-          "end_ms": 22695,
+          "text": "కొంచెం",
+          "start_ms": 18785,
+          "end_ms": 19275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "భయపడేవాడు",
+          "start_ms": 19355,
+          "end_ms": 20305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అతని",
+          "start_ms": 20745,
+          "end_ms": 21350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "స్నేహితురాలు",
+          "start_ms": 21430,
+          "end_ms": 22265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బడిలో",
+          "start_ms": 22345,
+          "end_ms": 22835,
+          "gop_score": 0.31
+        },
+        {
+          "text": "అతనితో",
+          "start_ms": 22930,
+          "end_ms": 23650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కలిసి",
+          "start_ms": 23730,
+          "end_ms": 24335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చదవడం",
+          "start_ms": 24415,
+          "end_ms": 25135,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ప్రారంభించింది",
+          "start_ms": 25215,
+          "end_ms": 26050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కష్టమైన",
+          "start_ms": 26490,
+          "end_ms": 27210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పదం",
+          "start_ms": 27290,
+          "end_ms": 27780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వస్తే",
+          "start_ms": 27860,
+          "end_ms": 28350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అక్షరాలు",
+          "start_ms": 28430,
+          "end_ms": 29150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "విడదీసి",
+          "start_ms": 29230,
+          "end_ms": 29950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చదివేవారు",
+          "start_ms": 30030,
+          "end_ms": 30865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రెండు",
+          "start_ms": 31305,
+          "end_ms": 31795,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వారాలలో",
+          "start_ms": 31875,
+          "end_ms": 32595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రవి",
+          "start_ms": 32675,
+          "end_ms": 33165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "స్పష్టంగా",
+          "start_ms": 33245,
+          "end_ms": 33850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కథ",
+          "start_ms": 33930,
+          "end_ms": 34420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చదవడం",
+          "start_ms": 34500,
+          "end_ms": 35220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నేర్చుకున్నాడు",
+          "start_ms": 35300,
+          "end_ms": 36135,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆయన",
+          "start_ms": 36575,
+          "end_ms": 37180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తన",
+          "start_ms": 37260,
+          "end_ms": 37750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నానమ్మకు",
+          "start_ms": 37830,
+          "end_ms": 38550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కూడా",
+          "start_ms": 38630,
+          "end_ms": 39120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆ",
+          "start_ms": 39200,
+          "end_ms": 39575,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కథను",
+          "start_ms": 39655,
+          "end_ms": 40260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చదివి",
+          "start_ms": 40340,
+          "end_ms": 40945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వినిపించాడు",
+          "start_ms": 41025,
+          "end_ms": 41860,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నానమ్మ",
+          "start_ms": 42300,
+          "end_ms": 42905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "సంతోషంతో",
+          "start_ms": 42985,
+          "end_ms": 43705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రవిని",
+          "start_ms": 43785,
+          "end_ms": 44390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మెచ్చుకుంది",
+          "start_ms": 44470,
+          "end_ms": 45190,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 6885
+          "end_ms": 5295
         },
         {
-          "start_ms": 7325,
-          "end_ms": 12950
+          "start_ms": 5735,
+          "end_ms": 9655
         },
         {
-          "start_ms": 13390,
-          "end_ms": 18220
+          "start_ms": 10095,
+          "end_ms": 14240
         },
         {
-          "start_ms": 18660,
-          "end_ms": 22695
+          "start_ms": 14680,
+          "end_ms": 20305
+        },
+        {
+          "start_ms": 20745,
+          "end_ms": 26050
+        },
+        {
+          "start_ms": 26490,
+          "end_ms": 30865
+        },
+        {
+          "start_ms": 31305,
+          "end_ms": 36135
+        },
+        {
+          "start_ms": 36575,
+          "end_ms": 41860
+        },
+        {
+          "start_ms": 42300,
+          "end_ms": 45190
+        }
+      ]
+    }
+  },
+  {
+    "id": "te-g3-rail",
+    "lang": "te-IN",
+    "grade": 3,
+    "level": 3,
+    "stage_kind": "passage",
+    "title": "మొదటి రైలు ప్రయాణం",
+    "title_en": "First Train Journey",
+    "text": "కిరణ్ తన తల్లితో కలిసి మొదటిసారి రైలు ఎక్కాడు. రైల్వే స్టేషన్‌లో పెద్ద గడియారం మరియు బోర్డులు చూశాడు. రైలు కూత వేస్తూ నెమ్మదిగా కదలడం ప్రారంభించింది. కిటికీ పక్కన కూర్చుని కిరణ్ బయట దృశ్యాలు చూశాడు. పచ్చని వరి పొలాలు మరియు కొండలు వేగంగా వెనక్కి వెళ్ళాయి. ఒక చిన్న స్టేషన్‌లో వ్యాపారి వేడి వేరుశనగ అమ్మాడు. అమ్మ ఇద్దరికీ కాగితపు పొట్లంలో వేరుశనగ కొన్నది. కిరణ్ తన నోట్‌బుక్‌లో తాను చూసిన ఊర్ల పేర్లు రాసుకున్నాడు. ఆ ప్రయాణం అతనికి ఎప్పటికీ గుర్తుండిపోయే అనుభవమైంది.",
+    "sentences": [
+      "కిరణ్ తన తల్లితో కలిసి మొదటిసారి రైలు ఎక్కాడు.",
+      "రైల్వే స్టేషన్‌లో పెద్ద గడియారం మరియు బోర్డులు చూశాడు.",
+      "రైలు కూత వేస్తూ నెమ్మదిగా కదలడం ప్రారంభించింది.",
+      "కిటికీ పక్కన కూర్చుని కిరణ్ బయట దృశ్యాలు చూశాడు.",
+      "పచ్చని వరి పొలాలు మరియు కొండలు వేగంగా వెనక్కి వెళ్ళాయి.",
+      "ఒక చిన్న స్టేషన్‌లో వ్యాపారి వేడి వేరుశనగ అమ్మాడు.",
+      "అమ్మ ఇద్దరికీ కాగితపు పొట్లంలో వేరుశనగ కొన్నది.",
+      "కిరణ్ తన నోట్‌బుక్‌లో తాను చూసిన ఊర్ల పేర్లు రాసుకున్నాడు.",
+      "ఆ ప్రయాణం అతనికి ఎప్పటికీ గుర్తుండిపోయే అనుభవమైంది."
+    ],
+    "sentence_count": 9,
+    "word_count": 62,
+    "akshara_count": 194,
+    "conjunct_ratio": 0.17,
+    "phrase_break_indices": [
+      6,
+      13,
+      19,
+      26,
+      34,
+      41,
+      47,
+      55,
+      61
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "కిరణ్ ఎవరితో రైలు ప్రయాణం చేశాడు?",
+        "prompt_en": "Who did Kiran travel with?",
+        "expected_answers": [
+          "తల్లి",
+          "అమ్మ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "వ్యాపారి ఏమి అమ్మాడు?",
+        "prompt_en": "What did the vendor sell?",
+        "expected_answers": [
+          "వేరుశనగ"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "దృశ్యాలు అంటే ఏమిటి?",
+        "prompt_en": "What does 'drishyalu' mean?",
+        "expected_answers": [
+          "కనిపించేవి",
+          "చూసినవి"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "కిరణ్ ఊర్ల పేర్లు ఎందుకు రాసుకున్నాడు?",
+        "prompt_en": "Why did Kiran write down town names?",
+        "expected_answers": [
+          "గుర్తుంచుకోవడానికి",
+          "ఆసక్తి"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "కిరణ్ ఎవరితో రైలు ప్రయాణం చేశాడు?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Telugu Demo Reading (First Train Journey)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 47605,
+      "transcript": "కిరణ్ తన తల్లితో కలిసి మొదటిసారి రైలు ఎక్ ఎక్కాడు రైల్వే స్టేషన్‌లో పెద్ద గడియారం మరియు బోర్డులు చూశాడు కూత వేస్తూ నెమ్మదిగా కదలడం ప్రారంభించింది ప్రారంభించింది కిటికీ పక్కన కూర్చుని కిరణ్ బయట దృశ్యాలు చూశాడు పచ్చని తన పొలాలు మరియు కొండలు వేగంగా వెనక్కి వెళ్ళాయి ఒక చిన్న స్టేషన్‌లో వ్యాపారి వేడి వేరుశనగ అమ్మాడు అమ్మ ఇద్దరికీ కాగితపు పొట్లంలో వేరుశనగ కొన్నది కిరణ్ తన నోట్‌బుక్‌లో తాను చూసిన ఊర్ల పేర్లు రాసుకున్నాడు ఆ ప్రయాణం అతనికి ఎప్పటికీ గుర్తుండిపోయే అనుభవమైంది",
+      "words": [
+        {
+          "text": "కిరణ్",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తన",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తల్లితో",
+          "start_ms": 1575,
+          "end_ms": 2240,
+          "gop_score": 0.54
+        },
+        {
+          "text": "కలిసి",
+          "start_ms": 2320,
+          "end_ms": 2925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మొదటిసారి",
+          "start_ms": 3005,
+          "end_ms": 3840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రైలు",
+          "start_ms": 3920,
+          "end_ms": 4410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఎక్",
+          "start_ms": 4490,
+          "end_ms": 4800,
+          "gop_score": 0.44
+        },
+        {
+          "text": "ఎక్కాడు",
+          "start_ms": 4910,
+          "end_ms": 5515,
+          "gop_score": 0.89
+        },
+        {
+          "text": "రైల్వే",
+          "start_ms": 5965,
+          "end_ms": 6455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "స్టేషన్‌లో",
+          "start_ms": 6535,
+          "end_ms": 7255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పెద్ద",
+          "start_ms": 7335,
+          "end_ms": 7825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గడియారం",
+          "start_ms": 7905,
+          "end_ms": 8625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మరియు",
+          "start_ms": 8705,
+          "end_ms": 9310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బోర్డులు",
+          "start_ms": 9390,
+          "end_ms": 9995,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చూశాడు",
+          "start_ms": 10075,
+          "end_ms": 10680,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కూత",
+          "start_ms": 11120,
+          "end_ms": 11610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వేస్తూ",
+          "start_ms": 11690,
+          "end_ms": 12180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నెమ్మదిగా",
+          "start_ms": 12260,
+          "end_ms": 12980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కదలడం",
+          "start_ms": 13060,
+          "end_ms": 13780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ప్రారంభించింది",
+          "start_ms": 13860,
+          "end_ms": 14655,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ప్రారంభించింది",
+          "start_ms": 14765,
+          "end_ms": 15600,
+          "gop_score": 0.91
+        },
+        {
+          "text": "కిటికీ",
+          "start_ms": 16045,
+          "end_ms": 16650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పక్కన",
+          "start_ms": 16730,
+          "end_ms": 17335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కూర్చుని",
+          "start_ms": 17415,
+          "end_ms": 18020,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కిరణ్",
+          "start_ms": 18100,
+          "end_ms": 18705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బయట",
+          "start_ms": 18785,
+          "end_ms": 19390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "దృశ్యాలు",
+          "start_ms": 19470,
+          "end_ms": 20075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చూశాడు",
+          "start_ms": 20155,
+          "end_ms": 20760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పచ్చని",
+          "start_ms": 21200,
+          "end_ms": 21805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తన",
+          "start_ms": 21885,
+          "end_ms": 22375,
+          "gop_score": 0.31
+        },
+        {
+          "text": "పొలాలు",
+          "start_ms": 22470,
+          "end_ms": 23075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మరియు",
+          "start_ms": 23155,
+          "end_ms": 23760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కొండలు",
+          "start_ms": 23840,
+          "end_ms": 24445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వేగంగా",
+          "start_ms": 24525,
+          "end_ms": 25130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వెనక్కి",
+          "start_ms": 25210,
+          "end_ms": 25815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వెళ్ళాయి",
+          "start_ms": 25895,
+          "end_ms": 26500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఒక",
+          "start_ms": 26940,
+          "end_ms": 27430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చిన్న",
+          "start_ms": 27510,
+          "end_ms": 28000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "స్టేషన్‌లో",
+          "start_ms": 28080,
+          "end_ms": 28800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వ్యాపారి",
+          "start_ms": 28880,
+          "end_ms": 29485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వేడి",
+          "start_ms": 29565,
+          "end_ms": 30055,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వేరుశనగ",
+          "start_ms": 30135,
+          "end_ms": 30970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అమ్మాడు",
+          "start_ms": 31050,
+          "end_ms": 31655,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అమ్మ",
+          "start_ms": 32095,
+          "end_ms": 32585,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఇద్దరికీ",
+          "start_ms": 32665,
+          "end_ms": 33385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కాగితపు",
+          "start_ms": 33465,
+          "end_ms": 34185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పొట్లంలో",
+          "start_ms": 34265,
+          "end_ms": 34870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వేరుశనగ",
+          "start_ms": 34950,
+          "end_ms": 35785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కొన్నది",
+          "start_ms": 35865,
+          "end_ms": 36470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కిరణ్",
+          "start_ms": 36910,
+          "end_ms": 37515,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తన",
+          "start_ms": 37595,
+          "end_ms": 38085,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నోట్‌బుక్‌లో",
+          "start_ms": 38165,
+          "end_ms": 39000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తాను",
+          "start_ms": 39080,
+          "end_ms": 39570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చూసిన",
+          "start_ms": 39650,
+          "end_ms": 40255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఊర్ల",
+          "start_ms": 40335,
+          "end_ms": 40825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పేర్లు",
+          "start_ms": 40905,
+          "end_ms": 41395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రాసుకున్నాడు",
+          "start_ms": 41475,
+          "end_ms": 42310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆ",
+          "start_ms": 42750,
+          "end_ms": 43125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ప్రయాణం",
+          "start_ms": 43205,
+          "end_ms": 43810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అతనికి",
+          "start_ms": 43890,
+          "end_ms": 44610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఎప్పటికీ",
+          "start_ms": 44690,
+          "end_ms": 45410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గుర్తుండిపోయే",
+          "start_ms": 45490,
+          "end_ms": 46325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అనుభవమైంది",
+          "start_ms": 46405,
+          "end_ms": 47355,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 5525
+        },
+        {
+          "start_ms": 5965,
+          "end_ms": 10680
+        },
+        {
+          "start_ms": 11120,
+          "end_ms": 15605
+        },
+        {
+          "start_ms": 16045,
+          "end_ms": 20760
+        },
+        {
+          "start_ms": 21200,
+          "end_ms": 26500
+        },
+        {
+          "start_ms": 26940,
+          "end_ms": 31655
+        },
+        {
+          "start_ms": 32095,
+          "end_ms": 36470
+        },
+        {
+          "start_ms": 36910,
+          "end_ms": 42310
+        },
+        {
+          "start_ms": 42750,
+          "end_ms": 47355
         }
       ]
     }

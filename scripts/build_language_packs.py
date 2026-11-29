@@ -13,12 +13,21 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import sys
 import unicodedata
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.nipun_passages_v2 import PASSAGE_BANK_V2
+
 PACKS_DIR = ROOT / "packs"
+WEB_PUBLIC_PACKS_DIR = ROOT / "apps" / "web" / "public" / "packs"
+LAKSHYA_REF_PATH = ROOT / "docs" / "nipun_reference" / "lakshya.reference.json"
 
 VIRAMAS = {
     "\u094d",  # Devanagari
@@ -270,32 +279,32 @@ HINDI_NUMBERS = {
 
 BASE_UI_EN = {
     "app.title": "VaaniNIPUN",
-    "app.subtitle": "Multilingual Oral Reading Fluency Studio",
+    "app.subtitle": "Pan-India NIPUN Reading Observation Studio",
     "nav.brief": "Classroom Brief",
-    "nav.assess": "New Assessment",
-    "nav.roster": "Roster & Insights",
-    "nav.packs": "Language Packs",
+    "nav.assess": "Reading Observation",
+    "nav.roster": "Roster & Drill",
+    "nav.packs": "Languages & SCERT",
     "nav.privacy": "Privacy & Audit",
     "lang.ui_label": "Teacher UI Language",
     "lang.reading_label": "Child Reading Language",
-    "action.start_demo": "Run 1-Click Sample Reading",
+    "action.start_demo": "Run 1-Click Sample Demo",
     "action.start_reading": "Begin Calm Reading",
     "action.stop_reading": "Finish Reading",
-    "action.approve_save": "Teacher Verify & Lock Score",
-    "action.print_pdf": "Export Report Card PDF",
-    "action.export_csv": "Export State Register CSV",
+    "action.approve_save": "Teacher Verify & Save Observation",
+    "action.print_pdf": "Print HPC Observation PDF",
+    "action.export_csv": "Export Observation CSV (Draft Mapping)",
     "action.undo": "Undo Override",
     "action.redo": "Re-record",
-    "action.next_student": "Next Student",
-    "status.provisional": "Provisional Benchmark",
-    "status.offline_ready": "Offline Ready · Zero-Retention Audio",
+    "action.next_student": "Verify & Next Student",
+    "status.provisional": "National Reference (Language-Specific Pending)",
+    "status.offline_ready": "Offline Ready · Zero Audio Retention Default",
     "metric.wcpm": "Words Correct / Min",
-    "metric.accuracy": "Accuracy",
+    "metric.accuracy": "Accuracy (Observation)",
     "metric.cadence": "Prosody Cadence",
     "metric.akshara_rate": "Aksharas / Min",
     "review.tap_hint": "Tap any word chip or speak in your language to override",
     "child.calm_prompt": "Read aloud at your own comfortable pace.",
-    "ethics.footer": "Instructional screening aid — teacher verified. Never used for public ranking.",
+    "ethics.footer": "Stress-free school-based observation aid — teacher decides. Never used for child ranking.",
 }
 
 UI_TRANSLATIONS: dict[str, dict[str, str]] = {
@@ -1039,36 +1048,505 @@ PACK_SPECS: list[dict[str, Any]] = [
             }
         ],
     },
+    # ==================== WAVE 2 (+6 SCHEDULED LANGUAGES — L0 READY TODAY) ====================
+    {
+        "code": "as-IN",
+        "name": "Assamese",
+        "name_native": "অসমীয়া",
+        "script": "Beng",
+        "dir": "ltr",
+        "tier": "C",
+        "wave": "wave_2",
+        "accent_color": "#059669",
+        "region_label": "Assam · Bengali-Assamese Script (Wave 2 L0)",
+        "fonts": ["Noto Sans Bengali", "Plus Jakarta Sans"],
+        "asr": {"webspeech": None, "whisper": "as"},
+        "numeral_map": make_numeral_map(0x09E6),
+        "canonical_replacements": {"ড়": "ড", "ঢ়": "ঢ", "য়": "য", "ৰ": "র"},
+        "schwa_deletion": True,
+        "positional_voicing": False,
+        "g2p": {"ক": "k", "খ": "kh", "গ": "g", "চ": "s", "জ": "z", "ট": "T", "ড": "D", "ত": "t", "দ": "d", "ন": "n", "প": "p", "ব": "b", "ম": "m", "ৰ": "r", "ল": "l", "স": "h", "হ": "h"},
+        "equivalences": [["পানী", "পানি"], ["নৈ", "নই"]],
+        "fillers": ["অঁ", "উঁ"],
+        "numbers": ENGLISH_NUMBERS,
+        "approve_cmds": ["শুদ্ধ", "approve", "sahi bola"],
+        "wrong_cmds": ["ভুল", "mark wrong"],
+        "sample_cmds": ["Class 3 section A roll 4 Ananya", "নৈ শুদ্ধ approve"],
+        "passages": [],
+    },
+    {
+        "code": "kok-IN",
+        "name": "Konkani",
+        "name_native": "कोंकणी",
+        "script": "Deva",
+        "dir": "ltr",
+        "tier": "C",
+        "wave": "wave_2",
+        "accent_color": "#0284C7",
+        "region_label": "Goa & Coastal Belt · Devanagari (Wave 2 L0)",
+        "fonts": ["Noto Sans Devanagari", "Plus Jakarta Sans"],
+        "asr": {"webspeech": None, "whisper": None},
+        "numeral_map": make_numeral_map(0x0966),
+        "canonical_replacements": {"ँ": "ं", "ळ": "ल"},
+        "schwa_deletion": True,
+        "positional_voicing": False,
+        "g2p": {"क": "k", "ख": "kh", "ग": "g", "च": "c", "ज": "j", "ट": "T", "ड": "D", "त": "t", "द": "d", "न": "n", "प": "p", "ब": "b", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "श": "sh", "स": "s", "ह": "h"},
+        "equivalences": [["उदक", "उदक"], ["फुलां", "फुलान"]],
+        "fillers": ["अं", "हं"],
+        "numbers": ENGLISH_NUMBERS,
+        "approve_cmds": ["बरोबर", "approve", "sahi bola"],
+        "wrong_cmds": ["चूक", "mark wrong"],
+        "sample_cmds": ["Class 3 section A roll 2 Sania", "उदक बरोबर approve"],
+        "passages": [],
+    },
+    {
+        "code": "mai-IN",
+        "name": "Maithili",
+        "name_native": "मैथिली",
+        "script": "Deva",
+        "dir": "ltr",
+        "tier": "C",
+        "wave": "wave_2",
+        "accent_color": "#D97706",
+        "region_label": "Bihar & Mithila · Devanagari (Wave 2 L0)",
+        "fonts": ["Noto Sans Devanagari", "Plus Jakarta Sans"],
+        "asr": {"webspeech": None, "whisper": None},
+        "numeral_map": make_numeral_map(0x0966),
+        "canonical_replacements": {"ँ": "ं", "ड़": "ड", "ढ़": "ढ"},
+        "schwa_deletion": True,
+        "positional_voicing": False,
+        "g2p": {"क": "k", "ख": "kh", "ग": "g", "च": "c", "ज": "j", "ट": "T", "ड": "D", "त": "t", "द": "d", "न": "n", "प": "p", "ब": "b", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "श": "sh", "स": "s", "ह": "h"},
+        "equivalences": [["पोखरि", "पोखरी"], ["सूरज", "सुरज"]],
+        "fillers": ["अं", "हूँ"],
+        "numbers": ENGLISH_NUMBERS,
+        "approve_cmds": ["ठीक", "approve", "sahi bola"],
+        "wrong_cmds": ["गलत", "mark wrong"],
+        "sample_cmds": ["Class 3 section A roll 5 Janaki", "पोखरि ठीक approve"],
+        "passages": [],
+    },
+    {
+        "code": "ne-IN",
+        "name": "Nepali",
+        "name_native": "नेपाली",
+        "script": "Deva",
+        "dir": "ltr",
+        "tier": "C",
+        "wave": "wave_2",
+        "accent_color": "#7C3AED",
+        "region_label": "Sikkim & Darjeeling · Devanagari (Wave 2 L0)",
+        "fonts": ["Noto Sans Devanagari", "Plus Jakarta Sans"],
+        "asr": {"webspeech": "ne-NP", "whisper": "ne"},
+        "numeral_map": make_numeral_map(0x0966),
+        "canonical_replacements": {"ँ": "ं", "श": "स", "ष": "स"},
+        "schwa_deletion": True,
+        "positional_voicing": False,
+        "g2p": {"क": "k", "ख": "kh", "ग": "g", "च": "c", "ज": "j", "ट": "T", "ड": "D", "त": "t", "द": "d", "न": "n", "प": "p", "ब": "b", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "स": "s", "ह": "h"},
+        "equivalences": [["फूल", "फुल"], ["पानी", "पानि"]],
+        "fillers": ["अँ", "उम्"],
+        "numbers": ENGLISH_NUMBERS,
+        "approve_cmds": ["ठिक", "approve", "sahi bola"],
+        "wrong_cmds": ["गलत", "mark wrong"],
+        "sample_cmds": ["Class 3 section A roll 3 Pemba", "बगैँचा ठिक approve"],
+        "passages": [],
+    },
+    {
+        "code": "brx-IN",
+        "name": "Bodo",
+        "name_native": "बड़ो",
+        "script": "Deva",
+        "dir": "ltr",
+        "tier": "C",
+        "wave": "wave_2",
+        "accent_color": "#BE185D",
+        "region_label": "Bodoland, Assam · Devanagari (Wave 2 L0)",
+        "fonts": ["Noto Sans Devanagari", "Plus Jakarta Sans"],
+        "asr": {"webspeech": None, "whisper": None},
+        "numeral_map": make_numeral_map(0x0966),
+        "canonical_replacements": {"ँ": "ं", "ड़": "ड"},
+        "schwa_deletion": False,
+        "positional_voicing": False,
+        "g2p": {"क": "k", "ख": "kh", "ग": "g", "च": "c", "ज": "j", "ट": "T", "ड": "D", "त": "t", "द": "d", "न": "n", "प": "p", "ब": "b", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "स": "s", "ह": "h"},
+        "equivalences": [["बिबार", "बिबर"]],
+        "fillers": ["अं", "उं"],
+        "numbers": ENGLISH_NUMBERS,
+        "approve_cmds": ["थार", "approve", "sahi bola"],
+        "wrong_cmds": ["गोरोन्थि", "mark wrong"],
+        "sample_cmds": ["Class 3 section A roll 1 Bina", "बिबार थार approve"],
+        "passages": [],
+    },
+    {
+        "code": "doi-IN",
+        "name": "Dogri",
+        "name_native": "डोगरी",
+        "script": "Deva",
+        "dir": "ltr",
+        "tier": "C",
+        "wave": "wave_2",
+        "accent_color": "#B45309",
+        "region_label": "Jammu & Himachal · Devanagari (Wave 2 L0)",
+        "fonts": ["Noto Sans Devanagari", "Plus Jakarta Sans"],
+        "asr": {"webspeech": None, "whisper": None},
+        "numeral_map": make_numeral_map(0x0966),
+        "canonical_replacements": {"ँ": "ं", "ड़": "ड", "ढ़": "ढ"},
+        "schwa_deletion": True,
+        "positional_voicing": False,
+        "g2p": {"क": "k", "ख": "kh", "ग": "g", "च": "c", "ज": "j", "ट": "T", "ड": "D", "त": "t", "द": "d", "न": "n", "प": "p", "ब": "b", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "श": "sh", "स": "s", "ह": "h"},
+        "equivalences": [["फुल्ल", "फुल"], ["दुद्ध", "दूध"]],
+        "fillers": ["अं", "हूँ"],
+        "numbers": ENGLISH_NUMBERS,
+        "approve_cmds": ["ठीक", "approve", "sahi bola"],
+        "wrong_cmds": ["गलत", "mark wrong"],
+        "sample_cmds": ["Class 3 section A roll 6 Anjali", "फुल्ल ठीक approve"],
+        "passages": [],
+    },
 ]
 
 
-def build_benchmarks(code: str) -> list[dict[str, Any]]:
-    # Provisional grade-wise oral reading fluency screening thresholds
-    # Note: WCPM differs by script/word-length density; explicitly marked provisional per NIPUN honesty policy.
-    is_agglutinative = code in ("ta-IN", "te-IN", "kn-IN", "ml-IN")
-    grade_wcpm = (
-        {1: 14, 2: 24, 3: 34, 4: 44, 5: 54}
-        if is_agglutinative
-        else {1: 20, 2: 35, 3: 45, 4: 60, 5: 75}
+ORTHOGRAPHIC_CAVEATS: dict[str, tuple[str, list[dict[str, Any]]]] = {
+    "ta-IN": (
+        "MoE NIPUN Bharat explicitly notes Tamil has complex orthographic/morphological patterns that take longer to learn; agglutinative word lengths differ from analytic scripts — never compare raw WCPM across languages without aksharas/min.",
+        [{"source": "S1", "pdf_page": 50, "printed_page": 48}],
+    ),
+    "ur-IN": (
+        "MoE NIPUN Bharat explicitly names Urdu among languages with complex spelling patterns (RTL Perso-Arabic script with optional harakat diacritics) taking longer to learn; track aksharas/min alongside WCPM.",
+        [{"source": "S1", "pdf_page": 50, "printed_page": 48}],
+    ),
+    "en-IN": (
+        "MoE NIPUN Bharat explicitly names English as having deep/complex spelling-to-sound rules that take longer to decode than transparent Indic scripts.",
+        [{"source": "S1", "pdf_page": 50, "printed_page": 48}],
+    ),
+}
+
+# Honest L0-L4 Readiness Level per language (AC-12, G-13, G-14)
+READINESS_MAP: dict[str, tuple[str, str]] = {
+    "hi-IN": ("L2", "L2 Assisted — Localized UI, reviewed normalization/G2P, browser read-speech tested; child-speech L3 evaluation & SCERT L4 pending."),
+    "en-IN": ("L2", "L2 Assisted — Localized UI, reviewed G2P, browser read-speech tested; child-speech L3 evaluation & SCERT L4 pending."),
+    "ta-IN": ("L1", "L1 Localized — Localized Tamil UI, positional voicing rules & L0 manual-assist tapper ready; read-speech ASR & SCERT L4 pending."),
+    "te-IN": ("L1", "L1 Localized — Localized Telugu UI & L0 manual-assist tapper ready; read-speech ASR & SCERT L4 pending."),
+    "bn-IN": ("L1", "L1 Localized — Localized Bengali UI & L0 manual-assist tapper ready; read-speech ASR & SCERT L4 pending."),
+    "mr-IN": ("L1", "L1 Localized — Localized Marathi UI & L0 manual-assist tapper ready; read-speech ASR & SCERT L4 pending."),
+    "ur-IN": ("L1", "L1 Localized — RTL Arabic/Urdu script, localized UI & L0 manual-assist ready; read-speech ASR & SCERT L4 pending."),
+}
+
+
+def build_profile(spec: dict[str, Any]) -> dict[str, Any]:
+    code = spec["code"]
+    wave = spec.get("wave", "wave_1")
+    readiness_level, readiness_summary = READINESS_MAP.get(
+        code,
+        (
+            "L0",
+            f"L0 Manual-Assist — {spec['name']} script, bundled local fonts, passages & offline tap running-record ready on Day 1; native UI review & ASR verification pending.",
+        ),
     )
-    rows = []
-    for grade, target in grade_wcpm.items():
-        rows.append({
+    caveat_note, caveat_refs = ORTHOGRAPHIC_CAVEATS.get(
+        code,
+        (
+            f"Language-specific ORF speed norms for {spec['name']} are pending NCERT's Indian-language ORF study and State SCERT confirmation; always display aksharas/min alongside WCPM.",
+            [{"source": "S1", "pdf_page": 199, "printed_page": 197}, {"source": "S1", "pdf_page": 188, "printed_page": 186}],
+        ),
+    )
+    asr_ws = spec["asr"].get("webspeech")
+    asr_wh = spec["asr"].get("whisper")
+    asr_verification = [
+        {
+            "provider": "manual_tap_running_record",
+            "lang_code": code,
+            "status": "manual_fallback",
+            "tested_date": "2026-11-29",
+            "note": "Works 100% offline with zero speech recognition dependency.",
+        },
+        {
+            "provider": "browser_webspeech",
+            "lang_code": asr_ws,
+            "status": "verified_read_speech" if code in ("hi-IN", "en-IN") else ("untested" if asr_ws else "unsupported"),
+            "tested_date": "2026-11-29" if code in ("hi-IN", "en-IN") else None,
+            "note": (
+                "Verified on adult read-aloud; sends audio to browser vendor cloud (not private for school pilots)."
+                if code in ("hi-IN", "en-IN")
+                else ("Browser code listed; not yet tested on child speech — default to L0 Manual-Assist." if asr_ws else "No verified browser WebSpeech locale; uses L0 Manual-Assist.")
+            ),
+        },
+        {
+            "provider": "local_whisper_optional",
+            "lang_code": asr_wh,
+            "status": "untested" if asr_wh else "unsupported",
+            "tested_date": None,
+            "note": "Optional self-hosted container adapter (WHISPER_URL); child speech WER not yet measured.",
+        },
+    ]
+    return {
+        "code": code,
+        "readiness_level": readiness_level,
+        "readiness_summary": readiness_summary,
+        "script": spec["script"],
+        "direction": spec["dir"],
+        "orthographic_complexity_note": caveat_note,
+        "orthographic_complexity_refs": caveat_refs,
+        "positional_voicing": bool(spec["positional_voicing"]),
+        "akshara_counting_rule": "Unicode NFC grapheme cluster merging virama/halant conjuncts and combining marks.",
+        "bundled_fonts": spec["fonts"],
+        "asr_verification": asr_verification,
+        "benchmark_status": "national_reference_pending",
+        "native_reviewer": None,
+        "review_date": None,
+        "wave": wave,
+    }
+
+
+def build_benchmarks(code: str) -> list[dict[str, Any]]:
+    """
+    Canonical NIPUN Bharat Benchmark Model v2 generated directly from
+    `docs/nipun_reference/lakshya.reference.json` (AC-01..AC-07).
+    Zero accuracy_min gating, zero fabricated dates, full citations + conflicts.
+    """
+    ref_doc = json.loads(LAKSHYA_REF_PATH.read_text(encoding="utf-8"))
+    conflict_c2 = ref_doc["source_conflicts"][0]
+    duration_note = "60-second timed window is a configurable operational assumption (not specified in S1/S2/S4)."
+
+    rows: list[dict[str, Any]] = [
+        {
             "lang": code,
-            "grade": grade,
-            "state": "NATIONAL_DEFAULT",
-            "wcpm_min": target,
-            "wcpm_approaching": max(10, round(target * 0.78)),
-            "accuracy_min": 90.0 if grade <= 2 else 93.0,
+            "grade": 0,
+            "state": "NATIONAL_REFERENCE",
+            "stage_mode": "letter_sound_word_checklist",
+            "scope": "nipun_lakshya",
+            "wcpm_min": None,
+            "wcpm_band": None,
+            "comprehension": None,
+            "checklist_criteria": "Recognises letters and corresponding sounds; reads simple words of at least 2 to 3 aksharas.",
+            "ecl_codes": ["ECL1 3.5a", "ECL1 3.6a", "ECL1 3.8b"],
             "hesitation_ms": 3000,
             "max_duration_sec": 60,
+            "duration_assumption_note": "No timed reading protocol for Balvatika; qualitative observation checklist only.",
             "count_insertions_as_errors": False,
-            "source": "NIPUN Bharat FLN Assessment Guidelines (MoE / NCERT Reference Framework — verify state SCERT circular before pilot lock)",
-            "source_date": "2022-07-05",
-            "status": "provisional",
+            "language_specific_value": "pending",
+            "status": "national_reference",
+            "source_refs": [
+                {"source": "S1", "pdf_page": 199, "printed_page": 197},
+                {"source": "S4", "slide": 11},
+            ],
+            "source_conflicts": [],
             "approved_by": None,
-        })
+            "circular_ref": None,
+            "effective_date": None,
+        },
+        {
+            "lang": code,
+            "grade": 1,
+            "state": "NATIONAL_REFERENCE",
+            "stage_mode": "sentence_reading",
+            "scope": "nipun_lakshya",
+            "wcpm_min": None,
+            "wcpm_band": None,
+            "comprehension": None,
+            "checklist_criteria": "Reads small sentences consisting of at least 4-5 simple words in an age-appropriate unknown text.",
+            "ecl_codes": ["ECL1 4.6", "ECL1 4.8"],
+            "hesitation_ms": 3000,
+            "max_duration_sec": 60,
+            "duration_assumption_note": "No WCPM target is stated for Class 1 in S1/S2/S4; sentence-reading observation only.",
+            "count_insertions_as_errors": False,
+            "language_specific_value": "pending",
+            "status": "national_reference",
+            "source_refs": [
+                {"source": "S1", "pdf_page": 200, "printed_page": 198},
+                {"source": "S4", "slide": 11},
+            ],
+            "source_conflicts": [],
+            "approved_by": None,
+            "circular_ref": None,
+            "effective_date": None,
+        },
+        {
+            "lang": code,
+            "grade": 2,
+            "state": "NATIONAL_REFERENCE",
+            "stage_mode": "orf_band",
+            "scope": "nipun_lakshya",
+            "wcpm_min": None,
+            "wcpm_band": {"lower": 45, "upper": 60, "approximate": True},
+            "comprehension": {"asked": 3, "min_correct": None},
+            "checklist_criteria": "Reads age-appropriate unknown text of 8-10 sentences with simple words at approximately 45-60 WCPM with comprehension and clarity.",
+            "ecl_codes": ["ECL1 5.5c", "ECL1 5.6"],
+            "hesitation_ms": 3000,
+            "max_duration_sec": 60,
+            "duration_assumption_note": duration_note,
+            "count_insertions_as_errors": False,
+            "language_specific_value": "pending",
+            "status": "national_reference",
+            "source_refs": [
+                {"source": "S1", "pdf_page": 200, "printed_page": 198},
+                {"source": "S2", "pdf_page": 12},
+                {"source": "S4", "slide": 11},
+                {"source": "S1", "pdf_page": 199, "printed_page": 197},
+            ],
+            "source_conflicts": [
+                {
+                    "id": conflict_c2["id"],
+                    "description": conflict_c2["description"],
+                    "ref": conflict_c2["executive_summary_ref"],
+                    "resolution": conflict_c2["resolution"],
+                }
+            ],
+            "approved_by": None,
+            "circular_ref": None,
+            "effective_date": None,
+        },
+        {
+            "lang": code,
+            "grade": 3,
+            "state": "NATIONAL_REFERENCE",
+            "stage_mode": "orf_min_plus_comprehension",
+            "scope": "nipun_lakshya",
+            "wcpm_min": 60,
+            "wcpm_band": None,
+            "comprehension": {"asked": 4, "min_correct": 3},
+            "checklist_criteria": "Reads at least 60 WCPM correctly (depending on language) from an unknown 8-10 sentence text and answers at least 3 of 4 comprehension questions.",
+            "ecl_codes": ["ECL1 6.5c", "ECL1 6.6c", "ECL2-6.7"] if code == "en-IN" else ["ECL1 6.5c", "ECL1 6.6c"],
+            "hesitation_ms": 3000,
+            "max_duration_sec": 60,
+            "duration_assumption_note": duration_note,
+            "count_insertions_as_errors": False,
+            "language_specific_value": "pending",
+            "status": "national_reference",
+            "source_refs": [
+                {"source": "S1", "pdf_page": 201, "printed_page": 199},
+                {"source": "S2", "pdf_page": 13},
+                {"source": "S4", "slide": 11},
+                {"source": "S1", "pdf_page": 199, "printed_page": 197},
+            ],
+            "source_conflicts": [],
+            "approved_by": None,
+            "circular_ref": None,
+            "effective_date": None,
+        },
+        {
+            "lang": code,
+            "grade": 4,
+            "state": "NATIONAL_REFERENCE",
+            "stage_mode": "observation_only",
+            "scope": "outside_nipun_lakshya",
+            "wcpm_min": None,
+            "wcpm_band": None,
+            "comprehension": None,
+            "checklist_criteria": "Catch-up reading observation — outside published NIPUN Lakshya (which covers Balvatika to Grade 3).",
+            "ecl_codes": [],
+            "hesitation_ms": 3000,
+            "max_duration_sec": 60,
+            "duration_assumption_note": duration_note,
+            "count_insertions_as_errors": False,
+            "language_specific_value": "pending",
+            "status": "national_reference",
+            "source_refs": [{"source": "S4", "slide": 7}],
+            "source_conflicts": [],
+            "approved_by": None,
+            "circular_ref": None,
+            "effective_date": None,
+        },
+        {
+            "lang": code,
+            "grade": 5,
+            "state": "NATIONAL_REFERENCE",
+            "stage_mode": "observation_only",
+            "scope": "outside_nipun_lakshya",
+            "wcpm_min": None,
+            "wcpm_band": None,
+            "comprehension": None,
+            "checklist_criteria": "Catch-up reading observation — outside published NIPUN Lakshya (which covers Balvatika to Grade 3).",
+            "ecl_codes": [],
+            "hesitation_ms": 3000,
+            "max_duration_sec": 60,
+            "duration_assumption_note": duration_note,
+            "count_insertions_as_errors": False,
+            "language_specific_value": "pending",
+            "status": "national_reference",
+            "source_refs": [{"source": "S4", "slide": 7}],
+            "source_conflicts": [],
+            "approved_by": None,
+            "circular_ref": None,
+            "effective_date": None,
+        },
+    ]
     return rows
+
+
+def build_auto_miscues(raw_tokens: list[str], stage_kind: str) -> dict[int, dict[str, Any]]:
+    """Build realistic classroom simulator miscues for demo playback (1 self-correction, 1 omission, 1 amber uncertain)."""
+    n = len(raw_tokens)
+    if stage_kind == "balvatika" or n < 10:
+        return {}
+    clean = lambda w: re.sub(r"[.,!?;:।॥؟،\"'()\[\]\-—]", "", nfc(w))
+    miscues: dict[int, dict[str, Any]] = {}
+    if n >= 12:
+        w2 = clean(raw_tokens[2])
+        miscues[2] = {"kind": "uncertain", "heard": w2, "gop_score": 0.54}
+        w6 = clean(raw_tokens[6])
+        miscues[6] = {"kind": "self_corrected", "attempt": w6[: max(1, len(w6) // 2)]}
+    if n >= 22:
+        miscues[14] = {"kind": "omitted"}
+        miscues[19] = {"kind": "repetition"}
+    if n >= 38:
+        w28 = clean(raw_tokens[28])
+        miscues[28] = {"kind": "substituted", "heard": clean(raw_tokens[1]) if clean(raw_tokens[1]) != w28 else w28 + "a", "gop_score": 0.31}
+    return miscues
+
+
+def write_community_tribal_template() -> None:
+    """Create Odisha-MLE-inspired L0 Community Tribal Language Pack starter template [S1:p264]."""
+    tpl_dir = PACKS_DIR / "_community_tribal_template"
+    tpl_dir.mkdir(parents=True, exist_ok=True)
+    (tpl_dir / "README.md").write_text(
+        "# Community & Tribal Mother-Tongue Language Pack Template (L0 Day-1 Ready)\n\n"
+        "Grounded in Odisha's Mother-Tongue Based Multilingual Education (MLE) programme covering 21 tribal languages across 1,500 schools and 70,000 children (`[S1:p264]`).\n\n"
+        "## How a DIET / SCERT / Community Educator Adds a New Language in 15 Minutes (Zero Code)\n"
+        "1. Copy this folder to `packs/<iso639-3>-IN/` (e.g. `packs/sat-IN/` for Santali, `packs/gon-IN/` for Gondi, `packs/kxu-IN/` for Kui).\n"
+        "2. Edit `manifest.json`, `profile.json`, `passages.json` (8-10 unseen sentences + 4 questions for Class 3), and `ui.json`.\n"
+        "3. Run `python -m vaani_engine.validate_packs` — your language immediately works **100% offline at L0 Manual-Assist** (timer, calm child sheet, tactile running-record tapper, 4-question understanding step, HPC observation PDF, and PTM slip) with zero ASR dependency!\n",
+        encoding="utf-8",
+    )
+    (tpl_dir / "sample_profile.json").write_text(
+        json.dumps(
+            {
+                "code": "gon-IN",
+                "readiness_level": "L0",
+                "readiness_summary": "L0 Manual-Assist template for tribal/community mother-tongue classrooms (works offline without ASR).",
+                "script": "Deva",
+                "direction": "ltr",
+                "orthographic_complexity_note": "Confirm local state script (Devanagari / Odia / Telugu / Ol Chiki) with community educators before pilot.",
+                "orthographic_complexity_refs": [{"source": "S1", "pdf_page": 264, "printed_page": 262}],
+                "positional_voicing": False,
+                "akshara_counting_rule": "Unicode NFC grapheme clusters.",
+                "bundled_fonts": ["Noto Sans Devanagari", "Plus Jakarta Sans"],
+                "asr_verification": [
+                    {
+                        "provider": "manual_tap_running_record",
+                        "lang_code": "gon-IN",
+                        "status": "manual_fallback",
+                        "tested_date": "2026-11-29",
+                        "note": "Primary Day-1 offline mode for low-resource mother-tongue classrooms.",
+                    }
+                ],
+                "benchmark_status": "national_reference_pending",
+                "native_reviewer": None,
+                "review_date": None,
+                "wave": "community_mle",
+            },
+            ensure_ascii=False,
+            indent=2,
+        ) + "\n",
+        encoding="utf-8",
+    )
+
+
+def mirror_packs_to_web() -> None:
+    """Keep apps/web/public/packs/ cleanly mirrored to packs/ (AC-14)."""
+    if WEB_PUBLIC_PACKS_DIR.exists():
+        shutil.rmtree(WEB_PUBLIC_PACKS_DIR)
+    WEB_PUBLIC_PACKS_DIR.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(PACKS_DIR / "schema.json", WEB_PUBLIC_PACKS_DIR / "schema.json")
+    for pdir in sorted(PACKS_DIR.iterdir()):
+        if pdir.is_dir() and not pdir.name.startswith("_"):
+            shutil.copytree(pdir, WEB_PUBLIC_PACKS_DIR / pdir.name)
 
 
 def generate_all_packs() -> None:
@@ -1080,6 +1558,16 @@ def generate_all_packs() -> None:
         if gitkeep.exists():
             gitkeep.unlink()
 
+        profile = build_profile(spec)
+        wave = spec.get("wave", "wave_1")
+
+        # Keep only verified/applicable ASR keys (remove unverified mms/sarvam/bhashini guesses, G-14)
+        clean_asr = {
+            "webspeech": spec["asr"].get("webspeech"),
+            "whisper": spec["asr"].get("whisper"),
+            "constrained_decoding": True,
+        }
+
         manifest = {
             "code": code,
             "name": spec["name"],
@@ -1087,25 +1575,25 @@ def generate_all_packs() -> None:
             "script": spec["script"],
             "dir": spec["dir"],
             "tier": spec["tier"],
-            "version": "1.0.0",
+            "wave": wave,
+            "readiness_level": profile["readiness_level"],
+            "version": "2.0.0",
             "status": "beta",
             "reviewed_by": None,
             "accent_color": spec["accent_color"],
             "region_label": spec["region_label"],
             "review_log": [
                 {
-                    "date": "2026-11-28",
-                    "reviewer": "VaaniNIPUN Curriculum Engineering (Self-Reviewed)",
+                    "date": "2026-11-29",
+                    "reviewer": "VaaniNIPUN Curriculum Engineering (Self-Reviewed Draft)",
                     "status": "beta",
-                    "note": "Original copyright-clean classroom passages authored; NFC verified; educator sign-off scheduled for Phase-1 school pilot.",
+                    "note": "Benchmarks synced to MoE NIPUN Bharat Lakshya reference (S1/S2/S4); 8-10 sentence unseen passages & comprehension questions drafted pending native educator sign-off.",
                 }
             ],
             "fonts": spec["fonts"],
-            "asr": {
-                **spec["asr"],
-                "constrained_decoding": True,
-            },
+            "asr": clean_asr,
             "files": {
+                "profile": "profile.json",
                 "orthography": "orthography.json",
                 "phonemes": "phonemes.json",
                 "commands": "commands.json",
@@ -1123,7 +1611,7 @@ def generate_all_packs() -> None:
             "schwa_deletion_word_final": spec["schwa_deletion"],
             "positional_voicing": spec["positional_voicing"],
             "numeral_map": spec["numeral_map"],
-            "sentence_boundaries": [".", "?", "!", "।", "॥", "؟"],
+            "sentence_boundaries": [".", "?", "!", "।", "॥", "؟", "۔"],
             "phrase_boundaries": [",", ";", ":", "،", "—"],
             "virama_chars": sorted(list(VIRAMAS)),
         }
@@ -1140,7 +1628,7 @@ def generate_all_packs() -> None:
 
         commands = {
             "numbers": {nfc(k): v for k, v in spec["numbers"].items()},
-            "grade_keywords": ["class", "grade", "standard", "कक्षा", "वर्ग", "इयत्ता", "வகுப்பு", "తరగతి", "শ্রেণি", "جماعت"],
+            "grade_keywords": ["class", "grade", "standard", "balvatika", "कक्षा", "वर्ग", "इयत्ता", "बालवाटिका", "வகுப்பு", "తరగతి", "শ্রেণি", "جماعت"],
             "section_keywords": ["section", "sec", "division", "सेक्शन", "वर्गखंड", "तुकडी", "பிரிவு", "বিভাগ", "سیکشن"],
             "roll_keywords": ["roll", "roll number", "number", "रोल", "रोल नंबर", "क्रमांक", "எண்", "రోల్", "রোল", "رول"],
             "level_keywords": ["level", "passage", "स्तर", "पायरी", "நிலை", "স্তর"],
@@ -1158,31 +1646,59 @@ def generate_all_packs() -> None:
         }
 
         passages_out = []
-        for p in spec["passages"]:
-            # Fix any stray non-script typo in Odia text if present
-            p_text = p["text"].replace("ବୁলিଲେ", "ବୁଲିଲେ")
+        v2_passages = PASSAGE_BANK_V2[code]
+        for p in v2_passages:
+            p_text = nfc(p["text"])
+            sentences_nfc = [nfc(s) for s in p["sentences"]]
             raw_tokens, w_count, a_count, c_ratio, p_breaks, l_breaks = compute_passage_stats(p_text)
+            miscues = build_auto_miscues(raw_tokens, p["stage_kind"])
             sim = build_simulator_profile(
-                label=f"{spec['name']} Classroom Demo Recording",
-                description="Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+                label=f"{spec['name']} Demo Reading ({p['title_en']})",
+                description="Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
                 raw_tokens=raw_tokens,
-                miscues=p["miscues"],
+                miscues=miscues,
+            )
+            questions_nfc = [
+                {
+                    "id": qitem["id"],
+                    "type": qitem["type"],
+                    "prompt": nfc(qitem["prompt"]),
+                    "prompt_en": qitem["prompt_en"],
+                    "expected_answers": [nfc(ans) for ans in qitem["expected_answers"]],
+                }
+                for qitem in p["questions"]
+            ]
+            bal_cards = (
+                {
+                    "letters": [nfc(x) for x in p["balvatika_cards"]["letters"]],
+                    "simple_words": [nfc(x) for x in p["balvatika_cards"]["simple_words"]],
+                }
+                if p.get("balvatika_cards")
+                else None
             )
             passages_out.append({
                 "id": p["id"],
                 "lang": code,
                 "grade": p["grade"],
                 "level": p["level"],
+                "stage_kind": p["stage_kind"],
                 "title": nfc(p["title"]),
                 "title_en": p["title_en"],
-                "text": nfc(p_text),
+                "text": p_text,
+                "sentences": sentences_nfc,
+                "sentence_count": len(sentences_nfc),
                 "word_count": w_count,
                 "akshara_count": a_count,
                 "conjunct_ratio": c_ratio,
                 "phrase_break_indices": p_breaks,
                 "line_break_indices": l_breaks,
-                "comprehension_prompt": nfc(p["comprehension_prompt"]),
-                "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+                "unknown_text_eligible": True,
+                "review_status": "draft_unreviewed",
+                "ecl_codes": p["ecl_codes"],
+                "questions": questions_nfc,
+                "balvatika_cards": bal_cards,
+                "comprehension_prompt": questions_nfc[0]["prompt"] if questions_nfc else "",
+                "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
                 "simulator": sim,
             })
 
@@ -1191,6 +1707,7 @@ def generate_all_packs() -> None:
 
         files_to_write = {
             "manifest.json": manifest,
+            "profile.json": profile,
             "orthography.json": orthography,
             "phonemes.json": phonemes,
             "commands.json": commands,
@@ -1206,7 +1723,9 @@ def generate_all_packs() -> None:
                 encoding="utf-8",
             )
 
-    print(f"Generated {len(PACK_SPECS)} language packs successfully in {PACKS_DIR}")
+    write_community_tribal_template()
+    mirror_packs_to_web()
+    print(f"Generated {len(PACK_SPECS)} language packs (v2.0.0) + community tribal template & mirrored cleanly to {WEB_PUBLIC_PACKS_DIR}")
 
 
 if __name__ == "__main__":

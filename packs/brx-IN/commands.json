@@ -1,0 +1,141 @@
+{
+  "numbers": {
+    "zero": 0,
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+    "thirteen": 13,
+    "fourteen": 14,
+    "fifteen": 15,
+    "sixteen": 16,
+    "seventeen": 17,
+    "eighteen": 18,
+    "nineteen": 19,
+    "twenty": 20,
+    "twenty one": 21,
+    "twenty two": 22,
+    "twenty three": 23,
+    "twenty four": 24,
+    "twenty five": 25,
+    "thirty": 30,
+    "thirty five": 35,
+    "forty": 40,
+    "forty five": 45,
+    "forty nine": 49,
+    "fifty": 50,
+    "sixty": 60,
+    "seventy": 70,
+    "eighty": 80,
+    "ninety": 90,
+    "hundred": 100
+  },
+  "grade_keywords": [
+    "class",
+    "grade",
+    "standard",
+    "balvatika",
+    "कक्षा",
+    "वर्ग",
+    "इयत्ता",
+    "बालवाटिका",
+    "வகுப்பு",
+    "తరగతి",
+    "শ্রেণি",
+    "جماعت"
+  ],
+  "section_keywords": [
+    "section",
+    "sec",
+    "division",
+    "सेक्शन",
+    "वर्गखंड",
+    "तुकडी",
+    "பிரிவு",
+    "বিভাগ",
+    "سیکشن"
+  ],
+  "roll_keywords": [
+    "roll",
+    "roll number",
+    "number",
+    "रोल",
+    "रोल नंबर",
+    "क्रमांक",
+    "எண்",
+    "రోల్",
+    "রোল",
+    "رول"
+  ],
+  "level_keywords": [
+    "level",
+    "passage",
+    "स्तर",
+    "पायरी",
+    "நிலை",
+    "স্তর"
+  ],
+  "intents": {
+    "approve_word": [
+      "थार",
+      "approve",
+      "sahi bola"
+    ],
+    "mark_wrong": [
+      "गोरोन्थि",
+      "mark wrong"
+    ],
+    "mark_omitted": [
+      "omitted",
+      "skipped",
+      "छूट गया",
+      "छोड़ दिया",
+      "விட்டுவிட்டார்"
+    ],
+    "redo": [
+      "redo",
+      "re-record",
+      "फिर से",
+      "दोबारा",
+      "மீண்டும்"
+    ],
+    "undo": [
+      "undo",
+      "वापस",
+      "पीछे",
+      "ரத்து"
+    ],
+    "save": [
+      "save",
+      "approve assessment",
+      "सहेजें",
+      "सेव करो",
+      "சேமி"
+    ],
+    "next_student": [
+      "next student",
+      "next child",
+      "अगला बच्चा",
+      "अगला विद्यार्थी",
+      "அடுத்த மாணவர்"
+    ],
+    "start_reading": [
+      "start",
+      "begin reading",
+      "शुरू करो",
+      "தொடங்கு"
+    ]
+  },
+  "sample_commands": [
+    "Class 3 section A roll 1 Bina",
+    "बिबार थार approve"
+  ]
+}

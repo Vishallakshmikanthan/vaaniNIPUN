@@ -1,0 +1,1198 @@
+[
+  {
+    "id": "kok-g0-akshar",
+    "lang": "kok-IN",
+    "grade": 0,
+    "level": 1,
+    "stage_kind": "balvatika",
+    "title": "अक्षरां आनी सोपे शब्द",
+    "title_en": "Letters & Simple Words",
+    "text": "कमळ घर फळ नळ मन माड",
+    "sentences": [
+      "कमळ घर फळ नळ मन माड"
+    ],
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 13,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
+    ],
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "क",
+        "म",
+        "ल",
+        "न",
+        "र",
+        "स",
+        "प",
+        "व"
+      ],
+      "simple_words": [
+        "कमळ",
+        "घर",
+        "फळ",
+        "नळ",
+        "मन",
+        "माड"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Konkani Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 4025,
+      "transcript": "कमळ घर फळ नळ मन माड",
+      "words": [
+        {
+          "text": "कमळ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "घर",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फळ",
+          "start_ms": 1575,
+          "end_ms": 2065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "नळ",
+          "start_ms": 2145,
+          "end_ms": 2635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मन",
+          "start_ms": 2715,
+          "end_ms": 3205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "माड",
+          "start_ms": 3285,
+          "end_ms": 3775,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3775
+        }
+      ]
+    }
+  },
+  {
+    "id": "kok-g1-dorya",
+    "lang": "kok-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "ल्हान होडी",
+    "title_en": "Little Boat",
+    "text": "दर्यांत ल्हान होडी चलता. वारें थंड आनी गोड आसा. भुरगीं रेवेंत खेळटात.",
+    "sentences": [
+      "दर्यांत ल्हान होडी चलता.",
+      "वारें थंड आनी गोड आसा.",
+      "भुरगीं रेवेंत खेळटात."
+    ],
+    "sentence_count": 3,
+    "word_count": 12,
+    "akshara_count": 30,
+    "conjunct_ratio": 0.067,
+    "phrase_break_indices": [
+      3,
+      8,
+      11
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "होडी खंय चलता?",
+        "prompt_en": "Where does the boat go?",
+        "expected_answers": [
+          "दर्यांत"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "होडी खंय चलता?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Konkani Demo Reading (Little Boat)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 9230,
+      "transcript": "दर्यांत ल्हान होडी चलता वारें थंड आ आनी गोड आसा भुरगीं रेवेंत खेळटात",
+      "words": [
+        {
+          "text": "दर्यांत",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ल्हान",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होडी",
+          "start_ms": 1575,
+          "end_ms": 2125,
+          "gop_score": 0.54
+        },
+        {
+          "text": "चलता",
+          "start_ms": 2205,
+          "end_ms": 2810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वारें",
+          "start_ms": 3250,
+          "end_ms": 3740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थंड",
+          "start_ms": 3820,
+          "end_ms": 4310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आ",
+          "start_ms": 4390,
+          "end_ms": 4700,
+          "gop_score": 0.44
+        },
+        {
+          "text": "आनी",
+          "start_ms": 4810,
+          "end_ms": 5300,
+          "gop_score": 0.89
+        },
+        {
+          "text": "गोड",
+          "start_ms": 5390,
+          "end_ms": 5880,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आसा",
+          "start_ms": 5960,
+          "end_ms": 6450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भुरगीं",
+          "start_ms": 6890,
+          "end_ms": 7495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रेवेंत",
+          "start_ms": 7575,
+          "end_ms": 8180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "खेळटात",
+          "start_ms": 8260,
+          "end_ms": 8980,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 2810
+        },
+        {
+          "start_ms": 3250,
+          "end_ms": 6450
+        },
+        {
+          "start_ms": 6890,
+          "end_ms": 8980
+        }
+      ]
+    }
+  },
+  {
+    "id": "kok-g2-bag",
+    "lang": "kok-IN",
+    "grade": 2,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "सकाळचो बागो",
+    "title_en": "Morning Garden",
+    "text": "सकाळचें गोड वत आंगणांत पडलें. सानियान झाडांक थंड उदक घालें. मोगऱ्याचीं आनी गुलाबाचीं फुलां फुलिल्लीं. एक हळदुवें फुलपाखरू फुलाचेर येवन बसलें. सानिया ओगी रावोन ताचे पांख पळोवंक लागली. थंड वारें व्हांवलें आनी पानां हाललीं. आज्जीन तिका गरम दूद आनी भाकरी दिली. सानिया खोशयेन आपलें दप्तर घेवन शाळेंत गेली.",
+    "sentences": [
+      "सकाळचें गोड वत आंगणांत पडलें.",
+      "सानियान झाडांक थंड उदक घालें.",
+      "मोगऱ्याचीं आनी गुलाबाचीं फुलां फुलिल्लीं.",
+      "एक हळदुवें फुलपाखरू फुलाचेर येवन बसलें.",
+      "सानिया ओगी रावोन ताचे पांख पळोवंक लागली.",
+      "थंड वारें व्हांवलें आनी पानां हाललीं.",
+      "आज्जीन तिका गरम दूद आनी भाकरी दिली.",
+      "सानिया खोशयेन आपलें दप्तर घेवन शाळेंत गेली."
+    ],
+    "sentence_count": 8,
+    "word_count": 48,
+    "akshara_count": 136,
+    "conjunct_ratio": 0.037,
+    "phrase_break_indices": [
+      4,
+      9,
+      14,
+      20,
+      27,
+      33,
+      40,
+      47
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "सानियान झाडांक कितें घालें?",
+        "prompt_en": "What did Sania give the plants?",
+        "expected_answers": [
+          "उदक",
+          "पाणी"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "ओगी रावप म्हणजे कितें?",
+        "prompt_en": "What does 'ogi raavap' mean?",
+        "expected_answers": [
+          "शांत बसप",
+          "चुप"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "सानिया खोशयेन शाळेंत कित्याक गेली?",
+        "prompt_en": "Why was Sania happy?",
+        "expected_answers": [
+          "सकाळ छान जाली"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "सानियान झाडांक कितें घालें?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Konkani Demo Reading (Morning Garden)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 35110,
+      "transcript": "सकाळचें गोड वत आंगणांत पडलें सानियान झाड झाडांक थंड उदक घालें मोगऱ्याचीं आनी गुलाबाचीं फुलां एक हळदुवें फुलपाखरू फुलाचेर येवन येवन बसलें सानिया ओगी रावोन ताचे पांख पळोवंक लागली गोड वारें व्हांवलें आनी पानां हाललीं आज्जीन तिका गरम दूद आनी भाकरी दिली सानिया खोशयेन आपलें दप्तर घेवन शाळेंत गेली",
+      "words": [
+        {
+          "text": "सकाळचें",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोड",
+          "start_ms": 1120,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वत",
+          "start_ms": 1690,
+          "end_ms": 2240,
+          "gop_score": 0.54
+        },
+        {
+          "text": "आंगणांत",
+          "start_ms": 2320,
+          "end_ms": 3040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पडलें",
+          "start_ms": 3120,
+          "end_ms": 3725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सानियान",
+          "start_ms": 4165,
+          "end_ms": 4885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाड",
+          "start_ms": 4965,
+          "end_ms": 5275,
+          "gop_score": 0.44
+        },
+        {
+          "text": "झाडांक",
+          "start_ms": 5385,
+          "end_ms": 5990,
+          "gop_score": 0.89
+        },
+        {
+          "text": "थंड",
+          "start_ms": 6080,
+          "end_ms": 6570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "उदक",
+          "start_ms": 6650,
+          "end_ms": 7255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "घालें",
+          "start_ms": 7335,
+          "end_ms": 7825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मोगऱ्याचीं",
+          "start_ms": 8265,
+          "end_ms": 8985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आनी",
+          "start_ms": 9065,
+          "end_ms": 9555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गुलाबाचीं",
+          "start_ms": 9635,
+          "end_ms": 10355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फुलां",
+          "start_ms": 10435,
+          "end_ms": 10925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "एक",
+          "start_ms": 11005,
+          "end_ms": 11495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हळदुवें",
+          "start_ms": 11575,
+          "end_ms": 12295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फुलपाखरू",
+          "start_ms": 12375,
+          "end_ms": 13210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फुलाचेर",
+          "start_ms": 13290,
+          "end_ms": 14010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "येवन",
+          "start_ms": 14090,
+          "end_ms": 14655,
+          "gop_score": 0.86
+        },
+        {
+          "text": "येवन",
+          "start_ms": 14765,
+          "end_ms": 15370,
+          "gop_score": 0.91
+        },
+        {
+          "text": "बसलें",
+          "start_ms": 15455,
+          "end_ms": 16060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सानिया",
+          "start_ms": 16500,
+          "end_ms": 17105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ओगी",
+          "start_ms": 17185,
+          "end_ms": 17675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रावोन",
+          "start_ms": 17755,
+          "end_ms": 18360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ताचे",
+          "start_ms": 18440,
+          "end_ms": 18930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पांख",
+          "start_ms": 19010,
+          "end_ms": 19500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पळोवंक",
+          "start_ms": 19580,
+          "end_ms": 20300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लागली",
+          "start_ms": 20380,
+          "end_ms": 20985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोड",
+          "start_ms": 21425,
+          "end_ms": 21915,
+          "gop_score": 0.31
+        },
+        {
+          "text": "वारें",
+          "start_ms": 22010,
+          "end_ms": 22500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "व्हांवलें",
+          "start_ms": 22580,
+          "end_ms": 23185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आनी",
+          "start_ms": 23265,
+          "end_ms": 23755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पानां",
+          "start_ms": 23835,
+          "end_ms": 24325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हाललीं",
+          "start_ms": 24405,
+          "end_ms": 25010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आज्जीन",
+          "start_ms": 25450,
+          "end_ms": 26055,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तिका",
+          "start_ms": 26135,
+          "end_ms": 26625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गरम",
+          "start_ms": 26705,
+          "end_ms": 27310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दूद",
+          "start_ms": 27390,
+          "end_ms": 27880,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आनी",
+          "start_ms": 27960,
+          "end_ms": 28450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भाकरी",
+          "start_ms": 28530,
+          "end_ms": 29135,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दिली",
+          "start_ms": 29215,
+          "end_ms": 29705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सानिया",
+          "start_ms": 30145,
+          "end_ms": 30750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "खोशयेन",
+          "start_ms": 30830,
+          "end_ms": 31550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आपलें",
+          "start_ms": 31630,
+          "end_ms": 32235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दप्तर",
+          "start_ms": 32315,
+          "end_ms": 32920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "घेवन",
+          "start_ms": 33000,
+          "end_ms": 33605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शाळेंत",
+          "start_ms": 33685,
+          "end_ms": 34290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गेली",
+          "start_ms": 34370,
+          "end_ms": 34860,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3725
+        },
+        {
+          "start_ms": 4165,
+          "end_ms": 7825
+        },
+        {
+          "start_ms": 8265,
+          "end_ms": 16060
+        },
+        {
+          "start_ms": 16500,
+          "end_ms": 20985
+        },
+        {
+          "start_ms": 21425,
+          "end_ms": 25010
+        },
+        {
+          "start_ms": 25450,
+          "end_ms": 29705
+        },
+        {
+          "start_ms": 30145,
+          "end_ms": 34860
+        }
+      ]
+    }
+  },
+  {
+    "id": "kok-g3-vachan",
+    "lang": "kok-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "शाळेचो वाचन कोनसो",
+    "title_en": "School Reading Corner",
+    "text": "आमचे शाळेच्या तिसरे यत्तेंत नवो वाचन कोनसो सुरू जालो. थंय चित्रांचीं जायतीं काणयांचीं पुस्तकां मांडिल्लीं आसात. दर शेनवारा भुरगीं आपल्या आवडीचें पुस्तक वेंचतात. आरोहीक सुकण्यांच्यो आनी दर्याच्यो काणयो खूप आवडटात. तिचो इश्ट राज पयलीं जोडाक्षरां वाचतना थोडो थबकतालो. आरोहीन ताका अक्षरां फोडून वाचपाक शिकयलें. दोगूय दर दिसा धा मिनटां मोठ्या आवाजांत वाचतालीं. थोड्याच दिसांनी राज स्पश्टपणान पुरी काणी वाचूंक लागलो. शिक्षकान खोशयेन दोगांयकूय शाबासकी दिली.",
+    "sentences": [
+      "आमचे शाळेच्या तिसरे यत्तेंत नवो वाचन कोनसो सुरू जालो.",
+      "थंय चित्रांचीं जायतीं काणयांचीं पुस्तकां मांडिल्लीं आसात.",
+      "दर शेनवारा भुरगीं आपल्या आवडीचें पुस्तक वेंचतात.",
+      "आरोहीक सुकण्यांच्यो आनी दर्याच्यो काणयो खूप आवडटात.",
+      "तिचो इश्ट राज पयलीं जोडाक्षरां वाचतना थोडो थबकतालो.",
+      "आरोहीन ताका अक्षरां फोडून वाचपाक शिकयलें.",
+      "दोगूय दर दिसा धा मिनटां मोठ्या आवाजांत वाचतालीं.",
+      "थोड्याच दिसांनी राज स्पश्टपणान पुरी काणी वाचूंक लागलो.",
+      "शिक्षकान खोशयेन दोगांयकूय शाबासकी दिली."
+    ],
+    "sentence_count": 9,
+    "word_count": 65,
+    "akshara_count": 198,
+    "conjunct_ratio": 0.096,
+    "phrase_break_indices": [
+      8,
+      15,
+      22,
+      29,
+      37,
+      43,
+      51,
+      59,
+      64
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "भुरगीं खंयच्या दिसा पुस्तक वेंचतात?",
+        "prompt_en": "Which day do children choose books?",
+        "expected_answers": [
+          "शेनवारा",
+          "शनिवार"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "राजाक कोणे मदत केली?",
+        "prompt_en": "Who helped Raj?",
+        "expected_answers": [
+          "आरोही"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "इश्ट म्हणजे कोण?",
+        "prompt_en": "What does 'isht' mean?",
+        "expected_answers": [
+          "मित्र",
+          "दोस्त"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "राज बरें वाचूंक कसो शिकलो?",
+        "prompt_en": "How did Raj learn to read well?",
+        "expected_answers": [
+          "दर दिसा सराव"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "भुरगीं खंयच्या दिसा पुस्तक वेंचतात?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Konkani Demo Reading (School Reading Corner)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 48740,
+      "transcript": "आमचे शाळेच्या तिसरे यत्तेंत नवो वाचन को कोनसो सुरू जालो थंय चित्रांचीं जायतीं काणयांचीं पुस्तकां आसात दर शेनवारा भुरगीं आपल्या आपल्या आवडीचें पुस्तक वेंचतात आरोहीक सुकण्यांच्यो आनी दर्याच्यो काणयो शाळेच्या आवडटात तिचो इश्ट राज पयलीं जोडाक्षरां वाचतना थोडो थबकतालो आरोहीन ताका अक्षरां फोडून वाचपाक शिकयलें दोगूय दर दिसा धा मिनटां मोठ्या आवाजांत वाचतालीं थोड्याच दिसांनी राज स्पश्टपणान पुरी काणी वाचूंक लागलो शिक्षकान खोशयेन दोगांयकूय शाबासकी दिली",
+      "words": [
+        {
+          "text": "आमचे",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शाळेच्या",
+          "start_ms": 1005,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तिसरे",
+          "start_ms": 1690,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "यत्तेंत",
+          "start_ms": 2435,
+          "end_ms": 3040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "नवो",
+          "start_ms": 3120,
+          "end_ms": 3610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाचन",
+          "start_ms": 3690,
+          "end_ms": 4295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "को",
+          "start_ms": 4375,
+          "end_ms": 4685,
+          "gop_score": 0.44
+        },
+        {
+          "text": "कोनसो",
+          "start_ms": 4795,
+          "end_ms": 5400,
+          "gop_score": 0.89
+        },
+        {
+          "text": "सुरू",
+          "start_ms": 5490,
+          "end_ms": 5980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जालो",
+          "start_ms": 6060,
+          "end_ms": 6550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थंय",
+          "start_ms": 6990,
+          "end_ms": 7480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "चित्रांचीं",
+          "start_ms": 7560,
+          "end_ms": 8165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जायतीं",
+          "start_ms": 8245,
+          "end_ms": 8850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "काणयांचीं",
+          "start_ms": 8930,
+          "end_ms": 9650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पुस्तकां",
+          "start_ms": 9730,
+          "end_ms": 10335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आसात",
+          "start_ms": 10415,
+          "end_ms": 11020,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दर",
+          "start_ms": 11460,
+          "end_ms": 11950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शेनवारा",
+          "start_ms": 12030,
+          "end_ms": 12750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भुरगीं",
+          "start_ms": 12830,
+          "end_ms": 13435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आपल्या",
+          "start_ms": 13515,
+          "end_ms": 14080,
+          "gop_score": 0.86
+        },
+        {
+          "text": "आपल्या",
+          "start_ms": 14190,
+          "end_ms": 14795,
+          "gop_score": 0.91
+        },
+        {
+          "text": "आवडीचें",
+          "start_ms": 14880,
+          "end_ms": 15600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पुस्तक",
+          "start_ms": 15680,
+          "end_ms": 16285,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वेंचतात",
+          "start_ms": 16365,
+          "end_ms": 17085,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आरोहीक",
+          "start_ms": 17525,
+          "end_ms": 18245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुकण्यांच्यो",
+          "start_ms": 18325,
+          "end_ms": 19045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आनी",
+          "start_ms": 19125,
+          "end_ms": 19615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दर्याच्यो",
+          "start_ms": 19695,
+          "end_ms": 20300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "काणयो",
+          "start_ms": 20380,
+          "end_ms": 20985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शाळेच्या",
+          "start_ms": 21065,
+          "end_ms": 21555,
+          "gop_score": 0.31
+        },
+        {
+          "text": "आवडटात",
+          "start_ms": 21650,
+          "end_ms": 22485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तिचो",
+          "start_ms": 22925,
+          "end_ms": 23415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "इश्ट",
+          "start_ms": 23495,
+          "end_ms": 23985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "राज",
+          "start_ms": 24065,
+          "end_ms": 24555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पयलीं",
+          "start_ms": 24635,
+          "end_ms": 25240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जोडाक्षरां",
+          "start_ms": 25320,
+          "end_ms": 26040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाचतना",
+          "start_ms": 26120,
+          "end_ms": 26840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थोडो",
+          "start_ms": 26920,
+          "end_ms": 27410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थबकतालो",
+          "start_ms": 27490,
+          "end_ms": 28325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आरोहीन",
+          "start_ms": 28765,
+          "end_ms": 29485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ताका",
+          "start_ms": 29565,
+          "end_ms": 30055,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अक्षरां",
+          "start_ms": 30135,
+          "end_ms": 30740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फोडून",
+          "start_ms": 30820,
+          "end_ms": 31425,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाचपाक",
+          "start_ms": 31505,
+          "end_ms": 32225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शिकयलें",
+          "start_ms": 32305,
+          "end_ms": 33025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दोगूय",
+          "start_ms": 33465,
+          "end_ms": 34070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दर",
+          "start_ms": 34150,
+          "end_ms": 34640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दिसा",
+          "start_ms": 34720,
+          "end_ms": 35210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "धा",
+          "start_ms": 35290,
+          "end_ms": 35665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मिनटां",
+          "start_ms": 35745,
+          "end_ms": 36350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मोठ्या",
+          "start_ms": 36430,
+          "end_ms": 36920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आवाजांत",
+          "start_ms": 37000,
+          "end_ms": 37720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाचतालीं",
+          "start_ms": 37800,
+          "end_ms": 38520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थोड्याच",
+          "start_ms": 38960,
+          "end_ms": 39565,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दिसांनी",
+          "start_ms": 39645,
+          "end_ms": 40250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "राज",
+          "start_ms": 40330,
+          "end_ms": 40820,
+          "gop_score": 0.93
+        },
+        {
+          "text": "स्पश्टपणान",
+          "start_ms": 40900,
+          "end_ms": 41735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पुरी",
+          "start_ms": 41815,
+          "end_ms": 42305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "काणी",
+          "start_ms": 42385,
+          "end_ms": 42875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाचूंक",
+          "start_ms": 42955,
+          "end_ms": 43560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लागलो",
+          "start_ms": 43640,
+          "end_ms": 44245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शिक्षकान",
+          "start_ms": 44685,
+          "end_ms": 45405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "खोशयेन",
+          "start_ms": 45485,
+          "end_ms": 46205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दोगांयकूय",
+          "start_ms": 46285,
+          "end_ms": 47120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शाबासकी",
+          "start_ms": 47200,
+          "end_ms": 47920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दिली",
+          "start_ms": 48000,
+          "end_ms": 48490,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 6550
+        },
+        {
+          "start_ms": 6990,
+          "end_ms": 11020
+        },
+        {
+          "start_ms": 11460,
+          "end_ms": 17085
+        },
+        {
+          "start_ms": 17525,
+          "end_ms": 22485
+        },
+        {
+          "start_ms": 22925,
+          "end_ms": 28325
+        },
+        {
+          "start_ms": 28765,
+          "end_ms": 33025
+        },
+        {
+          "start_ms": 33465,
+          "end_ms": 38520
+        },
+        {
+          "start_ms": 38960,
+          "end_ms": 44245
+        },
+        {
+          "start_ms": 44685,
+          "end_ms": 48490
+        }
+      ]
+    }
+  }
+]

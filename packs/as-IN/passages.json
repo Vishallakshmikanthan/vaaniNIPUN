@@ -1,0 +1,1266 @@
+[
+  {
+    "id": "as-g0-borno",
+    "lang": "as-IN",
+    "grade": 0,
+    "level": 1,
+    "stage_kind": "balvatika",
+    "title": "বৰ্ণ আৰু সৰল শব্দ",
+    "title_en": "Letters & Simple Words",
+    "text": "কলম ঘৰ ফল পানী ফুল নাও",
+    "sentences": [
+      "কলম ঘৰ ফল পানী ফুল নাও"
+    ],
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 13,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
+    ],
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "অ",
+        "আ",
+        "ক",
+        "ম",
+        "ল",
+        "ন",
+        "ৰ",
+        "প"
+      ],
+      "simple_words": [
+        "কলম",
+        "ঘৰ",
+        "ফল",
+        "পানী",
+        "ফুল",
+        "নাও"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Assamese Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 4025,
+      "transcript": "কলম ঘৰ ফল পানী ফুল নাও",
+      "words": [
+        {
+          "text": "কলম",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ঘৰ",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ফল",
+          "start_ms": 1575,
+          "end_ms": 2065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পানী",
+          "start_ms": 2145,
+          "end_ms": 2635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ফুল",
+          "start_ms": 2715,
+          "end_ms": 3205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "নাও",
+          "start_ms": 3285,
+          "end_ms": 3775,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3775
+        }
+      ]
+    }
+  },
+  {
+    "id": "as-g1-charai",
+    "lang": "as-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "সৰু চৰাই",
+    "title_en": "Little Bird",
+    "text": "সৰু চৰাই গছত বহিল। ই মিঠা পকা আম খালে। লৰা-ছোৱালীয়ে দেখি হাঁহিলে।",
+    "sentences": [
+      "সৰু চৰাই গছত বহিল।",
+      "ই মিঠা পকা আম খালে।",
+      "লৰা-ছোৱালীয়ে দেখি হাঁহিলে।"
+    ],
+    "sentence_count": 3,
+    "word_count": 12,
+    "akshara_count": 31,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      3,
+      8,
+      11
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "চৰাই ক’ত বহিল?",
+        "prompt_en": "Where did the bird sit?",
+        "expected_answers": [
+          "গছত"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "চৰাই ক’ত বহিল?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Assamese Demo Reading (Little Bird)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 9345,
+      "transcript": "সৰু চৰাই গছত বহিল ই মিঠা প পকা আম খালে লৰাছোৱালীয়ে দেখি হাঁহিলে",
+      "words": [
+        {
+          "text": "সৰু",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "চৰাই",
+          "start_ms": 890,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "গছত",
+          "start_ms": 1575,
+          "end_ms": 2240,
+          "gop_score": 0.54
+        },
+        {
+          "text": "বহিল",
+          "start_ms": 2320,
+          "end_ms": 2925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ই",
+          "start_ms": 3365,
+          "end_ms": 3740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "মিঠা",
+          "start_ms": 3820,
+          "end_ms": 4310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "প",
+          "start_ms": 4390,
+          "end_ms": 4700,
+          "gop_score": 0.44
+        },
+        {
+          "text": "পকা",
+          "start_ms": 4810,
+          "end_ms": 5300,
+          "gop_score": 0.89
+        },
+        {
+          "text": "আম",
+          "start_ms": 5390,
+          "end_ms": 5880,
+          "gop_score": 0.93
+        },
+        {
+          "text": "খালে",
+          "start_ms": 5960,
+          "end_ms": 6450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "লৰাছোৱালীয়ে",
+          "start_ms": 6890,
+          "end_ms": 7840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "দেখি",
+          "start_ms": 7920,
+          "end_ms": 8410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "হাঁহিলে",
+          "start_ms": 8490,
+          "end_ms": 9095,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 2925
+        },
+        {
+          "start_ms": 3365,
+          "end_ms": 6450
+        },
+        {
+          "start_ms": 6890,
+          "end_ms": 9095
+        }
+      ]
+    }
+  },
+  {
+    "id": "as-g2-noi",
+    "lang": "as-IN",
+    "grade": 2,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "ব্ৰহ্মপুত্ৰৰ পাৰৰ পুৱা",
+    "title_en": "Morning by the River",
+    "text": "পুৱাৰ ৰ’দ নৈৰ পানীত জিলিকি উঠিছিল। অনন্যাই ককাকৰ লগত নৈৰ পাৰত ফুৰিবলৈ গ’ল। নৈত এখন কাঠৰ নাও লাহে লাহে ভাঁহি আছিল। নাৱৰীয়াজনে মিঠা সুৰেৰে বিহু গীত গাইছিল। পাৰত বগা বগলী এটা মনে মনে ৰৈ আছিল। শীতল বতাহত কঁহুৱা ফুলবোৰ হালি-জালি আছিল। অনন্যাই ঢৌবোৰ গণি বৰ আনন্দ পালে। ঘৰলৈ আহি তাই বহীত নৈৰ ছবি আঁকিলে।",
+    "sentences": [
+      "পুৱাৰ ৰ’দ নৈৰ পানীত জিলিকি উঠিছিল।",
+      "অনন্যাই ককাকৰ লগত নৈৰ পাৰত ফুৰিবলৈ গ’ল।",
+      "নৈত এখন কাঠৰ নাও লাহে লাহে ভাঁহি আছিল।",
+      "নাৱৰীয়াজনে মিঠা সুৰেৰে বিহু গীত গাইছিল।",
+      "পাৰত বগা বগলী এটা মনে মনে ৰৈ আছিল।",
+      "শীতল বতাহত কঁহুৱা ফুলবোৰ হালি-জালি আছিল।",
+      "অনন্যাই ঢৌবোৰ গণি বৰ আনন্দ পালে।",
+      "ঘৰলৈ আহি তাই বহীত নৈৰ ছবি আঁকিলে।"
+    ],
+    "sentence_count": 8,
+    "word_count": 54,
+    "akshara_count": 151,
+    "conjunct_ratio": 0.02,
+    "phrase_break_indices": [
+      5,
+      12,
+      20,
+      26,
+      34,
+      40,
+      46,
+      53
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "অনন্যা কাৰ লগত ফুৰিবলৈ গ’ল?",
+        "prompt_en": "Who did Ananya walk with?",
+        "expected_answers": [
+          "ককাক"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "নাৱৰীয়া কোন?",
+        "prompt_en": "Who is a 'naworiya'?",
+        "expected_answers": [
+          "নাও চলোৱা মানুহ",
+          "মাঝি"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "অনন্যাই ঘৰলৈ আহি কি কৰিলে?",
+        "prompt_en": "What did Ananya do at home?",
+        "expected_answers": [
+          "ছবি আঁকিলে"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "অনন্যা কাৰ লগত ফুৰিবলৈ গ’ল?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Assamese Demo Reading (Morning by the River)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 39120,
+      "transcript": "পুৱাৰ ৰ’দ নৈৰ পানীত জিলিকি উঠিছিল অনন অনন্যাই ককাকৰ লগত নৈৰ পাৰত ফুৰিবলৈ গ’ল নৈত কাঠৰ নাও লাহে লাহে ভাঁহি ভাঁহি আছিল নাৱৰীয়াজনে মিঠা সুৰেৰে বিহু গীত গাইছিল পাৰত ৰ’দ বগলী এটা মনে মনে ৰৈ আছিল শীতল বতাহত কঁহুৱা ফুলবোৰ হালিজালি আছিল অনন্যাই ঢৌবোৰ গণি বৰ আনন্দ পালে ঘৰলৈ আহি তাই বহীত নৈৰ ছবি আঁকিলে",
+      "words": [
+        {
+          "text": "পুৱাৰ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ৰ’দ",
+          "start_ms": 1005,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "নৈৰ",
+          "start_ms": 1690,
+          "end_ms": 2240,
+          "gop_score": 0.54
+        },
+        {
+          "text": "পানীত",
+          "start_ms": 2320,
+          "end_ms": 2925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "জিলিকি",
+          "start_ms": 3005,
+          "end_ms": 3610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "উঠিছিল",
+          "start_ms": 3690,
+          "end_ms": 4410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "অনন",
+          "start_ms": 4850,
+          "end_ms": 5160,
+          "gop_score": 0.44
+        },
+        {
+          "text": "অনন্যাই",
+          "start_ms": 5270,
+          "end_ms": 5990,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ককাকৰ",
+          "start_ms": 6080,
+          "end_ms": 6800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "লগত",
+          "start_ms": 6880,
+          "end_ms": 7485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "নৈৰ",
+          "start_ms": 7565,
+          "end_ms": 8055,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পাৰত",
+          "start_ms": 8135,
+          "end_ms": 8740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ফুৰিবলৈ",
+          "start_ms": 8820,
+          "end_ms": 9540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "গ’ল",
+          "start_ms": 9620,
+          "end_ms": 10225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "নৈত",
+          "start_ms": 10665,
+          "end_ms": 11155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "কাঠৰ",
+          "start_ms": 11235,
+          "end_ms": 11840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "নাও",
+          "start_ms": 11920,
+          "end_ms": 12410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "লাহে",
+          "start_ms": 12490,
+          "end_ms": 12980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "লাহে",
+          "start_ms": 13060,
+          "end_ms": 13550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ভাঁহি",
+          "start_ms": 13630,
+          "end_ms": 14080,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ভাঁহি",
+          "start_ms": 14190,
+          "end_ms": 14680,
+          "gop_score": 0.91
+        },
+        {
+          "text": "আছিল",
+          "start_ms": 14765,
+          "end_ms": 15370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "নাৱৰীয়াজনে",
+          "start_ms": 15810,
+          "end_ms": 16760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "মিঠা",
+          "start_ms": 16840,
+          "end_ms": 17330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "সুৰেৰে",
+          "start_ms": 17410,
+          "end_ms": 18015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বিহু",
+          "start_ms": 18095,
+          "end_ms": 18585,
+          "gop_score": 0.93
+        },
+        {
+          "text": "গীত",
+          "start_ms": 18665,
+          "end_ms": 19155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "গাইছিল",
+          "start_ms": 19235,
+          "end_ms": 19955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পাৰত",
+          "start_ms": 20395,
+          "end_ms": 21000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ৰ’দ",
+          "start_ms": 21080,
+          "end_ms": 21570,
+          "gop_score": 0.31
+        },
+        {
+          "text": "বগলী",
+          "start_ms": 21665,
+          "end_ms": 22270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "এটা",
+          "start_ms": 22350,
+          "end_ms": 22840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "মনে",
+          "start_ms": 22920,
+          "end_ms": 23410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "মনে",
+          "start_ms": 23490,
+          "end_ms": 23980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ৰৈ",
+          "start_ms": 24060,
+          "end_ms": 24435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "আছিল",
+          "start_ms": 24515,
+          "end_ms": 25120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "শীতল",
+          "start_ms": 25560,
+          "end_ms": 26165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বতাহত",
+          "start_ms": 26245,
+          "end_ms": 26965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "কঁহুৱা",
+          "start_ms": 27045,
+          "end_ms": 27650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ফুলবোৰ",
+          "start_ms": 27730,
+          "end_ms": 28450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "হালিজালি",
+          "start_ms": 28530,
+          "end_ms": 29250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "আছিল",
+          "start_ms": 29330,
+          "end_ms": 29935,
+          "gop_score": 0.93
+        },
+        {
+          "text": "অনন্যাই",
+          "start_ms": 30375,
+          "end_ms": 31095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ঢৌবোৰ",
+          "start_ms": 31175,
+          "end_ms": 31780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "গণি",
+          "start_ms": 31860,
+          "end_ms": 32350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বৰ",
+          "start_ms": 32430,
+          "end_ms": 32920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "আনন্দ",
+          "start_ms": 33000,
+          "end_ms": 33605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পালে",
+          "start_ms": 33685,
+          "end_ms": 34175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ঘৰলৈ",
+          "start_ms": 34615,
+          "end_ms": 35220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "আহি",
+          "start_ms": 35300,
+          "end_ms": 35790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "তাই",
+          "start_ms": 35870,
+          "end_ms": 36360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বহীত",
+          "start_ms": 36440,
+          "end_ms": 37045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "নৈৰ",
+          "start_ms": 37125,
+          "end_ms": 37615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ছবি",
+          "start_ms": 37695,
+          "end_ms": 38185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "আঁকিলে",
+          "start_ms": 38265,
+          "end_ms": 38870,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4410
+        },
+        {
+          "start_ms": 4850,
+          "end_ms": 10225
+        },
+        {
+          "start_ms": 10665,
+          "end_ms": 15370
+        },
+        {
+          "start_ms": 15810,
+          "end_ms": 19955
+        },
+        {
+          "start_ms": 20395,
+          "end_ms": 25120
+        },
+        {
+          "start_ms": 25560,
+          "end_ms": 29935
+        },
+        {
+          "start_ms": 30375,
+          "end_ms": 34175
+        },
+        {
+          "start_ms": 34615,
+          "end_ms": 38870
+        }
+      ]
+    }
+  },
+  {
+    "id": "as-g3-puthi",
+    "lang": "as-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "বিদ্যালয়ৰ পুথিভঁৰাল",
+    "title_en": "School Book Corner",
+    "text": "আমাৰ বিদ্যালয়ৰ তৃতীয় শ্ৰেণীত নতুন পঢ়াৰ কোণ হ’ল। তাত ৰঙীন ছবি থকা বহু সাধু কিতাপ সজাই থোৱা আছে। প্ৰতি শনিবাৰে ল’ৰা-ছোৱালীয়ে নিজৰ পছন্দৰ কিতাপ বাছে। জোনালীয়ে চৰাই আৰু অৰণ্যৰ সাধু পঢ়ি ভাল পায়। তাইৰ বন্ধু বিতু আগতে যুক্তাক্ষৰ পঢ়িবলৈ ভয় কৰিছিল। জোনালীয়ে তাক আখৰ ভাঙি পঢ়াৰ নিয়ম দেখুৱালে। দুয়ো প্ৰতিদিনে দহ মিনিট একেলগে সাধু পঢ়িছিল। অলপ দিনতে বিতুৱে স্পষ্টকৈ গোটেই সাধু পঢ়িব পৰা হ’ল। শিক্ষকে হাঁহি মাৰি দুয়োকে শলাগ ল’লে।",
+    "sentences": [
+      "আমাৰ বিদ্যালয়ৰ তৃতীয় শ্ৰেণীত নতুন পঢ়াৰ কোণ হ’ল।",
+      "তাত ৰঙীন ছবি থকা বহু সাধু কিতাপ সজাই থোৱা আছে।",
+      "প্ৰতি শনিবাৰে ল’ৰা-ছোৱালীয়ে নিজৰ পছন্দৰ কিতাপ বাছে।",
+      "জোনালীয়ে চৰাই আৰু অৰণ্যৰ সাধু পঢ়ি ভাল পায়।",
+      "তাইৰ বন্ধু বিতু আগতে যুক্তাক্ষৰ পঢ়িবলৈ ভয় কৰিছিল।",
+      "জোনালীয়ে তাক আখৰ ভাঙি পঢ়াৰ নিয়ম দেখুৱালে।",
+      "দুয়ো প্ৰতিদিনে দহ মিনিট একেলগে সাধু পঢ়িছিল।",
+      "অলপ দিনতে বিতুৱে স্পষ্টকৈ গোটেই সাধু পঢ়িব পৰা হ’ল।",
+      "শিক্ষকে হাঁহি মাৰি দুয়োকে শলাগ ল’লে।"
+    ],
+    "sentence_count": 9,
+    "word_count": 70,
+    "akshara_count": 201,
+    "conjunct_ratio": 0.06,
+    "phrase_break_indices": [
+      7,
+      17,
+      24,
+      32,
+      40,
+      47,
+      54,
+      63,
+      69
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ছাত্ৰ-ছাত্ৰীয়ে কোন দিনা কিতাপ বাছে?",
+        "prompt_en": "Which day do students choose books?",
+        "expected_answers": [
+          "শনিবাৰ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "বিতুক কোনে সহায় কৰিলে?",
+        "prompt_en": "Who helped Bitu?",
+        "expected_answers": [
+          "জোনালী"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "শলাগ লোৱা মানে কি?",
+        "prompt_en": "What does 'sholag lowa' mean?",
+        "expected_answers": [
+          "প্ৰশংসা কৰা"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "বিতু কেনেকৈ ভালকৈ পঢ়িব পাৰিলে?",
+        "prompt_en": "How did Bitu improve?",
+        "expected_answers": [
+          "প্ৰতিদিনে অনুশীলন"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ছাত্ৰ-ছাত্ৰীয়ে কোন দিনা কিতাপ বাছে?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Assamese Demo Reading (School Book Corner)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 50900,
+      "transcript": "আমাৰ বিদ্যালয়ৰ তৃতীয় শ্ৰেণীত নতুন পঢ়াৰ ক কোণ হ’ল তাত ৰঙীন ছবি থকা বহু সাধু সজাই থোৱা আছে প্ৰতি শনিবাৰে শনিবাৰে ল’ৰাছোৱালীয়ে নিজৰ পছন্দৰ কিতাপ বাছে জোনালীয়ে চৰাই আৰু বিদ্যালয়ৰ সাধু পঢ়ি ভাল পায় তাইৰ বন্ধু বিতু আগতে যুক্তাক্ষৰ পঢ়িবলৈ ভয় কৰিছিল জোনালীয়ে তাক আখৰ ভাঙি পঢ়াৰ নিয়ম দেখুৱালে দুয়ো প্ৰতিদিনে দহ মিনিট একেলগে সাধু পঢ়িছিল অলপ দিনতে বিতুৱে স্পষ্টকৈ গোটেই সাধু পঢ়িব পৰা হ’ল শিক্ষকে হাঁহি মাৰি দুয়োকে শলাগ ল’লে",
+      "words": [
+        {
+          "text": "আমাৰ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বিদ্যালয়ৰ",
+          "start_ms": 1005,
+          "end_ms": 1840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "তৃতীয়",
+          "start_ms": 1920,
+          "end_ms": 2585,
+          "gop_score": 0.54
+        },
+        {
+          "text": "শ্ৰেণীত",
+          "start_ms": 2665,
+          "end_ms": 3270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "নতুন",
+          "start_ms": 3350,
+          "end_ms": 3955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পঢ়াৰ",
+          "start_ms": 4035,
+          "end_ms": 4640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ক",
+          "start_ms": 4720,
+          "end_ms": 5030,
+          "gop_score": 0.44
+        },
+        {
+          "text": "কোণ",
+          "start_ms": 5140,
+          "end_ms": 5630,
+          "gop_score": 0.89
+        },
+        {
+          "text": "হ’ল",
+          "start_ms": 5720,
+          "end_ms": 6325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "তাত",
+          "start_ms": 6765,
+          "end_ms": 7255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ৰঙীন",
+          "start_ms": 7335,
+          "end_ms": 7940,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ছবি",
+          "start_ms": 8020,
+          "end_ms": 8510,
+          "gop_score": 0.93
+        },
+        {
+          "text": "থকা",
+          "start_ms": 8590,
+          "end_ms": 9080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বহু",
+          "start_ms": 9160,
+          "end_ms": 9650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "সাধু",
+          "start_ms": 9730,
+          "end_ms": 10220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "সজাই",
+          "start_ms": 10300,
+          "end_ms": 10905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "থোৱা",
+          "start_ms": 10985,
+          "end_ms": 11475,
+          "gop_score": 0.93
+        },
+        {
+          "text": "আছে",
+          "start_ms": 11555,
+          "end_ms": 12045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "প্ৰতি",
+          "start_ms": 12485,
+          "end_ms": 12975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "শনিবাৰে",
+          "start_ms": 13055,
+          "end_ms": 13735,
+          "gop_score": 0.86
+        },
+        {
+          "text": "শনিবাৰে",
+          "start_ms": 13845,
+          "end_ms": 14565,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ল’ৰাছোৱালীয়ে",
+          "start_ms": 14650,
+          "end_ms": 15715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "নিজৰ",
+          "start_ms": 15795,
+          "end_ms": 16400,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পছন্দৰ",
+          "start_ms": 16480,
+          "end_ms": 17200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "কিতাপ",
+          "start_ms": 17280,
+          "end_ms": 17885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বাছে",
+          "start_ms": 17965,
+          "end_ms": 18455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "জোনালীয়ে",
+          "start_ms": 18895,
+          "end_ms": 19615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "চৰাই",
+          "start_ms": 19695,
+          "end_ms": 20300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "আৰু",
+          "start_ms": 20380,
+          "end_ms": 20870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বিদ্যালয়ৰ",
+          "start_ms": 20950,
+          "end_ms": 21670,
+          "gop_score": 0.31
+        },
+        {
+          "text": "সাধু",
+          "start_ms": 21765,
+          "end_ms": 22255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পঢ়ি",
+          "start_ms": 22335,
+          "end_ms": 22825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ভাল",
+          "start_ms": 22905,
+          "end_ms": 23395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পায়",
+          "start_ms": 23475,
+          "end_ms": 23965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "তাইৰ",
+          "start_ms": 24405,
+          "end_ms": 25010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বন্ধু",
+          "start_ms": 25090,
+          "end_ms": 25580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বিতু",
+          "start_ms": 25660,
+          "end_ms": 26150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "আগতে",
+          "start_ms": 26230,
+          "end_ms": 26835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "যুক্তাক্ষৰ",
+          "start_ms": 26915,
+          "end_ms": 27635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পঢ়িবলৈ",
+          "start_ms": 27715,
+          "end_ms": 28435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ভয়",
+          "start_ms": 28515,
+          "end_ms": 29005,
+          "gop_score": 0.93
+        },
+        {
+          "text": "কৰিছিল",
+          "start_ms": 29085,
+          "end_ms": 29805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "জোনালীয়ে",
+          "start_ms": 30245,
+          "end_ms": 30965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "তাক",
+          "start_ms": 31045,
+          "end_ms": 31535,
+          "gop_score": 0.93
+        },
+        {
+          "text": "আখৰ",
+          "start_ms": 31615,
+          "end_ms": 32220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ভাঙি",
+          "start_ms": 32300,
+          "end_ms": 32790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পঢ়াৰ",
+          "start_ms": 32870,
+          "end_ms": 33475,
+          "gop_score": 0.93
+        },
+        {
+          "text": "নিয়ম",
+          "start_ms": 33555,
+          "end_ms": 34160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "দেখুৱালে",
+          "start_ms": 34240,
+          "end_ms": 34960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "দুয়ো",
+          "start_ms": 35400,
+          "end_ms": 35890,
+          "gop_score": 0.93
+        },
+        {
+          "text": "প্ৰতিদিনে",
+          "start_ms": 35970,
+          "end_ms": 36690,
+          "gop_score": 0.93
+        },
+        {
+          "text": "দহ",
+          "start_ms": 36770,
+          "end_ms": 37260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "মিনিট",
+          "start_ms": 37340,
+          "end_ms": 37945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "একেলগে",
+          "start_ms": 38025,
+          "end_ms": 38745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "সাধু",
+          "start_ms": 38825,
+          "end_ms": 39315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পঢ়িছিল",
+          "start_ms": 39395,
+          "end_ms": 40115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "অলপ",
+          "start_ms": 40555,
+          "end_ms": 41160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "দিনতে",
+          "start_ms": 41240,
+          "end_ms": 41845,
+          "gop_score": 0.93
+        },
+        {
+          "text": "বিতুৱে",
+          "start_ms": 41925,
+          "end_ms": 42530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "স্পষ্টকৈ",
+          "start_ms": 42610,
+          "end_ms": 43215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "গোটেই",
+          "start_ms": 43295,
+          "end_ms": 43900,
+          "gop_score": 0.93
+        },
+        {
+          "text": "সাধু",
+          "start_ms": 43980,
+          "end_ms": 44470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পঢ়িব",
+          "start_ms": 44550,
+          "end_ms": 45155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "পৰা",
+          "start_ms": 45235,
+          "end_ms": 45725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "হ’ল",
+          "start_ms": 45805,
+          "end_ms": 46410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "শিক্ষকে",
+          "start_ms": 46850,
+          "end_ms": 47455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "হাঁহি",
+          "start_ms": 47535,
+          "end_ms": 48025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "মাৰি",
+          "start_ms": 48105,
+          "end_ms": 48595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "দুয়োকে",
+          "start_ms": 48675,
+          "end_ms": 49280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "শলাগ",
+          "start_ms": 49360,
+          "end_ms": 49965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ল’লে",
+          "start_ms": 50045,
+          "end_ms": 50650,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 6325
+        },
+        {
+          "start_ms": 6765,
+          "end_ms": 12045
+        },
+        {
+          "start_ms": 12485,
+          "end_ms": 18455
+        },
+        {
+          "start_ms": 18895,
+          "end_ms": 23965
+        },
+        {
+          "start_ms": 24405,
+          "end_ms": 29805
+        },
+        {
+          "start_ms": 30245,
+          "end_ms": 34960
+        },
+        {
+          "start_ms": 35400,
+          "end_ms": 40115
+        },
+        {
+          "start_ms": 40555,
+          "end_ms": 46410
+        },
+        {
+          "start_ms": 46850,
+          "end_ms": 50650
+        }
+      ]
+    }
+  }
+]
