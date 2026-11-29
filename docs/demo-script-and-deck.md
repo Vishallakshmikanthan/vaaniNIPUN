@@ -1,37 +1,40 @@
-# VaaniNIPUN — 3-Minute Demo Script & Real-Text Pitch Deck (`M18`)
+# VaaniNIPUN v2 — 3-Minute Demo Script & Real-Text Pitch Deck
 
-## Part A: 3-Minute Demo Video Script
+## Part A: 3-Minute Live Demo Video Script
 
-- **0:00 – 0:20 | The Classroom Reality:** Show how primary teachers currently assess NIPUN Bharat Oral Reading Fluency manually — printed sheet, stopwatch, paper tally, mental WCPM math, and state portal re-entry (~6–8 min/child, >4 hours per class of 40).
-- **0:20 – 0:45 | Independent Multilingual Setup:** Open VaaniNIPUN at `http://localhost:3000` (zero API keys). Switch Teacher UI language to Hindi (`हिन्दी`) or Tamil (`தமிழ்`) while picking a reading sleeve from the 12-language deck. Speak into the Floating Obsidian Voice Dock: *"कक्षा तीन सेक्शन B रोल नंबर उनचास आरव"*. Slots fill automatically.
-- **0:45 – 1:25 | Calm Child Reading Sheet:** Open the distraction-free alabaster Child Reading sheet — monumental unclipped Indic script, gentle line guide, zero red error colours visible to the child. Run live reading (or 1-Click Classroom Simulator).
-- **1:25 – 2:05 | Explainable Teacher Review & `<5ms` Voice Override:** Inspect the colour + icon word-chip map (`✓` Correct, `✕` Omitted, `⇄` Substituted, `↺` Self-Corrected, `?` Amber Uncertain) and WCPM optimistic/pessimistic range. Tap an amber word to inspect phonetic distance, GOP score, and replay the `±150ms` local Opus audio slice. Speak *"Forest sahi bola tha approve karo"* — chip flips green and WCPM updates in `<5ms`.
-- **2:05 – 2:40 | Indic-Safe Report Card & State Register CSV:** Click **Teacher Verify**, print/save the HarfBuzz-accurate A4 Screening Report Card (with formulas, provisional citation, and version stamps), and export a `UDISE+` / `NIPUN Lakshya` register-ready CSV.
-- **2:40 – 3:00 | Offline Outbox, Akshara Heatmap & DPDP Privacy:** Toggle **OFFLINE** in the header to show queued IndexedDB sync, view the Teacher Akshara Bottleneck Heatmap & `k >= 10` anonymized Block view, and show the verified SHA-256 hash-chained DPDP audit trail.
+- **0:00 – 0:25 | The Classroom Reality (`[S6:p7, S3:p28]`):** Indian primary teachers — often managing **multigrade classrooms** (Balvatika + Classes 1–3 together) — lose hours to manual stopwatch tallies, paper WCPM math, and compliance forms that give them zero help for tomorrow's lesson.
+- **0:25 – 0:55 | Pan-India Multigrade Fast-Lane (`http://localhost:3000`, Zero API Keys):** Show the **18-language script deck** with honest **`L0`/`L1`/`L2`** readiness badges (including Wave-2 Assamese, Konkani, Maithili, Nepali, Bodo, Dogri + Community Tribal MLE template). Switch into **Multigrade Room**, toggle **Practice Reading Mode** briefly to show stress-free warm-up (`[S1:p136]`), then launch a **Class 3 Hindi** unseen 8–10 sentence passage (`Unseen ✓`).
+- **0:55 – 1:45 | Reading → 4-Question Understanding → `<5ms` Teacher Override:** Run reading on the calm alabaster Child Sheet (zero red marks). Advance into **Stage 3: Understanding** (`[S1:p201]`) where the teacher taps `Understood ✓` on 3 of 4 questions (never auto-graded!). In **Stage 4: Observation Review**, tap an amber uncertain word, replay the `±150ms` local audio slice, override in `<5ms`, select **MoE SBA Level III** (`[S1:p137]`), and verify the honest **"National reference; language-specific SCERT/NCERT value pending [S1:p199]"** banner.
+- **1:45 – 2:20 | Disaggregated HPC PDF, Parent PTM Slip & L0 Offline Language Switch:** Show the printable disaggregated **Reading Observation** (`AC-09`, zero single score) + 1-tap **WhatsApp Parent PTM Slip (`Abhibhavak Baithak` `[S3:p76]`)**. Then toggle **OFFLINE**, switch to **Assamese (`as-IN`, `L0`)** or **Tamil (`ta-IN`, `L1`)**, and tap words in **L0 Offline Running-Record Mode** (`✕ / ⇄ / ↺` + Last Word cutoff) to prove **every Indian language works on Day 1 without internet or ASR!**
+- **2:20 – 3:00 | Blackboard Mini-Lesson, State SCERT Override & `k >= 10` Privacy:** Open **Roster & Drill** to show the auto-generated **10-Minute Next-Period Blackboard Mini-Lesson** and **ARP Random 3-Student Spot Check** (`[S3:pp46,51]`), show **State SCERT Circular Override**, switch to **BRP Block (`k >= 10`)**, and show the **Audio Data-Flow Disclosure** & verified SHA-256 audit chain.
 
 ---
 
-## Part B: Pitch Deck Slides (Real Text — Copy/Export Ready)
+## Part B: Pitch Deck Slides (Real Text — Ready for PDF Export)
 
 ### Slide 1 — Problem & Solution
-- **Who faces the problem:** Government and low-fee primary school teachers (Grades 1–5) conducting foundational literacy (FLN) oral reading assessments under NIPUN Bharat (Samagra Shiksha).
-- **Why manual assessment bottlenecks instruction:** Assessing 40 students one-by-one with a stopwatch, paper miscue tallies, manual WCPM calculation, and register transcription takes hours of teaching time and yields no phoneme/akshara-level diagnostic feedback.
-- **How VaaniNIPUN solves it:** Because the target passage is known in advance, VaaniNIPUN turns open-ended speech recognition into **passage-constrained sequence alignment** — delivering colour + icon miscue maps, prosody cadence, `<5ms` offline teacher tap/voice overrides, Indic-safe PDF report cards, and register-ready CSV exports across 12 Indian languages.
+- **The Field Problem:** Across India's ~250 million school children and 9.4 million teachers (`[S1:p50]`), NIPUN Bharat aims for universal Foundational Literacy by Grade 3 (`[S4:s7]`). Yet teacher shortages, multigrade classrooms (`[S3:p28]`), high pupil-teacher ratios, and heavy reporting duties (`[S6:pp6–7]`) make one-on-one oral reading assessments exhausting — causing teachers to revert to rote paper tallies.
+- **Our Solution (VaaniNIPUN v2):** An offline-first, **ASR-optional** Reading Observation studio aligned to the published NIPUN Lakshya: Balvatika checklists (`[S1:p199]`), Class 1 sentences without WCPM pass/fail (`[S1:p200]`), Class 2 approximate 45–60 WCPM band (`[S1:p200]`), and Class 3 ≥ 60 WCPM + 3-of-4 teacher-marked comprehension (`[S1:p201]`), giving teachers immediate payback via **Next-Period Blackboard Drills** and **Parent PTM Slips**.
 
-### Slide 2 — Who It Serves & Scale Context
-- **Primary users:** Primary school teachers (Grades 1–5), Headmasters, Cluster/Block Resource Persons (CRPs/BRPs), and DIET/SCERT curriculum teams.
-- **Scale context:** India's UDISE+ 2023–24 report (Ministry of Education) records **14.72 lakh schools**, **98 lakh+ teachers**, and **~12+ crore primary/upper-primary learners** across diverse mother-tongue media mandated by NEP 2020.
-- **Instructional loop:** Beyond screening, VaaniNIPUN aggregates class miscues into an **Akshara & Conjunct Bottleneck Heatmap** so teachers know exactly which matras and sight words to teach in the very next period.
+### Slide 2 — Users, Scale & How We Differ from Existing State Tools
+- **Primary Users:** Primary & multigrade teachers, Headmasters, ARP/CRP/BRP mentors, and DIET/SCERT academic teams.
+- **How We Differ from Existing State Tools (`[S3:pp49–56]`):**
+  - *Gujarat VSK* reports AI-enabled ORF assessments by 50,000 teachers (`[S3:p56]`); *Tamil Nadu Palli Paarvai* provides offline bilingual classroom observation (`[S3:p51]`); *Haryana's FLN Stack* cut assessment time by ~50% across 8,600+ schools (`[S3:p50]`).
+  - **VaaniNIPUN's Pan-India Angle:** One **open, data-only engine** for *every* Indian language (18 Scheduled + English packs live + Community Tribal MLE template `[S1:p264]`), **ASR-optional (`L0` tap mode works Day 1 offline)**, teacher-in-the-loop explainability (`<5ms` overrides), disaggregated HPC + PTM outputs, and open `reading_observation.v1` JSON ready for state/NDEAR ecosystems (`[S1:p249]`).
 
-### Slide 3 — Technical Dependencies & Zero-Failure Fallbacks
-- **Speech & Audio Tiers:**
-  - *Tier 0 (Zero-Key Prototype):* Browser Speech + `AudioWorklet` VAD + Simulator.
-  - *Tier 1 (Self-Hosted Pilot):* 16 kbps Opus (`~120 KB/min` on 2G) $\rightarrow$ Dual-Pass CTC Forced Alignment (`MMS-300M` / `IndicWav2Vec2`) + `faster-whisper` in zero-retention `tmpfs` RAM (`<₹0.08` compute/reading).
-  - *Tier 2 (Optional Cloud):* Sarvam AI / Bhashini behind strict circuit-breaker caps.
-  - *Zero-AI / Offline Fallback:* **Live Teacher Tap Running-Record** + isomorphic `@vaani/orf-engine` in the browser (`<5ms`) works 100% offline with zero cloud cost and zero AI bias.
-- **Complex-Script Rendering & Fonts:** Locally bundled `Noto Sans` `.woff2` scripts + Chromium Skia/HarfBuzz (`@media print`) and server WeasyPrint/Pango guarantee unbroken Indic conjuncts and RTL Urdu offline and online.
+### Slide 3 — Technical Dependencies, Costs & Zero-Failure Fallbacks
+- **Zero-Failure L0 Offline Tier (`₹0` cloud cost):** Tactile 3-state teacher tap running-record + isomorphic TypeScript `@vaani/orf-engine` (`<5ms`) + locally bundled Noto Sans fonts across all 12 Indic script families + Dexie IndexedDB outbox. Works with zero internet and zero API keys.
+- **Speech Tiers & Privacy Controls:**
+  - *Tier 0 Demo:* Browser Speech + `AudioWorklet` VAD (explicitly disclosed as browser-vendor cloud; never used in private school pilots).
+  - *Tier 1 Pilot (Self-Hosted):* 16 kbps Opus (`~120 KB/min` on 2G) → local containerized Whisper/CTC forced aligner in `tmpfs` RAM with `AUDIO_RETENTION_DAYS=0` explicit buffer zero-wipe.
+  - *Tier 2 Optional Cloud:* Sarvam AI / Bhashini behind strict timeouts & circuit-breakers (`key_not_set` on zero-key boot).
+- **Fallback Guarantee:** If any cloud ASR fails, gets costly, or hits an unsupported tribal language, classrooms drop seamlessly to **L0 Offline Tap Mode** with zero downtime.
 
-### Slide 4 — Pilot Launch, Governance & Trust
-- **Phase-1 Pilot (Weeks 1–8):** Partner with 3–5 classrooms via FLN NGOs and DIET teacher-training cohorts; run side-by-side validation against dual human annotators and publish WER/AER, Bland-Altman agreement limits, and Cohen's $\kappa$ openly.
-- **Linguistic Governance:** Every language pack carries educator sign-off logs and mandatory official benchmark source citations (badged `Provisional` until SCERT-confirmed).
-- **DPDP 2023 Privacy by Design:** Pseudonymous student IDs (no Aadhaar, no DOB), `AUDIO_RETENTION_DAYS=0` default, PostgreSQL `ltree` school isolation, `k >= 10` block k-anonymity, and 1-click guardian consent withdrawal & cascading purge.
+### Slide 4 — Honest Limits, Governance & Launch Plan
+- **Honest Limits Stated Openly:**
+  - Language-specific Indian ORF speed norms are still pending NCERT's national ORF study & State SCERT circulars (`[S1:p199, S1:p50]`) — every screen displays *"National reference; language-specific SCERT/NCERT value pending"* until a SCERT override circular is uploaded.
+  - Current evaluation (`docs/evaluation-report.md`) verifies synthetic determinism only; real child-speech error rates (`L3`) require consented classroom pilots.
+  - Privacy controls are designed for child data minimisation (`[S1:p249]`) with formal DPDP legal counsel review scheduled before pilot rollout; state CSV templates are clearly marked *Draft Mappings*.
+- **Launch Plan:**
+  - *Phase 1 (Weeks 1–8):* Partner with 3–5 DIET/NGO primary classrooms (including multigrade rooms); native educator sign-off on unseen passages; measure real child-speech WER/AER & teacher time-saved vs. paper; publish all metrics openly.
+  - *Phase 2 (Months 3–6):* Co-design confirmed State SCERT ORF overrides (`L4`) & official state portal templates; expand Wave 3 (Sanskrit, Sindhi, Kashmiri, Manipuri, Santali) + Odisha-style community tribal MLE packs (`[S1:p264]`).

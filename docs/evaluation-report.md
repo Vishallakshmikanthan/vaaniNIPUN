@@ -1,35 +1,37 @@
-# VaaniNIPUN Reproducible Evaluation Report (`MOD-12`)
+# VaaniNIPUN Synthetic Determinism & Engine Parity Check (`MOD-12`)
 
 > **Dataset:** `pilot_synthetic_v1`  
-> **Honesty Note:** Evaluated on scripted synthetic classroom fixtures with known miscues and stopwatch variance. Real consented primary-school child speech will have higher recognizer error and must be measured in Phase-1 school pilots before making accuracy claims.
+> **Mandatory Honesty Notice:** This report checks algorithmic determinism and engine parity on scripted synthetic fixtures only. It is NOT an accuracy measurement on real child speech. Real primary-school child WER/AER and teacher inter-rater agreement must be measured during consented Phase-1 school pilots (L3 readiness).
 
-## 1. Aggregate Psychometric & Alignment Agreement
+## 1. Engine Determinism Summary (Scripted Synthetic Fixtures Only)
 
-| Metric | Value | Notes |
+| Check | Value | Interpretation |
 | :--- | :--- | :--- |
-| **Languages Evaluated** | `12` | Tier-A + Tier-B Indian scripts (LTR & RTL) |
-| **WCPM Mean Absolute Error (Pre-Override)** | `0.78 WCPM` | Prior to teacher resolving amber uncertain words |
-| **Bland-Altman 95% Limits of Agreement** | `-0.18 (-2.4 to 2.03) WCPM` | System vs. reference stopwatch calculation |
-| **Benchmark Agreement (Cohen's $\kappa$)** | `1.0` | Provisional NIPUN threshold status agreement |
-| **Omission F1** | `1.0` | P=1.0, R=1.0 |
-| **Substitution F1** | `1.0` | P=1.0, R=1.0 |
-| **Self-Correction F1** | `1.0` | P=1.0, R=1.0 |
+| **Indian Language Packs Verified** | `18` | Wave 1 (12) + Wave 2 (6) scripts (LTR & RTL) |
+| **Synthetic Stopwatch Delta MAE** | `0.2 WCPM` | Deterministic WCPM formula sensitivity under ±0.65s stopwatch variance |
+| **Bland-Altman 95% Spread (Synthetic)** | `-0.19 (-0.48 to 0.09) WCPM` | Scripted fixture spread only — real child-speech L3 evaluation pending |
 
-## 2. Per-Language Breakdown
+## 2. Per-Language Coverage & Readiness Matrix
 
-| Language | Script | Passages | Pre-Review Amber/Diff % | Akshara Diff % | WCPM MAE |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| `bn-IN` (Bengali) | `Beng` | 2 | 0.0% | 0.0% | 0.5 |
-| `en-IN` (English (India)) | `Latn` | 3 | 0.74% | 0.44% | 0.5 |
-| `hi-IN` (Hindi) | `Deva` | 3 | 0.83% | 0.38% | 1.47 |
-| `mr-IN` (Marathi) | `Deva` | 2 | 1.72% | 0.63% | 0.5 |
-| `ta-IN` (Tamil) | `Taml` | 2 | 0.0% | 0.0% | 0.9 |
-| `te-IN` (Telugu) | `Telu` | 2 | 0.0% | 0.0% | 0.7 |
-| `gu-IN` (Gujarati) | `Gujr` | 1 | 0.0% | 0.0% | 0.3 |
-| `kn-IN` (Kannada) | `Knda` | 1 | 0.0% | 0.0% | 1.0 |
-| `ml-IN` (Malayalam) | `Mlym` | 1 | 0.0% | 0.0% | 2.1 |
-| `or-IN` (Odia) | `Orya` | 1 | 4.0% | 1.45% | 0.4 |
-| `pa-IN` (Punjabi) | `Guru` | 1 | 3.57% | 1.61% | 0.1 |
-| `ur-IN` (Urdu) | `Arab` | 1 | 3.03% | 1.65% | 0.7 |
+| Language | Script | Wave | Readiness | C2/C3 Passages Checked | Amber Teacher-Verify % | Synthetic Delta MAE |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `bn-IN` (Bengali) | `Beng` | `wave_1` | **L1** | 6 | 2.31% | 0.12 |
+| `en-IN` (English (India)) | `Latn` | `wave_1` | **L2** | 6 | 2.17% | 0.15 |
+| `hi-IN` (Hindi) | `Deva` | `wave_1` | **L2** | 6 | 1.39% | 0.02 |
+| `mr-IN` (Marathi) | `Deva` | `wave_1` | **L1** | 6 | 2.7% | 0.25 |
+| `ta-IN` (Tamil) | `Taml` | `wave_1` | **L1** | 6 | 2.3% | 0.4 |
+| `te-IN` (Telugu) | `Telu` | `wave_1` | **L1** | 6 | 2.14% | 0.27 |
+| `gu-IN` (Gujarati) | `Gujr` | `wave_1` | **L0** | 4 | 3.7% | 0.2 |
+| `kn-IN` (Kannada) | `Knda` | `wave_1` | **L0** | 4 | 2.45% | 0.35 |
+| `ml-IN` (Malayalam) | `Mlym` | `wave_1` | **L0** | 4 | 2.13% | 0.35 |
+| `or-IN` (Odia) | `Orya` | `wave_1` | **L0** | 4 | 1.71% | 0.18 |
+| `pa-IN` (Punjabi) | `Guru` | `wave_1` | **L0** | 4 | 1.63% | 0.05 |
+| `ur-IN` (Urdu) | `Arab` | `wave_1` | **L1** | 4 | 1.25% | 0.15 |
+| `as-IN` (Assamese) | `Beng` | `wave_2` | **L0** | 2 | 1.61% | 0.15 |
+| `brx-IN` (Bodo) | `Deva` | `wave_2` | **L0** | 2 | 2.86% | 0.35 |
+| `doi-IN` (Dogri) | `Deva` | `wave_2` | **L0** | 2 | 1.31% | 0.0 |
+| `kok-IN` (Konkani) | `Deva` | `wave_2` | **L0** | 2 | 2.65% | 0.2 |
+| `mai-IN` (Maithili) | `Deva` | `wave_2` | **L0** | 2 | 1.54% | 0.2 |
+| `ne-IN` (Nepali) | `Deva` | `wave_2` | **L0** | 2 | 1.69% | 0.25 |
 
 *Reproduce with: `python -m eval.run --lang all --dataset pilot_synthetic_v1`*
