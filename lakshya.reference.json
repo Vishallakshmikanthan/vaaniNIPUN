@@ -1,0 +1,158 @@
+{
+  "$comment": "Canonical NIPUN Bharat reference for VaaniNIPUN. Put at docs/nipun_reference/lakshya.reference.json. Every value cites a source from NIPUN_ALIGNMENT_AND_NEXT_PHASE_PLAN.md section 1. Wording is paraphrased; numbers are exact. Do not add numbers without a source_ref.",
+  "schema_version": "1.0.0",
+  "prepared": "2026-11-29",
+  "page_convention": "S1 printed page = PDF page - 2. S3 printed page = PDF page - 2. S2 uses PDF page. S4 uses slide number. Both pages are given where they differ.",
+  "sources": {
+    "S1": "NIPUN BHARAT Guidelines for Implementation, Ministry of Education, Govt. of India, 2021 (825047249-nipun-bharat-eng-1.pdf; metadata in KS29BVI6.ris). Authority tier A.",
+    "S2": "NIPUN Bharat booklet, Ministry of Education (NIPUNBharat_web.pdf, image-only, read by OCR). Authority tier A.",
+    "S3": "NIPUN Bharat Mission: Best Practices Compendium (NIPUN_Bharat_Mission_Compedium.pdf). Authority tier A for programme facts, B for state claims.",
+    "S4": "Ministry of Education FLN slide deck (doc20217531.pdf). Authority tier A.",
+    "S6": "IJVRA 2026 article on primary education and NIPUN Bharat (Primary_Education_and_NIPUN_Bharat_Scheme_Strength.pdf). Authority tier B (secondary)."
+  },
+  "lakshya_reading": [
+    {
+      "id": "LK-BAL",
+      "stage": "Balvatika",
+      "age": "5-6",
+      "statement": "Recognises letters and corresponding sounds; reads simple words of at least 2 to 3 aksharas.",
+      "wpm_target": null,
+      "comprehension_questions": null,
+      "assessment_mode_hint": "letter_sound_word_checklist",
+      "source_refs": [{"source": "S1", "pdf_page": 199, "printed_page": 197}, {"source": "S4", "slide": 11}]
+    },
+    {
+      "id": "LK-C1",
+      "stage": "Class 1",
+      "age": "6-7",
+      "statement": "Reads small sentences of at least 4-5 simple words in an age-appropriate unknown text.",
+      "wpm_target": null,
+      "comprehension_questions": null,
+      "assessment_mode_hint": "sentence_reading_checklist",
+      "note": "No words-per-minute target is stated for Class 1. Do not compute a WCPM pass/fail for Class 1.",
+      "source_refs": [{"source": "S1", "pdf_page": 200, "printed_page": 198}, {"source": "S4", "slide": 11}]
+    },
+    {
+      "id": "LK-C2",
+      "stage": "Class 2",
+      "age": "7-8",
+      "statement": "Reads age-appropriate unknown text of 8-10 sentences with simple words, with appropriate speed (approximately 45 to 60 words per minute correctly), comprehension and clarity.",
+      "wpm_target": {"approx_lower": 45, "approx_upper": 60, "qualifier": "approximately"},
+      "comprehension_questions": null,
+      "passage_sentences": {"min": 8, "max": 10},
+      "assessment_mode_hint": "orf_band_plus_comprehension_observation",
+      "source_refs": [{"source": "S1", "pdf_page": 200, "printed_page": 198}, {"source": "S2", "pdf_pages": [12, 13]}, {"source": "S4", "slide": 11}]
+    },
+    {
+      "id": "LK-C3",
+      "stage": "Class 3",
+      "age": "8-9",
+      "statement": "Reads at least 60 words per minute correctly and with comprehension, depending on the language, with correct pronunciation, from an age-appropriate unknown text. Can answer at least 3 out of 4 questions on an unknown story or paragraph of 8-10 sentences.",
+      "wpm_target": {"min": 60, "qualifier": "depending on the language"},
+      "comprehension_questions": {"asked": 4, "min_correct": 3},
+      "passage_sentences": {"min": 8, "max": 10},
+      "assessment_mode_hint": "orf_min_plus_comprehension_3_of_4",
+      "source_refs": [{"source": "S1", "pdf_page": 201, "printed_page": 199}, {"source": "S2", "pdf_pages": [12, 13]}, {"source": "S4", "slide": 11}]
+    }
+  ],
+  "general_facts": [
+    {
+      "id": "GF-FLUENCY-DEF",
+      "statement": "Reading fluency is the ability to read a text with accuracy, speed (automaticity), expression (prosody) and comprehension. Many children recognise aksharas but read them one by one.",
+      "source_refs": [{"source": "S1", "pdf_page": 75, "printed_page": 73}, {"source": "S4", "slide": 5}]
+    },
+    {
+      "id": "GF-COMP-INTEGRAL",
+      "statement": "Comprehension is described as an integral part of oral reading fluency. Self-correction (re-reading and correcting one's own pronunciation) is listed as a reading strategy.",
+      "source_refs": [{"source": "S1", "pdf_page": 73, "printed_page": 71}]
+    },
+    {
+      "id": "GF-12-SECONDS",
+      "statement": "Research cited links fluency to comprehension: to comprehend a sentence a child should be able to decode it in about 12 seconds.",
+      "source_refs": [{"source": "S1", "pdf_page": 75, "printed_page": 73}]
+    },
+    {
+      "id": "GF-45-60-UNDERSTAND",
+      "statement": "Children must read at least 45-60 words per minute to understand a passage. Languages with complex spelling, named as English, Portuguese, Tamil and Urdu, take longer to learn to read.",
+      "source_refs": [{"source": "S1", "pdf_page": 50, "printed_page": 48}]
+    },
+    {
+      "id": "GF-ORF-STUDY-PENDING",
+      "statement": "NCERT is to undertake an oral reading fluency study for Indian languages, after which the Lakshyas will be updated. States coordinate with SCERT to develop state-specific ORF targets.",
+      "source_refs": [{"source": "S1", "pdf_page": 199, "printed_page": 197}, {"source": "S1", "pdf_page": 188, "printed_page": 186}, {"source": "S1", "pdf_page": 25, "printed_page": 23}]
+    }
+  ],
+  "assessment_posture": [
+    {
+      "id": "AP-SBA-STRESSFREE",
+      "statement": "School-based assessment at the foundational stage should be stress-free and largely through qualitative observation.",
+      "source_refs": [{"source": "S1", "pdf_page": 24, "printed_page": 22}, {"source": "S1", "pdf_page": 136, "printed_page": 134}, {"source": "S2", "pdf_page": 15}, {"source": "S4", "slide": 12}]
+    },
+    {
+      "id": "AP-TEACHER-AUTONOMY",
+      "statement": "In school-based assessment the teacher is the primary facilitator and is given autonomy to assess the child.",
+      "source_refs": [{"source": "S1", "pdf_page": 136, "printed_page": 134}]
+    },
+    {
+      "id": "AP-HPC",
+      "statement": "A Holistic Progress Card gives disaggregated reporting rather than a single score, is 360-degree and multidimensional, is designed by CBSE/NCERT/SCERTs, is available in the local language, and the teacher fills it at least twice or thrice a year.",
+      "source_refs": [{"source": "S1", "pdf_page": 24, "printed_page": 22}, {"source": "S1", "pdf_page": 205, "printed_page": 203}, {"source": "S1", "pdf_page": 250, "printed_page": 248}, {"source": "S2", "pdf_page": 16}]
+    }
+  ],
+  "data_and_privacy_context": [
+    {
+      "id": "DP-CHILDWISE-DASHBOARDS",
+      "statement": "Child-wise data is to be aggregated and shown on dashboards at school, block, district, state and national level; the architecture should capture data digitally and move it to state and national systems in a standard format.",
+      "source_refs": [{"source": "S1", "pdf_page": 249, "printed_page": 247}, {"source": "S1", "pdf_page": 250, "printed_page": 248}]
+    },
+    {
+      "id": "DP-NDEAR-PRIVACY",
+      "statement": "NDEAR is expected to set standards and policies including data protection and children's data privacy, data sharing, and interoperable registries.",
+      "source_refs": [{"source": "S1", "pdf_page": 249, "printed_page": 247}],
+      "note": "The provided documents do not contain the text of India's Digital Personal Data Protection Act. Legal claims need counsel review."
+    }
+  ],
+  "language_context": [
+    {
+      "id": "LC-MOTHER-TONGUE",
+      "statement": "Teaching and learning is preferably in the mother tongue or home language; multilingualism in the classroom is treated as a resource.",
+      "source_refs": [{"source": "S1", "pdf_page": 164, "printed_page": 162}, {"source": "S1", "pdf_page": 41, "printed_page": 39}, {"source": "S1", "pdf_page": 63, "printed_page": 61}, {"source": "S2", "pdf_page": 5}, {"source": "S4", "slide": 8}]
+    },
+    {
+      "id": "LC-ODISHA-MLE",
+      "statement": "Odisha's mother-tongue based multilingual education programme began in 2005 with 70,000 children across 1,500 schools in 21 tribal languages.",
+      "source_refs": [{"source": "S1", "pdf_page": 264, "printed_page": 262}]
+    }
+  ],
+  "existing_state_tools": [
+    {
+      "id": "ET-GUJARAT-VSK",
+      "statement": "Gujarat's Vidya Samiksha Kendra reports AI-enabled Oral Reading Fluency assessments by 50,000 teachers.",
+      "source_refs": [{"source": "S3", "pdf_page": 56, "printed_page": 54}],
+      "authority": "B (state-reported)"
+    },
+    {
+      "id": "ET-TN-PALLI-PAARVAI",
+      "statement": "Tamil Nadu's Palli Paarvai app digitises classroom observation, works offline, has a bilingual interface and EMIS integration.",
+      "source_refs": [{"source": "S3", "pdf_page": 51, "printed_page": 49}],
+      "authority": "B (state-reported)"
+    }
+  ],
+  "source_conflicts": [
+    {
+      "id": "SC-CLASS2-WPM",
+      "description": "An illustrative story in the Executive Summary says Class 2 children should read about 30-35 words per minute correctly. The Lakshya table, the booklet and the slide deck say approximately 45-60.",
+      "executive_summary_ref": {"source": "S1", "pdf_page": 16, "printed_page": 14},
+      "lakshya_table_ref": {"source": "S1", "pdf_page": 200, "printed_page": 198},
+      "resolution": "Default to the Lakshya table (three sources agree). Record the conflict in the benchmark row's source_conflicts field. Ask the SCERT or mentor for the operative figure."
+    }
+  ],
+  "not_found_in_provided_documents": [
+    "Any accuracy percentage cut-off for oral reading",
+    "A words-per-minute target for Class 1",
+    "A timed-reading protocol (for example a 60-second window)",
+    "Language-specific words-per-minute values for individual Indian languages",
+    "A data-entry or export template for NIPUN Lakshya, UDISE+, SARAL or TN EMIS student reading records",
+    "The text of the DPDP Act or its rules"
+  ]
+}
