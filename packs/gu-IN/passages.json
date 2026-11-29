@@ -1,0 +1,203 @@
+[
+  {
+    "id": "gu-g2-baug",
+    "lang": "gu-IN",
+    "grade": 2,
+    "level": 1,
+    "title": "નિશાળનો બગીચો",
+    "title_en": "School Garden",
+    "text": "અમારી નિશાળમાં એક સુંદર બગીચો છે. સવારે બાળકો છોડને નિયમિત પાણી પાય છે. ગુલાબ અને ગલગોટાના ફૂલો ખીલી ઉઠ્યા છે. પતંગિયા ફૂલોની આસપાસ આનંદથી ઉડે છે.",
+    "word_count": 26,
+    "akshara_count": 69,
+    "conjunct_ratio": 0.014,
+    "phrase_break_indices": [
+      5,
+      12,
+      19,
+      25
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23
+    ],
+    "comprehension_prompt": "બાળકો સવારે છોડને શું પાય છે?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Gujarati Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 17835,
+      "transcript": "અમારી નિશાળમાં એક સુંદર બગીચો છે સવારે બાળકો છોડને પાની પાણી પાય છે ગુલાબ અને ગલગોટાના ખીલી ઉઠ્યા છે પતંગિયા ફૂલોની આસપાસ આનંદથી ઉડે છે",
+      "words": [
+        {
+          "text": "અમારી",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "નિશાળમાં",
+          "start_ms": 1005,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "એક",
+          "start_ms": 1805,
+          "end_ms": 2295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "સુંદર",
+          "start_ms": 2375,
+          "end_ms": 2980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "બગીચો",
+          "start_ms": 3060,
+          "end_ms": 3665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છે",
+          "start_ms": 3745,
+          "end_ms": 4120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "સવારે",
+          "start_ms": 4560,
+          "end_ms": 5165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "બાળકો",
+          "start_ms": 5245,
+          "end_ms": 5850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છોડને",
+          "start_ms": 5930,
+          "end_ms": 6535,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાની",
+          "start_ms": 6615,
+          "end_ms": 7395,
+          "gop_score": 0.57
+        },
+        {
+          "text": "પાણી",
+          "start_ms": 7475,
+          "end_ms": 7965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પાય",
+          "start_ms": 8045,
+          "end_ms": 8535,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છે",
+          "start_ms": 8615,
+          "end_ms": 8990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ગુલાબ",
+          "start_ms": 9430,
+          "end_ms": 10035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "અને",
+          "start_ms": 10115,
+          "end_ms": 10605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ગલગોટાના",
+          "start_ms": 10685,
+          "end_ms": 11520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ખીલી",
+          "start_ms": 11600,
+          "end_ms": 12090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ઉઠ્યા",
+          "start_ms": 12170,
+          "end_ms": 12660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છે",
+          "start_ms": 12740,
+          "end_ms": 13115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "પતંગિયા",
+          "start_ms": 13555,
+          "end_ms": 14275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ફૂલોની",
+          "start_ms": 14355,
+          "end_ms": 14960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આસપાસ",
+          "start_ms": 15040,
+          "end_ms": 15760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "આનંદથી",
+          "start_ms": 15840,
+          "end_ms": 16560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ઉડે",
+          "start_ms": 16640,
+          "end_ms": 17130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "છે",
+          "start_ms": 17210,
+          "end_ms": 17585,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4120
+        },
+        {
+          "start_ms": 4560,
+          "end_ms": 8990
+        },
+        {
+          "start_ms": 9430,
+          "end_ms": 13115
+        },
+        {
+          "start_ms": 13555,
+          "end_ms": 17585
+        }
+      ]
+    }
+  }
+]
