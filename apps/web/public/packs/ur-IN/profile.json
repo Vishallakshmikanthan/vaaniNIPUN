@@ -1,0 +1,48 @@
+{
+  "code": "ur-IN",
+  "readiness_level": "L1",
+  "readiness_summary": "L1 Localized — RTL Arabic/Urdu script, localized UI & L0 manual-assist ready; read-speech ASR & SCERT L4 pending.",
+  "script": "Arab",
+  "direction": "rtl",
+  "orthographic_complexity_note": "MoE NIPUN Bharat explicitly names Urdu among languages with complex spelling patterns (RTL Perso-Arabic script with optional harakat diacritics) taking longer to learn; track aksharas/min alongside WCPM.",
+  "orthographic_complexity_refs": [
+    {
+      "source": "S1",
+      "pdf_page": 50,
+      "printed_page": 48
+    }
+  ],
+  "positional_voicing": false,
+  "akshara_counting_rule": "Unicode NFC grapheme cluster merging virama/halant conjuncts and combining marks.",
+  "bundled_fonts": [
+    "Noto Sans Arabic",
+    "Plus Jakarta Sans"
+  ],
+  "asr_verification": [
+    {
+      "provider": "manual_tap_running_record",
+      "lang_code": "ur-IN",
+      "status": "manual_fallback",
+      "tested_date": "2026-11-29",
+      "note": "Works 100% offline with zero speech recognition dependency."
+    },
+    {
+      "provider": "browser_webspeech",
+      "lang_code": "ur-IN",
+      "status": "untested",
+      "tested_date": null,
+      "note": "Browser code listed; not yet tested on child speech — default to L0 Manual-Assist."
+    },
+    {
+      "provider": "local_whisper_optional",
+      "lang_code": "ur",
+      "status": "untested",
+      "tested_date": null,
+      "note": "Optional self-hosted container adapter (WHISPER_URL); child speech WER not yet measured."
+    }
+  ],
+  "benchmark_status": "national_reference_pending",
+  "native_reviewer": null,
+  "review_date": null,
+  "wave": "wave_1"
+}

@@ -1,195 +1,2208 @@
 [
   {
-    "id": "or-g2-bagicha",
+    "id": "or-g0-akshara",
     "lang": "or-IN",
-    "grade": 2,
+    "grade": 0,
     "level": 1,
-    "title": "ସକାଳର ଫୁଲ ବଗିଚା",
-    "title_en": "Morning Flower Garden",
-    "text": "ସକାଳୁ ଆକାଶରେ ସୁନେଲି ଖରା ପଡ଼ିଲା। ମିଲି ବଗିଚାରେ ମନ୍ଦାର ଓ ମଲ୍ଲୀ ଗଛରେ ପାଣି ଦେଲା। ରଙ୍ଗବେରଙ୍ଗ ପ୍ରଜାପତି ଫୁଲ ଉପରେ ଉଡ଼ି ବୁଲିଲେ। ଥଣ୍ଡା ପବନରେ ଗଛର ପତ୍ର ଝୁଲି ଉଠିଲା।",
-    "word_count": 25,
-    "akshara_count": 69,
-    "conjunct_ratio": 0.101,
-    "phrase_break_indices": [
-      4,
-      12,
-      18,
-      24
+    "stage_kind": "balvatika",
+    "title": "ଅକ୍ଷର ଓ ସରଳ ଶବ୍ଦ",
+    "title_en": "Letters & Simple Words",
+    "text": "କମଳ ଘର ଫଳ ଜଳ ବନ ରଥ",
+    "sentences": [
+      "କମଳ ଘର ଫଳ ଜଳ ବନ ରଥ"
     ],
-    "line_break_indices": [
-      7,
-      15,
-      23
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 13,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
     ],
-    "comprehension_prompt": "ମିଲି କେଉଁ ଗଛରେ ପାଣି ଦେଲା?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "ଅ",
+        "ଆ",
+        "କ",
+        "ମ",
+        "ଳ",
+        "ନ",
+        "ର",
+        "ପ"
+      ],
+      "simple_words": [
+        "କମଳ",
+        "ଘର",
+        "ଫଳ",
+        "ଜଳ",
+        "ବନ",
+        "ରଥ"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "Odia Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 17495,
-      "transcript": "ସକାଳୁ ଆକାଶରେ ସୁନେଲି ଖରା ପଡ଼ିଲା ମିଲି ବଗିଚାରେ ମନ୍ଦାର ଓ ମଲ୍ଲୀ ଗଛରେ ପାନି ଦେଲା ରଙ୍ଗବେରଙ୍ଗ ପ୍ରଜାପତି ଉପରେ ଉଡ଼ି ବୁଲିଲେ ଥଣ୍ଡା ପବନରେ ଗଛର ପତ୍ର ଝୁଲି ଉଠିଲା",
+      "label": "Odia Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 4025,
+      "transcript": "କମଳ ଘର ଫଳ ଜଳ ବନ ରଥ",
       "words": [
         {
-          "text": "ସକାଳୁ",
+          "text": "କମଳ",
           "start_ms": 320,
           "end_ms": 925,
           "gop_score": 0.93
         },
         {
-          "text": "ଆକାଶରେ",
+          "text": "ଘର",
           "start_ms": 1005,
-          "end_ms": 1725,
+          "end_ms": 1495,
           "gop_score": 0.93
         },
         {
-          "text": "ସୁନେଲି",
-          "start_ms": 1805,
-          "end_ms": 2410,
+          "text": "ଫଳ",
+          "start_ms": 1575,
+          "end_ms": 2065,
           "gop_score": 0.93
         },
         {
-          "text": "ଖରା",
-          "start_ms": 2490,
-          "end_ms": 2980,
+          "text": "ଜଳ",
+          "start_ms": 2145,
+          "end_ms": 2635,
           "gop_score": 0.93
         },
         {
-          "text": "ପଡ଼ିଲା",
-          "start_ms": 3060,
-          "end_ms": 3665,
+          "text": "ବନ",
+          "start_ms": 2715,
+          "end_ms": 3205,
           "gop_score": 0.93
         },
         {
-          "text": "ମିଲି",
-          "start_ms": 4105,
-          "end_ms": 4595,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ବଗିଚାରେ",
-          "start_ms": 4675,
-          "end_ms": 5395,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ମନ୍ଦାର",
-          "start_ms": 5475,
-          "end_ms": 6080,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ଓ",
-          "start_ms": 6160,
-          "end_ms": 6535,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ମଲ୍ଲୀ",
-          "start_ms": 6615,
-          "end_ms": 7105,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ଗଛରେ",
-          "start_ms": 7185,
-          "end_ms": 7790,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ପାନି",
-          "start_ms": 7870,
-          "end_ms": 8420,
-          "gop_score": 0.56
-        },
-        {
-          "text": "ଦେଲା",
-          "start_ms": 8500,
-          "end_ms": 8990,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ରଙ୍ଗବେରଙ୍ଗ",
-          "start_ms": 9430,
-          "end_ms": 10265,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ପ୍ରଜାପତି",
-          "start_ms": 10345,
-          "end_ms": 11065,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ଉପରେ",
-          "start_ms": 11145,
-          "end_ms": 11750,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ଉଡ଼ି",
-          "start_ms": 11830,
-          "end_ms": 12320,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ବୁଲିଲେ",
-          "start_ms": 12400,
-          "end_ms": 13005,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ଥଣ୍ଡା",
-          "start_ms": 13445,
-          "end_ms": 13935,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ପବନରେ",
-          "start_ms": 14015,
-          "end_ms": 14735,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ଗଛର",
-          "start_ms": 14815,
-          "end_ms": 15420,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ପତ୍ର",
-          "start_ms": 15500,
-          "end_ms": 15990,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ଝୁଲି",
-          "start_ms": 16070,
-          "end_ms": 16560,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ଉଠିଲା",
-          "start_ms": 16640,
-          "end_ms": 17245,
+          "text": "ରଥ",
+          "start_ms": 3285,
+          "end_ms": 3775,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 3665
+          "end_ms": 3775
+        }
+      ]
+    }
+  },
+  {
+    "id": "or-g1-chadhei",
+    "lang": "or-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "ଛୋଟ ଚଢ଼େଇ",
+    "title_en": "Little Bird",
+    "text": "ଛୋଟ ଚଢ଼େଇ ଗଛରେ ବସିଲା। ସେ ମିଠା ପାଚିଲା ଆମ୍ବ ଖାଇଲା। ପିଲାମାନେ ଦେଖି ଖୁସି ହେଲେ।",
+    "sentences": [
+      "ଛୋଟ ଚଢ଼େଇ ଗଛରେ ବସିଲା।",
+      "ସେ ମିଠା ପାଚିଲା ଆମ୍ବ ଖାଇଲା।",
+      "ପିଲାମାନେ ଦେଖି ଖୁସି ହେଲେ।"
+    ],
+    "sentence_count": 3,
+    "word_count": 13,
+    "akshara_count": 32,
+    "conjunct_ratio": 0.031,
+    "phrase_break_indices": [
+      3,
+      8,
+      12
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ଚଢ଼େଇ କଣ ଖାଇଲା?",
+        "prompt_en": "What did the bird eat?",
+        "expected_answers": [
+          "ଆମ୍ବ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ଚଢ଼େଇ କଣ ଖାଇଲା?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Odia Demo Reading (Little Bird)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 9800,
+      "transcript": "ଛୋଟ ଚଢ଼େଇ ଗଛରେ ବସିଲା ସେ ମିଠା ପାଚ ପାଚିଲା ଆମ୍ବ ଖାଇଲା ପିଲାମାନେ ଦେଖି ଖୁସି ହେଲେ",
+      "words": [
+        {
+          "text": "ଛୋଟ",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
         },
         {
-          "start_ms": 4105,
-          "end_ms": 8990
+          "text": "ଚଢ଼େଇ",
+          "start_ms": 890,
+          "end_ms": 1495,
+          "gop_score": 0.93
         },
         {
-          "start_ms": 9430,
-          "end_ms": 13005
+          "text": "ଗଛରେ",
+          "start_ms": 1575,
+          "end_ms": 2240,
+          "gop_score": 0.54
         },
         {
-          "start_ms": 13445,
-          "end_ms": 17245
+          "text": "ବସିଲା",
+          "start_ms": 2320,
+          "end_ms": 2925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସେ",
+          "start_ms": 3365,
+          "end_ms": 3740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମିଠା",
+          "start_ms": 3820,
+          "end_ms": 4310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପାଚ",
+          "start_ms": 4390,
+          "end_ms": 4700,
+          "gop_score": 0.44
+        },
+        {
+          "text": "ପାଚିଲା",
+          "start_ms": 4810,
+          "end_ms": 5415,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ଆମ୍ବ",
+          "start_ms": 5505,
+          "end_ms": 5995,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଖାଇଲା",
+          "start_ms": 6075,
+          "end_ms": 6680,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପିଲାମାନେ",
+          "start_ms": 7120,
+          "end_ms": 7840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦେଖି",
+          "start_ms": 7920,
+          "end_ms": 8410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଖୁସି",
+          "start_ms": 8490,
+          "end_ms": 8980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହେଲେ",
+          "start_ms": 9060,
+          "end_ms": 9550,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 2925
+        },
+        {
+          "start_ms": 3365,
+          "end_ms": 6680
+        },
+        {
+          "start_ms": 7120,
+          "end_ms": 9550
+        }
+      ]
+    }
+  },
+  {
+    "id": "or-g2-bela",
+    "lang": "or-IN",
+    "grade": 2,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "ସକାଳର ବଗିଚା",
+    "title_en": "Morning Garden",
+    "text": "ସକାଳର ସୁନେଲି ସୂର୍ଯ୍ୟ ଆକାଶରେ ଉଇଁଲେ। ମୀରା ବଗିଚାରେ ଥିବା ଫୁଲ ଗଛରେ ପାଣି ଦେଲା। ଗେଣ୍ଡୁ ଓ ମଲ୍ଲୀ ଫୁଲ ସୁନ୍ଦର ଭାବରେ ଫୁଟିଥିଲା। ଏକ ରଙ୍ଗୀନ ପ୍ରଜାପତି ଆସି ଫୁଲ ଉପରେ ବସିଲା। ମୀରା ଧୀରେ ଠିଆ ହୋଇ ତାହାର ଡେଣା ଦେଖିଲା। ଥଣ୍ଡା ପବନ ବହିବାରୁ ସବୁଜ ପତ୍ର ହଲି ଉଠିଲା। ଜେଜେମାଆ ମୀରାକୁ ଗରମ କ୍ଷୀର ଓ ପିଠା ଦେଲେ। ମୀରା ବ୍ୟାଗ୍ ଧରି ହସି ହସି ବିଦ୍ୟାଳୟକୁ ଗଲା।",
+    "sentences": [
+      "ସକାଳର ସୁନେଲି ସୂର୍ଯ୍ୟ ଆକାଶରେ ଉଇଁଲେ।",
+      "ମୀରା ବଗିଚାରେ ଥିବା ଫୁଲ ଗଛରେ ପାଣି ଦେଲା।",
+      "ଗେଣ୍ଡୁ ଓ ମଲ୍ଲୀ ଫୁଲ ସୁନ୍ଦର ଭାବରେ ଫୁଟିଥିଲା।",
+      "ଏକ ରଙ୍ଗୀନ ପ୍ରଜାପତି ଆସି ଫୁଲ ଉପରେ ବସିଲା।",
+      "ମୀରା ଧୀରେ ଠିଆ ହୋଇ ତାହାର ଡେଣା ଦେଖିଲା।",
+      "ଥଣ୍ଡା ପବନ ବହିବାରୁ ସବୁଜ ପତ୍ର ହଲି ଉଠିଲା।",
+      "ଜେଜେମାଆ ମୀରାକୁ ଗରମ କ୍ଷୀର ଓ ପିଠା ଦେଲେ।",
+      "ମୀରା ବ୍ୟାଗ୍ ଧରି ହସି ହସି ବିଦ୍ୟାଳୟକୁ ଗଲା।"
+    ],
+    "sentence_count": 8,
+    "word_count": 54,
+    "akshara_count": 138,
+    "conjunct_ratio": 0.08,
+    "phrase_break_indices": [
+      4,
+      11,
+      18,
+      25,
+      32,
+      39,
+      46,
+      53
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ବଗିଚାରେ କେଉଁ ଫୁଲ ଫୁଟିଥିଲା?",
+        "prompt_en": "Which flowers bloomed?",
+        "expected_answers": [
+          "ଗେଣ୍ଡୁ",
+          "ମଲ୍ଲୀ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "ସୁନେଲି ରଙ୍ଗ କିପରି?",
+        "prompt_en": "What is 'suneli' colour?",
+        "expected_answers": [
+          "ସୁନା ପରି",
+          "ହଳଦିଆ"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "ମୀରା ଧୀରେ କାହିଁକି ଠିଆ ହେଲା?",
+        "prompt_en": "Why did Meera stand quietly?",
+        "expected_answers": [
+          "ପ୍ରଜାପତି ଉଡ଼ି ନ ଯାଉ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ବଗିଚାରେ କେଉଁ ଫୁଲ ଫୁଟିଥିଲା?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Odia Demo Reading (Morning Garden)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 37740,
+      "transcript": "ସକାଳର ସୁନେଲି ସୂର୍ଯ୍ୟ ଆକାଶରେ ଉଇଁଲେ ମୀରା ବଗି ବଗିଚାରେ ଥିବା ଫୁଲ ଗଛରେ ପାଣି ଦେଲା ଗେଣ୍ଡୁ ଓ ଫୁଲ ସୁନ୍ଦର ଭାବରେ ଫୁଟିଥିଲା ଏକ ଏକ ରଙ୍ଗୀନ ପ୍ରଜାପତି ଆସି ଫୁଲ ଉପରେ ବସିଲା ମୀରା ଧୀରେ ସୁନେଲି ହୋଇ ତାହାର ଡେଣା ଦେଖିଲା ଥଣ୍ଡା ପବନ ବହିବାରୁ ସବୁଜ ପତ୍ର ହଲି ଉଠିଲା ଜେଜେମାଆ ମୀରାକୁ ଗରମ କ୍ଷୀର ଓ ପିଠା ଦେଲେ ମୀରା ବ୍ୟାଗ୍ ଧରି ହସି ହସି ବିଦ୍ୟାଳୟକୁ ଗଲା",
+      "words": [
+        {
+          "text": "ସକାଳର",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସୁନେଲି",
+          "start_ms": 1120,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସୂର୍ଯ୍ୟ",
+          "start_ms": 1805,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ଆକାଶରେ",
+          "start_ms": 2435,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଉଇଁଲେ",
+          "start_ms": 3235,
+          "end_ms": 3840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମୀରା",
+          "start_ms": 4280,
+          "end_ms": 4770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବଗି",
+          "start_ms": 4850,
+          "end_ms": 5160,
+          "gop_score": 0.44
+        },
+        {
+          "text": "ବଗିଚାରେ",
+          "start_ms": 5270,
+          "end_ms": 5990,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ଥିବା",
+          "start_ms": 6080,
+          "end_ms": 6570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଫୁଲ",
+          "start_ms": 6650,
+          "end_ms": 7140,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗଛରେ",
+          "start_ms": 7220,
+          "end_ms": 7825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପାଣି",
+          "start_ms": 7905,
+          "end_ms": 8395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦେଲା",
+          "start_ms": 8475,
+          "end_ms": 8965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗେଣ୍ଡୁ",
+          "start_ms": 9405,
+          "end_ms": 9895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଓ",
+          "start_ms": 9975,
+          "end_ms": 10350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଫୁଲ",
+          "start_ms": 10430,
+          "end_ms": 10920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସୁନ୍ଦର",
+          "start_ms": 11000,
+          "end_ms": 11605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଭାବରେ",
+          "start_ms": 11685,
+          "end_ms": 12290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଫୁଟିଥିଲା",
+          "start_ms": 12370,
+          "end_ms": 13090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଏକ",
+          "start_ms": 13530,
+          "end_ms": 13980,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ଏକ",
+          "start_ms": 14090,
+          "end_ms": 14580,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ରଙ୍ଗୀନ",
+          "start_ms": 14665,
+          "end_ms": 15270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପ୍ରଜାପତି",
+          "start_ms": 15350,
+          "end_ms": 16070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଆସି",
+          "start_ms": 16150,
+          "end_ms": 16640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଫୁଲ",
+          "start_ms": 16720,
+          "end_ms": 17210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଉପରେ",
+          "start_ms": 17290,
+          "end_ms": 17895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବସିଲା",
+          "start_ms": 17975,
+          "end_ms": 18580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମୀରା",
+          "start_ms": 19020,
+          "end_ms": 19510,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଧୀରେ",
+          "start_ms": 19590,
+          "end_ms": 20080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସୁନେଲି",
+          "start_ms": 20160,
+          "end_ms": 20650,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ହୋଇ",
+          "start_ms": 20745,
+          "end_ms": 21235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ତାହାର",
+          "start_ms": 21315,
+          "end_ms": 21920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଡେଣା",
+          "start_ms": 22000,
+          "end_ms": 22490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦେଖିଲା",
+          "start_ms": 22570,
+          "end_ms": 23175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଥଣ୍ଡା",
+          "start_ms": 23615,
+          "end_ms": 24105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପବନ",
+          "start_ms": 24185,
+          "end_ms": 24790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବହିବାରୁ",
+          "start_ms": 24870,
+          "end_ms": 25590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସବୁଜ",
+          "start_ms": 25670,
+          "end_ms": 26275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପତ୍ର",
+          "start_ms": 26355,
+          "end_ms": 26845,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହଲି",
+          "start_ms": 26925,
+          "end_ms": 27415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଉଠିଲା",
+          "start_ms": 27495,
+          "end_ms": 28100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଜେଜେମାଆ",
+          "start_ms": 28540,
+          "end_ms": 29260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମୀରାକୁ",
+          "start_ms": 29340,
+          "end_ms": 29945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗରମ",
+          "start_ms": 30025,
+          "end_ms": 30630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କ୍ଷୀର",
+          "start_ms": 30710,
+          "end_ms": 31200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଓ",
+          "start_ms": 31280,
+          "end_ms": 31655,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପିଠା",
+          "start_ms": 31735,
+          "end_ms": 32225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦେଲେ",
+          "start_ms": 32305,
+          "end_ms": 32795,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମୀରା",
+          "start_ms": 33235,
+          "end_ms": 33725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବ୍ୟାଗ୍",
+          "start_ms": 33805,
+          "end_ms": 34295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଧରି",
+          "start_ms": 34375,
+          "end_ms": 34865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହସି",
+          "start_ms": 34945,
+          "end_ms": 35435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହସି",
+          "start_ms": 35515,
+          "end_ms": 36005,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବିଦ୍ୟାଳୟକୁ",
+          "start_ms": 36085,
+          "end_ms": 36920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗଲା",
+          "start_ms": 37000,
+          "end_ms": 37490,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3840
+        },
+        {
+          "start_ms": 4280,
+          "end_ms": 8965
+        },
+        {
+          "start_ms": 9405,
+          "end_ms": 13090
+        },
+        {
+          "start_ms": 13530,
+          "end_ms": 18580
+        },
+        {
+          "start_ms": 19020,
+          "end_ms": 23175
+        },
+        {
+          "start_ms": 23615,
+          "end_ms": 28100
+        },
+        {
+          "start_ms": 28540,
+          "end_ms": 32795
+        },
+        {
+          "start_ms": 33235,
+          "end_ms": 37490
+        }
+      ]
+    }
+  },
+  {
+    "id": "or-g2-barsha",
+    "lang": "or-IN",
+    "grade": 2,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "ବର୍ଷା ଦିନର ଡଙ୍ଗା",
+    "title_en": "Rainy Day Paper Boat",
+    "text": "ଅପରାହ୍ଣରେ ଆକାଶରେ କଳା ମେଘ ଘୋଟି ଆସିଲା। କିଛି ସମୟ ପରେ ଝିପିଝିପି ବର୍ଷା ଆରମ୍ଭ ହେଲା। ଅଗଣାରେ ବର୍ଷା ପାଣି ଜମି ଛୋଟ ନାଳ ହେଲା। ରାଜା ପୁରୁଣା କାଗଜରେ ଗୋଟିଏ ଡଙ୍ଗା ତିଆରି କଲା। ବର୍ଷା କମିବା ପରେ ସେ ପାଣିରେ ଡଙ୍ଗା ଭସାଇଲା। ପବନରେ ଡଙ୍ଗାଟି ଧୀରେ ଧୀରେ ଆଗକୁ ଭାସିଗଲା। ତାହାର ଭଉଣୀ ରିନା ତାଳି ମାରି ଖୁସି ହେଲା। ସନ୍ଧ୍ୟା ପୂର୍ବରୁ ଆକାଶରେ ଇନ୍ଦ୍ରଧନୁ ଦେଖାଗଲା।",
+    "sentences": [
+      "ଅପରାହ୍ଣରେ ଆକାଶରେ କଳା ମେଘ ଘୋଟି ଆସିଲା।",
+      "କିଛି ସମୟ ପରେ ଝିପିଝିପି ବର୍ଷା ଆରମ୍ଭ ହେଲା।",
+      "ଅଗଣାରେ ବର୍ଷା ପାଣି ଜମି ଛୋଟ ନାଳ ହେଲା।",
+      "ରାଜା ପୁରୁଣା କାଗଜରେ ଗୋଟିଏ ଡଙ୍ଗା ତିଆରି କଲା।",
+      "ବର୍ଷା କମିବା ପରେ ସେ ପାଣିରେ ଡଙ୍ଗା ଭସାଇଲା।",
+      "ପବନରେ ଡଙ୍ଗାଟି ଧୀରେ ଧୀରେ ଆଗକୁ ଭାସିଗଲା।",
+      "ତାହାର ଭଉଣୀ ରିନା ତାଳି ମାରି ଖୁସି ହେଲା।",
+      "ସନ୍ଧ୍ୟା ପୂର୍ବରୁ ଆକାଶରେ ଇନ୍ଦ୍ରଧନୁ ଦେଖାଗଲା।"
+    ],
+    "sentence_count": 8,
+    "word_count": 52,
+    "akshara_count": 139,
+    "conjunct_ratio": 0.079,
+    "phrase_break_indices": [
+      5,
+      12,
+      19,
+      26,
+      33,
+      39,
+      46,
+      51
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ରାଜା କଣରେ ଡଙ୍ଗା ତିଆରି କଲା?",
+        "prompt_en": "What did Raja make the boat from?",
+        "expected_answers": [
+          "କାଗଜ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "ଆକାଶରେ କଣ ଦେଖାଗଲା?",
+        "prompt_en": "What appeared in the sky?",
+        "expected_answers": [
+          "ଇନ୍ଦ୍ରଧନୁ"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "ରିନା କାହିଁକି ତାଳି ମାରିଲା?",
+        "prompt_en": "Why did Rina clap?",
+        "expected_answers": [
+          "ଖୁସି ହେଲା",
+          "ଡଙ୍ଗା ଭାସିଲା"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ରାଜା କଣରେ ଡଙ୍ଗା ତିଆରି କଲା?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Odia Demo Reading (Rainy Day Paper Boat)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 37175,
+      "transcript": "ଅପରାହ୍ଣରେ ଆକାଶରେ କଳା ମେଘ ଘୋଟି ଆସିଲା କି କିଛି ସମୟ ପରେ ଝିପିଝିପି ବର୍ଷା ଆରମ୍ଭ ହେଲା ଅଗଣାରେ ପାଣି ଜମି ଛୋଟ ନାଳ ହେଲା ହେଲା ରାଜା ପୁରୁଣା କାଗଜରେ ଗୋଟିଏ ଡଙ୍ଗା ତିଆରି କଲା ବର୍ଷା ଆକାଶରେ ପରେ ସେ ପାଣିରେ ଡଙ୍ଗା ଭସାଇଲା ପବନରେ ଡଙ୍ଗାଟି ଧୀରେ ଧୀରେ ଆଗକୁ ଭାସିଗଲା ତାହାର ଭଉଣୀ ରିନା ତାଳି ମାରି ଖୁସି ହେଲା ସନ୍ଧ୍ୟା ପୂର୍ବରୁ ଆକାଶରେ ଇନ୍ଦ୍ରଧନୁ ଦେଖାଗଲା",
+      "words": [
+        {
+          "text": "ଅପରାହ୍ଣରେ",
+          "start_ms": 320,
+          "end_ms": 1155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଆକାଶରେ",
+          "start_ms": 1235,
+          "end_ms": 1955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କଳା",
+          "start_ms": 2035,
+          "end_ms": 2585,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ମେଘ",
+          "start_ms": 2665,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଘୋଟି",
+          "start_ms": 3235,
+          "end_ms": 3725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଆସିଲା",
+          "start_ms": 3805,
+          "end_ms": 4410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କି",
+          "start_ms": 4850,
+          "end_ms": 5160,
+          "gop_score": 0.44
+        },
+        {
+          "text": "କିଛି",
+          "start_ms": 5270,
+          "end_ms": 5760,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ସମୟ",
+          "start_ms": 5850,
+          "end_ms": 6455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପରେ",
+          "start_ms": 6535,
+          "end_ms": 7025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଝିପିଝିପି",
+          "start_ms": 7105,
+          "end_ms": 7825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବର୍ଷା",
+          "start_ms": 7905,
+          "end_ms": 8395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଆରମ୍ଭ",
+          "start_ms": 8475,
+          "end_ms": 9080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହେଲା",
+          "start_ms": 9160,
+          "end_ms": 9650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଅଗଣାରେ",
+          "start_ms": 10090,
+          "end_ms": 10810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପାଣି",
+          "start_ms": 10890,
+          "end_ms": 11380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଜମି",
+          "start_ms": 11460,
+          "end_ms": 11950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଛୋଟ",
+          "start_ms": 12030,
+          "end_ms": 12520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ନାଳ",
+          "start_ms": 12600,
+          "end_ms": 13090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହେଲା",
+          "start_ms": 13170,
+          "end_ms": 13620,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ହେଲା",
+          "start_ms": 13730,
+          "end_ms": 14220,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ରାଜା",
+          "start_ms": 14665,
+          "end_ms": 15155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପୁରୁଣା",
+          "start_ms": 15235,
+          "end_ms": 15840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କାଗଜରେ",
+          "start_ms": 15920,
+          "end_ms": 16640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗୋଟିଏ",
+          "start_ms": 16720,
+          "end_ms": 17325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଡଙ୍ଗା",
+          "start_ms": 17405,
+          "end_ms": 17895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ତିଆରି",
+          "start_ms": 17975,
+          "end_ms": 18580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କଲା",
+          "start_ms": 18660,
+          "end_ms": 19150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବର୍ଷା",
+          "start_ms": 19590,
+          "end_ms": 20080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଆକାଶରେ",
+          "start_ms": 20160,
+          "end_ms": 20765,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ପରେ",
+          "start_ms": 20860,
+          "end_ms": 21350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସେ",
+          "start_ms": 21430,
+          "end_ms": 21805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପାଣିରେ",
+          "start_ms": 21885,
+          "end_ms": 22490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଡଙ୍ଗା",
+          "start_ms": 22570,
+          "end_ms": 23060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଭସାଇଲା",
+          "start_ms": 23140,
+          "end_ms": 23860,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପବନରେ",
+          "start_ms": 24300,
+          "end_ms": 25020,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଡଙ୍ଗାଟି",
+          "start_ms": 25100,
+          "end_ms": 25705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଧୀରେ",
+          "start_ms": 25785,
+          "end_ms": 26275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଧୀରେ",
+          "start_ms": 26355,
+          "end_ms": 26845,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଆଗକୁ",
+          "start_ms": 26925,
+          "end_ms": 27530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଭାସିଗଲା",
+          "start_ms": 27610,
+          "end_ms": 28330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ତାହାର",
+          "start_ms": 28770,
+          "end_ms": 29375,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଭଉଣୀ",
+          "start_ms": 29455,
+          "end_ms": 30060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ରିନା",
+          "start_ms": 30140,
+          "end_ms": 30630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ତାଳି",
+          "start_ms": 30710,
+          "end_ms": 31200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମାରି",
+          "start_ms": 31280,
+          "end_ms": 31770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଖୁସି",
+          "start_ms": 31850,
+          "end_ms": 32340,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହେଲା",
+          "start_ms": 32420,
+          "end_ms": 32910,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସନ୍ଧ୍ୟା",
+          "start_ms": 33350,
+          "end_ms": 33840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପୂର୍ବରୁ",
+          "start_ms": 33920,
+          "end_ms": 34525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଆକାଶରେ",
+          "start_ms": 34605,
+          "end_ms": 35325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଇନ୍ଦ୍ରଧନୁ",
+          "start_ms": 35405,
+          "end_ms": 36125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦେଖାଗଲା",
+          "start_ms": 36205,
+          "end_ms": 36925,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4410
+        },
+        {
+          "start_ms": 4850,
+          "end_ms": 9650
+        },
+        {
+          "start_ms": 10090,
+          "end_ms": 14225
+        },
+        {
+          "start_ms": 14665,
+          "end_ms": 19150
+        },
+        {
+          "start_ms": 19590,
+          "end_ms": 23860
+        },
+        {
+          "start_ms": 24300,
+          "end_ms": 28330
+        },
+        {
+          "start_ms": 28770,
+          "end_ms": 32910
+        },
+        {
+          "start_ms": 33350,
+          "end_ms": 36925
+        }
+      ]
+    }
+  },
+  {
+    "id": "or-g3-pathagara",
+    "lang": "or-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "ଶ୍ରେଣୀ ପାଠାଗାର",
+    "title_en": "Classroom Reading Corner",
+    "text": "ଆମ ବିଦ୍ୟାଳୟର ତୃତୀୟ ଶ୍ରେଣୀରେ ନୂଆ ପାଠାଗାର କୋଣ ହେଲା। ସେଠାରେ ଚିତ୍ର ଥିବା ଅନେକ ଗପ ବହି ସଜା ହୋଇଛି। ପ୍ରତି ଶନିବାର ପିଲାମାନେ ନିଜ ପସନ୍ଦର ବହି ବାଛନ୍ତି। ସୁମନକୁ ପଶୁପକ୍ଷୀ ଓ ଜଙ୍ଗଲର ଗପ ଭଲ ଲାଗେ। ତାହାର ସାଙ୍ଗ ହରି ଆଗରୁ ଯୁକ୍ତାକ୍ଷର ପଢ଼ିବାକୁ ଡରୁଥିଲା। ସୁମନ ତାହାକୁ ଅକ୍ଷର ଭାଙ୍ଗି ପଢ଼ିବା ଶିଖାଇଲା। ଦୁହେଁ ପ୍ରତିଦିନ ଦଶ ମିନିଟ୍ ମିଶି ଗପ ପଢ଼ିଲେ। ଅଳ୍ପ ଦିନ ମଧ୍ୟରେ ହରି ସ୍ପଷ୍ଟ ଭାବରେ ପଢ଼ିବା ଶିଖିଗଲା। ଶିକ୍ଷକ ଖୁସି ହୋଇ ଦୁଇ ବନ୍ଧୁଙ୍କୁ ପ୍ରଶଂସା କଲେ।",
+    "sentences": [
+      "ଆମ ବିଦ୍ୟାଳୟର ତୃତୀୟ ଶ୍ରେଣୀରେ ନୂଆ ପାଠାଗାର କୋଣ ହେଲା।",
+      "ସେଠାରେ ଚିତ୍ର ଥିବା ଅନେକ ଗପ ବହି ସଜା ହୋଇଛି।",
+      "ପ୍ରତି ଶନିବାର ପିଲାମାନେ ନିଜ ପସନ୍ଦର ବହି ବାଛନ୍ତି।",
+      "ସୁମନକୁ ପଶୁପକ୍ଷୀ ଓ ଜଙ୍ଗଲର ଗପ ଭଲ ଲାଗେ।",
+      "ତାହାର ସାଙ୍ଗ ହରି ଆଗରୁ ଯୁକ୍ତାକ୍ଷର ପଢ଼ିବାକୁ ଡରୁଥିଲା।",
+      "ସୁମନ ତାହାକୁ ଅକ୍ଷର ଭାଙ୍ଗି ପଢ଼ିବା ଶିଖାଇଲା।",
+      "ଦୁହେଁ ପ୍ରତିଦିନ ଦଶ ମିନିଟ୍ ମିଶି ଗପ ପଢ଼ିଲେ।",
+      "ଅଳ୍ପ ଦିନ ମଧ୍ୟରେ ହରି ସ୍ପଷ୍ଟ ଭାବରେ ପଢ଼ିବା ଶିଖିଗଲା।",
+      "ଶିକ୍ଷକ ଖୁସି ହୋଇ ଦୁଇ ବନ୍ଧୁଙ୍କୁ ପ୍ରଶଂସା କଲେ।"
+    ],
+    "sentence_count": 9,
+    "word_count": 65,
+    "akshara_count": 178,
+    "conjunct_ratio": 0.124,
+    "phrase_break_indices": [
+      7,
+      15,
+      22,
+      29,
+      36,
+      42,
+      49,
+      57,
+      64
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ପିଲାମାନେ କେଉଁ ଦିନ ବହି ବାଛନ୍ତି?",
+        "prompt_en": "Which day do children choose books?",
+        "expected_answers": [
+          "ଶନିବାର"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "ହରିକୁ କିଏ ସାହାଯ୍ୟ କଲା?",
+        "prompt_en": "Who helped Hari?",
+        "expected_answers": [
+          "ସୁମନ"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "ପ୍ରଶଂସା କରିବା ମାନେ କଣ?",
+        "prompt_en": "What does 'prashansa' mean?",
+        "expected_answers": [
+          "ତାରିଫ୍",
+          "ସାବାସି"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "ହରି କିପରି ଭଲ ପଢ଼ିବା ଶିଖିଲା?",
+        "prompt_en": "How did Hari learn to read well?",
+        "expected_answers": [
+          "ପ୍ରତିଦିନ ଅଭ୍ୟାସ",
+          "ସାଙ୍ଗର ସାହାଯ୍ୟ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ପିଲାମାନେ କେଉଁ ଦିନ ବହି ବାଛନ୍ତି?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Odia Demo Reading (Classroom Reading Corner)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 46440,
+      "transcript": "ଆମ ବିଦ୍ୟାଳୟର ତୃତୀୟ ଶ୍ରେଣୀରେ ନୂଆ ପାଠାଗାର କ କୋଣ ହେଲା ସେଠାରେ ଚିତ୍ର ଥିବା ଅନେକ ଗପ ବହି ହୋଇଛି ପ୍ରତି ଶନିବାର ପିଲାମାନେ ନିଜ ନିଜ ପସନ୍ଦର ବହି ବାଛନ୍ତି ସୁମନକୁ ପଶୁପକ୍ଷୀ ଓ ଜଙ୍ଗଲର ଗପ ବିଦ୍ୟାଳୟର ଲାଗେ ତାହାର ସାଙ୍ଗ ହରି ଆଗରୁ ଯୁକ୍ତାକ୍ଷର ପଢ଼ିବାକୁ ଡରୁଥିଲା ସୁମନ ତାହାକୁ ଅକ୍ଷର ଭାଙ୍ଗି ପଢ଼ିବା ଶିଖାଇଲା ଦୁହେଁ ପ୍ରତିଦିନ ଦଶ ମିନିଟ୍ ମିଶି ଗପ ପଢ଼ିଲେ ଅଳ୍ପ ଦିନ ମଧ୍ୟରେ ହରି ସ୍ପଷ୍ଟ ଭାବରେ ପଢ଼ିବା ଶିଖିଗଲା ଶିକ୍ଷକ ଖୁସି ହୋଇ ଦୁଇ ବନ୍ଧୁଙ୍କୁ ପ୍ରଶଂସା କଲେ",
+      "words": [
+        {
+          "text": "ଆମ",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବିଦ୍ୟାଳୟର",
+          "start_ms": 890,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ତୃତୀୟ",
+          "start_ms": 1805,
+          "end_ms": 2470,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ଶ୍ରେଣୀରେ",
+          "start_ms": 2550,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ନୂଆ",
+          "start_ms": 3235,
+          "end_ms": 3725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପାଠାଗାର",
+          "start_ms": 3805,
+          "end_ms": 4525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କ",
+          "start_ms": 4605,
+          "end_ms": 4915,
+          "gop_score": 0.44
+        },
+        {
+          "text": "କୋଣ",
+          "start_ms": 5025,
+          "end_ms": 5515,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ହେଲା",
+          "start_ms": 5605,
+          "end_ms": 6095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସେଠାରେ",
+          "start_ms": 6535,
+          "end_ms": 7140,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଚିତ୍ର",
+          "start_ms": 7220,
+          "end_ms": 7710,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଥିବା",
+          "start_ms": 7790,
+          "end_ms": 8280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଅନେକ",
+          "start_ms": 8360,
+          "end_ms": 8965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗପ",
+          "start_ms": 9045,
+          "end_ms": 9535,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବହି",
+          "start_ms": 9615,
+          "end_ms": 10105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହୋଇଛି",
+          "start_ms": 10185,
+          "end_ms": 10790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପ୍ରତି",
+          "start_ms": 11230,
+          "end_ms": 11720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଶନିବାର",
+          "start_ms": 11800,
+          "end_ms": 12520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପିଲାମାନେ",
+          "start_ms": 12600,
+          "end_ms": 13320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ନିଜ",
+          "start_ms": 13400,
+          "end_ms": 13850,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ନିଜ",
+          "start_ms": 13960,
+          "end_ms": 14450,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ପସନ୍ଦର",
+          "start_ms": 14535,
+          "end_ms": 15255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବହି",
+          "start_ms": 15335,
+          "end_ms": 15825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବାଛନ୍ତି",
+          "start_ms": 15905,
+          "end_ms": 16510,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସୁମନକୁ",
+          "start_ms": 16950,
+          "end_ms": 17670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପଶୁପକ୍ଷୀ",
+          "start_ms": 17750,
+          "end_ms": 18470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଓ",
+          "start_ms": 18550,
+          "end_ms": 18925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଜଙ୍ଗଲର",
+          "start_ms": 19005,
+          "end_ms": 19725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗପ",
+          "start_ms": 19805,
+          "end_ms": 20295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବିଦ୍ୟାଳୟର",
+          "start_ms": 20375,
+          "end_ms": 20865,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ଲାଗେ",
+          "start_ms": 20960,
+          "end_ms": 21450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ତାହାର",
+          "start_ms": 21890,
+          "end_ms": 22495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସାଙ୍ଗ",
+          "start_ms": 22575,
+          "end_ms": 23065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହରି",
+          "start_ms": 23145,
+          "end_ms": 23635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଆଗରୁ",
+          "start_ms": 23715,
+          "end_ms": 24320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଯୁକ୍ତାକ୍ଷର",
+          "start_ms": 24400,
+          "end_ms": 25120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପଢ଼ିବାକୁ",
+          "start_ms": 25200,
+          "end_ms": 25920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଡରୁଥିଲା",
+          "start_ms": 26000,
+          "end_ms": 26720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସୁମନ",
+          "start_ms": 27160,
+          "end_ms": 27765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ତାହାକୁ",
+          "start_ms": 27845,
+          "end_ms": 28450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଅକ୍ଷର",
+          "start_ms": 28530,
+          "end_ms": 29135,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଭାଙ୍ଗି",
+          "start_ms": 29215,
+          "end_ms": 29705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପଢ଼ିବା",
+          "start_ms": 29785,
+          "end_ms": 30390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଶିଖାଇଲା",
+          "start_ms": 30470,
+          "end_ms": 31190,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦୁହେଁ",
+          "start_ms": 31630,
+          "end_ms": 32120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପ୍ରତିଦିନ",
+          "start_ms": 32200,
+          "end_ms": 32920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦଶ",
+          "start_ms": 33000,
+          "end_ms": 33490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମିନିଟ୍",
+          "start_ms": 33570,
+          "end_ms": 34175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମିଶି",
+          "start_ms": 34255,
+          "end_ms": 34745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗପ",
+          "start_ms": 34825,
+          "end_ms": 35315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପଢ଼ିଲେ",
+          "start_ms": 35395,
+          "end_ms": 36000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଅଳ୍ପ",
+          "start_ms": 36440,
+          "end_ms": 36930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦିନ",
+          "start_ms": 37010,
+          "end_ms": 37500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମଧ୍ୟରେ",
+          "start_ms": 37580,
+          "end_ms": 38185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହରି",
+          "start_ms": 38265,
+          "end_ms": 38755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସ୍ପଷ୍ଟ",
+          "start_ms": 38835,
+          "end_ms": 39325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଭାବରେ",
+          "start_ms": 39405,
+          "end_ms": 40010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପଢ଼ିବା",
+          "start_ms": 40090,
+          "end_ms": 40695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଶିଖିଗଲା",
+          "start_ms": 40775,
+          "end_ms": 41495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଶିକ୍ଷକ",
+          "start_ms": 41935,
+          "end_ms": 42540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଖୁସି",
+          "start_ms": 42620,
+          "end_ms": 43110,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହୋଇ",
+          "start_ms": 43190,
+          "end_ms": 43680,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦୁଇ",
+          "start_ms": 43760,
+          "end_ms": 44250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବନ୍ଧୁଙ୍କୁ",
+          "start_ms": 44330,
+          "end_ms": 44935,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପ୍ରଶଂସା",
+          "start_ms": 45015,
+          "end_ms": 45620,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କଲେ",
+          "start_ms": 45700,
+          "end_ms": 46190,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 6095
+        },
+        {
+          "start_ms": 6535,
+          "end_ms": 10790
+        },
+        {
+          "start_ms": 11230,
+          "end_ms": 16510
+        },
+        {
+          "start_ms": 16950,
+          "end_ms": 21450
+        },
+        {
+          "start_ms": 21890,
+          "end_ms": 26720
+        },
+        {
+          "start_ms": 27160,
+          "end_ms": 31190
+        },
+        {
+          "start_ms": 31630,
+          "end_ms": 36000
+        },
+        {
+          "start_ms": 36440,
+          "end_ms": 41495
+        },
+        {
+          "start_ms": 41935,
+          "end_ms": 46190
+        }
+      ]
+    }
+  },
+  {
+    "id": "or-g3-pokhari",
+    "lang": "or-IN",
+    "grade": 3,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "ଗାଁ ପୋଖରୀ",
+    "title_en": "The Village Pond",
+    "text": "ଆମ ଗାଁ ଶେଷରେ ଗୋଟିଏ ବଡ଼ ପୋଖରୀ ଅଛି। ସକାଳ ବେଳା ଧଳା ବଗ ପୋଖରୀ କୂଳରେ ବସିଥାନ୍ତି। ପିଲାମାନେ ସେହି ବାଟ ଦେଇ ବିଦ୍ୟାଳୟକୁ ଯାଆନ୍ତି। ଦିନେ ପୋଖରୀ କୂଳରେ ପ୍ଲାଷ୍ଟିକ୍ ପଡ଼ିଥିବା ଲତା ଦେଖିଲା। ପାଣି ଅପରିଷ୍କାର ହେବ ବୋଲି ସେ ଗୁରୁମାଆଙ୍କୁ କହିଲା। ଶନିବାର ସବୁ ପିଲା ମିଶି କୂଳ ସଫା କଲେ। ସେମାନେ ଅଳିଆ ନ ପକାଇବାକୁ ଗୋଟିଏ ବୋର୍ଡ ଲଗାଇଲେ। ଗାଁ ଲୋକେ ପିଲାମାନଙ୍କର ଏହି କାମ ଦେଖି ଖୁସି ହେଲେ। ଏବେ ପୋଖରୀ ଚାରିପାଖ ସଫା ଓ ସୁନ୍ଦର ଦିଶୁଛି।",
+    "sentences": [
+      "ଆମ ଗାଁ ଶେଷରେ ଗୋଟିଏ ବଡ଼ ପୋଖରୀ ଅଛି।",
+      "ସକାଳ ବେଳା ଧଳା ବଗ ପୋଖରୀ କୂଳରେ ବସିଥାନ୍ତି।",
+      "ପିଲାମାନେ ସେହି ବାଟ ଦେଇ ବିଦ୍ୟାଳୟକୁ ଯାଆନ୍ତି।",
+      "ଦିନେ ପୋଖରୀ କୂଳରେ ପ୍ଲାଷ୍ଟିକ୍ ପଡ଼ିଥିବା ଲତା ଦେଖିଲା।",
+      "ପାଣି ଅପରିଷ୍କାର ହେବ ବୋଲି ସେ ଗୁରୁମାଆଙ୍କୁ କହିଲା।",
+      "ଶନିବାର ସବୁ ପିଲା ମିଶି କୂଳ ସଫା କଲେ।",
+      "ସେମାନେ ଅଳିଆ ନ ପକାଇବାକୁ ଗୋଟିଏ ବୋର୍ଡ ଲଗାଇଲେ।",
+      "ଗାଁ ଲୋକେ ପିଲାମାନଙ୍କର ଏହି କାମ ଦେଖି ଖୁସି ହେଲେ।",
+      "ଏବେ ପୋଖରୀ ଚାରିପାଖ ସଫା ଓ ସୁନ୍ଦର ଦିଶୁଛି।"
+    ],
+    "sentence_count": 9,
+    "word_count": 63,
+    "akshara_count": 167,
+    "conjunct_ratio": 0.06,
+    "phrase_break_indices": [
+      6,
+      13,
+      19,
+      26,
+      33,
+      40,
+      47,
+      55,
+      62
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "ଲତା ପୋଖରୀ କୂଳରେ କଣ ଦେଖିଲା?",
+        "prompt_en": "What did Lata see?",
+        "expected_answers": [
+          "ପ୍ଲାଷ୍ଟିକ୍",
+          "ଅଳିଆ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "ପିଲାମାନେ କଣ ଲଗାଇଲେ?",
+        "prompt_en": "What did children put up?",
+        "expected_answers": [
+          "ବୋର୍ଡ"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "ଅପରିଷ୍କାର ମାନେ କଣ?",
+        "prompt_en": "What does 'aparishkara' mean?",
+        "expected_answers": [
+          "ମଇଳା",
+          "ଅସନା"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "ଗାଁ ଲୋକେ କାହିଁକି ଖୁସି ହେଲେ?",
+        "prompt_en": "Why were villagers happy?",
+        "expected_answers": [
+          "ପୋଖରୀ ସଫା ହେଲା"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "ଲତା ପୋଖରୀ କୂଳରେ କଣ ଦେଖିଲା?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Odia Demo Reading (The Village Pond)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 44380,
+      "transcript": "ଆମ ଗାଁ ଶେଷରେ ଗୋଟିଏ ବଡ଼ ପୋଖରୀ ଅ ଅଛି ସକାଳ ବେଳା ଧଳା ବଗ ପୋଖରୀ କୂଳରେ ବସିଥାନ୍ତି ସେହି ବାଟ ଦେଇ ବିଦ୍ୟାଳୟକୁ ଯାଆନ୍ତି ଯାଆନ୍ତି ଦିନେ ପୋଖରୀ କୂଳରେ ପ୍ଲାଷ୍ଟିକ୍ ପଡ଼ିଥିବା ଲତା ଦେଖିଲା ପାଣି ଗାଁ ହେବ ବୋଲି ସେ ଗୁରୁମାଆଙ୍କୁ କହିଲା ଶନିବାର ସବୁ ପିଲା ମିଶି କୂଳ ସଫା କଲେ ସେମାନେ ଅଳିଆ ନ ପକାଇବାକୁ ଗୋଟିଏ ବୋର୍ଡ ଲଗାଇଲେ ଗାଁ ଲୋକେ ପିଲାମାନଙ୍କର ଏହି କାମ ଦେଖି ଖୁସି ହେଲେ ଏବେ ପୋଖରୀ ଚାରିପାଖ ସଫା ଓ ସୁନ୍ଦର ଦିଶୁଛି",
+      "words": [
+        {
+          "text": "ଆମ",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗାଁ",
+          "start_ms": 890,
+          "end_ms": 1265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଶେଷରେ",
+          "start_ms": 1345,
+          "end_ms": 2010,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ଗୋଟିଏ",
+          "start_ms": 2090,
+          "end_ms": 2695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବଡ଼",
+          "start_ms": 2775,
+          "end_ms": 3265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପୋଖରୀ",
+          "start_ms": 3345,
+          "end_ms": 3950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଅ",
+          "start_ms": 4030,
+          "end_ms": 4340,
+          "gop_score": 0.44
+        },
+        {
+          "text": "ଅଛି",
+          "start_ms": 4450,
+          "end_ms": 4940,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ସକାଳ",
+          "start_ms": 5390,
+          "end_ms": 5995,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବେଳା",
+          "start_ms": 6075,
+          "end_ms": 6565,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଧଳା",
+          "start_ms": 6645,
+          "end_ms": 7135,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବଗ",
+          "start_ms": 7215,
+          "end_ms": 7705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପୋଖରୀ",
+          "start_ms": 7785,
+          "end_ms": 8390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କୂଳରେ",
+          "start_ms": 8470,
+          "end_ms": 9075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବସିଥାନ୍ତି",
+          "start_ms": 9155,
+          "end_ms": 9875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସେହି",
+          "start_ms": 10315,
+          "end_ms": 10805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବାଟ",
+          "start_ms": 10885,
+          "end_ms": 11375,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦେଇ",
+          "start_ms": 11455,
+          "end_ms": 11945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବିଦ୍ୟାଳୟକୁ",
+          "start_ms": 12025,
+          "end_ms": 12860,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଯାଆନ୍ତି",
+          "start_ms": 12940,
+          "end_ms": 13505,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ଯାଆନ୍ତି",
+          "start_ms": 13615,
+          "end_ms": 14220,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ଦିନେ",
+          "start_ms": 14665,
+          "end_ms": 15155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପୋଖରୀ",
+          "start_ms": 15235,
+          "end_ms": 15840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କୂଳରେ",
+          "start_ms": 15920,
+          "end_ms": 16525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପ୍ଲାଷ୍ଟିକ୍",
+          "start_ms": 16605,
+          "end_ms": 17210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପଡ଼ିଥିବା",
+          "start_ms": 17290,
+          "end_ms": 18010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଲତା",
+          "start_ms": 18090,
+          "end_ms": 18580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦେଖିଲା",
+          "start_ms": 18660,
+          "end_ms": 19265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପାଣି",
+          "start_ms": 19705,
+          "end_ms": 20195,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗାଁ",
+          "start_ms": 20275,
+          "end_ms": 21110,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ହେବ",
+          "start_ms": 21205,
+          "end_ms": 21695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବୋଲି",
+          "start_ms": 21775,
+          "end_ms": 22265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସେ",
+          "start_ms": 22345,
+          "end_ms": 22720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗୁରୁମାଆଙ୍କୁ",
+          "start_ms": 22800,
+          "end_ms": 23635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କହିଲା",
+          "start_ms": 23715,
+          "end_ms": 24320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଶନିବାର",
+          "start_ms": 24760,
+          "end_ms": 25480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସବୁ",
+          "start_ms": 25560,
+          "end_ms": 26050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପିଲା",
+          "start_ms": 26130,
+          "end_ms": 26620,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମିଶି",
+          "start_ms": 26700,
+          "end_ms": 27190,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କୂଳ",
+          "start_ms": 27270,
+          "end_ms": 27760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସଫା",
+          "start_ms": 27840,
+          "end_ms": 28330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କଲେ",
+          "start_ms": 28410,
+          "end_ms": 28900,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସେମାନେ",
+          "start_ms": 29340,
+          "end_ms": 29945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଅଳିଆ",
+          "start_ms": 30025,
+          "end_ms": 30630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ନ",
+          "start_ms": 30710,
+          "end_ms": 31085,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପକାଇବାକୁ",
+          "start_ms": 31165,
+          "end_ms": 32000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗୋଟିଏ",
+          "start_ms": 32080,
+          "end_ms": 32685,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବୋର୍ଡ",
+          "start_ms": 32765,
+          "end_ms": 33255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଲଗାଇଲେ",
+          "start_ms": 33335,
+          "end_ms": 34055,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗାଁ",
+          "start_ms": 34495,
+          "end_ms": 34870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଲୋକେ",
+          "start_ms": 34950,
+          "end_ms": 35440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପିଲାମାନଙ୍କର",
+          "start_ms": 35520,
+          "end_ms": 36470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଏହି",
+          "start_ms": 36550,
+          "end_ms": 37040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "କାମ",
+          "start_ms": 37120,
+          "end_ms": 37610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦେଖି",
+          "start_ms": 37690,
+          "end_ms": 38180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଖୁସି",
+          "start_ms": 38260,
+          "end_ms": 38750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ହେଲେ",
+          "start_ms": 38830,
+          "end_ms": 39320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଏବେ",
+          "start_ms": 39760,
+          "end_ms": 40250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପୋଖରୀ",
+          "start_ms": 40330,
+          "end_ms": 40935,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଚାରିପାଖ",
+          "start_ms": 41015,
+          "end_ms": 41735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସଫା",
+          "start_ms": 41815,
+          "end_ms": 42305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଓ",
+          "start_ms": 42385,
+          "end_ms": 42760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସୁନ୍ଦର",
+          "start_ms": 42840,
+          "end_ms": 43445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଦିଶୁଛି",
+          "start_ms": 43525,
+          "end_ms": 44130,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4950
+        },
+        {
+          "start_ms": 5390,
+          "end_ms": 9875
+        },
+        {
+          "start_ms": 10315,
+          "end_ms": 14225
+        },
+        {
+          "start_ms": 14665,
+          "end_ms": 19265
+        },
+        {
+          "start_ms": 19705,
+          "end_ms": 24320
+        },
+        {
+          "start_ms": 24760,
+          "end_ms": 28900
+        },
+        {
+          "start_ms": 29340,
+          "end_ms": 34055
+        },
+        {
+          "start_ms": 34495,
+          "end_ms": 39320
+        },
+        {
+          "start_ms": 39760,
+          "end_ms": 44130
         }
       ]
     }

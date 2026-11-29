@@ -1,32 +1,334 @@
 [
   {
-    "id": "ml-g2-puzha",
+    "id": "ml-g0-aksharam",
+    "lang": "ml-IN",
+    "grade": 0,
+    "level": 1,
+    "stage_kind": "balvatika",
+    "title": "അക്ഷരങ്ങളും ലളിത പദങ്ങളും",
+    "title_en": "Letters & Simple Words",
+    "text": "മരം പൂവ് മഴ വള്ളം കിളി വീട്",
+    "sentences": [
+      "മരം പൂവ് മഴ വള്ളം കിളി വീട്"
+    ],
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 12,
+    "conjunct_ratio": 0.083,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
+    ],
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "അ",
+        "ആ",
+        "ക",
+        "മ",
+        "ല",
+        "പ",
+        "ന",
+        "ര"
+      ],
+      "simple_words": [
+        "മരം",
+        "പൂവ്",
+        "മഴ",
+        "വള്ളം",
+        "കിളി",
+        "വീട്"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Malayalam Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 3910,
+      "transcript": "മരം പൂവ് മഴ വള്ളം കിളി വീട്",
+      "words": [
+        {
+          "text": "മരം",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പൂവ്",
+          "start_ms": 890,
+          "end_ms": 1380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മഴ",
+          "start_ms": 1460,
+          "end_ms": 1950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വള്ളം",
+          "start_ms": 2030,
+          "end_ms": 2520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കിളി",
+          "start_ms": 2600,
+          "end_ms": 3090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വീട്",
+          "start_ms": 3170,
+          "end_ms": 3660,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3660
+        }
+      ]
+    }
+  },
+  {
+    "id": "ml-g1-kili",
+    "lang": "ml-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "കുഞ്ഞു കിളി",
+    "title_en": "Little Bird",
+    "text": "ചെറിയ കിളി മരത്തിൽ ഇരുന്നു. അത് മധുരമുള്ള പഴം കഴിച്ചു. കിളി സന്തോഷത്തോടെ പാട്ട് പാടി.",
+    "sentences": [
+      "ചെറിയ കിളി മരത്തിൽ ഇരുന്നു.",
+      "അത് മധുരമുള്ള പഴം കഴിച്ചു.",
+      "കിളി സന്തോഷത്തോടെ പാട്ട് പാടി."
+    ],
+    "sentence_count": 3,
+    "word_count": 12,
+    "akshara_count": 35,
+    "conjunct_ratio": 0.2,
+    "phrase_break_indices": [
+      3,
+      7,
+      11
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "കിളി എവിടെ ഇരുന്നു?",
+        "prompt_en": "Where did the bird sit?",
+        "expected_answers": [
+          "മരത്തിൽ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "കിളി എവിടെ ഇരുന്നു?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Malayalam Demo Reading (Little Bird)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 9805,
+      "transcript": "ചെറിയ കിളി മരത്തിൽ ഇരുന്നു അത് മധുരമുള്ള പ പഴം കഴിച്ചു കിളി സന്തോഷത്തോടെ പാട്ട് പാടി",
+      "words": [
+        {
+          "text": "ചെറിയ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കിളി",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മരത്തിൽ",
+          "start_ms": 1575,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ഇരുന്നു",
+          "start_ms": 2435,
+          "end_ms": 3040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അത്",
+          "start_ms": 3480,
+          "end_ms": 3970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മധുരമുള്ള",
+          "start_ms": 4050,
+          "end_ms": 4885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പ",
+          "start_ms": 4965,
+          "end_ms": 5275,
+          "gop_score": 0.44
+        },
+        {
+          "text": "പഴം",
+          "start_ms": 5385,
+          "end_ms": 5875,
+          "gop_score": 0.89
+        },
+        {
+          "text": "കഴിച്ചു",
+          "start_ms": 5965,
+          "end_ms": 6570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കിളി",
+          "start_ms": 7010,
+          "end_ms": 7500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "സന്തോഷത്തോടെ",
+          "start_ms": 7580,
+          "end_ms": 8415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പാട്ട്",
+          "start_ms": 8495,
+          "end_ms": 8985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പാടി",
+          "start_ms": 9065,
+          "end_ms": 9555,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3040
+        },
+        {
+          "start_ms": 3480,
+          "end_ms": 6570
+        },
+        {
+          "start_ms": 7010,
+          "end_ms": 9555
+        }
+      ]
+    }
+  },
+  {
+    "id": "ml-g2-mazha",
     "lang": "ml-IN",
     "grade": 2,
     "level": 1,
-    "title": "പുഴയോരത്തെ പ്രഭാതം",
-    "title_en": "Morning by the Stream",
-    "text": "രാവിലെ ഇളം വെയിൽ മുറ്റത്ത് പരന്നു. അനു മുത്തച്ഛന്റെ കൂടെ പുഴയോരത്തേക്ക് നടന്നു. തെളിഞ്ഞ വെള്ളത്തിൽ ചെറിയ മീനുകൾ നീന്തിക്കളിച്ചു. മാവിന്റെ കൊമ്പിൽ കുയിൽ മധുരമായി പാടി.",
-    "word_count": 20,
-    "akshara_count": 66,
-    "conjunct_ratio": 0.258,
+    "stage_kind": "passage",
+    "title": "മഴയും കടലാസ് വള്ളവും",
+    "title_en": "Rain and Paper Boat",
+    "text": "രാവിലെ ആകാശത്ത് കറുത്ത മേഘങ്ങൾ വന്നു. കുറച്ച് കഴിഞ്ഞപ്പോൾ നല്ല മഴ പെയ്തു. മുറ്റത്ത് മഴവെള്ളം ചെറിയ തോടായി ഒഴുകി. മീര പഴയ കടലാസ് കൊണ്ട് വള്ളം ഉണ്ടാക്കി. മഴ കുറഞ്ഞപ്പോൾ അവൾ വള്ളം വെള്ളത്തിൽ ഇറക്കി. ചെറിയ വള്ളം ഓളങ്ങളിൽ തെന്നി മുന്നോട്ട് പോയി. അവളുടെ അനുജൻ അരുൺ കൈ കൊട്ടി ചിരിച്ചു. മഴ തോർന്നപ്പോൾ ആകാശത്ത് മഴവില്ല് തെളിഞ്ഞു.",
+    "sentences": [
+      "രാവിലെ ആകാശത്ത് കറുത്ത മേഘങ്ങൾ വന്നു.",
+      "കുറച്ച് കഴിഞ്ഞപ്പോൾ നല്ല മഴ പെയ്തു.",
+      "മുറ്റത്ത് മഴവെള്ളം ചെറിയ തോടായി ഒഴുകി.",
+      "മീര പഴയ കടലാസ് കൊണ്ട് വള്ളം ഉണ്ടാക്കി.",
+      "മഴ കുറഞ്ഞപ്പോൾ അവൾ വള്ളം വെള്ളത്തിൽ ഇറക്കി.",
+      "ചെറിയ വള്ളം ഓളങ്ങളിൽ തെന്നി മുന്നോട്ട് പോയി.",
+      "അവളുടെ അനുജൻ അരുൺ കൈ കൊട്ടി ചിരിച്ചു.",
+      "മഴ തോർന്നപ്പോൾ ആകാശത്ത് മഴവില്ല് തെളിഞ്ഞു."
+    ],
+    "sentence_count": 8,
+    "word_count": 44,
+    "akshara_count": 133,
+    "conjunct_ratio": 0.256,
     "phrase_break_indices": [
       4,
       9,
       14,
-      19
+      20,
+      26,
+      32,
+      38,
+      43
     ],
     "line_break_indices": [
       7,
-      15
+      15,
+      23,
+      31,
+      39
     ],
-    "comprehension_prompt": "അനു ആരുടെ കൂടെയാണ് നടന്നത്?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "മീര എന്തിൽ നിന്നാണ് വള്ളം ഉണ്ടാക്കിയത്?",
+        "prompt_en": "What did Meera make the boat from?",
+        "expected_answers": [
+          "കടലാസ്"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "മഴ തോർന്നപ്പോൾ എന്നതിന്റെ അർത്ഥം എന്ത്?",
+        "prompt_en": "What does 'mazha thornnappol' mean?",
+        "expected_answers": [
+          "മഴ നിന്നപ്പോൾ"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "അരുൺ എന്തിനാണ് ചിരിച്ചത്?",
+        "prompt_en": "Why did Arun laugh?",
+        "expected_answers": [
+          "വള്ളം ഒഴുകുന്നത് കണ്ട്",
+          "സന്തോഷം"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "മീര എന്തിൽ നിന്നാണ് വള്ളം ഉണ്ടാക്കിയത്?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "Malayalam Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 18655,
-      "transcript": "രാവിലെ ഇളം വെയിൽ മുറ്റത്ത് പരന്നു അനു മുത്ത മുത്തച്ഛന്റെ കൂടെ പുഴയോരത്തേക്ക് നടന്നു തെളിഞ്ഞ വെള്ളത്തിൽ മീനുകൾ നീന്തിക്കളിച്ചു മാവിന്റെ കൊമ്പിൽ കുയിൽ മധുരമായി പാടി",
+      "label": "Malayalam Demo Reading (Rain and Paper Boat)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 33290,
+      "transcript": "രാവിലെ ആകാശത്ത് കറുത്ത മേഘങ്ങൾ വന്നു കുറച്ച് കഴിഞ് കഴിഞ്ഞപ്പോൾ നല്ല മഴ പെയ്തു മുറ്റത്ത് മഴവെള്ളം ചെറിയ തോടായി മീര പഴയ കടലാസ് കൊണ്ട് വള്ളം വള്ളം ഉണ്ടാക്കി മഴ കുറഞ്ഞപ്പോൾ അവൾ വള്ളം വെള്ളത്തിൽ ഇറക്കി ചെറിയ ആകാശത്ത് ഓളങ്ങളിൽ തെന്നി മുന്നോട്ട് പോയി അവളുടെ അനുജൻ അരുൺ കൈ കൊട്ടി ചിരിച്ചു മഴ തോർന്നപ്പോൾ ആകാശത്ത് മഴവില്ല് തെളിഞ്ഞു",
       "words": [
         {
           "text": "രാവിലെ",
@@ -35,140 +337,1579 @@
           "gop_score": 0.93
         },
         {
-          "text": "ഇളം",
+          "text": "ആകാശത്ത്",
           "start_ms": 1005,
-          "end_ms": 1495,
+          "end_ms": 1725,
           "gop_score": 0.93
         },
         {
-          "text": "വെയിൽ",
-          "start_ms": 1575,
-          "end_ms": 2180,
+          "text": "കറുത്ത",
+          "start_ms": 1805,
+          "end_ms": 2470,
+          "gop_score": 0.54
+        },
+        {
+          "text": "മേഘങ്ങൾ",
+          "start_ms": 2550,
+          "end_ms": 3270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വന്നു",
+          "start_ms": 3350,
+          "end_ms": 3840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കുറച്ച്",
+          "start_ms": 4280,
+          "end_ms": 4885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കഴിഞ്",
+          "start_ms": 4965,
+          "end_ms": 5275,
+          "gop_score": 0.44
+        },
+        {
+          "text": "കഴിഞ്ഞപ്പോൾ",
+          "start_ms": 5385,
+          "end_ms": 6220,
+          "gop_score": 0.89
+        },
+        {
+          "text": "നല്ല",
+          "start_ms": 6310,
+          "end_ms": 6800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മഴ",
+          "start_ms": 6880,
+          "end_ms": 7370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പെയ്തു",
+          "start_ms": 7450,
+          "end_ms": 7940,
           "gop_score": 0.93
         },
         {
           "text": "മുറ്റത്ത്",
-          "start_ms": 2260,
-          "end_ms": 2865,
+          "start_ms": 8380,
+          "end_ms": 8985,
           "gop_score": 0.93
         },
         {
-          "text": "പരന്നു",
-          "start_ms": 2945,
-          "end_ms": 3550,
+          "text": "മഴവെള്ളം",
+          "start_ms": 9065,
+          "end_ms": 9785,
           "gop_score": 0.93
         },
         {
-          "text": "അനു",
-          "start_ms": 3990,
-          "end_ms": 4480,
+          "text": "ചെറിയ",
+          "start_ms": 9865,
+          "end_ms": 10470,
           "gop_score": 0.93
         },
         {
-          "text": "മുത്ത",
-          "start_ms": 4560,
-          "end_ms": 4870,
-          "gop_score": 0.44
-        },
-        {
-          "text": "മുത്തച്ഛന്റെ",
-          "start_ms": 4980,
-          "end_ms": 5700,
-          "gop_score": 0.89
-        },
-        {
-          "text": "കൂടെ",
-          "start_ms": 5790,
-          "end_ms": 6280,
+          "text": "തോടായി",
+          "start_ms": 10550,
+          "end_ms": 11155,
           "gop_score": 0.93
         },
         {
-          "text": "പുഴയോരത്തേക്ക്",
-          "start_ms": 6360,
-          "end_ms": 7310,
+          "text": "മീര",
+          "start_ms": 11235,
+          "end_ms": 11725,
           "gop_score": 0.93
         },
         {
-          "text": "നടന്നു",
-          "start_ms": 7390,
-          "end_ms": 7995,
+          "text": "പഴയ",
+          "start_ms": 11805,
+          "end_ms": 12410,
           "gop_score": 0.93
         },
         {
-          "text": "തെളിഞ്ഞ",
-          "start_ms": 8435,
-          "end_ms": 9040,
+          "text": "കടലാസ്",
+          "start_ms": 12490,
+          "end_ms": 13210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കൊണ്ട്",
+          "start_ms": 13290,
+          "end_ms": 13780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വള്ളം",
+          "start_ms": 13860,
+          "end_ms": 14310,
+          "gop_score": 0.86
+        },
+        {
+          "text": "വള്ളം",
+          "start_ms": 14420,
+          "end_ms": 14910,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ഉണ്ടാക്കി",
+          "start_ms": 14995,
+          "end_ms": 15600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മഴ",
+          "start_ms": 16040,
+          "end_ms": 16530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കുറഞ്ഞപ്പോൾ",
+          "start_ms": 16610,
+          "end_ms": 17445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അവൾ",
+          "start_ms": 17525,
+          "end_ms": 18130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വള്ളം",
+          "start_ms": 18210,
+          "end_ms": 18700,
           "gop_score": 0.93
         },
         {
           "text": "വെള്ളത്തിൽ",
-          "start_ms": 9120,
-          "end_ms": 9840,
+          "start_ms": 18780,
+          "end_ms": 19500,
           "gop_score": 0.93
         },
         {
-          "text": "മീനുകൾ",
-          "start_ms": 12870,
-          "end_ms": 13590,
+          "text": "ഇറക്കി",
+          "start_ms": 19580,
+          "end_ms": 20185,
           "gop_score": 0.93
         },
         {
-          "text": "നീന്തിക്കളിച്ചു",
-          "start_ms": 13670,
-          "end_ms": 14505,
+          "text": "ചെറിയ",
+          "start_ms": 20625,
+          "end_ms": 21230,
           "gop_score": 0.93
         },
         {
-          "text": "മാവിന്റെ",
-          "start_ms": 14945,
-          "end_ms": 15550,
+          "text": "ആകാശത്ത്",
+          "start_ms": 21310,
+          "end_ms": 21800,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ഓളങ്ങളിൽ",
+          "start_ms": 21895,
+          "end_ms": 22730,
           "gop_score": 0.93
         },
         {
-          "text": "കൊമ്പിൽ",
-          "start_ms": 15630,
-          "end_ms": 16235,
+          "text": "തെന്നി",
+          "start_ms": 22810,
+          "end_ms": 23300,
           "gop_score": 0.93
         },
         {
-          "text": "കുയിൽ",
-          "start_ms": 16315,
-          "end_ms": 16920,
+          "text": "മുന്നോട്ട്",
+          "start_ms": 23380,
+          "end_ms": 23985,
           "gop_score": 0.93
         },
         {
-          "text": "മധുരമായി",
-          "start_ms": 17000,
-          "end_ms": 17835,
+          "text": "പോയി",
+          "start_ms": 24065,
+          "end_ms": 24555,
           "gop_score": 0.93
         },
         {
-          "text": "പാടി",
-          "start_ms": 17915,
-          "end_ms": 18405,
+          "text": "അവളുടെ",
+          "start_ms": 24995,
+          "end_ms": 25715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അനുജൻ",
+          "start_ms": 25795,
+          "end_ms": 26515,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അരുൺ",
+          "start_ms": 26595,
+          "end_ms": 27200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കൈ",
+          "start_ms": 27280,
+          "end_ms": 27655,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കൊട്ടി",
+          "start_ms": 27735,
+          "end_ms": 28225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ചിരിച്ചു",
+          "start_ms": 28305,
+          "end_ms": 28910,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മഴ",
+          "start_ms": 29350,
+          "end_ms": 29840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തോർന്നപ്പോൾ",
+          "start_ms": 29920,
+          "end_ms": 30755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ആകാശത്ത്",
+          "start_ms": 30835,
+          "end_ms": 31555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മഴവില്ല്",
+          "start_ms": 31635,
+          "end_ms": 32355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തെളിഞ്ഞു",
+          "start_ms": 32435,
+          "end_ms": 33040,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 3550
+          "end_ms": 3840
         },
         {
-          "start_ms": 3990,
-          "end_ms": 7995
+          "start_ms": 4280,
+          "end_ms": 7940
         },
         {
-          "start_ms": 8435,
-          "end_ms": 9920
+          "start_ms": 8380,
+          "end_ms": 15600
         },
         {
-          "start_ms": 12870,
-          "end_ms": 14505
+          "start_ms": 16040,
+          "end_ms": 20185
         },
         {
-          "start_ms": 14945,
-          "end_ms": 18405
+          "start_ms": 20625,
+          "end_ms": 24555
+        },
+        {
+          "start_ms": 24995,
+          "end_ms": 28910
+        },
+        {
+          "start_ms": 29350,
+          "end_ms": 33040
+        }
+      ]
+    }
+  },
+  {
+    "id": "ml-g2-thottam",
+    "lang": "ml-IN",
+    "grade": 2,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "അമ്മൂമ്മയുടെ പൂന്തോട്ടം",
+    "title_en": "Grandma's Flower Garden",
+    "text": "അമ്മൂമ്മയുടെ വീടിന് മുന്നിൽ വലിയ പൂന്തോട്ടമുണ്ട്. അവിടെ തുളസിയും ചെമ്പരത്തിയും നിറയെ പൂത്തിട്ടുണ്ട്. അനു എല്ലാ ദിവസവും ചെടികൾക്ക് വെള്ളം ഒഴിക്കും. ഒരു മഞ്ഞ ചിത്രശലഭം പൂവിൽ വന്നിരുന്നു. അനു ശബ്ദമുണ്ടാക്കാതെ അതിനെ നോക്കി നിന്നു. തണുത്ത കാറ്റിൽ ഇലകൾ പതുക്കെ ആടി. അമ്മൂമ്മ അവൾക്ക് ചൂടുള്ള പാൽ കൊടുത്തു. പൂന്തോട്ടം കാണാൻ എന്നും നല്ല ഭംഗിയാണ്.",
+    "sentences": [
+      "അമ്മൂമ്മയുടെ വീടിന് മുന്നിൽ വലിയ പൂന്തോട്ടമുണ്ട്.",
+      "അവിടെ തുളസിയും ചെമ്പരത്തിയും നിറയെ പൂത്തിട്ടുണ്ട്.",
+      "അനു എല്ലാ ദിവസവും ചെടികൾക്ക് വെള്ളം ഒഴിക്കും.",
+      "ഒരു മഞ്ഞ ചിത്രശലഭം പൂവിൽ വന്നിരുന്നു.",
+      "അനു ശബ്ദമുണ്ടാക്കാതെ അതിനെ നോക്കി നിന്നു.",
+      "തണുത്ത കാറ്റിൽ ഇലകൾ പതുക്കെ ആടി.",
+      "അമ്മൂമ്മ അവൾക്ക് ചൂടുള്ള പാൽ കൊടുത്തു.",
+      "പൂന്തോട്ടം കാണാൻ എന്നും നല്ല ഭംഗിയാണ്."
+    ],
+    "sentence_count": 8,
+    "word_count": 41,
+    "akshara_count": 131,
+    "conjunct_ratio": 0.275,
+    "phrase_break_indices": [
+      4,
+      9,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "പൂന്തോട്ടത്തിൽ ഏതൊക്കെ ചെടികൾ ഉണ്ട്?",
+        "prompt_en": "Which plants are in the garden?",
+        "expected_answers": [
+          "തുളസി",
+          "ചെമ്പരത്തി"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "പൂവിൽ വന്നിരുന്നത് എന്താണ്?",
+        "prompt_en": "What sat on the flower?",
+        "expected_answers": [
+          "ചിത്രശലഭം"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "അനു ശബ്ദമുണ്ടാക്കാതെ നിന്നത് എന്തുകൊണ്ട്?",
+        "prompt_en": "Why was Anu quiet?",
+        "expected_answers": [
+          "പറന്നുപോകാതിരിക്കാൻ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "പൂന്തോട്ടത്തിൽ ഏതൊക്കെ ചെടികൾ ഉണ്ട്?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Malayalam Demo Reading (Grandma's Flower Garden)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 32630,
+      "transcript": "അമ്മൂമ്മയുടെ വീടിന് മുന്നിൽ വലിയ പൂന്തോട്ടമുണ്ട് അവിടെ തുളസ തുളസിയും ചെമ്പരത്തിയും നിറയെ പൂത്തിട്ടുണ്ട് അനു എല്ലാ ദിവസവും ചെടികൾക്ക് ഒഴിക്കും ഒരു മഞ്ഞ ചിത്രശലഭം പൂവിൽ പൂവിൽ വന്നിരുന്നു അനു ശബ്ദമുണ്ടാക്കാതെ അതിനെ നോക്കി നിന്നു തണുത്ത കാറ്റിൽ വീടിന് പതുക്കെ ആടി അമ്മൂമ്മ അവൾക്ക് ചൂടുള്ള പാൽ കൊടുത്തു പൂന്തോട്ടം കാണാൻ എന്നും നല്ല ഭംഗിയാണ്",
+      "words": [
+        {
+          "text": "അമ്മൂമ്മയുടെ",
+          "start_ms": 320,
+          "end_ms": 1155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വീടിന്",
+          "start_ms": 1235,
+          "end_ms": 1840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മുന്നിൽ",
+          "start_ms": 1920,
+          "end_ms": 2585,
+          "gop_score": 0.54
+        },
+        {
+          "text": "വലിയ",
+          "start_ms": 2665,
+          "end_ms": 3270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പൂന്തോട്ടമുണ്ട്",
+          "start_ms": 3350,
+          "end_ms": 4185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അവിടെ",
+          "start_ms": 4625,
+          "end_ms": 5230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തുളസ",
+          "start_ms": 5310,
+          "end_ms": 5620,
+          "gop_score": 0.44
+        },
+        {
+          "text": "തുളസിയും",
+          "start_ms": 5730,
+          "end_ms": 6450,
+          "gop_score": 0.89
+        },
+        {
+          "text": "ചെമ്പരത്തിയും",
+          "start_ms": 6540,
+          "end_ms": 7375,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നിറയെ",
+          "start_ms": 7455,
+          "end_ms": 8060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പൂത്തിട്ടുണ്ട്",
+          "start_ms": 8140,
+          "end_ms": 8860,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അനു",
+          "start_ms": 9300,
+          "end_ms": 9790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "എല്ലാ",
+          "start_ms": 9870,
+          "end_ms": 10360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ദിവസവും",
+          "start_ms": 10440,
+          "end_ms": 11160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ചെടികൾക്ക്",
+          "start_ms": 11240,
+          "end_ms": 12075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ഒഴിക്കും",
+          "start_ms": 12155,
+          "end_ms": 12760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ഒരു",
+          "start_ms": 13200,
+          "end_ms": 13690,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മഞ്ഞ",
+          "start_ms": 13770,
+          "end_ms": 14260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ചിത്രശലഭം",
+          "start_ms": 14340,
+          "end_ms": 15175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പൂവിൽ",
+          "start_ms": 15255,
+          "end_ms": 15820,
+          "gop_score": 0.86
+        },
+        {
+          "text": "പൂവിൽ",
+          "start_ms": 15930,
+          "end_ms": 16535,
+          "gop_score": 0.91
+        },
+        {
+          "text": "വന്നിരുന്നു",
+          "start_ms": 16620,
+          "end_ms": 17340,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അനു",
+          "start_ms": 17780,
+          "end_ms": 18270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ശബ്ദമുണ്ടാക്കാതെ",
+          "start_ms": 18350,
+          "end_ms": 19300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അതിനെ",
+          "start_ms": 19380,
+          "end_ms": 19985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നോക്കി",
+          "start_ms": 20065,
+          "end_ms": 20555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നിന്നു",
+          "start_ms": 20635,
+          "end_ms": 21125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തണുത്ത",
+          "start_ms": 21565,
+          "end_ms": 22170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കാറ്റിൽ",
+          "start_ms": 22250,
+          "end_ms": 22855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വീടിന്",
+          "start_ms": 22935,
+          "end_ms": 23655,
+          "gop_score": 0.31
+        },
+        {
+          "text": "പതുക്കെ",
+          "start_ms": 23750,
+          "end_ms": 24355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ആടി",
+          "start_ms": 24435,
+          "end_ms": 24925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അമ്മൂമ്മ",
+          "start_ms": 25365,
+          "end_ms": 25970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അവൾക്ക്",
+          "start_ms": 26050,
+          "end_ms": 26770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ചൂടുള്ള",
+          "start_ms": 26850,
+          "end_ms": 27455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പാൽ",
+          "start_ms": 27535,
+          "end_ms": 28025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കൊടുത്തു",
+          "start_ms": 28105,
+          "end_ms": 28710,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പൂന്തോട്ടം",
+          "start_ms": 29150,
+          "end_ms": 29755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കാണാൻ",
+          "start_ms": 29835,
+          "end_ms": 30440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "എന്നും",
+          "start_ms": 30520,
+          "end_ms": 31010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നല്ല",
+          "start_ms": 31090,
+          "end_ms": 31580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ഭംഗിയാണ്",
+          "start_ms": 31660,
+          "end_ms": 32380,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4185
+        },
+        {
+          "start_ms": 4625,
+          "end_ms": 8860
+        },
+        {
+          "start_ms": 9300,
+          "end_ms": 12760
+        },
+        {
+          "start_ms": 13200,
+          "end_ms": 17340
+        },
+        {
+          "start_ms": 17780,
+          "end_ms": 21125
+        },
+        {
+          "start_ms": 21565,
+          "end_ms": 24925
+        },
+        {
+          "start_ms": 25365,
+          "end_ms": 28710
+        },
+        {
+          "start_ms": 29150,
+          "end_ms": 32380
+        }
+      ]
+    }
+  },
+  {
+    "id": "ml-g3-vayana",
+    "lang": "ml-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "ക്ലാസ്സിലെ വായനാ മൂല",
+    "title_en": "Classroom Reading Corner",
+    "text": "ഞങ്ങളുടെ മൂന്നാം ക്ലാസ്സിൽ പുതിയ വായനാ മൂല തുടങ്ങി. നിറമുള്ള ചിത്രങ്ങളുള്ള ധാരാളം കഥാപുസ്തകങ്ങൾ അവിടെയുണ്ട്. എല്ലാ വെള്ളിയാഴ്ചയും കുട്ടികൾ പുതിയ പുസ്തകം തിരഞ്ഞെടുക്കും. നന്ദനയ്ക്ക് മൃഗങ്ങളുടെ കഥകൾ വായിക്കാൻ വലിയ ഇഷ്ടമാണ്. അവളുടെ കൂട്ടുകാരൻ രാഹുലിന് കൂട്ടക്ഷരങ്ങൾ വായിക്കാൻ ബുദ്ധിമുട്ടായിരുന്നു. നന്ദന അക്ഷരങ്ങൾ വേർതിരിച്ച് വായിക്കാൻ അവനെ സഹായിച്ചു. രണ്ടുപേരും ദിവസവും പത്ത് മിനിറ്റ് ഉറക്കെ വായിച്ചു. വേഗം തന്നെ രാഹുൽ തെറ്റില്ലാതെ കഥ വായിക്കാൻ തുടങ്ങി. ടീച്ചർ രണ്ടുപേരെയും ക്ലാസ്സിൽ അഭിനന്ദിച്ചു.",
+    "sentences": [
+      "ഞങ്ങളുടെ മൂന്നാം ക്ലാസ്സിൽ പുതിയ വായനാ മൂല തുടങ്ങി.",
+      "നിറമുള്ള ചിത്രങ്ങളുള്ള ധാരാളം കഥാപുസ്തകങ്ങൾ അവിടെയുണ്ട്.",
+      "എല്ലാ വെള്ളിയാഴ്ചയും കുട്ടികൾ പുതിയ പുസ്തകം തിരഞ്ഞെടുക്കും.",
+      "നന്ദനയ്ക്ക് മൃഗങ്ങളുടെ കഥകൾ വായിക്കാൻ വലിയ ഇഷ്ടമാണ്.",
+      "അവളുടെ കൂട്ടുകാരൻ രാഹുലിന് കൂട്ടക്ഷരങ്ങൾ വായിക്കാൻ ബുദ്ധിമുട്ടായിരുന്നു.",
+      "നന്ദന അക്ഷരങ്ങൾ വേർതിരിച്ച് വായിക്കാൻ അവനെ സഹായിച്ചു.",
+      "രണ്ടുപേരും ദിവസവും പത്ത് മിനിറ്റ് ഉറക്കെ വായിച്ചു.",
+      "വേഗം തന്നെ രാഹുൽ തെറ്റില്ലാതെ കഥ വായിക്കാൻ തുടങ്ങി.",
+      "ടീച്ചർ രണ്ടുപേരെയും ക്ലാസ്സിൽ അഭിനന്ദിച്ചു."
+    ],
+    "sentence_count": 9,
+    "word_count": 53,
+    "akshara_count": 199,
+    "conjunct_ratio": 0.271,
+    "phrase_break_indices": [
+      6,
+      11,
+      17,
+      23,
+      29,
+      35,
+      41,
+      48,
+      52
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "കുട്ടികൾ ഏത് ദിവസമാണ് പുസ്തകം എടുക്കുന്നത്?",
+        "prompt_en": "Which day do children pick books?",
+        "expected_answers": [
+          "വെള്ളിയാഴ്ച"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "രാഹുലിനെ ആരാണ് സഹായിച്ചത്?",
+        "prompt_en": "Who helped Rahul?",
+        "expected_answers": [
+          "നന്ദന"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "അഭിനന്ദിക്കുക എന്നാൽ എന്ത്?",
+        "prompt_en": "What does 'abhinandikkuka' mean?",
+        "expected_answers": [
+          "പ്രശംസിക്കുക",
+          "പുകഴ്ത്തുക"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "രാഹുൽ എങ്ങനെയാണ് നന്നായി വായിക്കാൻ പഠിച്ചത്?",
+        "prompt_en": "How did Rahul improve?",
+        "expected_answers": [
+          "ദിവസവും വായിച്ച്",
+          "കൂട്ടുകാരിയുടെ സഹായം"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "കുട്ടികൾ ഏത് ദിവസമാണ് പുസ്തകം എടുക്കുന്നത്?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Malayalam Demo Reading (Classroom Reading Corner)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 44890,
+      "transcript": "ഞങ്ങളുടെ മൂന്നാം ക്ലാസ്സിൽ പുതിയ വായനാ മൂല തുട തുടങ്ങി നിറമുള്ള ചിത്രങ്ങളുള്ള ധാരാളം കഥാപുസ്തകങ്ങൾ അവിടെയുണ്ട് എല്ലാ വെള്ളിയാഴ്ചയും പുതിയ പുസ്തകം തിരഞ്ഞെടുക്കും നന്ദനയ്ക്ക് മൃഗങ്ങളുടെ മൃഗങ്ങളുടെ കഥകൾ വായിക്കാൻ വലിയ ഇഷ്ടമാണ് അവളുടെ കൂട്ടുകാരൻ രാഹുലിന് കൂട്ടക്ഷരങ്ങൾ മൂന്നാം ബുദ്ധിമുട്ടായിരുന്നു നന്ദന അക്ഷരങ്ങൾ വേർതിരിച്ച് വായിക്കാൻ അവനെ സഹായിച്ചു രണ്ടുപേരും ദിവസവും പത്ത് മിനിറ്റ് ഉറക്കെ വായിച്ചു വേഗം തന്നെ രാഹുൽ തെറ്റില്ലാതെ കഥ വായിക്കാൻ തുടങ്ങി ടീച്ചർ രണ്ടുപേരെയും ക്ലാസ്സിൽ അഭിനന്ദിച്ചു",
+      "words": [
+        {
+          "text": "ഞങ്ങളുടെ",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മൂന്നാം",
+          "start_ms": 1120,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ക്ലാസ്സിൽ",
+          "start_ms": 1690,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "പുതിയ",
+          "start_ms": 2435,
+          "end_ms": 3040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വായനാ",
+          "start_ms": 3120,
+          "end_ms": 3725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മൂല",
+          "start_ms": 3805,
+          "end_ms": 4295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തുട",
+          "start_ms": 4375,
+          "end_ms": 4685,
+          "gop_score": 0.44
+        },
+        {
+          "text": "തുടങ്ങി",
+          "start_ms": 4795,
+          "end_ms": 5400,
+          "gop_score": 0.89
+        },
+        {
+          "text": "നിറമുള്ള",
+          "start_ms": 5850,
+          "end_ms": 6570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ചിത്രങ്ങളുള്ള",
+          "start_ms": 6650,
+          "end_ms": 7485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ധാരാളം",
+          "start_ms": 7565,
+          "end_ms": 8170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കഥാപുസ്തകങ്ങൾ",
+          "start_ms": 8250,
+          "end_ms": 9315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അവിടെയുണ്ട്",
+          "start_ms": 9395,
+          "end_ms": 10230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "എല്ലാ",
+          "start_ms": 10670,
+          "end_ms": 11160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വെള്ളിയാഴ്ചയും",
+          "start_ms": 11240,
+          "end_ms": 12075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പുതിയ",
+          "start_ms": 12155,
+          "end_ms": 12760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പുസ്തകം",
+          "start_ms": 12840,
+          "end_ms": 13445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തിരഞ്ഞെടുക്കും",
+          "start_ms": 13525,
+          "end_ms": 14360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നന്ദനയ്ക്ക്",
+          "start_ms": 14800,
+          "end_ms": 15520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മൃഗങ്ങളുടെ",
+          "start_ms": 15600,
+          "end_ms": 16395,
+          "gop_score": 0.86
+        },
+        {
+          "text": "മൃഗങ്ങളുടെ",
+          "start_ms": 16505,
+          "end_ms": 17340,
+          "gop_score": 0.91
+        },
+        {
+          "text": "കഥകൾ",
+          "start_ms": 17425,
+          "end_ms": 18145,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വായിക്കാൻ",
+          "start_ms": 18225,
+          "end_ms": 18945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വലിയ",
+          "start_ms": 19025,
+          "end_ms": 19630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ഇഷ്ടമാണ്",
+          "start_ms": 19710,
+          "end_ms": 20430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അവളുടെ",
+          "start_ms": 20870,
+          "end_ms": 21590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കൂട്ടുകാരൻ",
+          "start_ms": 21670,
+          "end_ms": 22505,
+          "gop_score": 0.93
+        },
+        {
+          "text": "രാഹുലിന്",
+          "start_ms": 22585,
+          "end_ms": 23305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കൂട്ടക്ഷരങ്ങൾ",
+          "start_ms": 23385,
+          "end_ms": 24335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മൂന്നാം",
+          "start_ms": 24415,
+          "end_ms": 25135,
+          "gop_score": 0.31
+        },
+        {
+          "text": "ബുദ്ധിമുട്ടായിരുന്നു",
+          "start_ms": 25230,
+          "end_ms": 26295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നന്ദന",
+          "start_ms": 26735,
+          "end_ms": 27340,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അക്ഷരങ്ങൾ",
+          "start_ms": 27420,
+          "end_ms": 28255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വേർതിരിച്ച്",
+          "start_ms": 28335,
+          "end_ms": 29170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വായിക്കാൻ",
+          "start_ms": 29250,
+          "end_ms": 29970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അവനെ",
+          "start_ms": 30050,
+          "end_ms": 30655,
+          "gop_score": 0.93
+        },
+        {
+          "text": "സഹായിച്ചു",
+          "start_ms": 30735,
+          "end_ms": 31455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "രണ്ടുപേരും",
+          "start_ms": 31895,
+          "end_ms": 32615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ദിവസവും",
+          "start_ms": 32695,
+          "end_ms": 33415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പത്ത്",
+          "start_ms": 33495,
+          "end_ms": 33985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മിനിറ്റ്",
+          "start_ms": 34065,
+          "end_ms": 34670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ഉറക്കെ",
+          "start_ms": 34750,
+          "end_ms": 35355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വായിച്ചു",
+          "start_ms": 35435,
+          "end_ms": 36040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വേഗം",
+          "start_ms": 36480,
+          "end_ms": 36970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തന്നെ",
+          "start_ms": 37050,
+          "end_ms": 37540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "രാഹുൽ",
+          "start_ms": 37620,
+          "end_ms": 38225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തെറ്റില്ലാതെ",
+          "start_ms": 38305,
+          "end_ms": 39025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കഥ",
+          "start_ms": 39105,
+          "end_ms": 39595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വായിക്കാൻ",
+          "start_ms": 39675,
+          "end_ms": 40395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തുടങ്ങി",
+          "start_ms": 40475,
+          "end_ms": 41080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ടീച്ചർ",
+          "start_ms": 41520,
+          "end_ms": 42125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "രണ്ടുപേരെയും",
+          "start_ms": 42205,
+          "end_ms": 43040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ക്ലാസ്സിൽ",
+          "start_ms": 43120,
+          "end_ms": 43725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അഭിനന്ദിച്ചു",
+          "start_ms": 43805,
+          "end_ms": 44640,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 5410
+        },
+        {
+          "start_ms": 5850,
+          "end_ms": 10230
+        },
+        {
+          "start_ms": 10670,
+          "end_ms": 14360
+        },
+        {
+          "start_ms": 14800,
+          "end_ms": 20430
+        },
+        {
+          "start_ms": 20870,
+          "end_ms": 26295
+        },
+        {
+          "start_ms": 26735,
+          "end_ms": 31455
+        },
+        {
+          "start_ms": 31895,
+          "end_ms": 36040
+        },
+        {
+          "start_ms": 36480,
+          "end_ms": 41080
+        },
+        {
+          "start_ms": 41520,
+          "end_ms": 44640
+        }
+      ]
+    }
+  },
+  {
+    "id": "ml-g3-puzha",
+    "lang": "ml-IN",
+    "grade": 3,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "ഗ്രാമത്തിലെ പുഴ",
+    "title_en": "The Village River",
+    "text": "ഗ്രാമത്തിന് നടുവിലൂടെ തെളിഞ്ഞ വെള്ളമുള്ള പുഴ ഒഴുകുന്നു. രാവിലെ വെയിലിൽ പുഴയിലെ വെള്ളം തിളങ്ങുന്നു. ചെറിയ വള്ളത്തിൽ കടത്തുകാരൻ ആളുകളെ അക്കരെയെത്തിക്കുന്നു. തീരത്തെ തെങ്ങുകൾ കാറ്റിൽ പതുക്കെ ആടുന്നു. ഒരു ദിവസം കുട്ടികൾ തീരത്ത് പ്ലാസ്റ്റിക് കുപ്പികൾ കണ്ടു. അവർ അധ്യാപകനോടൊപ്പം ചേർന്ന് പുഴയോരം വൃത്തിയാക്കി. മാലിന്യം ഇടരുത് എന്ന ബോർഡ് അവിടെ സ്ഥാപിച്ചു. നാട്ടുകാർ കുട്ടികളുടെ നല്ല പ്രവൃത്തിയെ പ്രശംസിച്ചു. ശുദ്ധമായ പുഴ എല്ലാവരുടെയും ജീവനാണെന്ന് കുട്ടികൾ മനസ്സിലാക്കി.",
+    "sentences": [
+      "ഗ്രാമത്തിന് നടുവിലൂടെ തെളിഞ്ഞ വെള്ളമുള്ള പുഴ ഒഴുകുന്നു.",
+      "രാവിലെ വെയിലിൽ പുഴയിലെ വെള്ളം തിളങ്ങുന്നു.",
+      "ചെറിയ വള്ളത്തിൽ കടത്തുകാരൻ ആളുകളെ അക്കരെയെത്തിക്കുന്നു.",
+      "തീരത്തെ തെങ്ങുകൾ കാറ്റിൽ പതുക്കെ ആടുന്നു.",
+      "ഒരു ദിവസം കുട്ടികൾ തീരത്ത് പ്ലാസ്റ്റിക് കുപ്പികൾ കണ്ടു.",
+      "അവർ അധ്യാപകനോടൊപ്പം ചേർന്ന് പുഴയോരം വൃത്തിയാക്കി.",
+      "മാലിന്യം ഇടരുത് എന്ന ബോർഡ് അവിടെ സ്ഥാപിച്ചു.",
+      "നാട്ടുകാർ കുട്ടികളുടെ നല്ല പ്രവൃത്തിയെ പ്രശംസിച്ചു.",
+      "ശുദ്ധമായ പുഴ എല്ലാവരുടെയും ജീവനാണെന്ന് കുട്ടികൾ മനസ്സിലാക്കി."
+    ],
+    "sentence_count": 9,
+    "word_count": 50,
+    "akshara_count": 184,
+    "conjunct_ratio": 0.266,
+    "phrase_break_indices": [
+      5,
+      10,
+      15,
+      20,
+      27,
+      32,
+      38,
+      43,
+      49
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "കുട്ടികൾ പുഴയോരത്ത് എന്ത് കണ്ടു?",
+        "prompt_en": "What did the children find on the bank?",
+        "expected_answers": [
+          "പ്ലാസ്റ്റിക് കുപ്പികൾ"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "ആളുകളെ അക്കരെയെത്തിക്കുന്നത് ആരാണ്?",
+        "prompt_en": "Who ferries people across?",
+        "expected_answers": [
+          "കടത്തുകാരൻ"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "മാലിന്യം എന്നാൽ എന്ത്?",
+        "prompt_en": "What does 'maalinyam' mean?",
+        "expected_answers": [
+          "ചവറ്",
+          "കച്ചറ"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "കുട്ടികൾ ബോർഡ് സ്ഥാപിച്ചത് എന്തുകൊണ്ട്?",
+        "prompt_en": "Why did children put up a board?",
+        "expected_answers": [
+          "പുഴ വൃത്തിയായി സൂക്ഷിക്കാൻ"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "കുട്ടികൾ പുഴയോരത്ത് എന്ത് കണ്ടു?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Malayalam Demo Reading (The Village River)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 41915,
+      "transcript": "ഗ്രാമത്തിന് നടുവിലൂടെ തെളിഞ്ഞ വെള്ളമുള്ള പുഴ ഒഴുകുന്നു രാവ രാവിലെ വെയിലിൽ പുഴയിലെ വെള്ളം തിളങ്ങുന്നു ചെറിയ വള്ളത്തിൽ കടത്തുകാരൻ അക്കരെയെത്തിക്കുന്നു തീരത്തെ തെങ്ങുകൾ കാറ്റിൽ പതുക്കെ പതുക്കെ ആടുന്നു ഒരു ദിവസം കുട്ടികൾ തീരത്ത് പ്ലാസ്റ്റിക് കുപ്പികൾ കണ്ടു നടുവിലൂടെ അധ്യാപകനോടൊപ്പം ചേർന്ന് പുഴയോരം വൃത്തിയാക്കി മാലിന്യം ഇടരുത് എന്ന ബോർഡ് അവിടെ സ്ഥാപിച്ചു നാട്ടുകാർ കുട്ടികളുടെ നല്ല പ്രവൃത്തിയെ പ്രശംസിച്ചു ശുദ്ധമായ പുഴ എല്ലാവരുടെയും ജീവനാണെന്ന് കുട്ടികൾ മനസ്സിലാക്കി",
+      "words": [
+        {
+          "text": "ഗ്രാമത്തിന്",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നടുവിലൂടെ",
+          "start_ms": 1120,
+          "end_ms": 1955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തെളിഞ്ഞ",
+          "start_ms": 2035,
+          "end_ms": 2700,
+          "gop_score": 0.54
+        },
+        {
+          "text": "വെള്ളമുള്ള",
+          "start_ms": 2780,
+          "end_ms": 3500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പുഴ",
+          "start_ms": 3580,
+          "end_ms": 4070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ഒഴുകുന്നു",
+          "start_ms": 4150,
+          "end_ms": 4870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "രാവ",
+          "start_ms": 5310,
+          "end_ms": 5620,
+          "gop_score": 0.44
+        },
+        {
+          "text": "രാവിലെ",
+          "start_ms": 5730,
+          "end_ms": 6335,
+          "gop_score": 0.89
+        },
+        {
+          "text": "വെയിലിൽ",
+          "start_ms": 6425,
+          "end_ms": 7145,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പുഴയിലെ",
+          "start_ms": 7225,
+          "end_ms": 7945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വെള്ളം",
+          "start_ms": 8025,
+          "end_ms": 8515,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തിളങ്ങുന്നു",
+          "start_ms": 8595,
+          "end_ms": 9315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ചെറിയ",
+          "start_ms": 9755,
+          "end_ms": 10360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വള്ളത്തിൽ",
+          "start_ms": 10440,
+          "end_ms": 11160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കടത്തുകാരൻ",
+          "start_ms": 11240,
+          "end_ms": 12190,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അക്കരെയെത്തിക്കുന്നു",
+          "start_ms": 12270,
+          "end_ms": 13335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തീരത്തെ",
+          "start_ms": 13775,
+          "end_ms": 14380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തെങ്ങുകൾ",
+          "start_ms": 14460,
+          "end_ms": 15180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കാറ്റിൽ",
+          "start_ms": 15260,
+          "end_ms": 15865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പതുക്കെ",
+          "start_ms": 15945,
+          "end_ms": 16510,
+          "gop_score": 0.86
+        },
+        {
+          "text": "പതുക്കെ",
+          "start_ms": 16620,
+          "end_ms": 17225,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ആടുന്നു",
+          "start_ms": 17310,
+          "end_ms": 17915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ഒരു",
+          "start_ms": 18355,
+          "end_ms": 18845,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ദിവസം",
+          "start_ms": 18925,
+          "end_ms": 19530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കുട്ടികൾ",
+          "start_ms": 19610,
+          "end_ms": 20330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തീരത്ത്",
+          "start_ms": 20410,
+          "end_ms": 21015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പ്ലാസ്റ്റിക്",
+          "start_ms": 21095,
+          "end_ms": 21700,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കുപ്പികൾ",
+          "start_ms": 21780,
+          "end_ms": 22500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കണ്ടു",
+          "start_ms": 22580,
+          "end_ms": 23070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നടുവിലൂടെ",
+          "start_ms": 23510,
+          "end_ms": 24115,
+          "gop_score": 0.31
+        },
+        {
+          "text": "അധ്യാപകനോടൊപ്പം",
+          "start_ms": 24210,
+          "end_ms": 25275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ചേർന്ന്",
+          "start_ms": 25355,
+          "end_ms": 25960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പുഴയോരം",
+          "start_ms": 26040,
+          "end_ms": 26760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വൃത്തിയാക്കി",
+          "start_ms": 26840,
+          "end_ms": 27560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മാലിന്യം",
+          "start_ms": 28000,
+          "end_ms": 28605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ഇടരുത്",
+          "start_ms": 28685,
+          "end_ms": 29405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "എന്ന",
+          "start_ms": 29485,
+          "end_ms": 29975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ബോർഡ്",
+          "start_ms": 30055,
+          "end_ms": 30660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അവിടെ",
+          "start_ms": 30740,
+          "end_ms": 31345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "സ്ഥാപിച്ചു",
+          "start_ms": 31425,
+          "end_ms": 32030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നാട്ടുകാർ",
+          "start_ms": 32470,
+          "end_ms": 33190,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കുട്ടികളുടെ",
+          "start_ms": 33270,
+          "end_ms": 34105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നല്ല",
+          "start_ms": 34185,
+          "end_ms": 34675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പ്രവൃത്തിയെ",
+          "start_ms": 34755,
+          "end_ms": 35475,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പ്രശംസിച്ചു",
+          "start_ms": 35555,
+          "end_ms": 36275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ശുദ്ധമായ",
+          "start_ms": 36715,
+          "end_ms": 37435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പുഴ",
+          "start_ms": 37515,
+          "end_ms": 38005,
+          "gop_score": 0.93
+        },
+        {
+          "text": "എല്ലാവരുടെയും",
+          "start_ms": 38085,
+          "end_ms": 39035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ജീവനാണെന്ന്",
+          "start_ms": 39115,
+          "end_ms": 39950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കുട്ടികൾ",
+          "start_ms": 40030,
+          "end_ms": 40750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മനസ്സിലാക്കി",
+          "start_ms": 40830,
+          "end_ms": 41665,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4870
+        },
+        {
+          "start_ms": 5310,
+          "end_ms": 9315
+        },
+        {
+          "start_ms": 9755,
+          "end_ms": 13335
+        },
+        {
+          "start_ms": 13775,
+          "end_ms": 17915
+        },
+        {
+          "start_ms": 18355,
+          "end_ms": 23070
+        },
+        {
+          "start_ms": 23510,
+          "end_ms": 27560
+        },
+        {
+          "start_ms": 28000,
+          "end_ms": 32030
+        },
+        {
+          "start_ms": 32470,
+          "end_ms": 36275
+        },
+        {
+          "start_ms": 36715,
+          "end_ms": 41665
         }
       ]
     }

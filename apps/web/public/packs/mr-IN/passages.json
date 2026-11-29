@@ -1,250 +1,335 @@
 [
   {
-    "id": "mr-g2-shala",
+    "id": "mr-g0-akshar",
     "lang": "mr-IN",
-    "grade": 2,
+    "grade": 0,
     "level": 1,
-    "title": "आमची परसबाग",
-    "title_en": "Our Kitchen Garden",
-    "text": "आमच्या शाळेच्या मागे एक सुंदर परसबाग आहे. मुलांनी तिथे मेथी आणि कोथिंबीर लावली आहे. रोज सकाळी आम्ही झाडांना झारीने पाणी देतो. हिरवीगार पाने पाहून बाईंना खूप आनंद झाला.",
-    "word_count": 28,
-    "akshara_count": 75,
-    "conjunct_ratio": 0.04,
-    "phrase_break_indices": [
-      6,
-      13,
-      20,
-      27
+    "stage_kind": "balvatika",
+    "title": "अक्षरे आणि सोपे शब्द",
+    "title_en": "Letters & Simple Words",
+    "text": "कमळ घर फळ नळ मन वडा",
+    "sentences": [
+      "कमळ घर फळ नळ मन वडा"
     ],
-    "line_break_indices": [
-      7,
-      15,
-      23
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 13,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
     ],
-    "comprehension_prompt": "मुलांनी परसबागेत काय लावले आहे?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "क",
+        "म",
+        "ल",
+        "न",
+        "र",
+        "स",
+        "प",
+        "व"
+      ],
+      "simple_words": [
+        "कमळ",
+        "घर",
+        "फळ",
+        "नळ",
+        "मन",
+        "वडा"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "Marathi Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 22035,
-      "transcript": "आमच्या शाळेच्या मागे एक सुंदर परसबाघ आहे मुलांनी तिथे मेथी आणि लावली आहे रोज सकाळी आम्ही झाडांना झारीने पानी देतो हिरवीगार पाने पाहून बाईंना खूप आनंद झाला",
+      "label": "Marathi Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 4025,
+      "transcript": "कमळ घर फळ नळ मन वडा",
       "words": [
         {
-          "text": "आमच्या",
+          "text": "कमळ",
           "start_ms": 320,
           "end_ms": 925,
           "gop_score": 0.93
         },
         {
-          "text": "शाळेच्या",
+          "text": "घर",
           "start_ms": 1005,
-          "end_ms": 1610,
+          "end_ms": 1495,
           "gop_score": 0.93
         },
         {
-          "text": "मागे",
-          "start_ms": 1690,
-          "end_ms": 2180,
+          "text": "फळ",
+          "start_ms": 1575,
+          "end_ms": 2065,
           "gop_score": 0.93
         },
         {
-          "text": "एक",
-          "start_ms": 2260,
-          "end_ms": 2750,
+          "text": "नळ",
+          "start_ms": 2145,
+          "end_ms": 2635,
           "gop_score": 0.93
         },
         {
-          "text": "सुंदर",
-          "start_ms": 2830,
-          "end_ms": 3435,
+          "text": "मन",
+          "start_ms": 2715,
+          "end_ms": 3205,
           "gop_score": 0.93
         },
         {
-          "text": "परसबाघ",
-          "start_ms": 3515,
-          "end_ms": 4410,
-          "gop_score": 0.52
-        },
-        {
-          "text": "आहे",
-          "start_ms": 4490,
-          "end_ms": 4980,
-          "gop_score": 0.93
-        },
-        {
-          "text": "मुलांनी",
-          "start_ms": 5420,
-          "end_ms": 6025,
-          "gop_score": 0.93
-        },
-        {
-          "text": "तिथे",
-          "start_ms": 6105,
-          "end_ms": 6595,
-          "gop_score": 0.93
-        },
-        {
-          "text": "मेथी",
-          "start_ms": 6675,
-          "end_ms": 7165,
-          "gop_score": 0.93
-        },
-        {
-          "text": "आणि",
-          "start_ms": 7245,
-          "end_ms": 7735,
-          "gop_score": 0.93
-        },
-        {
-          "text": "लावली",
-          "start_ms": 10815,
-          "end_ms": 11420,
-          "gop_score": 0.93
-        },
-        {
-          "text": "आहे",
-          "start_ms": 11500,
-          "end_ms": 11990,
-          "gop_score": 0.93
-        },
-        {
-          "text": "रोज",
-          "start_ms": 12430,
-          "end_ms": 12920,
-          "gop_score": 0.93
-        },
-        {
-          "text": "सकाळी",
-          "start_ms": 13000,
-          "end_ms": 13605,
-          "gop_score": 0.93
-        },
-        {
-          "text": "आम्ही",
-          "start_ms": 13685,
-          "end_ms": 14175,
-          "gop_score": 0.93
-        },
-        {
-          "text": "झाडांना",
-          "start_ms": 14255,
-          "end_ms": 14860,
-          "gop_score": 0.93
-        },
-        {
-          "text": "झारीने",
-          "start_ms": 14940,
-          "end_ms": 15545,
-          "gop_score": 0.93
-        },
-        {
-          "text": "पानी",
-          "start_ms": 15625,
-          "end_ms": 16175,
-          "gop_score": 0.58
-        },
-        {
-          "text": "देतो",
-          "start_ms": 16255,
-          "end_ms": 16745,
-          "gop_score": 0.93
-        },
-        {
-          "text": "हिरवीगार",
-          "start_ms": 17185,
-          "end_ms": 18020,
-          "gop_score": 0.93
-        },
-        {
-          "text": "पाने",
-          "start_ms": 18100,
-          "end_ms": 18590,
-          "gop_score": 0.93
-        },
-        {
-          "text": "पाहून",
-          "start_ms": 18670,
-          "end_ms": 19275,
-          "gop_score": 0.93
-        },
-        {
-          "text": "बाईंना",
-          "start_ms": 19355,
-          "end_ms": 19960,
-          "gop_score": 0.93
-        },
-        {
-          "text": "खूप",
-          "start_ms": 20040,
-          "end_ms": 20530,
-          "gop_score": 0.93
-        },
-        {
-          "text": "आनंद",
-          "start_ms": 20610,
-          "end_ms": 21215,
-          "gop_score": 0.93
-        },
-        {
-          "text": "झाला",
-          "start_ms": 21295,
-          "end_ms": 21785,
+          "text": "वडा",
+          "start_ms": 3285,
+          "end_ms": 3775,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 4980
-        },
-        {
-          "start_ms": 5420,
-          "end_ms": 7815
-        },
-        {
-          "start_ms": 10815,
-          "end_ms": 11990
-        },
-        {
-          "start_ms": 12430,
-          "end_ms": 16745
-        },
-        {
-          "start_ms": 17185,
-          "end_ms": 21785
+          "end_ms": 3775
         }
       ]
     }
   },
   {
-    "id": "mr-g3-paus",
+    "id": "mr-g1-chimni",
     "lang": "mr-IN",
-    "grade": 3,
-    "level": 2,
-    "title": "पहिला पाऊस",
-    "title_en": "The First Rain",
-    "text": "दुपारी आभाळात काळे ढग जमा झाले आणि गार वारा सुटला. थोड्याच वेळात टपोरे थेंब मातीवर पडू लागले. अंगणात मातीचा छान सुगंध पसरला. प्रणव आणि सईने कागदाच्या होड्या बनवून पाण्यात सोडल्या.",
-    "word_count": 30,
-    "akshara_count": 84,
-    "conjunct_ratio": 0.071,
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "छोटी चिमणी",
+    "title_en": "Little Sparrow",
+    "text": "छोटी चिमणी अंगणात आली. तिने तांदळाचे दाणे खाल्ले. ती आनंदाने आकाशात उडाली.",
+    "sentences": [
+      "छोटी चिमणी अंगणात आली.",
+      "तिने तांदळाचे दाणे खाल्ले.",
+      "ती आनंदाने आकाशात उडाली."
+    ],
+    "sentence_count": 3,
+    "word_count": 12,
+    "akshara_count": 33,
+    "conjunct_ratio": 0.03,
     "phrase_break_indices": [
-      9,
-      16,
-      21,
-      29
+      3,
+      7,
+      11
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "चिमणी कुठे आली?",
+        "prompt_en": "Where did the sparrow come?",
+        "expected_answers": [
+          "अंगणात"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "चिमणी कुठे आली?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Marathi Demo Reading (Little Sparrow)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 9575,
+      "transcript": "छोटी चिमणी अंगणात आली तिने तांदळाचे दा दाणे खाल्ले ती आनंदाने आकाशात उडाली",
+      "words": [
+        {
+          "text": "छोटी",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "चिमणी",
+          "start_ms": 890,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अंगणात",
+          "start_ms": 1575,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "आली",
+          "start_ms": 2435,
+          "end_ms": 2925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तिने",
+          "start_ms": 3365,
+          "end_ms": 3855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तांदळाचे",
+          "start_ms": 3935,
+          "end_ms": 4655,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दा",
+          "start_ms": 4735,
+          "end_ms": 5045,
+          "gop_score": 0.44
+        },
+        {
+          "text": "दाणे",
+          "start_ms": 5155,
+          "end_ms": 5645,
+          "gop_score": 0.89
+        },
+        {
+          "text": "खाल्ले",
+          "start_ms": 5735,
+          "end_ms": 6225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ती",
+          "start_ms": 6665,
+          "end_ms": 7040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आनंदाने",
+          "start_ms": 7120,
+          "end_ms": 7840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आकाशात",
+          "start_ms": 7920,
+          "end_ms": 8640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "उडाली",
+          "start_ms": 8720,
+          "end_ms": 9325,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 2925
+        },
+        {
+          "start_ms": 3365,
+          "end_ms": 6225
+        },
+        {
+          "start_ms": 6665,
+          "end_ms": 9325
+        }
+      ]
+    }
+  },
+  {
+    "id": "mr-g2-paus",
+    "lang": "mr-IN",
+    "grade": 2,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "पहिला पाऊस",
+    "title_en": "The First Monsoon Shower",
+    "text": "दुपारी आकाशात काळे ढग दाटून आले. गार वारा सुटला आणि पाऊस सुरू झाला. स्वराने खिडकीतून पावसाचे थेंब पाहिले. अंगणात मातीचा गोड सुगंध पसरला. तिने जुन्या वहीतून कागदाची होडी बनवली. पाऊस थोडा कमी झाल्यावर ती बाहेर आली. वाहत्या पाण्यात तिने पिवळी होडी सोडली. आईने तिला गरमागरम पोहे खायला दिले.",
+    "sentences": [
+      "दुपारी आकाशात काळे ढग दाटून आले.",
+      "गार वारा सुटला आणि पाऊस सुरू झाला.",
+      "स्वराने खिडकीतून पावसाचे थेंब पाहिले.",
+      "अंगणात मातीचा गोड सुगंध पसरला.",
+      "तिने जुन्या वहीतून कागदाची होडी बनवली.",
+      "पाऊस थोडा कमी झाल्यावर ती बाहेर आली.",
+      "वाहत्या पाण्यात तिने पिवळी होडी सोडली.",
+      "आईने तिला गरमागरम पोहे खायला दिले."
+    ],
+    "sentence_count": 8,
+    "word_count": 48,
+    "akshara_count": 134,
+    "conjunct_ratio": 0.037,
+    "phrase_break_indices": [
+      5,
+      12,
+      17,
+      22,
+      28,
+      35,
+      41,
+      47
     ],
     "line_break_indices": [
       7,
       15,
-      23
+      23,
+      31,
+      39
     ],
-    "comprehension_prompt": "प्रणव आणि सईने कशाच्या होड्या बनवल्या?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "स्वराने कशाची होडी बनवली?",
+        "prompt_en": "What did Swara make the boat from?",
+        "expected_answers": [
+          "कागदाची",
+          "वहीतून"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "सुगंध म्हणजे काय?",
+        "prompt_en": "What does 'sugandh' mean?",
+        "expected_answers": [
+          "छान वास",
+          "चांगला वास"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "स्वरा पाऊस कमी झाल्यावर बाहेर का आली?",
+        "prompt_en": "Why did Swara go out after rain slowed?",
+        "expected_answers": [
+          "भिजू नये म्हणून"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "स्वराने कशाची होडी बनवली?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "Marathi Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 21875,
-      "transcript": "दुपारी आभाळात काळे ढग जमा झाले आणि गार वारा सुटला थोड्याच टपो वेळात टपोरे थेंब मातीवर पडू लागले अंगणात मातीचा छान सुगंध पसरला प्रणव आणि होडी कागदाच्या होड्या बनवून पाण्यात सोडल्या",
+      "label": "Marathi Demo Reading (The First Monsoon Shower)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 35010,
+      "transcript": "दुपारी आकाशात काळे ढग दाटून आले ग गार वारा सुटला आणि पाऊस सुरू झाला स्वराने पावसाचे थेंब पाहिले अंगणात मातीचा मातीचा गोड सुगंध पसरला तिने जुन्या वहीतून कागदाची होडी आकाशात पाऊस थोडा कमी झाल्यावर ती बाहेर आली वाहत्या पाण्यात तिने पिवळी होडी सोडली आईने तिला गरमागरम पोहे खायला दिले",
       "words": [
         {
           "text": "दुपारी",
@@ -253,7 +338,7 @@
           "gop_score": 0.93
         },
         {
-          "text": "आभाळात",
+          "text": "आकाशात",
           "start_ms": 1005,
           "end_ms": 1725,
           "gop_score": 0.93
@@ -261,194 +346,2728 @@
         {
           "text": "काळे",
           "start_ms": 1805,
-          "end_ms": 2295,
-          "gop_score": 0.93
+          "end_ms": 2355,
+          "gop_score": 0.54
         },
         {
           "text": "ढग",
-          "start_ms": 2375,
-          "end_ms": 2865,
+          "start_ms": 2435,
+          "end_ms": 2925,
           "gop_score": 0.93
         },
         {
-          "text": "जमा",
-          "start_ms": 2945,
-          "end_ms": 3435,
+          "text": "दाटून",
+          "start_ms": 3005,
+          "end_ms": 3610,
           "gop_score": 0.93
         },
         {
-          "text": "झाले",
-          "start_ms": 3515,
-          "end_ms": 4005,
+          "text": "आले",
+          "start_ms": 3690,
+          "end_ms": 4180,
           "gop_score": 0.93
         },
         {
-          "text": "आणि",
-          "start_ms": 4085,
-          "end_ms": 4575,
-          "gop_score": 0.93
+          "text": "ग",
+          "start_ms": 4620,
+          "end_ms": 4930,
+          "gop_score": 0.44
         },
         {
           "text": "गार",
-          "start_ms": 4655,
-          "end_ms": 5145,
-          "gop_score": 0.93
+          "start_ms": 5040,
+          "end_ms": 5530,
+          "gop_score": 0.89
         },
         {
           "text": "वारा",
-          "start_ms": 5225,
-          "end_ms": 5715,
+          "start_ms": 5620,
+          "end_ms": 6110,
           "gop_score": 0.93
         },
         {
           "text": "सुटला",
-          "start_ms": 5795,
-          "end_ms": 6400,
-          "gop_score": 0.93
-        },
-        {
-          "text": "थोड्याच",
-          "start_ms": 6840,
-          "end_ms": 7445,
-          "gop_score": 0.93
-        },
-        {
-          "text": "टपो",
-          "start_ms": 7525,
-          "end_ms": 7835,
-          "gop_score": 0.44
-        },
-        {
-          "text": "वेळात",
-          "start_ms": 7945,
-          "end_ms": 8550,
-          "gop_score": 0.89
-        },
-        {
-          "text": "टपोरे",
-          "start_ms": 8640,
-          "end_ms": 9245,
-          "gop_score": 0.93
-        },
-        {
-          "text": "थेंब",
-          "start_ms": 9325,
-          "end_ms": 9815,
-          "gop_score": 0.93
-        },
-        {
-          "text": "मातीवर",
-          "start_ms": 9895,
-          "end_ms": 10615,
-          "gop_score": 0.93
-        },
-        {
-          "text": "पडू",
-          "start_ms": 10695,
-          "end_ms": 11185,
-          "gop_score": 0.93
-        },
-        {
-          "text": "लागले",
-          "start_ms": 11265,
-          "end_ms": 11870,
-          "gop_score": 0.93
-        },
-        {
-          "text": "अंगणात",
-          "start_ms": 12310,
-          "end_ms": 13030,
-          "gop_score": 0.93
-        },
-        {
-          "text": "मातीचा",
-          "start_ms": 13110,
-          "end_ms": 13715,
-          "gop_score": 0.93
-        },
-        {
-          "text": "छान",
-          "start_ms": 13795,
-          "end_ms": 14285,
-          "gop_score": 0.93
-        },
-        {
-          "text": "सुगंध",
-          "start_ms": 14365,
-          "end_ms": 14970,
-          "gop_score": 0.93
-        },
-        {
-          "text": "पसरला",
-          "start_ms": 15050,
-          "end_ms": 15770,
-          "gop_score": 0.93
-        },
-        {
-          "text": "प्रणव",
-          "start_ms": 16210,
-          "end_ms": 16815,
+          "start_ms": 6190,
+          "end_ms": 6795,
           "gop_score": 0.93
         },
         {
           "text": "आणि",
-          "start_ms": 16895,
-          "end_ms": 17385,
+          "start_ms": 6875,
+          "end_ms": 7365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाऊस",
+          "start_ms": 7445,
+          "end_ms": 8050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुरू",
+          "start_ms": 8130,
+          "end_ms": 8620,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाला",
+          "start_ms": 8700,
+          "end_ms": 9190,
+          "gop_score": 0.93
+        },
+        {
+          "text": "स्वराने",
+          "start_ms": 9630,
+          "end_ms": 10235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पावसाचे",
+          "start_ms": 10315,
+          "end_ms": 11035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थेंब",
+          "start_ms": 11115,
+          "end_ms": 11605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाहिले",
+          "start_ms": 11685,
+          "end_ms": 12290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अंगणात",
+          "start_ms": 12730,
+          "end_ms": 13450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मातीचा",
+          "start_ms": 13530,
+          "end_ms": 14095,
+          "gop_score": 0.86
+        },
+        {
+          "text": "मातीचा",
+          "start_ms": 14205,
+          "end_ms": 14810,
+          "gop_score": 0.91
+        },
+        {
+          "text": "गोड",
+          "start_ms": 14895,
+          "end_ms": 15385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुगंध",
+          "start_ms": 15465,
+          "end_ms": 16070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पसरला",
+          "start_ms": 16150,
+          "end_ms": 16870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तिने",
+          "start_ms": 17310,
+          "end_ms": 17800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जुन्या",
+          "start_ms": 17880,
+          "end_ms": 18370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वहीतून",
+          "start_ms": 18450,
+          "end_ms": 19170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कागदाची",
+          "start_ms": 19250,
+          "end_ms": 19970,
           "gop_score": 0.93
         },
         {
           "text": "होडी",
-          "start_ms": 17465,
-          "end_ms": 18070,
-          "gop_score": 0.35
-        },
-        {
-          "text": "कागदाच्या",
-          "start_ms": 18165,
-          "end_ms": 18885,
+          "start_ms": 20050,
+          "end_ms": 20540,
           "gop_score": 0.93
         },
         {
-          "text": "होड्या",
-          "start_ms": 18965,
-          "end_ms": 19455,
+          "text": "आकाशात",
+          "start_ms": 20620,
+          "end_ms": 21340,
+          "gop_score": 0.31
+        },
+        {
+          "text": "पाऊस",
+          "start_ms": 21795,
+          "end_ms": 22400,
           "gop_score": 0.93
         },
         {
-          "text": "बनवून",
-          "start_ms": 19535,
-          "end_ms": 20255,
+          "text": "थोडा",
+          "start_ms": 22480,
+          "end_ms": 22970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कमी",
+          "start_ms": 23050,
+          "end_ms": 23540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाल्यावर",
+          "start_ms": 23620,
+          "end_ms": 24340,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ती",
+          "start_ms": 24420,
+          "end_ms": 24795,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बाहेर",
+          "start_ms": 24875,
+          "end_ms": 25480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आली",
+          "start_ms": 25560,
+          "end_ms": 26050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाहत्या",
+          "start_ms": 26490,
+          "end_ms": 27095,
           "gop_score": 0.93
         },
         {
           "text": "पाण्यात",
-          "start_ms": 20335,
-          "end_ms": 20940,
+          "start_ms": 27175,
+          "end_ms": 27780,
           "gop_score": 0.93
         },
         {
-          "text": "सोडल्या",
-          "start_ms": 21020,
-          "end_ms": 21625,
+          "text": "तिने",
+          "start_ms": 27860,
+          "end_ms": 28350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पिवळी",
+          "start_ms": 28430,
+          "end_ms": 29035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होडी",
+          "start_ms": 29115,
+          "end_ms": 29605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सोडली",
+          "start_ms": 29685,
+          "end_ms": 30290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आईने",
+          "start_ms": 30730,
+          "end_ms": 31335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तिला",
+          "start_ms": 31415,
+          "end_ms": 31905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गरमागरम",
+          "start_ms": 31985,
+          "end_ms": 32935,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पोहे",
+          "start_ms": 33015,
+          "end_ms": 33505,
+          "gop_score": 0.93
+        },
+        {
+          "text": "खायला",
+          "start_ms": 33585,
+          "end_ms": 34190,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दिले",
+          "start_ms": 34270,
+          "end_ms": 34760,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 6400
+          "end_ms": 4180
         },
         {
-          "start_ms": 6840,
-          "end_ms": 11870
+          "start_ms": 4620,
+          "end_ms": 9190
         },
         {
-          "start_ms": 12310,
-          "end_ms": 15770
+          "start_ms": 9630,
+          "end_ms": 12290
         },
         {
-          "start_ms": 16210,
-          "end_ms": 21625
+          "start_ms": 12730,
+          "end_ms": 16870
+        },
+        {
+          "start_ms": 17310,
+          "end_ms": 21355
+        },
+        {
+          "start_ms": 21795,
+          "end_ms": 26050
+        },
+        {
+          "start_ms": 26490,
+          "end_ms": 30290
+        },
+        {
+          "start_ms": 30730,
+          "end_ms": 34760
+        }
+      ]
+    }
+  },
+  {
+    "id": "mr-g2-bazaar",
+    "lang": "mr-IN",
+    "grade": 2,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "आठवडी बाजार",
+    "title_en": "The Weekly Bazaar",
+    "text": "सोमवारी गावात मोठा आठवडी बाजार भरतो. रोहन आपल्या आजीसोबत बाजारात गेला. तिथे ताज्या भाज्या आणि पिवळी केळी होती. आजीने पालक, टोमॅटो आणि शेंगदाणे विकत घेतले. रोहनने पिशवी उचलून आजीला मदत केली. शेजारच्या दुकानात रंगीत बासऱ्या वाजत होत्या. आजीने रोहनसाठी एक छोटी लाकडी भोवरा घेतला. दोघेही हसत हसत घरी परत आले.",
+    "sentences": [
+      "सोमवारी गावात मोठा आठवडी बाजार भरतो.",
+      "रोहन आपल्या आजीसोबत बाजारात गेला.",
+      "तिथे ताज्या भाज्या आणि पिवळी केळी होती.",
+      "आजीने पालक, टोमॅटो आणि शेंगदाणे विकत घेतले.",
+      "रोहनने पिशवी उचलून आजीला मदत केली.",
+      "शेजारच्या दुकानात रंगीत बासऱ्या वाजत होत्या.",
+      "आजीने रोहनसाठी एक छोटी लाकडी भोवरा घेतला.",
+      "दोघेही हसत हसत घरी परत आले."
+    ],
+    "sentence_count": 8,
+    "word_count": 50,
+    "akshara_count": 147,
+    "conjunct_ratio": 0.041,
+    "phrase_break_indices": [
+      5,
+      10,
+      17,
+      19,
+      24,
+      30,
+      36,
+      43,
+      49
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "गावात बाजार कोणत्या दिवशी भरतो?",
+        "prompt_en": "Which day is the bazaar held?",
+        "expected_answers": [
+          "सोमवारी"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "आजीने रोहनसाठी काय घेतले?",
+        "prompt_en": "What did Grandma buy for Rohan?",
+        "expected_answers": [
+          "भोवरा"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "रोहनने पिशवी का उचलली?",
+        "prompt_en": "Why did Rohan carry the bag?",
+        "expected_answers": [
+          "आजीला मदत"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "गावात बाजार कोणत्या दिवशी भरतो?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Marathi Demo Reading (The Weekly Bazaar)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 37530,
+      "transcript": "सोमवारी गावात मोठा आठवडी बाजार भरतो रो रोहन आपल्या आजीसोबत बाजारात गेला तिथे ताज्या भाज्या पिवळी केळी होती आजीने पालक पालक टोमॅटो आणि शेंगदाणे विकत घेतले रोहनने पिशवी उचलून गावात मदत केली शेजारच्या दुकानात रंगीत बासऱ्या वाजत होत्या आजीने रोहनसाठी एक छोटी लाकडी भोवरा घेतला दोघेही हसत हसत घरी परत आले",
+      "words": [
+        {
+          "text": "सोमवारी",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गावात",
+          "start_ms": 1120,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मोठा",
+          "start_ms": 1805,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "आठवडी",
+          "start_ms": 2435,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बाजार",
+          "start_ms": 3235,
+          "end_ms": 3840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भरतो",
+          "start_ms": 3920,
+          "end_ms": 4525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रो",
+          "start_ms": 4965,
+          "end_ms": 5275,
+          "gop_score": 0.44
+        },
+        {
+          "text": "रोहन",
+          "start_ms": 5385,
+          "end_ms": 5990,
+          "gop_score": 0.89
+        },
+        {
+          "text": "आपल्या",
+          "start_ms": 6080,
+          "end_ms": 6685,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आजीसोबत",
+          "start_ms": 6765,
+          "end_ms": 7600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बाजारात",
+          "start_ms": 7680,
+          "end_ms": 8400,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गेला",
+          "start_ms": 8480,
+          "end_ms": 8970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तिथे",
+          "start_ms": 9410,
+          "end_ms": 9900,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ताज्या",
+          "start_ms": 9980,
+          "end_ms": 10470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भाज्या",
+          "start_ms": 10550,
+          "end_ms": 11040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पिवळी",
+          "start_ms": 11120,
+          "end_ms": 11725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "केळी",
+          "start_ms": 11805,
+          "end_ms": 12295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होती",
+          "start_ms": 12375,
+          "end_ms": 12865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आजीने",
+          "start_ms": 13305,
+          "end_ms": 13910,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पालक",
+          "start_ms": 13990,
+          "end_ms": 14555,
+          "gop_score": 0.86
+        },
+        {
+          "text": "पालक",
+          "start_ms": 14665,
+          "end_ms": 15270,
+          "gop_score": 0.91
+        },
+        {
+          "text": "टोमॅटो",
+          "start_ms": 15355,
+          "end_ms": 15960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आणि",
+          "start_ms": 16040,
+          "end_ms": 16530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शेंगदाणे",
+          "start_ms": 16610,
+          "end_ms": 17330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "विकत",
+          "start_ms": 17410,
+          "end_ms": 18015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "घेतले",
+          "start_ms": 18095,
+          "end_ms": 18700,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रोहनने",
+          "start_ms": 19140,
+          "end_ms": 19860,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पिशवी",
+          "start_ms": 19940,
+          "end_ms": 20545,
+          "gop_score": 0.93
+        },
+        {
+          "text": "उचलून",
+          "start_ms": 20625,
+          "end_ms": 21345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गावात",
+          "start_ms": 21425,
+          "end_ms": 22030,
+          "gop_score": 0.31
+        },
+        {
+          "text": "मदत",
+          "start_ms": 22125,
+          "end_ms": 22730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "केली",
+          "start_ms": 22810,
+          "end_ms": 23300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शेजारच्या",
+          "start_ms": 23740,
+          "end_ms": 24460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दुकानात",
+          "start_ms": 24540,
+          "end_ms": 25260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रंगीत",
+          "start_ms": 25340,
+          "end_ms": 25945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बासऱ्या",
+          "start_ms": 26025,
+          "end_ms": 26630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाजत",
+          "start_ms": 26710,
+          "end_ms": 27315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होत्या",
+          "start_ms": 27395,
+          "end_ms": 27885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आजीने",
+          "start_ms": 28325,
+          "end_ms": 28930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रोहनसाठी",
+          "start_ms": 29010,
+          "end_ms": 29845,
+          "gop_score": 0.93
+        },
+        {
+          "text": "एक",
+          "start_ms": 29925,
+          "end_ms": 30415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "छोटी",
+          "start_ms": 30495,
+          "end_ms": 30985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लाकडी",
+          "start_ms": 31065,
+          "end_ms": 31670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भोवरा",
+          "start_ms": 31750,
+          "end_ms": 32355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "घेतला",
+          "start_ms": 32435,
+          "end_ms": 33040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दोघेही",
+          "start_ms": 33480,
+          "end_ms": 34085,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हसत",
+          "start_ms": 34165,
+          "end_ms": 34770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हसत",
+          "start_ms": 34850,
+          "end_ms": 35455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "घरी",
+          "start_ms": 35535,
+          "end_ms": 36025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "परत",
+          "start_ms": 36105,
+          "end_ms": 36710,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आले",
+          "start_ms": 36790,
+          "end_ms": 37280,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4525
+        },
+        {
+          "start_ms": 4965,
+          "end_ms": 8970
+        },
+        {
+          "start_ms": 9410,
+          "end_ms": 12865
+        },
+        {
+          "start_ms": 13305,
+          "end_ms": 18700
+        },
+        {
+          "start_ms": 19140,
+          "end_ms": 23300
+        },
+        {
+          "start_ms": 23740,
+          "end_ms": 27885
+        },
+        {
+          "start_ms": 28325,
+          "end_ms": 33040
+        },
+        {
+          "start_ms": 33480,
+          "end_ms": 37280
+        }
+      ]
+    }
+  },
+  {
+    "id": "mr-g2-bag",
+    "lang": "mr-IN",
+    "grade": 2,
+    "level": 3,
+    "stage_kind": "passage",
+    "title": "शाळेची बाग",
+    "title_en": "Our School Garden",
+    "text": "आमच्या शाळेपुढे हिरवीगार छोटी बाग आहे. तिथे गुलाब आणि झेंडूची झाडे लावली आहेत. दररोज सकाळी मुले झाडांना पाणी घालतात. फुलांवर रंगीत फुलपाखरे नाचताना दिसतात. तन्वीने बागेत तुळशीचे नवीन रोप लावले. बाईंनी मुलांना झाडांची काळजी कशी घ्यावी ते सांगितले. सुट्टीच्या दिवशीही मुले बागेकडे पाहतात. सुंदर बागेमुळे शाळा खूप छान दिसते.",
+    "sentences": [
+      "आमच्या शाळेपुढे हिरवीगार छोटी बाग आहे.",
+      "तिथे गुलाब आणि झेंडूची झाडे लावली आहेत.",
+      "दररोज सकाळी मुले झाडांना पाणी घालतात.",
+      "फुलांवर रंगीत फुलपाखरे नाचताना दिसतात.",
+      "तन्वीने बागेत तुळशीचे नवीन रोप लावले.",
+      "बाईंनी मुलांना झाडांची काळजी कशी घ्यावी ते सांगितले.",
+      "सुट्टीच्या दिवशीही मुले बागेकडे पाहतात.",
+      "सुंदर बागेमुळे शाळा खूप छान दिसते."
+    ],
+    "sentence_count": 8,
+    "word_count": 49,
+    "akshara_count": 146,
+    "conjunct_ratio": 0.034,
+    "phrase_break_indices": [
+      5,
+      12,
+      18,
+      23,
+      29,
+      37,
+      42,
+      48
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "तन्वीने कोणते रोप लावले?",
+        "prompt_en": "Which plant did Tanvi plant?",
+        "expected_answers": [
+          "तुळशीचे",
+          "तुळस"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "हिरवीगार म्हणजे काय?",
+        "prompt_en": "What does 'hirvigaar' mean?",
+        "expected_answers": [
+          "खूप हिरवी",
+          "ताजी"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "शाळा छान का दिसते?",
+        "prompt_en": "Why does the school look nice?",
+        "expected_answers": [
+          "सुंदर बाग",
+          "फुले"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "तन्वीने कोणते रोप लावले?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Marathi Demo Reading (Our School Garden)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 37075,
+      "transcript": "आमच्या शाळेपुढे हिरवीगार छोटी बाग आहे ति तिथे गुलाब आणि झेंडूची झाडे लावली आहेत दररोज मुले झाडांना पाणी घालतात फुलांवर फुलांवर रंगीत फुलपाखरे नाचताना दिसतात तन्वीने बागेत तुळशीचे नवीन शाळेपुढे लावले बाईंनी मुलांना झाडांची काळजी कशी घ्यावी ते सांगितले सुट्टीच्या दिवशीही मुले बागेकडे पाहतात सुंदर बागेमुळे शाळा खूप छान दिसते",
+      "words": [
+        {
+          "text": "आमच्या",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शाळेपुढे",
+          "start_ms": 1005,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हिरवीगार",
+          "start_ms": 1805,
+          "end_ms": 2700,
+          "gop_score": 0.54
+        },
+        {
+          "text": "छोटी",
+          "start_ms": 2780,
+          "end_ms": 3270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बाग",
+          "start_ms": 3350,
+          "end_ms": 3840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आहे",
+          "start_ms": 3920,
+          "end_ms": 4410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ति",
+          "start_ms": 4850,
+          "end_ms": 5160,
+          "gop_score": 0.44
+        },
+        {
+          "text": "तिथे",
+          "start_ms": 5270,
+          "end_ms": 5760,
+          "gop_score": 0.89
+        },
+        {
+          "text": "गुलाब",
+          "start_ms": 5850,
+          "end_ms": 6455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आणि",
+          "start_ms": 6535,
+          "end_ms": 7025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झेंडूची",
+          "start_ms": 7105,
+          "end_ms": 7710,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाडे",
+          "start_ms": 7790,
+          "end_ms": 8280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लावली",
+          "start_ms": 8360,
+          "end_ms": 8965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आहेत",
+          "start_ms": 9045,
+          "end_ms": 9650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दररोज",
+          "start_ms": 10090,
+          "end_ms": 10810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मुले",
+          "start_ms": 10890,
+          "end_ms": 11380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाडांना",
+          "start_ms": 11460,
+          "end_ms": 12065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाणी",
+          "start_ms": 12145,
+          "end_ms": 12635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "घालतात",
+          "start_ms": 12715,
+          "end_ms": 13435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फुलांवर",
+          "start_ms": 13875,
+          "end_ms": 14555,
+          "gop_score": 0.86
+        },
+        {
+          "text": "फुलांवर",
+          "start_ms": 14665,
+          "end_ms": 15385,
+          "gop_score": 0.91
+        },
+        {
+          "text": "रंगीत",
+          "start_ms": 15470,
+          "end_ms": 16075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फुलपाखरे",
+          "start_ms": 16155,
+          "end_ms": 16990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "नाचताना",
+          "start_ms": 17070,
+          "end_ms": 17790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दिसतात",
+          "start_ms": 17870,
+          "end_ms": 18590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तन्वीने",
+          "start_ms": 19030,
+          "end_ms": 19635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बागेत",
+          "start_ms": 19715,
+          "end_ms": 20320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तुळशीचे",
+          "start_ms": 20400,
+          "end_ms": 21120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "नवीन",
+          "start_ms": 21200,
+          "end_ms": 21805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शाळेपुढे",
+          "start_ms": 21885,
+          "end_ms": 22375,
+          "gop_score": 0.31
+        },
+        {
+          "text": "लावले",
+          "start_ms": 22470,
+          "end_ms": 23075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बाईंनी",
+          "start_ms": 23515,
+          "end_ms": 24120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मुलांना",
+          "start_ms": 24200,
+          "end_ms": 24805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाडांची",
+          "start_ms": 24885,
+          "end_ms": 25490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "काळजी",
+          "start_ms": 25570,
+          "end_ms": 26175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कशी",
+          "start_ms": 26255,
+          "end_ms": 26745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "घ्यावी",
+          "start_ms": 26825,
+          "end_ms": 27315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ते",
+          "start_ms": 27395,
+          "end_ms": 27770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सांगितले",
+          "start_ms": 27850,
+          "end_ms": 28570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुट्टीच्या",
+          "start_ms": 29010,
+          "end_ms": 29615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दिवशीही",
+          "start_ms": 29695,
+          "end_ms": 30415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मुले",
+          "start_ms": 30495,
+          "end_ms": 30985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बागेकडे",
+          "start_ms": 31065,
+          "end_ms": 31785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाहतात",
+          "start_ms": 31865,
+          "end_ms": 32585,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुंदर",
+          "start_ms": 33025,
+          "end_ms": 33630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बागेमुळे",
+          "start_ms": 33710,
+          "end_ms": 34430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शाळा",
+          "start_ms": 34510,
+          "end_ms": 35000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "खूप",
+          "start_ms": 35080,
+          "end_ms": 35570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "छान",
+          "start_ms": 35650,
+          "end_ms": 36140,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दिसते",
+          "start_ms": 36220,
+          "end_ms": 36825,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4410
+        },
+        {
+          "start_ms": 4850,
+          "end_ms": 9650
+        },
+        {
+          "start_ms": 10090,
+          "end_ms": 13435
+        },
+        {
+          "start_ms": 13875,
+          "end_ms": 18590
+        },
+        {
+          "start_ms": 19030,
+          "end_ms": 23075
+        },
+        {
+          "start_ms": 23515,
+          "end_ms": 28570
+        },
+        {
+          "start_ms": 29010,
+          "end_ms": 32585
+        },
+        {
+          "start_ms": 33025,
+          "end_ms": 36825
+        }
+      ]
+    }
+  },
+  {
+    "id": "mr-g3-vachanalay",
+    "lang": "mr-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "वर्गातील वाचन कोपरा",
+    "title_en": "Classroom Reading Corner",
+    "text": "तिसरीच्या वर्गात गुरुजींनी छान वाचन कोपरा तयार केला. दोरीवर चित्रकथांची छोटी पुस्तके टांगली होती. दर शुक्रवारी मुले आपल्या आवडीचे पुस्तक निवडतात. साहिलला पक्षी आणि जंगलाच्या गोष्टी आवडतात. त्याचा मित्र नील जोडाक्षरे वाचताना थोडा अडायचा. साहिलने त्याला शब्द फोडून वाचायला शिकवले. दोघांनी मिळून रोज दोन परिच्छेद मोठ्याने वाचले. लवकरच नील न अडखळता छान वाचू लागला. गुरुजींनी दोघांचे वर्गासमोर कौतुक केले.",
+    "sentences": [
+      "तिसरीच्या वर्गात गुरुजींनी छान वाचन कोपरा तयार केला.",
+      "दोरीवर चित्रकथांची छोटी पुस्तके टांगली होती.",
+      "दर शुक्रवारी मुले आपल्या आवडीचे पुस्तक निवडतात.",
+      "साहिलला पक्षी आणि जंगलाच्या गोष्टी आवडतात.",
+      "त्याचा मित्र नील जोडाक्षरे वाचताना थोडा अडायचा.",
+      "साहिलने त्याला शब्द फोडून वाचायला शिकवले.",
+      "दोघांनी मिळून रोज दोन परिच्छेद मोठ्याने वाचले.",
+      "लवकरच नील न अडखळता छान वाचू लागला.",
+      "गुरुजींनी दोघांचे वर्गासमोर कौतुक केले."
+    ],
+    "sentence_count": 9,
+    "word_count": 59,
+    "akshara_count": 181,
+    "conjunct_ratio": 0.099,
+    "phrase_break_indices": [
+      7,
+      13,
+      20,
+      26,
+      33,
+      39,
+      46,
+      53,
+      58
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "मुले कोणत्या दिवशी पुस्तक निवडतात?",
+        "prompt_en": "Which day do children pick books?",
+        "expected_answers": [
+          "शुक्रवारी"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "नीलला कोणते शब्द वाचताना अडचण यायची?",
+        "prompt_en": "Which words were tricky for Neel?",
+        "expected_answers": [
+          "जोडाक्षरे"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "कौतुक करणे म्हणजे काय?",
+        "prompt_en": "What does 'kautuk karne' mean?",
+        "expected_answers": [
+          "शाबासकी देणे",
+          "प्रशंसा"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "नीलने चांगले वाचन कसे शिकले?",
+        "prompt_en": "How did Neel improve?",
+        "expected_answers": [
+          "सराव करून",
+          "मित्राच्या मदतीने"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "मुले कोणत्या दिवशी पुस्तक निवडतात?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Marathi Demo Reading (Classroom Reading Corner)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 44860,
+      "transcript": "तिसरीच्या वर्गात गुरुजींनी छान वाचन कोपरा तय तयार केला दोरीवर चित्रकथांची छोटी पुस्तके टांगली होती शुक्रवारी मुले आपल्या आवडीचे पुस्तक पुस्तक निवडतात साहिलला पक्षी आणि जंगलाच्या गोष्टी आवडतात त्याचा वर्गात नील जोडाक्षरे वाचताना थोडा अडायचा साहिलने त्याला शब्द फोडून वाचायला शिकवले दोघांनी मिळून रोज दोन परिच्छेद मोठ्याने वाचले लवकरच नील न अडखळता छान वाचू लागला गुरुजींनी दोघांचे वर्गासमोर कौतुक केले",
+      "words": [
+        {
+          "text": "तिसरीच्या",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वर्गात",
+          "start_ms": 1120,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गुरुजींनी",
+          "start_ms": 1805,
+          "end_ms": 2585,
+          "gop_score": 0.54
+        },
+        {
+          "text": "छान",
+          "start_ms": 2665,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाचन",
+          "start_ms": 3235,
+          "end_ms": 3840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कोपरा",
+          "start_ms": 3920,
+          "end_ms": 4525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तय",
+          "start_ms": 4605,
+          "end_ms": 4915,
+          "gop_score": 0.44
+        },
+        {
+          "text": "तयार",
+          "start_ms": 5025,
+          "end_ms": 5630,
+          "gop_score": 0.89
+        },
+        {
+          "text": "केला",
+          "start_ms": 5720,
+          "end_ms": 6210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दोरीवर",
+          "start_ms": 6650,
+          "end_ms": 7370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "चित्रकथांची",
+          "start_ms": 7450,
+          "end_ms": 8285,
+          "gop_score": 0.93
+        },
+        {
+          "text": "छोटी",
+          "start_ms": 8365,
+          "end_ms": 8855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पुस्तके",
+          "start_ms": 8935,
+          "end_ms": 9540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "टांगली",
+          "start_ms": 9620,
+          "end_ms": 10225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होती",
+          "start_ms": 10305,
+          "end_ms": 10795,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शुक्रवारी",
+          "start_ms": 11235,
+          "end_ms": 11955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मुले",
+          "start_ms": 12035,
+          "end_ms": 12525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आपल्या",
+          "start_ms": 12605,
+          "end_ms": 13210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आवडीचे",
+          "start_ms": 13290,
+          "end_ms": 14010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पुस्तक",
+          "start_ms": 14090,
+          "end_ms": 14655,
+          "gop_score": 0.86
+        },
+        {
+          "text": "पुस्तक",
+          "start_ms": 14765,
+          "end_ms": 15370,
+          "gop_score": 0.91
+        },
+        {
+          "text": "निवडतात",
+          "start_ms": 15455,
+          "end_ms": 16290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "साहिलला",
+          "start_ms": 16730,
+          "end_ms": 17450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पक्षी",
+          "start_ms": 17530,
+          "end_ms": 18020,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आणि",
+          "start_ms": 18100,
+          "end_ms": 18590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जंगलाच्या",
+          "start_ms": 18670,
+          "end_ms": 19390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोष्टी",
+          "start_ms": 19470,
+          "end_ms": 19960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आवडतात",
+          "start_ms": 20040,
+          "end_ms": 20875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "त्याचा",
+          "start_ms": 21315,
+          "end_ms": 21805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वर्गात",
+          "start_ms": 21885,
+          "end_ms": 22375,
+          "gop_score": 0.31
+        },
+        {
+          "text": "नील",
+          "start_ms": 22470,
+          "end_ms": 22960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जोडाक्षरे",
+          "start_ms": 23040,
+          "end_ms": 23760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाचताना",
+          "start_ms": 23840,
+          "end_ms": 24560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थोडा",
+          "start_ms": 24640,
+          "end_ms": 25130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अडायचा",
+          "start_ms": 25210,
+          "end_ms": 25930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "साहिलने",
+          "start_ms": 26370,
+          "end_ms": 27090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "त्याला",
+          "start_ms": 27170,
+          "end_ms": 27660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शब्द",
+          "start_ms": 27740,
+          "end_ms": 28230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फोडून",
+          "start_ms": 28310,
+          "end_ms": 28915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाचायला",
+          "start_ms": 28995,
+          "end_ms": 29715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शिकवले",
+          "start_ms": 29795,
+          "end_ms": 30515,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दोघांनी",
+          "start_ms": 30955,
+          "end_ms": 31560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मिळून",
+          "start_ms": 31640,
+          "end_ms": 32245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रोज",
+          "start_ms": 32325,
+          "end_ms": 32815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दोन",
+          "start_ms": 32895,
+          "end_ms": 33385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "परिच्छेद",
+          "start_ms": 33465,
+          "end_ms": 34185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मोठ्याने",
+          "start_ms": 34265,
+          "end_ms": 34870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाचले",
+          "start_ms": 34950,
+          "end_ms": 35555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लवकरच",
+          "start_ms": 35995,
+          "end_ms": 36830,
+          "gop_score": 0.93
+        },
+        {
+          "text": "नील",
+          "start_ms": 36910,
+          "end_ms": 37400,
+          "gop_score": 0.93
+        },
+        {
+          "text": "न",
+          "start_ms": 37480,
+          "end_ms": 37855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अडखळता",
+          "start_ms": 37935,
+          "end_ms": 38770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "छान",
+          "start_ms": 38850,
+          "end_ms": 39340,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाचू",
+          "start_ms": 39420,
+          "end_ms": 39910,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लागला",
+          "start_ms": 39990,
+          "end_ms": 40595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गुरुजींनी",
+          "start_ms": 41035,
+          "end_ms": 41755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दोघांचे",
+          "start_ms": 41835,
+          "end_ms": 42440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वर्गासमोर",
+          "start_ms": 42520,
+          "end_ms": 43355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कौतुक",
+          "start_ms": 43435,
+          "end_ms": 44040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "केले",
+          "start_ms": 44120,
+          "end_ms": 44610,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 6210
+        },
+        {
+          "start_ms": 6650,
+          "end_ms": 10795
+        },
+        {
+          "start_ms": 11235,
+          "end_ms": 16290
+        },
+        {
+          "start_ms": 16730,
+          "end_ms": 20875
+        },
+        {
+          "start_ms": 21315,
+          "end_ms": 25930
+        },
+        {
+          "start_ms": 26370,
+          "end_ms": 30515
+        },
+        {
+          "start_ms": 30955,
+          "end_ms": 35555
+        },
+        {
+          "start_ms": 35995,
+          "end_ms": 40595
+        },
+        {
+          "start_ms": 41035,
+          "end_ms": 44610
+        }
+      ]
+    }
+  },
+  {
+    "id": "mr-g3-pakshi",
+    "lang": "mr-IN",
+    "grade": 3,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "उन्हाळ्यातील पाणपोई",
+    "title_en": "Summer Water Bowl for Birds",
+    "text": "एप्रिल महिन्यात गावात कडक ऊन पडले होते. छोट्या ओढ्याचे पाणी जवळजवळ आटले होते. दुपारी चिमण्या आणि कावळे सावलीत थकून बसले होते. मीराने त्यांच्यासाठी अंगणात मातीचे पसरट भांडे ठेवले. तिने त्यात रोज सकाळी थंड स्वच्छ पाणी भरले. सुरुवातीला पक्षी जरा घाबरून दुरून पाहत होते. थोड्याच वेळात एक चिमणी येऊन पाणी प्यायली. नंतर अनेक पक्षी तिथे येऊन पंख भिजवू लागले. पक्ष्यांचा चिवचिवाट ऐकून मीराला खूप आनंद झाला.",
+    "sentences": [
+      "एप्रिल महिन्यात गावात कडक ऊन पडले होते.",
+      "छोट्या ओढ्याचे पाणी जवळजवळ आटले होते.",
+      "दुपारी चिमण्या आणि कावळे सावलीत थकून बसले होते.",
+      "मीराने त्यांच्यासाठी अंगणात मातीचे पसरट भांडे ठेवले.",
+      "तिने त्यात रोज सकाळी थंड स्वच्छ पाणी भरले.",
+      "सुरुवातीला पक्षी जरा घाबरून दुरून पाहत होते.",
+      "थोड्याच वेळात एक चिमणी येऊन पाणी प्यायली.",
+      "नंतर अनेक पक्षी तिथे येऊन पंख भिजवू लागले.",
+      "पक्ष्यांचा चिवचिवाट ऐकून मीराला खूप आनंद झाला."
+    ],
+    "sentence_count": 9,
+    "word_count": 65,
+    "akshara_count": 184,
+    "conjunct_ratio": 0.082,
+    "phrase_break_indices": [
+      6,
+      12,
+      20,
+      27,
+      35,
+      42,
+      49,
+      57,
+      64
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "मीराने पक्ष्यांसाठी काय ठेवले?",
+        "prompt_en": "What did Meera place for the birds?",
+        "expected_answers": [
+          "मातीचे भांडे",
+          "पाणी"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "कोणत्या महिन्यात कडक ऊन होते?",
+        "prompt_en": "Which month was very hot?",
+        "expected_answers": [
+          "एप्रिल"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "आटणे म्हणजे काय?",
+        "prompt_en": "What does 'aatne' mean?",
+        "expected_answers": [
+          "संपणे",
+          "सुकणे"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "मीराचा स्वभाव कसा आहे?",
+        "prompt_en": "What kind of person is Meera?",
+        "expected_answers": [
+          "दयाळू",
+          "मदतगार"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "मीराने पक्ष्यांसाठी काय ठेवले?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Marathi Demo Reading (Summer Water Bowl for Birds)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 47130,
+      "transcript": "एप्रिल महिन्यात गावात कडक ऊन पडले हो होते छोट्या ओढ्याचे पाणी जवळजवळ आटले होते दुपारी आणि कावळे सावलीत थकून बसले बसले होते मीराने त्यांच्यासाठी अंगणात मातीचे पसरट भांडे ठेवले महिन्यात त्यात रोज सकाळी थंड स्वच्छ पाणी भरले सुरुवातीला पक्षी जरा घाबरून दुरून पाहत होते थोड्याच वेळात एक चिमणी येऊन पाणी प्यायली नंतर अनेक पक्षी तिथे येऊन पंख भिजवू लागले पक्ष्यांचा चिवचिवाट ऐकून मीराला खूप आनंद झाला",
+      "words": [
+        {
+          "text": "एप्रिल",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "महिन्यात",
+          "start_ms": 1005,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गावात",
+          "start_ms": 1805,
+          "end_ms": 2470,
+          "gop_score": 0.54
+        },
+        {
+          "text": "कडक",
+          "start_ms": 2550,
+          "end_ms": 3155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ऊन",
+          "start_ms": 3235,
+          "end_ms": 3725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पडले",
+          "start_ms": 3805,
+          "end_ms": 4410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हो",
+          "start_ms": 4490,
+          "end_ms": 4800,
+          "gop_score": 0.44
+        },
+        {
+          "text": "होते",
+          "start_ms": 4910,
+          "end_ms": 5400,
+          "gop_score": 0.89
+        },
+        {
+          "text": "छोट्या",
+          "start_ms": 5850,
+          "end_ms": 6340,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ओढ्याचे",
+          "start_ms": 6420,
+          "end_ms": 7025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाणी",
+          "start_ms": 7105,
+          "end_ms": 7595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जवळजवळ",
+          "start_ms": 7675,
+          "end_ms": 8625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आटले",
+          "start_ms": 8705,
+          "end_ms": 9310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होते",
+          "start_ms": 9390,
+          "end_ms": 9880,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दुपारी",
+          "start_ms": 10320,
+          "end_ms": 10925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आणि",
+          "start_ms": 11005,
+          "end_ms": 11495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कावळे",
+          "start_ms": 11575,
+          "end_ms": 12180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सावलीत",
+          "start_ms": 12260,
+          "end_ms": 12980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थकून",
+          "start_ms": 13060,
+          "end_ms": 13665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बसले",
+          "start_ms": 13745,
+          "end_ms": 14310,
+          "gop_score": 0.86
+        },
+        {
+          "text": "बसले",
+          "start_ms": 14420,
+          "end_ms": 15025,
+          "gop_score": 0.91
+        },
+        {
+          "text": "होते",
+          "start_ms": 15110,
+          "end_ms": 15600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मीराने",
+          "start_ms": 16040,
+          "end_ms": 16645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "त्यांच्यासाठी",
+          "start_ms": 16725,
+          "end_ms": 17445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अंगणात",
+          "start_ms": 17525,
+          "end_ms": 18245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मातीचे",
+          "start_ms": 18325,
+          "end_ms": 18930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पसरट",
+          "start_ms": 19010,
+          "end_ms": 19730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भांडे",
+          "start_ms": 19810,
+          "end_ms": 20300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ठेवले",
+          "start_ms": 20380,
+          "end_ms": 20985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "महिन्यात",
+          "start_ms": 21425,
+          "end_ms": 21915,
+          "gop_score": 0.31
+        },
+        {
+          "text": "त्यात",
+          "start_ms": 22010,
+          "end_ms": 22500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रोज",
+          "start_ms": 22580,
+          "end_ms": 23070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सकाळी",
+          "start_ms": 23150,
+          "end_ms": 23755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थंड",
+          "start_ms": 23835,
+          "end_ms": 24325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "स्वच्छ",
+          "start_ms": 24405,
+          "end_ms": 24895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाणी",
+          "start_ms": 24975,
+          "end_ms": 25465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भरले",
+          "start_ms": 25545,
+          "end_ms": 26150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुरुवातीला",
+          "start_ms": 26590,
+          "end_ms": 27425,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पक्षी",
+          "start_ms": 27505,
+          "end_ms": 27995,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जरा",
+          "start_ms": 28075,
+          "end_ms": 28565,
+          "gop_score": 0.93
+        },
+        {
+          "text": "घाबरून",
+          "start_ms": 28645,
+          "end_ms": 29365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दुरून",
+          "start_ms": 29445,
+          "end_ms": 30050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाहत",
+          "start_ms": 30130,
+          "end_ms": 30735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होते",
+          "start_ms": 30815,
+          "end_ms": 31305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थोड्याच",
+          "start_ms": 31745,
+          "end_ms": 32350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वेळात",
+          "start_ms": 32430,
+          "end_ms": 33035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "एक",
+          "start_ms": 33115,
+          "end_ms": 33605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "चिमणी",
+          "start_ms": 33685,
+          "end_ms": 34290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "येऊन",
+          "start_ms": 34370,
+          "end_ms": 34975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाणी",
+          "start_ms": 35055,
+          "end_ms": 35545,
+          "gop_score": 0.93
+        },
+        {
+          "text": "प्यायली",
+          "start_ms": 35625,
+          "end_ms": 36230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "नंतर",
+          "start_ms": 36670,
+          "end_ms": 37275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अनेक",
+          "start_ms": 37355,
+          "end_ms": 37960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पक्षी",
+          "start_ms": 38040,
+          "end_ms": 38530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तिथे",
+          "start_ms": 38610,
+          "end_ms": 39100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "येऊन",
+          "start_ms": 39180,
+          "end_ms": 39785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पंख",
+          "start_ms": 39865,
+          "end_ms": 40355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भिजवू",
+          "start_ms": 40435,
+          "end_ms": 41040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लागले",
+          "start_ms": 41120,
+          "end_ms": 41725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पक्ष्यांचा",
+          "start_ms": 42165,
+          "end_ms": 42770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "चिवचिवाट",
+          "start_ms": 42850,
+          "end_ms": 43685,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ऐकून",
+          "start_ms": 43765,
+          "end_ms": 44370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मीराला",
+          "start_ms": 44450,
+          "end_ms": 45055,
+          "gop_score": 0.93
+        },
+        {
+          "text": "खूप",
+          "start_ms": 45135,
+          "end_ms": 45625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आनंद",
+          "start_ms": 45705,
+          "end_ms": 46310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाला",
+          "start_ms": 46390,
+          "end_ms": 46880,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 5410
+        },
+        {
+          "start_ms": 5850,
+          "end_ms": 9880
+        },
+        {
+          "start_ms": 10320,
+          "end_ms": 15600
+        },
+        {
+          "start_ms": 16040,
+          "end_ms": 20985
+        },
+        {
+          "start_ms": 21425,
+          "end_ms": 26150
+        },
+        {
+          "start_ms": 26590,
+          "end_ms": 31305
+        },
+        {
+          "start_ms": 31745,
+          "end_ms": 36230
+        },
+        {
+          "start_ms": 36670,
+          "end_ms": 41725
+        },
+        {
+          "start_ms": 42165,
+          "end_ms": 46880
+        }
+      ]
+    }
+  },
+  {
+    "id": "mr-g3-shet",
+    "lang": "mr-IN",
+    "grade": 3,
+    "level": 3,
+    "stage_kind": "passage",
+    "title": "आजोबांचे शेत",
+    "title_en": "Grandfather's Farm",
+    "text": "सकाळी कोवळ्या उन्हात अनया आजोबांसोबत शेतात गेली. शेतात बाजरीची कणसे वाऱ्यावर डोलत होती. विहिरीतून मोटारीने स्वच्छ पाणी पाटात वाहत होते. आजोबांनी अनयाला रोपांची मुळे आणि पाने दाखवली. बांधावर आंब्याच्या झाडाखाली छान थंडगार सावली होती. दुपारी आजीने डब्यातून भाकरी आणि पिठले आणले. सगळ्यांनी झाडाखाली बसून चविष्ट जेवण केले. अनयाने विचारले की धान्य पिकायला किती महिने लागतात. शेतकऱ्यांच्या कष्टाचे महत्त्व तिला त्या दिवशी समजले.",
+    "sentences": [
+      "सकाळी कोवळ्या उन्हात अनया आजोबांसोबत शेतात गेली.",
+      "शेतात बाजरीची कणसे वाऱ्यावर डोलत होती.",
+      "विहिरीतून मोटारीने स्वच्छ पाणी पाटात वाहत होते.",
+      "आजोबांनी अनयाला रोपांची मुळे आणि पाने दाखवली.",
+      "बांधावर आंब्याच्या झाडाखाली छान थंडगार सावली होती.",
+      "दुपारी आजीने डब्यातून भाकरी आणि पिठले आणले.",
+      "सगळ्यांनी झाडाखाली बसून चविष्ट जेवण केले.",
+      "अनयाने विचारले की धान्य पिकायला किती महिने लागतात.",
+      "शेतकऱ्यांच्या कष्टाचे महत्त्व तिला त्या दिवशी समजले."
+    ],
+    "sentence_count": 9,
+    "word_count": 62,
+    "akshara_count": 191,
+    "conjunct_ratio": 0.084,
+    "phrase_break_indices": [
+      6,
+      12,
+      19,
+      26,
+      33,
+      40,
+      46,
+      54,
+      61
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "शेतात कोणते पीक डोलत होते?",
+        "prompt_en": "Which crop was swaying in the farm?",
+        "expected_answers": [
+          "बाजरी",
+          "बाजरीची कणसे"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "आजीने डब्यात काय आणले?",
+        "prompt_en": "What did Grandma bring in the tiffin?",
+        "expected_answers": [
+          "भाकरी आणि पिठले"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "कोवळे ऊन म्हणजे काय?",
+        "prompt_en": "What does 'kovle oon' mean?",
+        "expected_answers": [
+          "सकाळचे हलके ऊन",
+          "सौम्य ऊन"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "अनयाला शेतात जाऊन काय समजले?",
+        "prompt_en": "What did Anaya learn?",
+        "expected_answers": [
+          "शेतकऱ्यांचे कष्ट"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "शेतात कोणते पीक डोलत होते?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Marathi Demo Reading (Grandfather's Farm)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 46685,
+      "transcript": "सकाळी कोवळ्या उन्हात अनया आजोबांसोबत शेतात गे गेली शेतात बाजरीची कणसे वाऱ्यावर डोलत होती विहिरीतून स्वच्छ पाणी पाटात वाहत होते होते आजोबांनी अनयाला रोपांची मुळे आणि पाने दाखवली बांधावर कोवळ्या झाडाखाली छान थंडगार सावली होती दुपारी आजीने डब्यातून भाकरी आणि पिठले आणले सगळ्यांनी झाडाखाली बसून चविष्ट जेवण केले अनयाने विचारले की धान्य पिकायला किती महिने लागतात शेतकऱ्यांच्या कष्टाचे महत्त्व तिला त्या दिवशी समजले",
+      "words": [
+        {
+          "text": "सकाळी",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कोवळ्या",
+          "start_ms": 1005,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "उन्हात",
+          "start_ms": 1690,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "अनया",
+          "start_ms": 2435,
+          "end_ms": 3040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आजोबांसोबत",
+          "start_ms": 3120,
+          "end_ms": 4070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शेतात",
+          "start_ms": 4150,
+          "end_ms": 4755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गे",
+          "start_ms": 4835,
+          "end_ms": 5145,
+          "gop_score": 0.44
+        },
+        {
+          "text": "गेली",
+          "start_ms": 5255,
+          "end_ms": 5745,
+          "gop_score": 0.89
+        },
+        {
+          "text": "शेतात",
+          "start_ms": 6195,
+          "end_ms": 6800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बाजरीची",
+          "start_ms": 6880,
+          "end_ms": 7600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कणसे",
+          "start_ms": 7680,
+          "end_ms": 8285,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाऱ्यावर",
+          "start_ms": 8365,
+          "end_ms": 9085,
+          "gop_score": 0.93
+        },
+        {
+          "text": "डोलत",
+          "start_ms": 9165,
+          "end_ms": 9770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होती",
+          "start_ms": 9850,
+          "end_ms": 10340,
+          "gop_score": 0.93
+        },
+        {
+          "text": "विहिरीतून",
+          "start_ms": 10780,
+          "end_ms": 11615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "स्वच्छ",
+          "start_ms": 11695,
+          "end_ms": 12185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाणी",
+          "start_ms": 12265,
+          "end_ms": 12755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाटात",
+          "start_ms": 12835,
+          "end_ms": 13440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाहत",
+          "start_ms": 13520,
+          "end_ms": 14125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होते",
+          "start_ms": 14205,
+          "end_ms": 14655,
+          "gop_score": 0.86
+        },
+        {
+          "text": "होते",
+          "start_ms": 14765,
+          "end_ms": 15255,
+          "gop_score": 0.91
+        },
+        {
+          "text": "आजोबांनी",
+          "start_ms": 15700,
+          "end_ms": 16420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अनयाला",
+          "start_ms": 16500,
+          "end_ms": 17220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रोपांची",
+          "start_ms": 17300,
+          "end_ms": 17905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मुळे",
+          "start_ms": 17985,
+          "end_ms": 18475,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आणि",
+          "start_ms": 18555,
+          "end_ms": 19045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाने",
+          "start_ms": 19125,
+          "end_ms": 19615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दाखवली",
+          "start_ms": 19695,
+          "end_ms": 20415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बांधावर",
+          "start_ms": 20855,
+          "end_ms": 21575,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कोवळ्या",
+          "start_ms": 21655,
+          "end_ms": 22260,
+          "gop_score": 0.31
+        },
+        {
+          "text": "झाडाखाली",
+          "start_ms": 22355,
+          "end_ms": 23075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "छान",
+          "start_ms": 23155,
+          "end_ms": 23645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थंडगार",
+          "start_ms": 23725,
+          "end_ms": 24445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सावली",
+          "start_ms": 24525,
+          "end_ms": 25130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होती",
+          "start_ms": 25210,
+          "end_ms": 25700,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दुपारी",
+          "start_ms": 26140,
+          "end_ms": 26745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आजीने",
+          "start_ms": 26825,
+          "end_ms": 27430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "डब्यातून",
+          "start_ms": 27510,
+          "end_ms": 28230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भाकरी",
+          "start_ms": 28310,
+          "end_ms": 28915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आणि",
+          "start_ms": 28995,
+          "end_ms": 29485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पिठले",
+          "start_ms": 29565,
+          "end_ms": 30170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आणले",
+          "start_ms": 30250,
+          "end_ms": 30855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सगळ्यांनी",
+          "start_ms": 31295,
+          "end_ms": 32015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाडाखाली",
+          "start_ms": 32095,
+          "end_ms": 32815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बसून",
+          "start_ms": 32895,
+          "end_ms": 33500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "चविष्ट",
+          "start_ms": 33580,
+          "end_ms": 34185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जेवण",
+          "start_ms": 34265,
+          "end_ms": 34870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "केले",
+          "start_ms": 34950,
+          "end_ms": 35440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अनयाने",
+          "start_ms": 35880,
+          "end_ms": 36600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "विचारले",
+          "start_ms": 36680,
+          "end_ms": 37400,
+          "gop_score": 0.93
+        },
+        {
+          "text": "की",
+          "start_ms": 37480,
+          "end_ms": 37855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "धान्य",
+          "start_ms": 37935,
+          "end_ms": 38425,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पिकायला",
+          "start_ms": 38505,
+          "end_ms": 39225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "किती",
+          "start_ms": 39305,
+          "end_ms": 39795,
+          "gop_score": 0.93
+        },
+        {
+          "text": "महिने",
+          "start_ms": 39875,
+          "end_ms": 40480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लागतात",
+          "start_ms": 40560,
+          "end_ms": 41280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शेतकऱ्यांच्या",
+          "start_ms": 41720,
+          "end_ms": 42555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कष्टाचे",
+          "start_ms": 42635,
+          "end_ms": 43240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "महत्त्व",
+          "start_ms": 43320,
+          "end_ms": 43925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तिला",
+          "start_ms": 44005,
+          "end_ms": 44495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "त्या",
+          "start_ms": 44575,
+          "end_ms": 44950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दिवशी",
+          "start_ms": 45030,
+          "end_ms": 45635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "समजले",
+          "start_ms": 45715,
+          "end_ms": 46435,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 5755
+        },
+        {
+          "start_ms": 6195,
+          "end_ms": 10340
+        },
+        {
+          "start_ms": 10780,
+          "end_ms": 15260
+        },
+        {
+          "start_ms": 15700,
+          "end_ms": 20415
+        },
+        {
+          "start_ms": 20855,
+          "end_ms": 25700
+        },
+        {
+          "start_ms": 26140,
+          "end_ms": 30855
+        },
+        {
+          "start_ms": 31295,
+          "end_ms": 35440
+        },
+        {
+          "start_ms": 35880,
+          "end_ms": 41280
+        },
+        {
+          "start_ms": 41720,
+          "end_ms": 46435
         }
       ]
     }

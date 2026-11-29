@@ -1,0 +1,53 @@
+{
+  "code": "kn-IN",
+  "readiness_level": "L0",
+  "readiness_summary": "L0 Manual-Assist — Kannada script, bundled local fonts, passages & offline tap running-record ready on Day 1; native UI review & ASR verification pending.",
+  "script": "Knda",
+  "direction": "ltr",
+  "orthographic_complexity_note": "Language-specific ORF speed norms for Kannada are pending NCERT's Indian-language ORF study and State SCERT confirmation; always display aksharas/min alongside WCPM.",
+  "orthographic_complexity_refs": [
+    {
+      "source": "S1",
+      "pdf_page": 199,
+      "printed_page": 197
+    },
+    {
+      "source": "S1",
+      "pdf_page": 188,
+      "printed_page": 186
+    }
+  ],
+  "positional_voicing": false,
+  "akshara_counting_rule": "Unicode NFC grapheme cluster merging virama/halant conjuncts and combining marks.",
+  "bundled_fonts": [
+    "Noto Sans Kannada",
+    "Plus Jakarta Sans"
+  ],
+  "asr_verification": [
+    {
+      "provider": "manual_tap_running_record",
+      "lang_code": "kn-IN",
+      "status": "manual_fallback",
+      "tested_date": "2026-11-29",
+      "note": "Works 100% offline with zero speech recognition dependency."
+    },
+    {
+      "provider": "browser_webspeech",
+      "lang_code": "kn-IN",
+      "status": "untested",
+      "tested_date": null,
+      "note": "Browser code listed; not yet tested on child speech — default to L0 Manual-Assist."
+    },
+    {
+      "provider": "local_whisper_optional",
+      "lang_code": "kn",
+      "status": "untested",
+      "tested_date": null,
+      "note": "Optional self-hosted container adapter (WHISPER_URL); child speech WER not yet measured."
+    }
+  ],
+  "benchmark_status": "national_reference_pending",
+  "native_reviewer": null,
+  "review_date": null,
+  "wave": "wave_1"
+}

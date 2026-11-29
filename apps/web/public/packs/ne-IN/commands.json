@@ -36,22 +36,17 @@
     "seventy": 70,
     "eighty": 80,
     "ninety": 90,
-    "hundred": 100,
-    "এক": 1,
-    "দুই": 2,
-    "তিন": 3,
-    "চার": 4,
-    "পাঁচ": 5,
-    "দশ": 10,
-    "কুড়ি": 20
+    "hundred": 100
   },
   "grade_keywords": [
     "class",
     "grade",
     "standard",
+    "balvatika",
     "कक्षा",
     "वर्ग",
     "इयत्ता",
+    "बालवाटिका",
     "வகுப்பு",
     "తరగతి",
     "শ্রেণি",
@@ -90,13 +85,12 @@
   ],
   "intents": {
     "approve_word": [
-      "ঠিক পড়েছে",
-      "সঠিক",
+      "ठिक",
       "approve",
       "sahi bola"
     ],
     "mark_wrong": [
-      "ভুল",
+      "गलत",
       "mark wrong"
     ],
     "mark_omitted": [
@@ -141,7 +135,7 @@
     ]
   },
   "sample_commands": [
-    "Class 2 section B roll 8 Riya level 1",
-    "সকাল ঠিক পড়েছে approve"
+    "Class 3 section A roll 3 Pemba",
+    "बगैँचा ठिक approve"
   ]
 }

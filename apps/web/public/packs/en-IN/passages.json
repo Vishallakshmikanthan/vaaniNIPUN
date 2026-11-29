@@ -1,21 +1,473 @@
 [
   {
-    "id": "en-g3-forest",
+    "id": "en-g0-letters",
     "lang": "en-IN",
-    "grade": 3,
-    "level": 2,
-    "title": "The Monsoon Train",
-    "title_en": "The Monsoon Train",
-    "text": "Early in the morning, Kavya stood near the quiet station platform with her grandfather. Silver rain fell gently across the green forest behind the hills. Soon the blue train arrived with a warm yellow lantern glowing in front. Kavya waved happily to the friendly guard and stepped inside with her dry school bag.",
-    "word_count": 53,
-    "akshara_count": 255,
+    "grade": 0,
+    "level": 1,
+    "stage_kind": "balvatika",
+    "title": "Letters & Simple Words",
+    "title_en": "Letters & Simple Words",
+    "text": "cat sun mat bus pot red",
+    "sentences": [
+      "cat sun mat bus pot red"
+    ],
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 18,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
+    ],
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "A",
+        "M",
+        "S",
+        "T",
+        "P",
+        "N",
+        "R",
+        "B"
+      ],
+      "simple_words": [
+        "cat",
+        "sun",
+        "mat",
+        "bus",
+        "pot",
+        "red"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "English (India) Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 4600,
+      "transcript": "cat sun mat bus pot red",
+      "words": [
+        {
+          "text": "cat",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sun",
+          "start_ms": 1005,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "mat",
+          "start_ms": 1690,
+          "end_ms": 2295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bus",
+          "start_ms": 2375,
+          "end_ms": 2980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "pot",
+          "start_ms": 3060,
+          "end_ms": 3665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "red",
+          "start_ms": 3745,
+          "end_ms": 4350,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4350
+        }
+      ]
+    }
+  },
+  {
+    "id": "en-g1-kite",
+    "lang": "en-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "Riya's Blue Kite",
+    "title_en": "Riya's Blue Kite",
+    "text": "Riya has a blue kite. She runs on the green grass. The kite flies high up.",
+    "sentences": [
+      "Riya has a blue kite.",
+      "She runs on the green grass.",
+      "The kite flies high up."
+    ],
+    "sentence_count": 3,
+    "word_count": 16,
+    "akshara_count": 56,
     "conjunct_ratio": 0.0,
     "phrase_break_indices": [
-      3,
+      4,
+      10,
+      15
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "What colour is Riya's kite?",
+        "prompt_en": "What colour is Riya's kite?",
+        "expected_answers": [
+          "blue"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "What colour is Riya's kite?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "English (India) Demo Reading (Riya's Blue Kite)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 13580,
+      "transcript": "Riya has a blue kite She ru runs on the green grass The kite flies high up",
+      "words": [
+        {
+          "text": "Riya",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "has",
+          "start_ms": 1120,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 1805,
+          "end_ms": 2240,
+          "gop_score": 0.54
+        },
+        {
+          "text": "blue",
+          "start_ms": 2320,
+          "end_ms": 3040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "kite",
+          "start_ms": 3120,
+          "end_ms": 3840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "She",
+          "start_ms": 4280,
+          "end_ms": 4885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ru",
+          "start_ms": 4965,
+          "end_ms": 5275,
+          "gop_score": 0.44
+        },
+        {
+          "text": "runs",
+          "start_ms": 5385,
+          "end_ms": 6105,
+          "gop_score": 0.89
+        },
+        {
+          "text": "on",
+          "start_ms": 6195,
+          "end_ms": 6685,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 6765,
+          "end_ms": 7370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "green",
+          "start_ms": 7450,
+          "end_ms": 8285,
+          "gop_score": 0.93
+        },
+        {
+          "text": "grass",
+          "start_ms": 8365,
+          "end_ms": 9200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "The",
+          "start_ms": 9640,
+          "end_ms": 10245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "kite",
+          "start_ms": 10325,
+          "end_ms": 11045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "flies",
+          "start_ms": 11125,
+          "end_ms": 11960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "high",
+          "start_ms": 12040,
+          "end_ms": 12760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "up",
+          "start_ms": 12840,
+          "end_ms": 13330,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3840
+        },
+        {
+          "start_ms": 4280,
+          "end_ms": 9200
+        },
+        {
+          "start_ms": 9640,
+          "end_ms": 13330
+        }
+      ]
+    }
+  },
+  {
+    "id": "en-g1-mango",
+    "lang": "en-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "Sweet Yellow Mango",
+    "title_en": "Sweet Yellow Mango",
+    "text": "A big tree stands outside. Two parrots sit on branches. They eat a sweet mango.",
+    "sentences": [
+      "A big tree stands outside.",
+      "Two parrots sit on branches.",
+      "They eat a sweet mango."
+    ],
+    "sentence_count": 3,
+    "word_count": 15,
+    "akshara_count": 62,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      4,
+      9,
+      14
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "Who sits on the branches?",
+        "prompt_en": "Who sits on the branches?",
+        "expected_answers": [
+          "parrots",
+          "two parrots"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "Who sits on the branches?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "English (India) Demo Reading (Sweet Yellow Mango)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 13930,
+      "transcript": "A big tree stands outside Two par parrots sit on branches They eat a sweet mango",
+      "words": [
+        {
+          "text": "A",
+          "start_ms": 320,
+          "end_ms": 695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "big",
+          "start_ms": 775,
+          "end_ms": 1380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "tree",
+          "start_ms": 1460,
+          "end_ms": 2240,
+          "gop_score": 0.54
+        },
+        {
+          "text": "stands",
+          "start_ms": 2320,
+          "end_ms": 3270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "outside",
+          "start_ms": 3350,
+          "end_ms": 4415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Two",
+          "start_ms": 4855,
+          "end_ms": 5460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "par",
+          "start_ms": 5540,
+          "end_ms": 5850,
+          "gop_score": 0.44
+        },
+        {
+          "text": "parrots",
+          "start_ms": 5960,
+          "end_ms": 7025,
+          "gop_score": 0.89
+        },
+        {
+          "text": "sit",
+          "start_ms": 7115,
+          "end_ms": 7720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "on",
+          "start_ms": 7800,
+          "end_ms": 8290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "branches",
+          "start_ms": 8370,
+          "end_ms": 9550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "They",
+          "start_ms": 9990,
+          "end_ms": 10710,
+          "gop_score": 0.93
+        },
+        {
+          "text": "eat",
+          "start_ms": 10790,
+          "end_ms": 11395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 11475,
+          "end_ms": 11850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sweet",
+          "start_ms": 11930,
+          "end_ms": 12765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "mango",
+          "start_ms": 12845,
+          "end_ms": 13680,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4415
+        },
+        {
+          "start_ms": 4855,
+          "end_ms": 9550
+        },
+        {
+          "start_ms": 9990,
+          "end_ms": 13680
+        }
+      ]
+    }
+  },
+  {
+    "id": "en-g2-rain",
+    "lang": "en-IN",
+    "grade": 2,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "Rain on the Tin Roof",
+    "title_en": "Rain on the Tin Roof",
+    "text": "Dark grey clouds covered the morning sky. Cool wind blew across the school playground. Soon tiny raindrops began tapping on the tin roof. Meera and Kabir watched water collect in small puddles. They folded bright paper boats from old notebook pages. Meera placed her yellow boat gently near the step. The little boat sailed smoothly past green grass. After the rain stopped, a bright rainbow appeared overhead.",
+    "sentences": [
+      "Dark grey clouds covered the morning sky.",
+      "Cool wind blew across the school playground.",
+      "Soon tiny raindrops began tapping on the tin roof.",
+      "Meera and Kabir watched water collect in small puddles.",
+      "They folded bright paper boats from old notebook pages.",
+      "Meera placed her yellow boat gently near the step.",
+      "The little boat sailed smoothly past green grass.",
+      "After the rain stopped, a bright rainbow appeared overhead."
+    ],
+    "sentence_count": 8,
+    "word_count": 67,
+    "akshara_count": 335,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      6,
       13,
-      24,
-      37,
-      52
+      22,
+      31,
+      40,
+      49,
+      57,
+      61,
+      66
     ],
     "line_break_indices": [
       7,
@@ -23,962 +475,3877 @@
       23,
       31,
       39,
-      47
+      47,
+      55,
+      63
     ],
-    "comprehension_prompt": "Where did Kavya stand with her grandfather?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL2-5.7",
+      "ECL2-5.12"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "What did Meera and Kabir make from old pages?",
+        "prompt_en": "What did they make?",
+        "expected_answers": [
+          "paper boats",
+          "boats"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "What is a 'puddle'?",
+        "prompt_en": "What is a puddle?",
+        "expected_answers": [
+          "small pool of rainwater",
+          "rain water pool"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "Why did the children wait until the rain slowed?",
+        "prompt_en": "Why did they sail boats near the step?",
+        "expected_answers": [
+          "stay dry",
+          "water collected"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "What did Meera and Kabir make from old pages?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "English (India) Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 52550,
-      "transcript": "Early in the morning Kavya stood near the quiet station with her grandfather Silver rain fell gently across the green farest behind the hills Soon the blue ye train lamp with a warm yellow lantern glowing glowing in front Kavya waved happily to the friendly guard and stepped inside with her dry school bag",
+      "label": "English (India) Demo Reading (Rain on the Tin Roof)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 64585,
+      "transcript": "Dark grey clouds covered the morning s sky Cool wind blew across the school playground tiny raindrops began tapping on on the tin roof Meera and Kabir watched water grey in small puddles They folded bright paper boats from old notebook pages Meera placed her yellow boat gently near the step The little boat sailed smoothly past green grass After the rain stopped a bright rainbow appeared overhead",
       "words": [
         {
-          "text": "Early",
+          "text": "Dark",
           "start_ms": 320,
-          "end_ms": 1155,
+          "end_ms": 1040,
           "gop_score": 0.93
         },
         {
-          "text": "in",
-          "start_ms": 1235,
-          "end_ms": 1725,
+          "text": "grey",
+          "start_ms": 1120,
+          "end_ms": 1840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "clouds",
+          "start_ms": 1920,
+          "end_ms": 2930,
+          "gop_score": 0.54
+        },
+        {
+          "text": "covered",
+          "start_ms": 3010,
+          "end_ms": 4075,
           "gop_score": 0.93
         },
         {
           "text": "the",
-          "start_ms": 1805,
-          "end_ms": 2410,
+          "start_ms": 4155,
+          "end_ms": 4760,
           "gop_score": 0.93
         },
         {
           "text": "morning",
-          "start_ms": 2490,
-          "end_ms": 3555,
+          "start_ms": 4840,
+          "end_ms": 5905,
           "gop_score": 0.93
         },
         {
-          "text": "Kavya",
-          "start_ms": 3635,
-          "end_ms": 4470,
+          "text": "s",
+          "start_ms": 5985,
+          "end_ms": 6295,
+          "gop_score": 0.44
+        },
+        {
+          "text": "sky",
+          "start_ms": 6405,
+          "end_ms": 7010,
+          "gop_score": 0.89
+        },
+        {
+          "text": "Cool",
+          "start_ms": 7460,
+          "end_ms": 8180,
           "gop_score": 0.93
         },
         {
-          "text": "stood",
-          "start_ms": 4550,
-          "end_ms": 5385,
+          "text": "wind",
+          "start_ms": 8260,
+          "end_ms": 8980,
           "gop_score": 0.93
         },
         {
-          "text": "near",
-          "start_ms": 5465,
-          "end_ms": 6185,
-          "gop_score": 0.93
-        },
-        {
-          "text": "the",
-          "start_ms": 6265,
-          "end_ms": 6870,
-          "gop_score": 0.93
-        },
-        {
-          "text": "quiet",
-          "start_ms": 6950,
-          "end_ms": 7785,
-          "gop_score": 0.93
-        },
-        {
-          "text": "station",
-          "start_ms": 7865,
-          "end_ms": 8930,
-          "gop_score": 0.93
-        },
-        {
-          "text": "with",
-          "start_ms": 12260,
-          "end_ms": 12980,
-          "gop_score": 0.93
-        },
-        {
-          "text": "her",
-          "start_ms": 13060,
-          "end_ms": 13665,
-          "gop_score": 0.93
-        },
-        {
-          "text": "grandfather",
-          "start_ms": 13745,
-          "end_ms": 15270,
-          "gop_score": 0.93
-        },
-        {
-          "text": "Silver",
-          "start_ms": 15710,
-          "end_ms": 16660,
-          "gop_score": 0.93
-        },
-        {
-          "text": "rain",
-          "start_ms": 16740,
-          "end_ms": 17460,
-          "gop_score": 0.93
-        },
-        {
-          "text": "fell",
-          "start_ms": 17540,
-          "end_ms": 18260,
-          "gop_score": 0.93
-        },
-        {
-          "text": "gently",
-          "start_ms": 18340,
-          "end_ms": 19290,
+          "text": "blew",
+          "start_ms": 9060,
+          "end_ms": 9780,
           "gop_score": 0.93
         },
         {
           "text": "across",
-          "start_ms": 19370,
-          "end_ms": 20320,
+          "start_ms": 9860,
+          "end_ms": 10810,
           "gop_score": 0.93
         },
         {
           "text": "the",
-          "start_ms": 20400,
-          "end_ms": 21005,
-          "gop_score": 0.93
-        },
-        {
-          "text": "green",
-          "start_ms": 21085,
-          "end_ms": 21920,
-          "gop_score": 0.93
-        },
-        {
-          "text": "farest",
-          "start_ms": 22000,
-          "end_ms": 23010,
-          "gop_score": 0.54
-        },
-        {
-          "text": "behind",
-          "start_ms": 23090,
-          "end_ms": 24040,
-          "gop_score": 0.93
-        },
-        {
-          "text": "the",
-          "start_ms": 24120,
-          "end_ms": 24725,
-          "gop_score": 0.93
-        },
-        {
-          "text": "hills",
-          "start_ms": 24805,
-          "end_ms": 25640,
-          "gop_score": 0.93
-        },
-        {
-          "text": "Soon",
-          "start_ms": 26080,
-          "end_ms": 26800,
-          "gop_score": 0.93
-        },
-        {
-          "text": "the",
-          "start_ms": 26880,
-          "end_ms": 27485,
-          "gop_score": 0.93
-        },
-        {
-          "text": "blue",
-          "start_ms": 27565,
-          "end_ms": 28285,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ye",
-          "start_ms": 28365,
-          "end_ms": 28675,
-          "gop_score": 0.44
-        },
-        {
-          "text": "train",
-          "start_ms": 28785,
-          "end_ms": 29620,
-          "gop_score": 0.89
-        },
-        {
-          "text": "lamp",
-          "start_ms": 29710,
-          "end_ms": 30775,
-          "gop_score": 0.28
-        },
-        {
-          "text": "with",
-          "start_ms": 30870,
-          "end_ms": 31590,
-          "gop_score": 0.93
-        },
-        {
-          "text": "a",
-          "start_ms": 31670,
-          "end_ms": 32045,
-          "gop_score": 0.93
-        },
-        {
-          "text": "warm",
-          "start_ms": 32125,
-          "end_ms": 32845,
-          "gop_score": 0.93
-        },
-        {
-          "text": "yellow",
-          "start_ms": 32925,
-          "end_ms": 33875,
-          "gop_score": 0.93
-        },
-        {
-          "text": "lantern",
-          "start_ms": 33955,
-          "end_ms": 35020,
-          "gop_score": 0.93
-        },
-        {
-          "text": "glowing",
-          "start_ms": 35100,
-          "end_ms": 36125,
-          "gop_score": 0.86
-        },
-        {
-          "text": "glowing",
-          "start_ms": 36235,
-          "end_ms": 37300,
-          "gop_score": 0.91
-        },
-        {
-          "text": "in",
-          "start_ms": 37385,
-          "end_ms": 37875,
-          "gop_score": 0.93
-        },
-        {
-          "text": "front",
-          "start_ms": 37955,
-          "end_ms": 38790,
-          "gop_score": 0.93
-        },
-        {
-          "text": "Kavya",
-          "start_ms": 39230,
-          "end_ms": 40065,
-          "gop_score": 0.93
-        },
-        {
-          "text": "waved",
-          "start_ms": 40145,
-          "end_ms": 40980,
-          "gop_score": 0.93
-        },
-        {
-          "text": "happily",
-          "start_ms": 41060,
-          "end_ms": 42125,
-          "gop_score": 0.93
-        },
-        {
-          "text": "to",
-          "start_ms": 42205,
-          "end_ms": 42695,
-          "gop_score": 0.93
-        },
-        {
-          "text": "the",
-          "start_ms": 42775,
-          "end_ms": 43380,
-          "gop_score": 0.93
-        },
-        {
-          "text": "friendly",
-          "start_ms": 43460,
-          "end_ms": 44640,
-          "gop_score": 0.93
-        },
-        {
-          "text": "guard",
-          "start_ms": 44720,
-          "end_ms": 45555,
-          "gop_score": 0.93
-        },
-        {
-          "text": "and",
-          "start_ms": 45635,
-          "end_ms": 46240,
-          "gop_score": 0.93
-        },
-        {
-          "text": "stepped",
-          "start_ms": 46320,
-          "end_ms": 47385,
-          "gop_score": 0.93
-        },
-        {
-          "text": "inside",
-          "start_ms": 47465,
-          "end_ms": 48415,
-          "gop_score": 0.93
-        },
-        {
-          "text": "with",
-          "start_ms": 48495,
-          "end_ms": 49215,
-          "gop_score": 0.93
-        },
-        {
-          "text": "her",
-          "start_ms": 49295,
-          "end_ms": 49900,
-          "gop_score": 0.93
-        },
-        {
-          "text": "dry",
-          "start_ms": 49980,
-          "end_ms": 50585,
+          "start_ms": 10890,
+          "end_ms": 11495,
           "gop_score": 0.93
         },
         {
           "text": "school",
-          "start_ms": 50665,
-          "end_ms": 51615,
+          "start_ms": 11575,
+          "end_ms": 12525,
           "gop_score": 0.93
         },
         {
-          "text": "bag",
-          "start_ms": 51695,
-          "end_ms": 52300,
-          "gop_score": 0.93
-        }
-      ],
-      "segments": [
-        {
-          "start_ms": 320,
-          "end_ms": 9010
-        },
-        {
-          "start_ms": 12260,
-          "end_ms": 15270
-        },
-        {
-          "start_ms": 15710,
-          "end_ms": 25640
-        },
-        {
-          "start_ms": 26080,
-          "end_ms": 38790
-        },
-        {
-          "start_ms": 39230,
-          "end_ms": 52300
-        }
-      ]
-    }
-  },
-  {
-    "id": "en-g2-kite",
-    "lang": "en-IN",
-    "grade": 2,
-    "level": 1,
-    "title": "Paper Boats on the Stream",
-    "title_en": "Paper Boats on the Stream",
-    "text": "Rohan folded two little paper boats after the afternoon rain stopped. His sister Tara painted bright stars on both sails. They placed the boats carefully on the shallow stream near the banyan tree and watched them float together.",
-    "word_count": 38,
-    "akshara_count": 189,
-    "conjunct_ratio": 0.0,
-    "phrase_break_indices": [
-      10,
-      19,
-      37
-    ],
-    "line_break_indices": [
-      7,
-      15,
-      23,
-      31
-    ],
-    "comprehension_prompt": "What did Tara paint on the sails?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
-    "simulator": {
-      "label": "English (India) Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 36265,
-      "transcript": "Rohan folded two little little paper boats after the afternoon rain stopped His sister Tara painted bright careful on both sails They placed boats carefully on the shallow stream near the banyan tree and watched them float together",
-      "words": [
-        {
-          "text": "Rohan",
-          "start_ms": 320,
-          "end_ms": 1155,
+          "text": "playground",
+          "start_ms": 12605,
+          "end_ms": 14015,
           "gop_score": 0.93
         },
         {
-          "text": "folded",
-          "start_ms": 1235,
-          "end_ms": 2185,
+          "text": "tiny",
+          "start_ms": 14455,
+          "end_ms": 15175,
           "gop_score": 0.93
         },
         {
-          "text": "two",
-          "start_ms": 2265,
-          "end_ms": 2870,
+          "text": "raindrops",
+          "start_ms": 15255,
+          "end_ms": 16550,
           "gop_score": 0.93
         },
         {
-          "text": "little",
-          "start_ms": 2950,
-          "end_ms": 3860,
+          "text": "began",
+          "start_ms": 16630,
+          "end_ms": 17465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "tapping",
+          "start_ms": 17545,
+          "end_ms": 18610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "on",
+          "start_ms": 18690,
+          "end_ms": 19140,
           "gop_score": 0.86
         },
         {
-          "text": "little",
-          "start_ms": 3970,
-          "end_ms": 4920,
+          "text": "on",
+          "start_ms": 19250,
+          "end_ms": 19740,
           "gop_score": 0.91
         },
         {
-          "text": "paper",
-          "start_ms": 5005,
-          "end_ms": 5840,
-          "gop_score": 0.93
-        },
-        {
-          "text": "boats",
-          "start_ms": 5920,
-          "end_ms": 6755,
-          "gop_score": 0.93
-        },
-        {
-          "text": "after",
-          "start_ms": 6835,
-          "end_ms": 7670,
-          "gop_score": 0.93
-        },
-        {
           "text": "the",
-          "start_ms": 7750,
-          "end_ms": 8355,
+          "start_ms": 19825,
+          "end_ms": 20430,
           "gop_score": 0.93
         },
         {
-          "text": "afternoon",
-          "start_ms": 8435,
-          "end_ms": 9730,
+          "text": "tin",
+          "start_ms": 20510,
+          "end_ms": 21115,
           "gop_score": 0.93
         },
         {
-          "text": "rain",
-          "start_ms": 9810,
-          "end_ms": 10530,
+          "text": "roof",
+          "start_ms": 21195,
+          "end_ms": 21915,
           "gop_score": 0.93
         },
         {
-          "text": "stopped",
-          "start_ms": 10610,
-          "end_ms": 11675,
-          "gop_score": 0.93
-        },
-        {
-          "text": "His",
-          "start_ms": 12115,
-          "end_ms": 12720,
-          "gop_score": 0.93
-        },
-        {
-          "text": "sister",
-          "start_ms": 12800,
-          "end_ms": 13750,
-          "gop_score": 0.93
-        },
-        {
-          "text": "Tara",
-          "start_ms": 13830,
-          "end_ms": 14550,
-          "gop_score": 0.93
-        },
-        {
-          "text": "painted",
-          "start_ms": 14630,
-          "end_ms": 15695,
-          "gop_score": 0.93
-        },
-        {
-          "text": "bright",
-          "start_ms": 15775,
-          "end_ms": 16725,
-          "gop_score": 0.93
-        },
-        {
-          "text": "careful",
-          "start_ms": 16805,
-          "end_ms": 17700,
-          "gop_score": 0.49
-        },
-        {
-          "text": "on",
-          "start_ms": 17780,
-          "end_ms": 18270,
-          "gop_score": 0.93
-        },
-        {
-          "text": "both",
-          "start_ms": 18350,
-          "end_ms": 19070,
-          "gop_score": 0.93
-        },
-        {
-          "text": "sails",
-          "start_ms": 19150,
-          "end_ms": 19985,
-          "gop_score": 0.93
-        },
-        {
-          "text": "They",
-          "start_ms": 20425,
-          "end_ms": 21145,
-          "gop_score": 0.93
-        },
-        {
-          "text": "placed",
-          "start_ms": 21225,
-          "end_ms": 22175,
-          "gop_score": 0.93
-        },
-        {
-          "text": "boats",
-          "start_ms": 22255,
-          "end_ms": 23090,
-          "gop_score": 0.93
-        },
-        {
-          "text": "carefully",
-          "start_ms": 23170,
-          "end_ms": 24465,
-          "gop_score": 0.93
-        },
-        {
-          "text": "on",
-          "start_ms": 24545,
-          "end_ms": 25035,
-          "gop_score": 0.93
-        },
-        {
-          "text": "the",
-          "start_ms": 25115,
-          "end_ms": 25720,
-          "gop_score": 0.93
-        },
-        {
-          "text": "shallow",
-          "start_ms": 25800,
-          "end_ms": 26865,
-          "gop_score": 0.93
-        },
-        {
-          "text": "stream",
-          "start_ms": 26945,
-          "end_ms": 27895,
-          "gop_score": 0.93
-        },
-        {
-          "text": "near",
-          "start_ms": 27975,
-          "end_ms": 28695,
-          "gop_score": 0.93
-        },
-        {
-          "text": "the",
-          "start_ms": 28775,
-          "end_ms": 29380,
-          "gop_score": 0.93
-        },
-        {
-          "text": "banyan",
-          "start_ms": 29460,
-          "end_ms": 30410,
-          "gop_score": 0.93
-        },
-        {
-          "text": "tree",
-          "start_ms": 30490,
-          "end_ms": 31210,
+          "text": "Meera",
+          "start_ms": 22355,
+          "end_ms": 23190,
           "gop_score": 0.93
         },
         {
           "text": "and",
-          "start_ms": 31290,
-          "end_ms": 31895,
+          "start_ms": 23270,
+          "end_ms": 23875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Kabir",
+          "start_ms": 23955,
+          "end_ms": 24790,
           "gop_score": 0.93
         },
         {
           "text": "watched",
-          "start_ms": 31975,
-          "end_ms": 33040,
+          "start_ms": 24870,
+          "end_ms": 25935,
           "gop_score": 0.93
         },
         {
-          "text": "them",
-          "start_ms": 33120,
-          "end_ms": 33840,
+          "text": "water",
+          "start_ms": 26015,
+          "end_ms": 26850,
           "gop_score": 0.93
         },
         {
-          "text": "float",
-          "start_ms": 33920,
-          "end_ms": 34755,
+          "text": "grey",
+          "start_ms": 26930,
+          "end_ms": 27995,
+          "gop_score": 0.31
+        },
+        {
+          "text": "in",
+          "start_ms": 28090,
+          "end_ms": 28580,
           "gop_score": 0.93
         },
         {
-          "text": "together",
-          "start_ms": 34835,
-          "end_ms": 36015,
+          "text": "small",
+          "start_ms": 28660,
+          "end_ms": 29495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "puddles",
+          "start_ms": 29575,
+          "end_ms": 30640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "They",
+          "start_ms": 31080,
+          "end_ms": 31800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "folded",
+          "start_ms": 31880,
+          "end_ms": 32830,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bright",
+          "start_ms": 32910,
+          "end_ms": 33860,
+          "gop_score": 0.93
+        },
+        {
+          "text": "paper",
+          "start_ms": 33940,
+          "end_ms": 34775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "boats",
+          "start_ms": 34855,
+          "end_ms": 35690,
+          "gop_score": 0.93
+        },
+        {
+          "text": "from",
+          "start_ms": 35770,
+          "end_ms": 36490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "old",
+          "start_ms": 36570,
+          "end_ms": 37175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "notebook",
+          "start_ms": 37255,
+          "end_ms": 38435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "pages",
+          "start_ms": 38515,
+          "end_ms": 39350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Meera",
+          "start_ms": 39790,
+          "end_ms": 40625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "placed",
+          "start_ms": 40705,
+          "end_ms": 41655,
+          "gop_score": 0.93
+        },
+        {
+          "text": "her",
+          "start_ms": 41735,
+          "end_ms": 42340,
+          "gop_score": 0.93
+        },
+        {
+          "text": "yellow",
+          "start_ms": 42420,
+          "end_ms": 43370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "boat",
+          "start_ms": 43450,
+          "end_ms": 44170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "gently",
+          "start_ms": 44250,
+          "end_ms": 45200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "near",
+          "start_ms": 45280,
+          "end_ms": 46000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 46080,
+          "end_ms": 46685,
+          "gop_score": 0.93
+        },
+        {
+          "text": "step",
+          "start_ms": 46765,
+          "end_ms": 47485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "The",
+          "start_ms": 47925,
+          "end_ms": 48530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "little",
+          "start_ms": 48610,
+          "end_ms": 49560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "boat",
+          "start_ms": 49640,
+          "end_ms": 50360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sailed",
+          "start_ms": 50440,
+          "end_ms": 51390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "smoothly",
+          "start_ms": 51470,
+          "end_ms": 52650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "past",
+          "start_ms": 52730,
+          "end_ms": 53450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "green",
+          "start_ms": 53530,
+          "end_ms": 54365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "grass",
+          "start_ms": 54445,
+          "end_ms": 55280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "After",
+          "start_ms": 55720,
+          "end_ms": 56555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 56635,
+          "end_ms": 57240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "rain",
+          "start_ms": 57320,
+          "end_ms": 58040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stopped",
+          "start_ms": 58120,
+          "end_ms": 59185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 59265,
+          "end_ms": 59640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bright",
+          "start_ms": 59720,
+          "end_ms": 60670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "rainbow",
+          "start_ms": 60750,
+          "end_ms": 61815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "appeared",
+          "start_ms": 61895,
+          "end_ms": 63075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "overhead",
+          "start_ms": 63155,
+          "end_ms": 64335,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 11675
+          "end_ms": 7020
         },
         {
-          "start_ms": 12115,
-          "end_ms": 19985
+          "start_ms": 7460,
+          "end_ms": 14015
         },
         {
-          "start_ms": 20425,
-          "end_ms": 36015
+          "start_ms": 14455,
+          "end_ms": 21915
+        },
+        {
+          "start_ms": 22355,
+          "end_ms": 30640
+        },
+        {
+          "start_ms": 31080,
+          "end_ms": 39350
+        },
+        {
+          "start_ms": 39790,
+          "end_ms": 47485
+        },
+        {
+          "start_ms": 47925,
+          "end_ms": 55280
+        },
+        {
+          "start_ms": 55720,
+          "end_ms": 64335
         }
       ]
     }
   },
   {
-    "id": "en-g4-solar",
+    "id": "en-g2-market",
     "lang": "en-IN",
-    "grade": 4,
+    "grade": 2,
     "level": 2,
-    "title": "Sunlight on the School Roof",
-    "title_en": "Sunlight on the School Roof",
-    "text": "Last month, technicians installed six shiny solar panels on the roof of our primary school. During sunny afternoons, the panels turn bright sunlight into clean electricity. Now the ceiling fans spin smoothly and our science corner lamp stays bright even when village power goes off.",
-    "word_count": 45,
-    "akshara_count": 233,
+    "stage_kind": "passage",
+    "title": "Grandfather's Vegetable Basket",
+    "title_en": "Grandfather's Vegetable Basket",
+    "text": "Every Saturday morning, Aarav walks to the weekly market. He carries a woven bamboo basket for his grandfather. The stalls are full of fresh spinach, carrots, and peas. Aarav helps count four ripe tomatoes and six bananas. The friendly vendor smiles and adds a bunch of coriander. On the way back, they stop near the banyan tree. Grandfather buys two earthen cups of warm roasted peanuts. Aarav shares the crunchy peanuts with his little sister at home.",
+    "sentences": [
+      "Every Saturday morning, Aarav walks to the weekly market.",
+      "He carries a woven bamboo basket for his grandfather.",
+      "The stalls are full of fresh spinach, carrots, and peas.",
+      "Aarav helps count four ripe tomatoes and six bananas.",
+      "The friendly vendor smiles and adds a bunch of coriander.",
+      "On the way back, they stop near the banyan tree.",
+      "Grandfather buys two earthen cups of warm roasted peanuts.",
+      "Aarav shares the crunchy peanuts with his little sister at home."
+    ],
+    "sentence_count": 8,
+    "word_count": 77,
+    "akshara_count": 365,
     "conjunct_ratio": 0.0,
     "phrase_break_indices": [
-      1,
-      14,
+      2,
+      8,
       17,
+      24,
       25,
-      44
+      27,
+      36,
+      46,
+      50,
+      56,
+      65,
+      76
     ],
     "line_break_indices": [
       7,
       15,
       23,
       31,
-      39
+      39,
+      47,
+      55,
+      63,
+      71
     ],
-    "comprehension_prompt": "What do the solar panels turn sunlight into?",
-    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL2-5.7",
+      "ECL2-5.12"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "Which day does Aarav visit the market?",
+        "prompt_en": "Which day does Aarav visit?",
+        "expected_answers": [
+          "Saturday"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "What does the vendor add with a smile?",
+        "prompt_en": "What does the vendor add?",
+        "expected_answers": [
+          "coriander"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "Why does Aarav carry the basket?",
+        "prompt_en": "Why does Aarav carry the basket?",
+        "expected_answers": [
+          "to help grandfather"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "Which day does Aarav visit the market?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
     "simulator": {
-      "label": "English (India) Classroom Demo Recording",
-      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
-      "duration_ms": 43810,
-      "transcript": "Last month technicians teknishans six shiny solar panels on the roof of our primary school During sunny afternoons the electric turn bright sunlight into clean smu electricity Now the ceiling fans spin smoothly and our science corner lamp stays bright even when village power goes off",
+      "label": "English (India) Demo Reading (Grandfather's Vegetable Basket)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 71665,
+      "transcript": "Every Saturday morning Aarav walks to t the weekly market He carries a woven bamboo for his grandfather The stalls stalls are full of fresh spinach carrots and peas Saturday helps count four ripe tomatoes and six bananas The friendly vendor smiles and adds a bunch of coriander On the way back they stop near the banyan tree Grandfather buys two earthen cups of warm roasted peanuts Aarav shares the crunchy peanuts with his little sister at home",
       "words": [
         {
-          "text": "Last",
+          "text": "Every",
           "start_ms": 320,
-          "end_ms": 1040,
+          "end_ms": 1155,
           "gop_score": 0.93
         },
         {
-          "text": "month",
-          "start_ms": 1120,
-          "end_ms": 1955,
+          "text": "Saturday",
+          "start_ms": 1235,
+          "end_ms": 2415,
           "gop_score": 0.93
         },
         {
-          "text": "technicians",
-          "start_ms": 2035,
-          "end_ms": 3560,
+          "text": "morning",
+          "start_ms": 2495,
+          "end_ms": 3620,
+          "gop_score": 0.54
+        },
+        {
+          "text": "Aarav",
+          "start_ms": 3700,
+          "end_ms": 4535,
           "gop_score": 0.93
         },
         {
-          "text": "teknishans",
-          "start_ms": 3640,
-          "end_ms": 4995,
-          "gop_score": 0.52
-        },
-        {
-          "text": "six",
-          "start_ms": 5075,
-          "end_ms": 5680,
+          "text": "walks",
+          "start_ms": 4615,
+          "end_ms": 5450,
           "gop_score": 0.93
         },
         {
-          "text": "shiny",
-          "start_ms": 5760,
-          "end_ms": 6595,
+          "text": "to",
+          "start_ms": 5530,
+          "end_ms": 6020,
           "gop_score": 0.93
         },
         {
-          "text": "solar",
-          "start_ms": 6675,
-          "end_ms": 7510,
-          "gop_score": 0.93
-        },
-        {
-          "text": "panels",
-          "start_ms": 7590,
-          "end_ms": 8540,
-          "gop_score": 0.93
-        },
-        {
-          "text": "on",
-          "start_ms": 8620,
-          "end_ms": 9110,
-          "gop_score": 0.93
+          "text": "t",
+          "start_ms": 6100,
+          "end_ms": 6410,
+          "gop_score": 0.44
         },
         {
           "text": "the",
-          "start_ms": 9190,
-          "end_ms": 9795,
+          "start_ms": 6520,
+          "end_ms": 7125,
+          "gop_score": 0.89
+        },
+        {
+          "text": "weekly",
+          "start_ms": 7215,
+          "end_ms": 8165,
           "gop_score": 0.93
         },
         {
-          "text": "roof",
-          "start_ms": 9875,
-          "end_ms": 10595,
+          "text": "market",
+          "start_ms": 8245,
+          "end_ms": 9195,
+          "gop_score": 0.93
+        },
+        {
+          "text": "He",
+          "start_ms": 9635,
+          "end_ms": 10125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "carries",
+          "start_ms": 10205,
+          "end_ms": 11270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 11350,
+          "end_ms": 11725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "woven",
+          "start_ms": 11805,
+          "end_ms": 12640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bamboo",
+          "start_ms": 12720,
+          "end_ms": 13670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "for",
+          "start_ms": 13750,
+          "end_ms": 14355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "his",
+          "start_ms": 14435,
+          "end_ms": 15040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "grandfather",
+          "start_ms": 15120,
+          "end_ms": 16645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "The",
+          "start_ms": 17085,
+          "end_ms": 17690,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stalls",
+          "start_ms": 17770,
+          "end_ms": 18680,
+          "gop_score": 0.86
+        },
+        {
+          "text": "stalls",
+          "start_ms": 18790,
+          "end_ms": 19740,
+          "gop_score": 0.91
+        },
+        {
+          "text": "are",
+          "start_ms": 19825,
+          "end_ms": 20430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "full",
+          "start_ms": 20510,
+          "end_ms": 21230,
           "gop_score": 0.93
         },
         {
           "text": "of",
-          "start_ms": 10675,
-          "end_ms": 11165,
+          "start_ms": 21310,
+          "end_ms": 21800,
           "gop_score": 0.93
         },
         {
-          "text": "our",
-          "start_ms": 11245,
-          "end_ms": 11850,
+          "text": "fresh",
+          "start_ms": 21880,
+          "end_ms": 22715,
           "gop_score": 0.93
         },
         {
-          "text": "primary",
-          "start_ms": 11930,
-          "end_ms": 12995,
+          "text": "spinach",
+          "start_ms": 22795,
+          "end_ms": 23860,
           "gop_score": 0.93
         },
         {
-          "text": "school",
-          "start_ms": 13075,
-          "end_ms": 14025,
-          "gop_score": 0.93
-        },
-        {
-          "text": "During",
-          "start_ms": 14465,
-          "end_ms": 15415,
-          "gop_score": 0.93
-        },
-        {
-          "text": "sunny",
-          "start_ms": 15495,
-          "end_ms": 16330,
-          "gop_score": 0.93
-        },
-        {
-          "text": "afternoons",
-          "start_ms": 16410,
-          "end_ms": 17820,
-          "gop_score": 0.93
-        },
-        {
-          "text": "the",
-          "start_ms": 17900,
-          "end_ms": 18505,
-          "gop_score": 0.93
-        },
-        {
-          "text": "electric",
-          "start_ms": 18585,
-          "end_ms": 19535,
-          "gop_score": 0.36
-        },
-        {
-          "text": "turn",
-          "start_ms": 19630,
-          "end_ms": 20350,
-          "gop_score": 0.93
-        },
-        {
-          "text": "bright",
-          "start_ms": 20430,
-          "end_ms": 21380,
-          "gop_score": 0.93
-        },
-        {
-          "text": "sunlight",
-          "start_ms": 21460,
-          "end_ms": 22640,
-          "gop_score": 0.93
-        },
-        {
-          "text": "into",
-          "start_ms": 22720,
-          "end_ms": 23440,
-          "gop_score": 0.93
-        },
-        {
-          "text": "clean",
-          "start_ms": 23520,
-          "end_ms": 24355,
-          "gop_score": 0.93
-        },
-        {
-          "text": "smu",
-          "start_ms": 24435,
-          "end_ms": 24745,
-          "gop_score": 0.44
-        },
-        {
-          "text": "electricity",
-          "start_ms": 24855,
-          "end_ms": 26380,
-          "gop_score": 0.89
-        },
-        {
-          "text": "Now",
-          "start_ms": 26830,
-          "end_ms": 27435,
-          "gop_score": 0.93
-        },
-        {
-          "text": "the",
-          "start_ms": 27515,
-          "end_ms": 28120,
-          "gop_score": 0.93
-        },
-        {
-          "text": "ceiling",
-          "start_ms": 28200,
-          "end_ms": 29265,
-          "gop_score": 0.93
-        },
-        {
-          "text": "fans",
-          "start_ms": 29345,
-          "end_ms": 30065,
-          "gop_score": 0.93
-        },
-        {
-          "text": "spin",
-          "start_ms": 30145,
-          "end_ms": 30865,
-          "gop_score": 0.93
-        },
-        {
-          "text": "smoothly",
-          "start_ms": 30945,
-          "end_ms": 32125,
+          "text": "carrots",
+          "start_ms": 23940,
+          "end_ms": 25005,
           "gop_score": 0.93
         },
         {
           "text": "and",
-          "start_ms": 32205,
-          "end_ms": 32810,
+          "start_ms": 25085,
+          "end_ms": 25690,
           "gop_score": 0.93
         },
         {
-          "text": "our",
-          "start_ms": 32890,
-          "end_ms": 33495,
+          "text": "peas",
+          "start_ms": 25770,
+          "end_ms": 26490,
           "gop_score": 0.93
         },
         {
-          "text": "science",
-          "start_ms": 33575,
-          "end_ms": 34640,
+          "text": "Saturday",
+          "start_ms": 26930,
+          "end_ms": 27765,
+          "gop_score": 0.31
+        },
+        {
+          "text": "helps",
+          "start_ms": 27860,
+          "end_ms": 28695,
           "gop_score": 0.93
         },
         {
-          "text": "corner",
-          "start_ms": 34720,
-          "end_ms": 35670,
+          "text": "count",
+          "start_ms": 28775,
+          "end_ms": 29610,
           "gop_score": 0.93
         },
         {
-          "text": "lamp",
-          "start_ms": 35750,
-          "end_ms": 36470,
+          "text": "four",
+          "start_ms": 29690,
+          "end_ms": 30410,
           "gop_score": 0.93
         },
         {
-          "text": "stays",
-          "start_ms": 36550,
-          "end_ms": 37385,
+          "text": "ripe",
+          "start_ms": 30490,
+          "end_ms": 31210,
           "gop_score": 0.93
         },
         {
-          "text": "bright",
-          "start_ms": 37465,
-          "end_ms": 38415,
+          "text": "tomatoes",
+          "start_ms": 31290,
+          "end_ms": 32470,
           "gop_score": 0.93
         },
         {
-          "text": "even",
-          "start_ms": 38495,
-          "end_ms": 39215,
+          "text": "and",
+          "start_ms": 32550,
+          "end_ms": 33155,
           "gop_score": 0.93
         },
         {
-          "text": "when",
-          "start_ms": 39295,
-          "end_ms": 40015,
+          "text": "six",
+          "start_ms": 33235,
+          "end_ms": 33840,
           "gop_score": 0.93
         },
         {
-          "text": "village",
-          "start_ms": 40095,
-          "end_ms": 41160,
+          "text": "bananas",
+          "start_ms": 33920,
+          "end_ms": 34985,
           "gop_score": 0.93
         },
         {
-          "text": "power",
-          "start_ms": 41240,
-          "end_ms": 42075,
+          "text": "The",
+          "start_ms": 35425,
+          "end_ms": 36030,
           "gop_score": 0.93
         },
         {
-          "text": "goes",
-          "start_ms": 42155,
-          "end_ms": 42875,
+          "text": "friendly",
+          "start_ms": 36110,
+          "end_ms": 37290,
           "gop_score": 0.93
         },
         {
-          "text": "off",
-          "start_ms": 42955,
-          "end_ms": 43560,
+          "text": "vendor",
+          "start_ms": 37370,
+          "end_ms": 38320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "smiles",
+          "start_ms": 38400,
+          "end_ms": 39350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 39430,
+          "end_ms": 40035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "adds",
+          "start_ms": 40115,
+          "end_ms": 40835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 40915,
+          "end_ms": 41290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bunch",
+          "start_ms": 41370,
+          "end_ms": 42205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "of",
+          "start_ms": 42285,
+          "end_ms": 42775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "coriander",
+          "start_ms": 42855,
+          "end_ms": 44150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "On",
+          "start_ms": 44590,
+          "end_ms": 45080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 45160,
+          "end_ms": 45765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "way",
+          "start_ms": 45845,
+          "end_ms": 46450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "back",
+          "start_ms": 46530,
+          "end_ms": 47250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "they",
+          "start_ms": 47330,
+          "end_ms": 48050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stop",
+          "start_ms": 48130,
+          "end_ms": 48850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "near",
+          "start_ms": 48930,
+          "end_ms": 49650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 49730,
+          "end_ms": 50335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "banyan",
+          "start_ms": 50415,
+          "end_ms": 51365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "tree",
+          "start_ms": 51445,
+          "end_ms": 52165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Grandfather",
+          "start_ms": 52605,
+          "end_ms": 54130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "buys",
+          "start_ms": 54210,
+          "end_ms": 54930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "two",
+          "start_ms": 55010,
+          "end_ms": 55615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "earthen",
+          "start_ms": 55695,
+          "end_ms": 56760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "cups",
+          "start_ms": 56840,
+          "end_ms": 57560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "of",
+          "start_ms": 57640,
+          "end_ms": 58130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "warm",
+          "start_ms": 58210,
+          "end_ms": 58930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "roasted",
+          "start_ms": 59010,
+          "end_ms": 60075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "peanuts",
+          "start_ms": 60155,
+          "end_ms": 61220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Aarav",
+          "start_ms": 61660,
+          "end_ms": 62495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "shares",
+          "start_ms": 62575,
+          "end_ms": 63525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 63605,
+          "end_ms": 64210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "crunchy",
+          "start_ms": 64290,
+          "end_ms": 65355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "peanuts",
+          "start_ms": 65435,
+          "end_ms": 66500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "with",
+          "start_ms": 66580,
+          "end_ms": 67300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "his",
+          "start_ms": 67380,
+          "end_ms": 67985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "little",
+          "start_ms": 68065,
+          "end_ms": 69015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sister",
+          "start_ms": 69095,
+          "end_ms": 70045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "at",
+          "start_ms": 70125,
+          "end_ms": 70615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "home",
+          "start_ms": 70695,
+          "end_ms": 71415,
           "gop_score": 0.93
         }
       ],
       "segments": [
         {
           "start_ms": 320,
-          "end_ms": 14025
+          "end_ms": 9195
         },
         {
-          "start_ms": 14465,
-          "end_ms": 26390
+          "start_ms": 9635,
+          "end_ms": 16645
         },
         {
-          "start_ms": 26830,
-          "end_ms": 43560
+          "start_ms": 17085,
+          "end_ms": 26490
+        },
+        {
+          "start_ms": 26930,
+          "end_ms": 34985
+        },
+        {
+          "start_ms": 35425,
+          "end_ms": 44150
+        },
+        {
+          "start_ms": 44590,
+          "end_ms": 52165
+        },
+        {
+          "start_ms": 52605,
+          "end_ms": 61220
+        },
+        {
+          "start_ms": 61660,
+          "end_ms": 71415
+        }
+      ]
+    }
+  },
+  {
+    "id": "en-g2-bicycle",
+    "lang": "en-IN",
+    "grade": 2,
+    "level": 3,
+    "stage_kind": "passage",
+    "title": "The Red School Bell",
+    "title_en": "The Red School Bell",
+    "text": "Kiran wakes up early before the sun rises. She washes her face and packs her slate and chalk. Her friend Diya waits near the handpump outside. Together they walk along the narrow mud path. Golden mustard flowers sway gently on both sides. A brown sparrow hops quickly across the warm path. Soon they hear the cheerful ring of the school bell. Both friends run smiling into their bright classroom.",
+    "sentences": [
+      "Kiran wakes up early before the sun rises.",
+      "She washes her face and packs her slate and chalk.",
+      "Her friend Diya waits near the handpump outside.",
+      "Together they walk along the narrow mud path.",
+      "Golden mustard flowers sway gently on both sides.",
+      "A brown sparrow hops quickly across the warm path.",
+      "Soon they hear the cheerful ring of the school bell.",
+      "Both friends run smiling into their bright classroom."
+    ],
+    "sentence_count": 8,
+    "word_count": 69,
+    "akshara_count": 320,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      7,
+      17,
+      25,
+      33,
+      41,
+      50,
+      60,
+      68
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL2-5.7",
+      "ECL2-5.12"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "Where does Diya wait for Kiran?",
+        "prompt_en": "Where does Diya wait?",
+        "expected_answers": [
+          "handpump",
+          "near the handpump"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "What does 'sway' mean in the story?",
+        "prompt_en": "What does sway mean?",
+        "expected_answers": [
+          "move gently",
+          "move side to side"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "How do Kiran and Diya feel about school?",
+        "prompt_en": "How do they feel about school?",
+        "expected_answers": [
+          "happy",
+          "excited",
+          "cheerful"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "Where does Diya wait for Kiran?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "English (India) Demo Reading (The Red School Bell)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 64115,
+      "transcript": "Kiran wakes up early before the s sun rises She washes her face and packs slate and chalk Her friend friend Diya waits near the handpump outside Together they wakes along the narrow mud path Golden mustard flowers sway gently on both sides A brown sparrow hops quickly across the warm path Soon they hear the cheerful ring of the school bell Both friends run smiling into their bright classroom",
+      "words": [
+        {
+          "text": "Kiran",
+          "start_ms": 320,
+          "end_ms": 1155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "wakes",
+          "start_ms": 1235,
+          "end_ms": 2070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "up",
+          "start_ms": 2150,
+          "end_ms": 2700,
+          "gop_score": 0.54
+        },
+        {
+          "text": "early",
+          "start_ms": 2780,
+          "end_ms": 3615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "before",
+          "start_ms": 3695,
+          "end_ms": 4645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 4725,
+          "end_ms": 5330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "s",
+          "start_ms": 5410,
+          "end_ms": 5720,
+          "gop_score": 0.44
+        },
+        {
+          "text": "sun",
+          "start_ms": 5830,
+          "end_ms": 6435,
+          "gop_score": 0.89
+        },
+        {
+          "text": "rises",
+          "start_ms": 6525,
+          "end_ms": 7360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "She",
+          "start_ms": 7800,
+          "end_ms": 8405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "washes",
+          "start_ms": 8485,
+          "end_ms": 9435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "her",
+          "start_ms": 9515,
+          "end_ms": 10120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "face",
+          "start_ms": 10200,
+          "end_ms": 10920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 11000,
+          "end_ms": 11605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "packs",
+          "start_ms": 11685,
+          "end_ms": 12520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "slate",
+          "start_ms": 12600,
+          "end_ms": 13435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 13515,
+          "end_ms": 14120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "chalk",
+          "start_ms": 14200,
+          "end_ms": 15035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Her",
+          "start_ms": 15475,
+          "end_ms": 16080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "friend",
+          "start_ms": 16160,
+          "end_ms": 17070,
+          "gop_score": 0.86
+        },
+        {
+          "text": "friend",
+          "start_ms": 17180,
+          "end_ms": 18130,
+          "gop_score": 0.91
+        },
+        {
+          "text": "Diya",
+          "start_ms": 18215,
+          "end_ms": 18935,
+          "gop_score": 0.93
+        },
+        {
+          "text": "waits",
+          "start_ms": 19015,
+          "end_ms": 19850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "near",
+          "start_ms": 19930,
+          "end_ms": 20650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 20730,
+          "end_ms": 21335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "handpump",
+          "start_ms": 21415,
+          "end_ms": 22595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "outside",
+          "start_ms": 22675,
+          "end_ms": 23740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Together",
+          "start_ms": 24180,
+          "end_ms": 25360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "they",
+          "start_ms": 25440,
+          "end_ms": 26160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "wakes",
+          "start_ms": 26240,
+          "end_ms": 26960,
+          "gop_score": 0.31
+        },
+        {
+          "text": "along",
+          "start_ms": 27055,
+          "end_ms": 27890,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 27970,
+          "end_ms": 28575,
+          "gop_score": 0.93
+        },
+        {
+          "text": "narrow",
+          "start_ms": 28655,
+          "end_ms": 29605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "mud",
+          "start_ms": 29685,
+          "end_ms": 30290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "path",
+          "start_ms": 30370,
+          "end_ms": 31090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Golden",
+          "start_ms": 31530,
+          "end_ms": 32480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "mustard",
+          "start_ms": 32560,
+          "end_ms": 33625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "flowers",
+          "start_ms": 33705,
+          "end_ms": 34770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sway",
+          "start_ms": 34850,
+          "end_ms": 35570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "gently",
+          "start_ms": 35650,
+          "end_ms": 36600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "on",
+          "start_ms": 36680,
+          "end_ms": 37170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "both",
+          "start_ms": 37250,
+          "end_ms": 37970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sides",
+          "start_ms": 38050,
+          "end_ms": 38885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "A",
+          "start_ms": 39325,
+          "end_ms": 39700,
+          "gop_score": 0.93
+        },
+        {
+          "text": "brown",
+          "start_ms": 39780,
+          "end_ms": 40615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sparrow",
+          "start_ms": 40695,
+          "end_ms": 41760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "hops",
+          "start_ms": 41840,
+          "end_ms": 42560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "quickly",
+          "start_ms": 42640,
+          "end_ms": 43705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "across",
+          "start_ms": 43785,
+          "end_ms": 44735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 44815,
+          "end_ms": 45420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "warm",
+          "start_ms": 45500,
+          "end_ms": 46220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "path",
+          "start_ms": 46300,
+          "end_ms": 47020,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Soon",
+          "start_ms": 47460,
+          "end_ms": 48180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "they",
+          "start_ms": 48260,
+          "end_ms": 48980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "hear",
+          "start_ms": 49060,
+          "end_ms": 49780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 49860,
+          "end_ms": 50465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "cheerful",
+          "start_ms": 50545,
+          "end_ms": 51725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ring",
+          "start_ms": 51805,
+          "end_ms": 52525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "of",
+          "start_ms": 52605,
+          "end_ms": 53095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 53175,
+          "end_ms": 53780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "school",
+          "start_ms": 53860,
+          "end_ms": 54810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bell",
+          "start_ms": 54890,
+          "end_ms": 55610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Both",
+          "start_ms": 56050,
+          "end_ms": 56770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "friends",
+          "start_ms": 56850,
+          "end_ms": 57915,
+          "gop_score": 0.93
+        },
+        {
+          "text": "run",
+          "start_ms": 57995,
+          "end_ms": 58600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "smiling",
+          "start_ms": 58680,
+          "end_ms": 59745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "into",
+          "start_ms": 59825,
+          "end_ms": 60545,
+          "gop_score": 0.93
+        },
+        {
+          "text": "their",
+          "start_ms": 60625,
+          "end_ms": 61460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bright",
+          "start_ms": 61540,
+          "end_ms": 62490,
+          "gop_score": 0.93
+        },
+        {
+          "text": "classroom",
+          "start_ms": 62570,
+          "end_ms": 63865,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 7360
+        },
+        {
+          "start_ms": 7800,
+          "end_ms": 15035
+        },
+        {
+          "start_ms": 15475,
+          "end_ms": 23740
+        },
+        {
+          "start_ms": 24180,
+          "end_ms": 31090
+        },
+        {
+          "start_ms": 31530,
+          "end_ms": 38885
+        },
+        {
+          "start_ms": 39325,
+          "end_ms": 47020
+        },
+        {
+          "start_ms": 47460,
+          "end_ms": 55610
+        },
+        {
+          "start_ms": 56050,
+          "end_ms": 63865
+        }
+      ]
+    }
+  },
+  {
+    "id": "en-g3-banyan",
+    "lang": "en-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "The Old Banyan Tree",
+    "title_en": "The Old Banyan Tree",
+    "text": "Near the village pond stood a very old banyan tree. Its wide green branches gave cool shade to tired travellers. Every morning, parrots and squirrels chattered happily among its leaves. Children from the primary school often sat underneath to read stories. One summer afternoon, the pond began drying up in the heat. Rohan noticed tiny birds searching everywhere for cool water. He brought a clean clay bowl from his courtyard and filled it. Soon his friends placed three more clay bowls around the trunk. Every afternoon after that, birds chirped gratefully above the water bowls.",
+    "sentences": [
+      "Near the village pond stood a very old banyan tree.",
+      "Its wide green branches gave cool shade to tired travellers.",
+      "Every morning, parrots and squirrels chattered happily among its leaves.",
+      "Children from the primary school often sat underneath to read stories.",
+      "One summer afternoon, the pond began drying up in the heat.",
+      "Rohan noticed tiny birds searching everywhere for cool water.",
+      "He brought a clean clay bowl from his courtyard and filled it.",
+      "Soon his friends placed three more clay bowls around the trunk.",
+      "Every afternoon after that, birds chirped gratefully above the water bowls."
+    ],
+    "sentence_count": 9,
+    "word_count": 95,
+    "akshara_count": 475,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      9,
+      19,
+      21,
+      29,
+      40,
+      43,
+      51,
+      60,
+      72,
+      83,
+      87,
+      94
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63,
+      71,
+      79,
+      87
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL2-6.7",
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "Where did the old banyan tree stand?",
+        "prompt_en": "Where did the banyan tree stand?",
+        "expected_answers": [
+          "near the village pond",
+          "pond"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "What did Rohan bring from his courtyard?",
+        "prompt_en": "What did Rohan bring?",
+        "expected_answers": [
+          "clay bowl",
+          "bowl of water"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "What does 'gratefully' mean here?",
+        "prompt_en": "What does gratefully mean?",
+        "expected_answers": [
+          "thankfully",
+          "with thanks"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "Why did the other children add three more bowls?",
+        "prompt_en": "Why did friends add more bowls?",
+        "expected_answers": [
+          "help more birds",
+          "summer heat",
+          "kindness"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "Where did the old banyan tree stand?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "English (India) Demo Reading (The Old Banyan Tree)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 91485,
+      "transcript": "Near the village pond stood a ve very old banyan tree Its wide green branches cool shade to tired travellers travellers Every morning parrots and squirrels chattered happily among the leaves Children from the primary school often sat underneath to read stories One summer afternoon the pond began drying up in the heat Rohan noticed tiny birds searching everywhere for cool water He brought a clean clay bowl from his courtyard and filled it Soon his friends placed three more clay bowls around the trunk Every afternoon after that birds chirped gratefully above the water bowls",
+      "words": [
+        {
+          "text": "Near",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 1120,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "village",
+          "start_ms": 1805,
+          "end_ms": 2930,
+          "gop_score": 0.54
+        },
+        {
+          "text": "pond",
+          "start_ms": 3010,
+          "end_ms": 3730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stood",
+          "start_ms": 3810,
+          "end_ms": 4645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 4725,
+          "end_ms": 5100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ve",
+          "start_ms": 5180,
+          "end_ms": 5490,
+          "gop_score": 0.44
+        },
+        {
+          "text": "very",
+          "start_ms": 5600,
+          "end_ms": 6320,
+          "gop_score": 0.89
+        },
+        {
+          "text": "old",
+          "start_ms": 6410,
+          "end_ms": 7015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "banyan",
+          "start_ms": 7095,
+          "end_ms": 8045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "tree",
+          "start_ms": 8125,
+          "end_ms": 8845,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Its",
+          "start_ms": 9285,
+          "end_ms": 9890,
+          "gop_score": 0.93
+        },
+        {
+          "text": "wide",
+          "start_ms": 9970,
+          "end_ms": 10690,
+          "gop_score": 0.93
+        },
+        {
+          "text": "green",
+          "start_ms": 10770,
+          "end_ms": 11605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "branches",
+          "start_ms": 11685,
+          "end_ms": 12865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "cool",
+          "start_ms": 12945,
+          "end_ms": 13665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "shade",
+          "start_ms": 13745,
+          "end_ms": 14580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "to",
+          "start_ms": 14660,
+          "end_ms": 15150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "tired",
+          "start_ms": 15230,
+          "end_ms": 16065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "travellers",
+          "start_ms": 16145,
+          "end_ms": 17515,
+          "gop_score": 0.86
+        },
+        {
+          "text": "travellers",
+          "start_ms": 17625,
+          "end_ms": 19035,
+          "gop_score": 0.91
+        },
+        {
+          "text": "Every",
+          "start_ms": 19480,
+          "end_ms": 20315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "morning",
+          "start_ms": 20395,
+          "end_ms": 21460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "parrots",
+          "start_ms": 21540,
+          "end_ms": 22605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 22685,
+          "end_ms": 23290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "squirrels",
+          "start_ms": 23370,
+          "end_ms": 24665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "chattered",
+          "start_ms": 24745,
+          "end_ms": 26040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "happily",
+          "start_ms": 26120,
+          "end_ms": 27185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "among",
+          "start_ms": 27265,
+          "end_ms": 28100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 28180,
+          "end_ms": 28785,
+          "gop_score": 0.31
+        },
+        {
+          "text": "leaves",
+          "start_ms": 28880,
+          "end_ms": 29830,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Children",
+          "start_ms": 30270,
+          "end_ms": 31450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "from",
+          "start_ms": 31530,
+          "end_ms": 32250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 32330,
+          "end_ms": 32935,
+          "gop_score": 0.93
+        },
+        {
+          "text": "primary",
+          "start_ms": 33015,
+          "end_ms": 34080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "school",
+          "start_ms": 34160,
+          "end_ms": 35110,
+          "gop_score": 0.93
+        },
+        {
+          "text": "often",
+          "start_ms": 35190,
+          "end_ms": 36025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sat",
+          "start_ms": 36105,
+          "end_ms": 36710,
+          "gop_score": 0.93
+        },
+        {
+          "text": "underneath",
+          "start_ms": 36790,
+          "end_ms": 38200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "to",
+          "start_ms": 38280,
+          "end_ms": 38770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "read",
+          "start_ms": 38850,
+          "end_ms": 39570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stories",
+          "start_ms": 39650,
+          "end_ms": 40715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "One",
+          "start_ms": 41155,
+          "end_ms": 41760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "summer",
+          "start_ms": 41840,
+          "end_ms": 42790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "afternoon",
+          "start_ms": 42870,
+          "end_ms": 44165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 44245,
+          "end_ms": 44850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "pond",
+          "start_ms": 44930,
+          "end_ms": 45650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "began",
+          "start_ms": 45730,
+          "end_ms": 46565,
+          "gop_score": 0.93
+        },
+        {
+          "text": "drying",
+          "start_ms": 46645,
+          "end_ms": 47595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "up",
+          "start_ms": 47675,
+          "end_ms": 48165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "in",
+          "start_ms": 48245,
+          "end_ms": 48735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 48815,
+          "end_ms": 49420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "heat",
+          "start_ms": 49500,
+          "end_ms": 50220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Rohan",
+          "start_ms": 50660,
+          "end_ms": 51495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "noticed",
+          "start_ms": 51575,
+          "end_ms": 52640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "tiny",
+          "start_ms": 52720,
+          "end_ms": 53440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "birds",
+          "start_ms": 53520,
+          "end_ms": 54355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "searching",
+          "start_ms": 54435,
+          "end_ms": 55730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "everywhere",
+          "start_ms": 55810,
+          "end_ms": 57220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "for",
+          "start_ms": 57300,
+          "end_ms": 57905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "cool",
+          "start_ms": 57985,
+          "end_ms": 58705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "water",
+          "start_ms": 58785,
+          "end_ms": 59620,
+          "gop_score": 0.93
+        },
+        {
+          "text": "He",
+          "start_ms": 60060,
+          "end_ms": 60550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "brought",
+          "start_ms": 60630,
+          "end_ms": 61695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 61775,
+          "end_ms": 62150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "clean",
+          "start_ms": 62230,
+          "end_ms": 63065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "clay",
+          "start_ms": 63145,
+          "end_ms": 63865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bowl",
+          "start_ms": 63945,
+          "end_ms": 64665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "from",
+          "start_ms": 64745,
+          "end_ms": 65465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "his",
+          "start_ms": 65545,
+          "end_ms": 66150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "courtyard",
+          "start_ms": 66230,
+          "end_ms": 67525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 67605,
+          "end_ms": 68210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "filled",
+          "start_ms": 68290,
+          "end_ms": 69240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "it",
+          "start_ms": 69320,
+          "end_ms": 69810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Soon",
+          "start_ms": 70250,
+          "end_ms": 70970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "his",
+          "start_ms": 71050,
+          "end_ms": 71655,
+          "gop_score": 0.93
+        },
+        {
+          "text": "friends",
+          "start_ms": 71735,
+          "end_ms": 72800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "placed",
+          "start_ms": 72880,
+          "end_ms": 73830,
+          "gop_score": 0.93
+        },
+        {
+          "text": "three",
+          "start_ms": 73910,
+          "end_ms": 74745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "more",
+          "start_ms": 74825,
+          "end_ms": 75545,
+          "gop_score": 0.93
+        },
+        {
+          "text": "clay",
+          "start_ms": 75625,
+          "end_ms": 76345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bowls",
+          "start_ms": 76425,
+          "end_ms": 77260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "around",
+          "start_ms": 77340,
+          "end_ms": 78290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 78370,
+          "end_ms": 78975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "trunk",
+          "start_ms": 79055,
+          "end_ms": 79890,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Every",
+          "start_ms": 80330,
+          "end_ms": 81165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "afternoon",
+          "start_ms": 81245,
+          "end_ms": 82540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "after",
+          "start_ms": 82620,
+          "end_ms": 83455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "that",
+          "start_ms": 83535,
+          "end_ms": 84255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "birds",
+          "start_ms": 84335,
+          "end_ms": 85170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "chirped",
+          "start_ms": 85250,
+          "end_ms": 86315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "gratefully",
+          "start_ms": 86395,
+          "end_ms": 87805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "above",
+          "start_ms": 87885,
+          "end_ms": 88720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 88800,
+          "end_ms": 89405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "water",
+          "start_ms": 89485,
+          "end_ms": 90320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bowls",
+          "start_ms": 90400,
+          "end_ms": 91235,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 8845
+        },
+        {
+          "start_ms": 9285,
+          "end_ms": 19040
+        },
+        {
+          "start_ms": 19480,
+          "end_ms": 29830
+        },
+        {
+          "start_ms": 30270,
+          "end_ms": 40715
+        },
+        {
+          "start_ms": 41155,
+          "end_ms": 50220
+        },
+        {
+          "start_ms": 50660,
+          "end_ms": 59620
+        },
+        {
+          "start_ms": 60060,
+          "end_ms": 69810
+        },
+        {
+          "start_ms": 70250,
+          "end_ms": 79890
+        },
+        {
+          "start_ms": 80330,
+          "end_ms": 91235
+        }
+      ]
+    }
+  },
+  {
+    "id": "en-g3-library",
+    "lang": "en-IN",
+    "grade": 3,
+    "level": 2,
+    "stage_kind": "passage",
+    "title": "The Travelling Book Box",
+    "title_en": "The Travelling Book Box",
+    "text": "Every Tuesday, a blue metal trunk arrived at our village school. Inside the trunk were sixty colourful picture books in two languages. Our teacher called it the travelling library box. Nisha chose a story about a brave little river turtle. She read the pages slowly and traced every new word carefully. When she reached a tricky word, she sounded out each letter. That evening, Nisha read the whole story aloud to her grandmother. Grandmother laughed at the funny ending and asked for another chapter. Nisha felt proud because reading let her share joy at home.",
+    "sentences": [
+      "Every Tuesday, a blue metal trunk arrived at our village school.",
+      "Inside the trunk were sixty colourful picture books in two languages.",
+      "Our teacher called it the travelling library box.",
+      "Nisha chose a story about a brave little river turtle.",
+      "She read the pages slowly and traced every new word carefully.",
+      "When she reached a tricky word, she sounded out each letter.",
+      "That evening, Nisha read the whole story aloud to her grandmother.",
+      "Grandmother laughed at the funny ending and asked for another chapter.",
+      "Nisha felt proud because reading let her share joy at home."
+    ],
+    "sentence_count": 9,
+    "word_count": 95,
+    "akshara_count": 455,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      1,
+      10,
+      21,
+      29,
+      39,
+      50,
+      56,
+      61,
+      63,
+      72,
+      83,
+      94
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63,
+      71,
+      79,
+      87
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL2-6.7",
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "On which day did the blue trunk arrive?",
+        "prompt_en": "Which day did the trunk arrive?",
+        "expected_answers": [
+          "Tuesday"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "Who did Nisha read the story aloud to at home?",
+        "prompt_en": "Who did Nisha read to?",
+        "expected_answers": [
+          "grandmother",
+          "her grandmother"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "What does 'tricky word' mean?",
+        "prompt_en": "What does tricky word mean?",
+        "expected_answers": [
+          "hard word",
+          "difficult word"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "How did Nisha figure out the tricky word?",
+        "prompt_en": "How did Nisha read the tricky word?",
+        "expected_answers": [
+          "sounded out letters",
+          "read slowly"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "On which day did the blue trunk arrive?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "English (India) Demo Reading (The Travelling Book Box)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 88265,
+      "transcript": "Every Tuesday a blue metal trunk arr arrived at our village school Inside the trunk sixty colourful picture books in in two languages Our teacher called it the travelling Tuesday box Nisha chose a story about a brave little river turtle She read the pages slowly and traced every new word carefully When she reached a tricky word she sounded out each letter That evening Nisha read the whole story aloud to her grandmother Grandmother laughed at the funny ending and asked for another chapter Nisha felt proud because reading let her share joy at home",
+      "words": [
+        {
+          "text": "Every",
+          "start_ms": 320,
+          "end_ms": 1155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Tuesday",
+          "start_ms": 1235,
+          "end_ms": 2300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 2380,
+          "end_ms": 2815,
+          "gop_score": 0.54
+        },
+        {
+          "text": "blue",
+          "start_ms": 2895,
+          "end_ms": 3615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "metal",
+          "start_ms": 3695,
+          "end_ms": 4530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "trunk",
+          "start_ms": 4610,
+          "end_ms": 5445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "arr",
+          "start_ms": 5525,
+          "end_ms": 5835,
+          "gop_score": 0.44
+        },
+        {
+          "text": "arrived",
+          "start_ms": 5945,
+          "end_ms": 7010,
+          "gop_score": 0.89
+        },
+        {
+          "text": "at",
+          "start_ms": 7100,
+          "end_ms": 7590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "our",
+          "start_ms": 7670,
+          "end_ms": 8275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "village",
+          "start_ms": 8355,
+          "end_ms": 9420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "school",
+          "start_ms": 9500,
+          "end_ms": 10450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Inside",
+          "start_ms": 10890,
+          "end_ms": 11840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 11920,
+          "end_ms": 12525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "trunk",
+          "start_ms": 12605,
+          "end_ms": 13440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sixty",
+          "start_ms": 13520,
+          "end_ms": 14355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "colourful",
+          "start_ms": 14435,
+          "end_ms": 15730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "picture",
+          "start_ms": 15810,
+          "end_ms": 16875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "books",
+          "start_ms": 16955,
+          "end_ms": 17790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "in",
+          "start_ms": 17870,
+          "end_ms": 18320,
+          "gop_score": 0.86
+        },
+        {
+          "text": "in",
+          "start_ms": 18430,
+          "end_ms": 18920,
+          "gop_score": 0.91
+        },
+        {
+          "text": "two",
+          "start_ms": 19005,
+          "end_ms": 19610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "languages",
+          "start_ms": 19690,
+          "end_ms": 20985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Our",
+          "start_ms": 21425,
+          "end_ms": 22030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "teacher",
+          "start_ms": 22110,
+          "end_ms": 23175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "called",
+          "start_ms": 23255,
+          "end_ms": 24205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "it",
+          "start_ms": 24285,
+          "end_ms": 24775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 24855,
+          "end_ms": 25460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "travelling",
+          "start_ms": 25540,
+          "end_ms": 26950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Tuesday",
+          "start_ms": 27030,
+          "end_ms": 28095,
+          "gop_score": 0.31
+        },
+        {
+          "text": "box",
+          "start_ms": 28190,
+          "end_ms": 28795,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Nisha",
+          "start_ms": 29235,
+          "end_ms": 30070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "chose",
+          "start_ms": 30150,
+          "end_ms": 30985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 31065,
+          "end_ms": 31440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "story",
+          "start_ms": 31520,
+          "end_ms": 32355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "about",
+          "start_ms": 32435,
+          "end_ms": 33270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 33350,
+          "end_ms": 33725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "brave",
+          "start_ms": 33805,
+          "end_ms": 34640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "little",
+          "start_ms": 34720,
+          "end_ms": 35670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "river",
+          "start_ms": 35750,
+          "end_ms": 36585,
+          "gop_score": 0.93
+        },
+        {
+          "text": "turtle",
+          "start_ms": 36665,
+          "end_ms": 37615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "She",
+          "start_ms": 38055,
+          "end_ms": 38660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "read",
+          "start_ms": 38740,
+          "end_ms": 39460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 39540,
+          "end_ms": 40145,
+          "gop_score": 0.93
+        },
+        {
+          "text": "pages",
+          "start_ms": 40225,
+          "end_ms": 41060,
+          "gop_score": 0.93
+        },
+        {
+          "text": "slowly",
+          "start_ms": 41140,
+          "end_ms": 42090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 42170,
+          "end_ms": 42775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "traced",
+          "start_ms": 42855,
+          "end_ms": 43805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "every",
+          "start_ms": 43885,
+          "end_ms": 44720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "new",
+          "start_ms": 44800,
+          "end_ms": 45405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "word",
+          "start_ms": 45485,
+          "end_ms": 46205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "carefully",
+          "start_ms": 46285,
+          "end_ms": 47580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "When",
+          "start_ms": 48020,
+          "end_ms": 48740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "she",
+          "start_ms": 48820,
+          "end_ms": 49425,
+          "gop_score": 0.93
+        },
+        {
+          "text": "reached",
+          "start_ms": 49505,
+          "end_ms": 50570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 50650,
+          "end_ms": 51025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "tricky",
+          "start_ms": 51105,
+          "end_ms": 52055,
+          "gop_score": 0.93
+        },
+        {
+          "text": "word",
+          "start_ms": 52135,
+          "end_ms": 52855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "she",
+          "start_ms": 52935,
+          "end_ms": 53540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sounded",
+          "start_ms": 53620,
+          "end_ms": 54685,
+          "gop_score": 0.93
+        },
+        {
+          "text": "out",
+          "start_ms": 54765,
+          "end_ms": 55370,
+          "gop_score": 0.93
+        },
+        {
+          "text": "each",
+          "start_ms": 55450,
+          "end_ms": 56170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "letter",
+          "start_ms": 56250,
+          "end_ms": 57200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "That",
+          "start_ms": 57640,
+          "end_ms": 58360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "evening",
+          "start_ms": 58440,
+          "end_ms": 59505,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Nisha",
+          "start_ms": 59585,
+          "end_ms": 60420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "read",
+          "start_ms": 60500,
+          "end_ms": 61220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 61300,
+          "end_ms": 61905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "whole",
+          "start_ms": 61985,
+          "end_ms": 62820,
+          "gop_score": 0.93
+        },
+        {
+          "text": "story",
+          "start_ms": 62900,
+          "end_ms": 63735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "aloud",
+          "start_ms": 63815,
+          "end_ms": 64650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "to",
+          "start_ms": 64730,
+          "end_ms": 65220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "her",
+          "start_ms": 65300,
+          "end_ms": 65905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "grandmother",
+          "start_ms": 65985,
+          "end_ms": 67510,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Grandmother",
+          "start_ms": 67950,
+          "end_ms": 69475,
+          "gop_score": 0.93
+        },
+        {
+          "text": "laughed",
+          "start_ms": 69555,
+          "end_ms": 70620,
+          "gop_score": 0.93
+        },
+        {
+          "text": "at",
+          "start_ms": 70700,
+          "end_ms": 71190,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 71270,
+          "end_ms": 71875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "funny",
+          "start_ms": 71955,
+          "end_ms": 72790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ending",
+          "start_ms": 72870,
+          "end_ms": 73820,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 73900,
+          "end_ms": 74505,
+          "gop_score": 0.93
+        },
+        {
+          "text": "asked",
+          "start_ms": 74585,
+          "end_ms": 75420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "for",
+          "start_ms": 75500,
+          "end_ms": 76105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "another",
+          "start_ms": 76185,
+          "end_ms": 77250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "chapter",
+          "start_ms": 77330,
+          "end_ms": 78395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Nisha",
+          "start_ms": 78835,
+          "end_ms": 79670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "felt",
+          "start_ms": 79750,
+          "end_ms": 80470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "proud",
+          "start_ms": 80550,
+          "end_ms": 81385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "because",
+          "start_ms": 81465,
+          "end_ms": 82530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "reading",
+          "start_ms": 82610,
+          "end_ms": 83675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "let",
+          "start_ms": 83755,
+          "end_ms": 84360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "her",
+          "start_ms": 84440,
+          "end_ms": 85045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "share",
+          "start_ms": 85125,
+          "end_ms": 85960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "joy",
+          "start_ms": 86040,
+          "end_ms": 86645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "at",
+          "start_ms": 86725,
+          "end_ms": 87215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "home",
+          "start_ms": 87295,
+          "end_ms": 88015,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 10450
+        },
+        {
+          "start_ms": 10890,
+          "end_ms": 20985
+        },
+        {
+          "start_ms": 21425,
+          "end_ms": 28795
+        },
+        {
+          "start_ms": 29235,
+          "end_ms": 37615
+        },
+        {
+          "start_ms": 38055,
+          "end_ms": 47580
+        },
+        {
+          "start_ms": 48020,
+          "end_ms": 57200
+        },
+        {
+          "start_ms": 57640,
+          "end_ms": 67510
+        },
+        {
+          "start_ms": 67950,
+          "end_ms": 78395
+        },
+        {
+          "start_ms": 78835,
+          "end_ms": 88015
+        }
+      ]
+    }
+  },
+  {
+    "id": "en-g3-train",
+    "lang": "en-IN",
+    "grade": 3,
+    "level": 3,
+    "stage_kind": "passage",
+    "title": "First Journey by Train",
+    "title_en": "First Journey by Train",
+    "text": "Vikram waited eagerly on the busy railway platform with his mother. He held his small ticket tightly and read the platform signboard. Soon the long blue train whistled loudly and rolled to a stop. Vikram climbed up carefully and found his seat beside the window. As the train started moving, green fields rushed past like a painting. He counted white cranes standing quietly near muddy canals. At a small station, a vendor sold sweet oranges in brown paper bags. Vikram peeled an orange and noticed how neat the station clock looked. When they reached his aunt's town, he wanted to write about every sight.",
+    "sentences": [
+      "Vikram waited eagerly on the busy railway platform with his mother.",
+      "He held his small ticket tightly and read the platform signboard.",
+      "Soon the long blue train whistled loudly and rolled to a stop.",
+      "Vikram climbed up carefully and found his seat beside the window.",
+      "As the train started moving, green fields rushed past like a painting.",
+      "He counted white cranes standing quietly near muddy canals.",
+      "At a small station, a vendor sold sweet oranges in brown paper bags.",
+      "Vikram peeled an orange and noticed how neat the station clock looked.",
+      "When they reached his aunt's town, he wanted to write about every sight."
+    ],
+    "sentence_count": 9,
+    "word_count": 104,
+    "akshara_count": 490,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      10,
+      21,
+      33,
+      44,
+      49,
+      56,
+      65,
+      69,
+      78,
+      90,
+      96,
+      103
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55,
+      63,
+      71,
+      79,
+      87,
+      95
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL2-6.7",
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "What did Vikram read while waiting on the platform?",
+        "prompt_en": "What did Vikram read?",
+        "expected_answers": [
+          "signboard",
+          "platform signboard"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "What fruit did the vendor sell at the small station?",
+        "prompt_en": "What fruit did the vendor sell?",
+        "expected_answers": [
+          "oranges",
+          "sweet oranges"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "What does 'eagerly' mean?",
+        "prompt_en": "What does eagerly mean?",
+        "expected_answers": [
+          "excitedly",
+          "happily waiting"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "Why did Vikram want to write about the journey?",
+        "prompt_en": "Why did Vikram want to write?",
+        "expected_answers": [
+          "first journey",
+          "exciting sights",
+          "remember it"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "What did Vikram read while waiting on the platform?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "English (India) Demo Reading (First Journey by Train)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 95350,
+      "transcript": "Vikram waited eagerly on the busy rai railway platform with his mother He held his ticket tightly and read the the platform signboard Soon the long blue train whistled waited and rolled to a stop Vikram climbed up carefully and found his seat beside the window As the train started moving green fields rushed past like a painting He counted white cranes standing quietly near muddy canals At a small station a vendor sold sweet oranges in brown paper bags Vikram peeled an orange and noticed how neat the station clock looked When they reached his aunts town he wanted to write about every sight",
+      "words": [
+        {
+          "text": "Vikram",
+          "start_ms": 320,
+          "end_ms": 1270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "waited",
+          "start_ms": 1350,
+          "end_ms": 2300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "eagerly",
+          "start_ms": 2380,
+          "end_ms": 3505,
+          "gop_score": 0.54
+        },
+        {
+          "text": "on",
+          "start_ms": 3585,
+          "end_ms": 4075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 4155,
+          "end_ms": 4760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "busy",
+          "start_ms": 4840,
+          "end_ms": 5560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "rai",
+          "start_ms": 5640,
+          "end_ms": 5950,
+          "gop_score": 0.44
+        },
+        {
+          "text": "railway",
+          "start_ms": 6060,
+          "end_ms": 7125,
+          "gop_score": 0.89
+        },
+        {
+          "text": "platform",
+          "start_ms": 7215,
+          "end_ms": 8395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "with",
+          "start_ms": 8475,
+          "end_ms": 9195,
+          "gop_score": 0.93
+        },
+        {
+          "text": "his",
+          "start_ms": 9275,
+          "end_ms": 9880,
+          "gop_score": 0.93
+        },
+        {
+          "text": "mother",
+          "start_ms": 9960,
+          "end_ms": 10910,
+          "gop_score": 0.93
+        },
+        {
+          "text": "He",
+          "start_ms": 11350,
+          "end_ms": 11840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "held",
+          "start_ms": 11920,
+          "end_ms": 12640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "his",
+          "start_ms": 12720,
+          "end_ms": 13325,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ticket",
+          "start_ms": 13405,
+          "end_ms": 14355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "tightly",
+          "start_ms": 14435,
+          "end_ms": 15500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 15580,
+          "end_ms": 16185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "read",
+          "start_ms": 16265,
+          "end_ms": 16985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 17065,
+          "end_ms": 17630,
+          "gop_score": 0.86
+        },
+        {
+          "text": "the",
+          "start_ms": 17740,
+          "end_ms": 18345,
+          "gop_score": 0.91
+        },
+        {
+          "text": "platform",
+          "start_ms": 18430,
+          "end_ms": 19610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "signboard",
+          "start_ms": 19690,
+          "end_ms": 20985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Soon",
+          "start_ms": 21425,
+          "end_ms": 22145,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 22225,
+          "end_ms": 22830,
+          "gop_score": 0.93
+        },
+        {
+          "text": "long",
+          "start_ms": 22910,
+          "end_ms": 23630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "blue",
+          "start_ms": 23710,
+          "end_ms": 24430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "train",
+          "start_ms": 24510,
+          "end_ms": 25345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "whistled",
+          "start_ms": 25425,
+          "end_ms": 26605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "waited",
+          "start_ms": 26685,
+          "end_ms": 27635,
+          "gop_score": 0.31
+        },
+        {
+          "text": "and",
+          "start_ms": 27730,
+          "end_ms": 28335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "rolled",
+          "start_ms": 28415,
+          "end_ms": 29365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "to",
+          "start_ms": 29445,
+          "end_ms": 29935,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 30015,
+          "end_ms": 30390,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stop",
+          "start_ms": 30470,
+          "end_ms": 31190,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Vikram",
+          "start_ms": 31630,
+          "end_ms": 32580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "climbed",
+          "start_ms": 32660,
+          "end_ms": 33725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "up",
+          "start_ms": 33805,
+          "end_ms": 34295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "carefully",
+          "start_ms": 34375,
+          "end_ms": 35670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 35750,
+          "end_ms": 36355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "found",
+          "start_ms": 36435,
+          "end_ms": 37270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "his",
+          "start_ms": 37350,
+          "end_ms": 37955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "seat",
+          "start_ms": 38035,
+          "end_ms": 38755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "beside",
+          "start_ms": 38835,
+          "end_ms": 39785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 39865,
+          "end_ms": 40470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "window",
+          "start_ms": 40550,
+          "end_ms": 41500,
+          "gop_score": 0.93
+        },
+        {
+          "text": "As",
+          "start_ms": 41940,
+          "end_ms": 42430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 42510,
+          "end_ms": 43115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "train",
+          "start_ms": 43195,
+          "end_ms": 44030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "started",
+          "start_ms": 44110,
+          "end_ms": 45175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "moving",
+          "start_ms": 45255,
+          "end_ms": 46205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "green",
+          "start_ms": 46285,
+          "end_ms": 47120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "fields",
+          "start_ms": 47200,
+          "end_ms": 48150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "rushed",
+          "start_ms": 48230,
+          "end_ms": 49180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "past",
+          "start_ms": 49260,
+          "end_ms": 49980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "like",
+          "start_ms": 50060,
+          "end_ms": 50780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 50860,
+          "end_ms": 51235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "painting",
+          "start_ms": 51315,
+          "end_ms": 52495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "He",
+          "start_ms": 52935,
+          "end_ms": 53425,
+          "gop_score": 0.93
+        },
+        {
+          "text": "counted",
+          "start_ms": 53505,
+          "end_ms": 54570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "white",
+          "start_ms": 54650,
+          "end_ms": 55485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "cranes",
+          "start_ms": 55565,
+          "end_ms": 56515,
+          "gop_score": 0.93
+        },
+        {
+          "text": "standing",
+          "start_ms": 56595,
+          "end_ms": 57775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "quietly",
+          "start_ms": 57855,
+          "end_ms": 58920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "near",
+          "start_ms": 59000,
+          "end_ms": 59720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "muddy",
+          "start_ms": 59800,
+          "end_ms": 60635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "canals",
+          "start_ms": 60715,
+          "end_ms": 61665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "At",
+          "start_ms": 62105,
+          "end_ms": 62595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 62675,
+          "end_ms": 63050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "small",
+          "start_ms": 63130,
+          "end_ms": 63965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "station",
+          "start_ms": 64045,
+          "end_ms": 65110,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 65190,
+          "end_ms": 65565,
+          "gop_score": 0.93
+        },
+        {
+          "text": "vendor",
+          "start_ms": 65645,
+          "end_ms": 66595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sold",
+          "start_ms": 66675,
+          "end_ms": 67395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sweet",
+          "start_ms": 67475,
+          "end_ms": 68310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "oranges",
+          "start_ms": 68390,
+          "end_ms": 69455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "in",
+          "start_ms": 69535,
+          "end_ms": 70025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "brown",
+          "start_ms": 70105,
+          "end_ms": 70940,
+          "gop_score": 0.93
+        },
+        {
+          "text": "paper",
+          "start_ms": 71020,
+          "end_ms": 71855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bags",
+          "start_ms": 71935,
+          "end_ms": 72655,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Vikram",
+          "start_ms": 73095,
+          "end_ms": 74045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "peeled",
+          "start_ms": 74125,
+          "end_ms": 75075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "an",
+          "start_ms": 75155,
+          "end_ms": 75645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "orange",
+          "start_ms": 75725,
+          "end_ms": 76675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 76755,
+          "end_ms": 77360,
+          "gop_score": 0.93
+        },
+        {
+          "text": "noticed",
+          "start_ms": 77440,
+          "end_ms": 78505,
+          "gop_score": 0.93
+        },
+        {
+          "text": "how",
+          "start_ms": 78585,
+          "end_ms": 79190,
+          "gop_score": 0.93
+        },
+        {
+          "text": "neat",
+          "start_ms": 79270,
+          "end_ms": 79990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 80070,
+          "end_ms": 80675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "station",
+          "start_ms": 80755,
+          "end_ms": 81820,
+          "gop_score": 0.93
+        },
+        {
+          "text": "clock",
+          "start_ms": 81900,
+          "end_ms": 82735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "looked",
+          "start_ms": 82815,
+          "end_ms": 83765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "When",
+          "start_ms": 84205,
+          "end_ms": 84925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "they",
+          "start_ms": 85005,
+          "end_ms": 85725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "reached",
+          "start_ms": 85805,
+          "end_ms": 86870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "his",
+          "start_ms": 86950,
+          "end_ms": 87555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "aunts",
+          "start_ms": 87635,
+          "end_ms": 88470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "town",
+          "start_ms": 88550,
+          "end_ms": 89270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "he",
+          "start_ms": 89350,
+          "end_ms": 89840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "wanted",
+          "start_ms": 89920,
+          "end_ms": 90870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "to",
+          "start_ms": 90950,
+          "end_ms": 91440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "write",
+          "start_ms": 91520,
+          "end_ms": 92355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "about",
+          "start_ms": 92435,
+          "end_ms": 93270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "every",
+          "start_ms": 93350,
+          "end_ms": 94185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sight",
+          "start_ms": 94265,
+          "end_ms": 95100,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 10910
+        },
+        {
+          "start_ms": 11350,
+          "end_ms": 20985
+        },
+        {
+          "start_ms": 21425,
+          "end_ms": 31190
+        },
+        {
+          "start_ms": 31630,
+          "end_ms": 41500
+        },
+        {
+          "start_ms": 41940,
+          "end_ms": 52495
+        },
+        {
+          "start_ms": 52935,
+          "end_ms": 61665
+        },
+        {
+          "start_ms": 62105,
+          "end_ms": 72655
+        },
+        {
+          "start_ms": 73095,
+          "end_ms": 83765
+        },
+        {
+          "start_ms": 84205,
+          "end_ms": 95100
         }
       ]
     }

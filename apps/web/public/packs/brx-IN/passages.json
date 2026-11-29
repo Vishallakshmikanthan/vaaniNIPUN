@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "brx-g0-akhar",
+    "lang": "brx-IN",
+    "grade": 0,
+    "level": 1,
+    "stage_kind": "balvatika",
+    "title": "आखर आरो गोरलै सोदोब",
+    "title_en": "Letters & Simple Words",
+    "text": "दै न बिबार दाउ माय बिफां",
+    "sentences": [
+      "दै न बिबार दाउ माय बिफां"
+    ],
+    "sentence_count": 1,
+    "word_count": 6,
+    "akshara_count": 11,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [],
+    "line_break_indices": [],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 3.5a",
+      "ECL1 3.6a",
+      "ECL1 3.8b"
+    ],
+    "questions": [],
+    "balvatika_cards": {
+      "letters": [
+        "अ",
+        "आ",
+        "क",
+        "म",
+        "ल",
+        "न",
+        "र",
+        "ब"
+      ],
+      "simple_words": [
+        "दै",
+        "न",
+        "बिबार",
+        "दाउ",
+        "माय",
+        "बिफां"
+      ]
+    },
+    "comprehension_prompt": "",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Bodo Demo Reading (Letters & Simple Words)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 3795,
+      "transcript": "दै न बिबार दाउ माय बिफां",
+      "words": [
+        {
+          "text": "दै",
+          "start_ms": 320,
+          "end_ms": 695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "न",
+          "start_ms": 775,
+          "end_ms": 1150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिबार",
+          "start_ms": 1230,
+          "end_ms": 1835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दाउ",
+          "start_ms": 1915,
+          "end_ms": 2405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "माय",
+          "start_ms": 2485,
+          "end_ms": 2975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिफां",
+          "start_ms": 3055,
+          "end_ms": 3545,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3545
+        }
+      ]
+    }
+  },
+  {
+    "id": "brx-g1-dau",
+    "lang": "brx-IN",
+    "grade": 1,
+    "level": 1,
+    "stage_kind": "class1_sentences",
+    "title": "फिसा दाउ",
+    "title_en": "Little Bird",
+    "text": "फिसा दाउ बिफांआव जिरायदों। बियो गोदै फिथाय जादों। गथफोरा नुनानै मिनिदों।",
+    "sentences": [
+      "फिसा दाउ बिफांआव जिरायदों।",
+      "बियो गोदै फिथाय जादों।",
+      "गथफोरा नुनानै मिनिदों।"
+    ],
+    "sentence_count": 3,
+    "word_count": 11,
+    "akshara_count": 31,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      3,
+      7,
+      10
+    ],
+    "line_break_indices": [
+      7
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 4.6",
+      "ECL1 4.8"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "दाउआ मा जादों?",
+        "prompt_en": "What did the bird eat?",
+        "expected_answers": [
+          "फिथाय"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "दाउआ मा जादों?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Bodo Demo Reading (Little Bird)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 8515,
+      "transcript": "फिसा दाउ बिफांआव जिरायदों बियो गोदै फिथाय जादों गथफोरा नुनानै मिनिदों",
+      "words": [
+        {
+          "text": "फिसा",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दाउ",
+          "start_ms": 890,
+          "end_ms": 1380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिफांआव",
+          "start_ms": 1460,
+          "end_ms": 2180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जिरायदों",
+          "start_ms": 2260,
+          "end_ms": 2980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बियो",
+          "start_ms": 3420,
+          "end_ms": 3910,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोदै",
+          "start_ms": 3990,
+          "end_ms": 4480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फिथाय",
+          "start_ms": 4560,
+          "end_ms": 5165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जादों",
+          "start_ms": 5245,
+          "end_ms": 5735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गथफोरा",
+          "start_ms": 6175,
+          "end_ms": 6895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "नुनानै",
+          "start_ms": 6975,
+          "end_ms": 7580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मिनिदों",
+          "start_ms": 7660,
+          "end_ms": 8265,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 2980
+        },
+        {
+          "start_ms": 3420,
+          "end_ms": 5735
+        },
+        {
+          "start_ms": 6175,
+          "end_ms": 8265
+        }
+      ]
+    }
+  },
+  {
+    "id": "brx-g2-bary",
+    "lang": "brx-IN",
+    "grade": 2,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "फुंनि बारि",
+    "title_en": "Morning Garden",
+    "text": "फुंनि साना हाजोनिफ्राय ओंखारबोबाय। माइनावा बारिनि बिफांफोराव गोजों दै होदों। बारियाव गोमो आरो गोजा बिबार बारदोंमोन। बे समाव मोनसे सिखिरि बिबाराव जिरायबाय। माइनावा सिरि सिरि सिखिरिखौ नायबाय थाबाय। गुसु बार बारनायाव गोथां बिलाइफोरा मावबाय। आबैआ माइनावनो गुदुं गाइखेर आरो पिथा होबाय। माइनावा गोजोनै फरायसालियाव थांबाय।",
+    "sentences": [
+      "फुंनि साना हाजोनिफ्राय ओंखारबोबाय।",
+      "माइनावा बारिनि बिफांफोराव गोजों दै होदों।",
+      "बारियाव गोमो आरो गोजा बिबार बारदोंमोन।",
+      "बे समाव मोनसे सिखिरि बिबाराव जिरायबाय।",
+      "माइनावा सिरि सिरि सिखिरिखौ नायबाय थाबाय।",
+      "गुसु बार बारनायाव गोथां बिलाइफोरा मावबाय।",
+      "आबैआ माइनावनो गुदुं गाइखेर आरो पिथा होबाय।",
+      "माइनावा गोजोनै फरायसालियाव थांबाय।"
+    ],
+    "sentence_count": 8,
+    "word_count": 45,
+    "akshara_count": 146,
+    "conjunct_ratio": 0.007,
+    "phrase_break_indices": [
+      3,
+      9,
+      15,
+      21,
+      27,
+      33,
+      40,
+      44
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 5.5c",
+      "ECL1 5.6"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "माइनावा बिफांफोराव मा होदों?",
+        "prompt_en": "What did Mainao pour on plants?",
+        "expected_answers": [
+          "दै",
+          "पानी"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "vocabulary",
+        "prompt": "बिबार नि ओंथिया मा?",
+        "prompt_en": "What does 'bibar' mean?",
+        "expected_answers": [
+          "फूल",
+          "flower"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "inference",
+        "prompt": "माइनावा मानो सिरि सिरि नायबाय?",
+        "prompt_en": "Why did Mainao watch quietly?",
+        "expected_answers": [
+          "बिरलांगोन"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "माइनावा बिफांफोराव मा होदों?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Bodo Demo Reading (Morning Garden)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 35600,
+      "transcript": "फुंनि साना हाजोनिफ्राय ओंखारबोबाय माइनावा बारिनि बिफां बिफांफोराव गोजों दै होदों बारियाव गोमो आरो गोजा बारदोंमोन बे समाव मोनसे सिखिरि सिखिरि बिबाराव जिरायबाय माइनावा सिरि सिरि सिखिरिखौ नायबाय थाबाय साना बार बारनायाव गोथां बिलाइफोरा मावबाय आबैआ माइनावनो गुदुं गाइखेर आरो पिथा होबाय माइनावा गोजोनै फरायसालियाव थांबाय",
+      "words": [
+        {
+          "text": "फुंनि",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "साना",
+          "start_ms": 890,
+          "end_ms": 1380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हाजोनिफ्राय",
+          "start_ms": 1460,
+          "end_ms": 2355,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ओंखारबोबाय",
+          "start_ms": 2435,
+          "end_ms": 3385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "माइनावा",
+          "start_ms": 3825,
+          "end_ms": 4545,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बारिनि",
+          "start_ms": 4625,
+          "end_ms": 5230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिफां",
+          "start_ms": 5310,
+          "end_ms": 5620,
+          "gop_score": 0.44
+        },
+        {
+          "text": "बिफांफोराव",
+          "start_ms": 5730,
+          "end_ms": 6565,
+          "gop_score": 0.89
+        },
+        {
+          "text": "गोजों",
+          "start_ms": 6655,
+          "end_ms": 7145,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दै",
+          "start_ms": 7225,
+          "end_ms": 7600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होदों",
+          "start_ms": 7680,
+          "end_ms": 8170,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बारियाव",
+          "start_ms": 8610,
+          "end_ms": 9330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोमो",
+          "start_ms": 9410,
+          "end_ms": 9900,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आरो",
+          "start_ms": 9980,
+          "end_ms": 10470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोजा",
+          "start_ms": 10550,
+          "end_ms": 11040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बारदोंमोन",
+          "start_ms": 11120,
+          "end_ms": 11955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बे",
+          "start_ms": 12395,
+          "end_ms": 12770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "समाव",
+          "start_ms": 12850,
+          "end_ms": 13455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मोनसे",
+          "start_ms": 13535,
+          "end_ms": 14140,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सिखिरि",
+          "start_ms": 14220,
+          "end_ms": 14785,
+          "gop_score": 0.86
+        },
+        {
+          "text": "सिखिरि",
+          "start_ms": 14895,
+          "end_ms": 15500,
+          "gop_score": 0.91
+        },
+        {
+          "text": "बिबाराव",
+          "start_ms": 15585,
+          "end_ms": 16305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जिरायबाय",
+          "start_ms": 16385,
+          "end_ms": 17220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "माइनावा",
+          "start_ms": 17660,
+          "end_ms": 18380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सिरि",
+          "start_ms": 18460,
+          "end_ms": 18950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सिरि",
+          "start_ms": 19030,
+          "end_ms": 19520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सिखिरिखौ",
+          "start_ms": 19600,
+          "end_ms": 20320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "नायबाय",
+          "start_ms": 20400,
+          "end_ms": 21120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थाबाय",
+          "start_ms": 21200,
+          "end_ms": 21805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "साना",
+          "start_ms": 22245,
+          "end_ms": 22735,
+          "gop_score": 0.31
+        },
+        {
+          "text": "बार",
+          "start_ms": 22830,
+          "end_ms": 23320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बारनायाव",
+          "start_ms": 23400,
+          "end_ms": 24235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोथां",
+          "start_ms": 24315,
+          "end_ms": 24805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिलाइफोरा",
+          "start_ms": 24885,
+          "end_ms": 25720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मावबाय",
+          "start_ms": 25800,
+          "end_ms": 26520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आबैआ",
+          "start_ms": 26960,
+          "end_ms": 27565,
+          "gop_score": 0.93
+        },
+        {
+          "text": "माइनावनो",
+          "start_ms": 27645,
+          "end_ms": 28480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गुदुं",
+          "start_ms": 28560,
+          "end_ms": 29050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गाइखेर",
+          "start_ms": 29130,
+          "end_ms": 29850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आरो",
+          "start_ms": 29930,
+          "end_ms": 30420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पिथा",
+          "start_ms": 30500,
+          "end_ms": 30990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होबाय",
+          "start_ms": 31070,
+          "end_ms": 31675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "माइनावा",
+          "start_ms": 32115,
+          "end_ms": 32835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोजोनै",
+          "start_ms": 32915,
+          "end_ms": 33520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फरायसालियाव",
+          "start_ms": 33600,
+          "end_ms": 34665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थांबाय",
+          "start_ms": 34745,
+          "end_ms": 35350,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3385
+        },
+        {
+          "start_ms": 3825,
+          "end_ms": 8170
+        },
+        {
+          "start_ms": 8610,
+          "end_ms": 11955
+        },
+        {
+          "start_ms": 12395,
+          "end_ms": 17220
+        },
+        {
+          "start_ms": 17660,
+          "end_ms": 21805
+        },
+        {
+          "start_ms": 22245,
+          "end_ms": 26520
+        },
+        {
+          "start_ms": 26960,
+          "end_ms": 31675
+        },
+        {
+          "start_ms": 32115,
+          "end_ms": 35350
+        }
+      ]
+    }
+  },
+  {
+    "id": "brx-g3-bizab",
+    "lang": "brx-IN",
+    "grade": 3,
+    "level": 1,
+    "stage_kind": "passage",
+    "title": "फरायसालिनि बिजाब खना",
+    "title_en": "School Book Corner",
+    "text": "जोंनि फरायसालिनि थाखो थामआव गोदान बिजाब खना जादों। बेयाव सावगारि गोनां गोबां सल बिजाब दं। मोनफ्रोम सनिबाराव गथफोरा मोजां मोननाय बिजाब सायखोयो। बिनाया दाउ आरो हाग्रानि सल फरायनो मोजां मोनो। बिनि लोगो राजा गिबियाव गेदेर सोदोब फरायनो गिदोंमोन। बिनाया बिनो आखर खावनानै फरायनाय फोरोंबाय। सानैबो सानफ्रोमबो जि मिनित लोगोसे फरायबाय। थाबैनो राजा थादलाबासै गासै सलखौ फरायबाय। फोरोंगिरिया गोजोननानै सानैखौबो बाखनायबाय।",
+    "sentences": [
+      "जोंनि फरायसालिनि थाखो थामआव गोदान बिजाब खना जादों।",
+      "बेयाव सावगारि गोनां गोबां सल बिजाब दं।",
+      "मोनफ्रोम सनिबाराव गथफोरा मोजां मोननाय बिजाब सायखोयो।",
+      "बिनाया दाउ आरो हाग्रानि सल फरायनो मोजां मोनो।",
+      "बिनि लोगो राजा गिबियाव गेदेर सोदोब फरायनो गिदोंमोन।",
+      "बिनाया बिनो आखर खावनानै फरायनाय फोरोंबाय।",
+      "सानैबो सानफ्रोमबो जि मिनित लोगोसे फरायबाय।",
+      "थाबैनो राजा थादलाबासै गासै सलखौ फरायबाय।",
+      "फोरोंगिरिया गोजोननानै सानैखौबो बाखनायबाय।"
+    ],
+    "sentence_count": 9,
+    "word_count": 60,
+    "akshara_count": 192,
+    "conjunct_ratio": 0.016,
+    "phrase_break_indices": [
+      7,
+      14,
+      21,
+      29,
+      37,
+      43,
+      49,
+      55,
+      59
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55
+    ],
+    "unknown_text_eligible": true,
+    "review_status": "draft_unreviewed",
+    "ecl_codes": [
+      "ECL1 6.5c",
+      "ECL1 6.6c"
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "literal",
+        "prompt": "गथफोरा बबे सानाव बिजाब सायखोयो?",
+        "prompt_en": "Which day do children pick books?",
+        "expected_answers": [
+          "सनिबार"
+        ]
+      },
+      {
+        "id": "q2",
+        "type": "literal",
+        "prompt": "राजखौ सोर मदद खालामबाय?",
+        "prompt_en": "Who helped Raj?",
+        "expected_answers": [
+          "बिना"
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "vocabulary",
+        "prompt": "लोगो नि ओंथिया मा?",
+        "prompt_en": "What does 'logo' mean?",
+        "expected_answers": [
+          "दोस्त",
+          "मित्र"
+        ]
+      },
+      {
+        "id": "q4",
+        "type": "inference",
+        "prompt": "राजा माबोरै मोजां फरायनो सोलोंबाय?",
+        "prompt_en": "How did Raj learn to read well?",
+        "expected_answers": [
+          "सानफ्रोमबो फरायनानै"
+        ]
+      }
+    ],
+    "balvatika_cards": null,
+    "comprehension_prompt": "गथफोरा बबे सानाव बिजाब सायखोयो?",
+    "author_note": "Original VaaniNIPUN FLN unseen text (draft_unreviewed — pending native educator review; zero textbook overlap).",
+    "simulator": {
+      "label": "Bodo Demo Reading (School Book Corner)",
+      "description": "Explicit judge/training demo reading with realistic pauses & miscues (never substituted during live mic recording).",
+      "duration_ms": 46335,
+      "transcript": "जोंनि फरायसालिनि थाखो थामआव गोदान बिजाब ख खना जादों बेयाव सावगारि गोनां गोबां सल बिजाब मोनफ्रोम सनिबाराव गथफोरा मोजां मोननाय मोननाय बिजाब सायखोयो बिनाया दाउ आरो हाग्रानि सल फरायनो फरायसालिनि मोनो बिनि लोगो राजा गिबियाव गेदेर सोदोब फरायनो गिदोंमोन बिनाया बिनो आखर खावनानै फरायनाय फोरोंबाय सानैबो सानफ्रोमबो जि मिनित लोगोसे फरायबाय थाबैनो राजा थादलाबासै गासै सलखौ फरायबाय फोरोंगिरिया गोजोननानै सानैखौबो बाखनायबाय",
+      "words": [
+        {
+          "text": "जोंनि",
+          "start_ms": 320,
+          "end_ms": 810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फरायसालिनि",
+          "start_ms": 890,
+          "end_ms": 1840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थाखो",
+          "start_ms": 1920,
+          "end_ms": 2470,
+          "gop_score": 0.54
+        },
+        {
+          "text": "थामआव",
+          "start_ms": 2550,
+          "end_ms": 3270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोदान",
+          "start_ms": 3350,
+          "end_ms": 3955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिजाब",
+          "start_ms": 4035,
+          "end_ms": 4640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ख",
+          "start_ms": 4720,
+          "end_ms": 5030,
+          "gop_score": 0.44
+        },
+        {
+          "text": "खना",
+          "start_ms": 5140,
+          "end_ms": 5630,
+          "gop_score": 0.89
+        },
+        {
+          "text": "जादों",
+          "start_ms": 5720,
+          "end_ms": 6210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बेयाव",
+          "start_ms": 6650,
+          "end_ms": 7255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सावगारि",
+          "start_ms": 7335,
+          "end_ms": 8055,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोनां",
+          "start_ms": 8135,
+          "end_ms": 8625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोबां",
+          "start_ms": 8705,
+          "end_ms": 9195,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सल",
+          "start_ms": 9275,
+          "end_ms": 9765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिजाब",
+          "start_ms": 9845,
+          "end_ms": 10450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मोनफ्रोम",
+          "start_ms": 10530,
+          "end_ms": 11250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सनिबाराव",
+          "start_ms": 11330,
+          "end_ms": 12165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गथफोरा",
+          "start_ms": 12245,
+          "end_ms": 12965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मोजां",
+          "start_ms": 13045,
+          "end_ms": 13535,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मोननाय",
+          "start_ms": 13615,
+          "end_ms": 14295,
+          "gop_score": 0.86
+        },
+        {
+          "text": "मोननाय",
+          "start_ms": 14405,
+          "end_ms": 15125,
+          "gop_score": 0.91
+        },
+        {
+          "text": "बिजाब",
+          "start_ms": 15210,
+          "end_ms": 15815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सायखोयो",
+          "start_ms": 15895,
+          "end_ms": 16615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिनाया",
+          "start_ms": 17055,
+          "end_ms": 17660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दाउ",
+          "start_ms": 17740,
+          "end_ms": 18230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आरो",
+          "start_ms": 18310,
+          "end_ms": 18800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हाग्रानि",
+          "start_ms": 18880,
+          "end_ms": 19485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सल",
+          "start_ms": 19565,
+          "end_ms": 20055,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फरायनो",
+          "start_ms": 20135,
+          "end_ms": 20855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फरायसालिनि",
+          "start_ms": 20935,
+          "end_ms": 21425,
+          "gop_score": 0.31
+        },
+        {
+          "text": "मोनो",
+          "start_ms": 21520,
+          "end_ms": 22010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिनि",
+          "start_ms": 22450,
+          "end_ms": 22940,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लोगो",
+          "start_ms": 23020,
+          "end_ms": 23510,
+          "gop_score": 0.93
+        },
+        {
+          "text": "राजा",
+          "start_ms": 23590,
+          "end_ms": 24080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गिबियाव",
+          "start_ms": 24160,
+          "end_ms": 24880,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गेदेर",
+          "start_ms": 24960,
+          "end_ms": 25565,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सोदोब",
+          "start_ms": 25645,
+          "end_ms": 26250,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फरायनो",
+          "start_ms": 26330,
+          "end_ms": 27050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गिदोंमोन",
+          "start_ms": 27130,
+          "end_ms": 27850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिनाया",
+          "start_ms": 28290,
+          "end_ms": 28895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिनो",
+          "start_ms": 28975,
+          "end_ms": 29465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आखर",
+          "start_ms": 29545,
+          "end_ms": 30150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "खावनानै",
+          "start_ms": 30230,
+          "end_ms": 30950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फरायनाय",
+          "start_ms": 31030,
+          "end_ms": 31865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फोरोंबाय",
+          "start_ms": 31945,
+          "end_ms": 32665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सानैबो",
+          "start_ms": 33105,
+          "end_ms": 33710,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सानफ्रोमबो",
+          "start_ms": 33790,
+          "end_ms": 34625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जि",
+          "start_ms": 34705,
+          "end_ms": 35080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मिनित",
+          "start_ms": 35160,
+          "end_ms": 35765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लोगोसे",
+          "start_ms": 35845,
+          "end_ms": 36450,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फरायबाय",
+          "start_ms": 36530,
+          "end_ms": 37365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थाबैनो",
+          "start_ms": 37805,
+          "end_ms": 38410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "राजा",
+          "start_ms": 38490,
+          "end_ms": 38980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थादलाबासै",
+          "start_ms": 39060,
+          "end_ms": 39895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गासै",
+          "start_ms": 39975,
+          "end_ms": 40465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सलखौ",
+          "start_ms": 40545,
+          "end_ms": 41150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फरायबाय",
+          "start_ms": 41230,
+          "end_ms": 42065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फोरोंगिरिया",
+          "start_ms": 42505,
+          "end_ms": 43340,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गोजोननानै",
+          "start_ms": 43420,
+          "end_ms": 44255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सानैखौबो",
+          "start_ms": 44335,
+          "end_ms": 45055,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बाखनायबाय",
+          "start_ms": 45135,
+          "end_ms": 46085,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 6210
+        },
+        {
+          "start_ms": 6650,
+          "end_ms": 16615
+        },
+        {
+          "start_ms": 17055,
+          "end_ms": 22010
+        },
+        {
+          "start_ms": 22450,
+          "end_ms": 27850
+        },
+        {
+          "start_ms": 28290,
+          "end_ms": 32665
+        },
+        {
+          "start_ms": 33105,
+          "end_ms": 37365
+        },
+        {
+          "start_ms": 37805,
+          "end_ms": 42065
+        },
+        {
+          "start_ms": 42505,
+          "end_ms": 46085
+        }
+      ]
+    }
+  }
+]

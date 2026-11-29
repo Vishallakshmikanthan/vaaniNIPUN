@@ -5,17 +5,19 @@
   "script": "Orya",
   "dir": "ltr",
   "tier": "B",
-  "version": "1.0.0",
+  "wave": "wave_1",
+  "readiness_level": "L0",
+  "version": "2.0.0",
   "status": "beta",
   "reviewed_by": null,
   "accent_color": "#0284C7",
   "region_label": "Odia Script · Rounded Phala Clusters",
   "review_log": [
     {
-      "date": "2026-11-28",
-      "reviewer": "VaaniNIPUN Curriculum Engineering (Self-Reviewed)",
+      "date": "2026-11-29",
+      "reviewer": "VaaniNIPUN Curriculum Engineering (Self-Reviewed Draft)",
       "status": "beta",
-      "note": "Original copyright-clean classroom passages authored; NFC verified; educator sign-off scheduled for Phase-1 school pilot."
+      "note": "Benchmarks synced to MoE NIPUN Bharat Lakshya reference (S1/S2/S4); 8-10 sentence unseen passages & comprehension questions drafted pending native educator sign-off."
     }
   ],
   "fonts": [
@@ -25,12 +27,10 @@
   "asr": {
     "webspeech": "or-IN",
     "whisper": "or",
-    "mms": "ory",
-    "sarvam": "or-IN",
-    "bhashini": "or",
     "constrained_decoding": true
   },
   "files": {
+    "profile": "profile.json",
     "orthography": "orthography.json",
     "phonemes": "phonemes.json",
     "commands": "commands.json",

@@ -3,9 +3,8 @@
     "ক": "k",
     "খ": "kh",
     "গ": "g",
-    "ঘ": "gh",
-    "চ": "c",
-    "জ": "j",
+    "চ": "s",
+    "জ": "z",
     "ট": "T",
     "ড": "D",
     "ত": "t",
@@ -13,14 +12,10 @@
     "ন": "n",
     "প": "p",
     "ব": "b",
-    "ভ": "bh",
     "ম": "m",
-    "য": "j",
-    "র": "r",
+    "ৰ": "r",
     "ল": "l",
-    "শ": "sh",
-    "ষ": "sh",
-    "স": "sh",
+    "স": "h",
     "হ": "h"
   },
   "features": {
@@ -299,24 +294,19 @@
   },
   "equivalence_pairs": [
     [
-      "পাখি",
-      "পাখী"
+      "পানী",
+      "পানি"
     ],
     [
-      "বাড়ি",
-      "বাড়ী"
-    ],
-    [
-      "সকাল",
-      "শকাল"
+      "নৈ",
+      "নই"
     ]
   ],
   "dialect_notes": [
-    "Bengali zero-cost equivalence pairs prevent penalizing regional classroom pronunciation variants."
+    "Assamese zero-cost equivalence pairs prevent penalizing regional classroom pronunciation variants."
   ],
   "fillers": [
-    "উম্ম",
-    "আরে",
-    "মানে"
+    "অঁ",
+    "উঁ"
   ]
 }
