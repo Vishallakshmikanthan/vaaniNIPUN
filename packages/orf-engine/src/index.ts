@@ -16,10 +16,12 @@ import {
   type CadenceLabel,
   type CommandParseResult,
   type ComprehensionResult,
+  type ContentKind,
   type FluencyMetrics,
   type InsertedWordToken,
   type LanguagePackBundle,
   type ParsedCommandSlots,
+  type PassageItem,
   type PhonemeFeature,
   type ProsodyMetrics,
   type ProsodyQuality,
@@ -664,7 +666,8 @@ export function computeMetricsAndBenchmark(
   explicitDurationMs?: number,
   comprehension: ComprehensionResult | null = null,
   notes: TeacherObservationNotes | null = null,
-  isPractice = false
+  isPractice = false,
+  contentKind: ContentKind = "unknown_text"
 ): { metrics: FluencyMetrics; benchmark: BenchmarkEvaluation } {
   const hesitationMs = benchRow.hesitation_ms ?? 3000;
   const maxDurSec = benchRow.max_duration_sec ?? 60;
@@ -734,6 +737,10 @@ export function computeMetricsAndBenchmark(
   if (isPractice) {
     statusTyped = "observation_only";
     reason = "Practice reading session — unscored and stress-free [S1:p24, S1:p136].";
+  } else if (contentKind === "known_text") {
+    statusTyped = "observation_only";
+    reason =
+      "Known syllabus text observation — not eligible for NIPUN reference status (targets require unknown text [S1:p200, S1:p201]).";
   } else if (stageMode === "letter_sound_word_checklist") {
     const chk = notes?.balvatika_checklist ?? null;
     if (!chk) {
@@ -865,10 +872,19 @@ export function scoreAssessment(params: {
   notes?: TeacherObservationNotes;
   isPractice?: boolean;
   overrideBenchRow?: BenchmarkRow;
+  customPassage?: Partial<PassageItem> & { id: string; text: string; grade: number };
+  contentKind?: ContentKind;
 }): AssessmentScoringResult {
   const { pack } = params;
   const passage =
-    pack.passages.find((p) => p.id === params.passageId) ?? pack.passages[0];
+    params.customPassage ??
+    pack.passages.find((p) => p.id === params.passageId) ??
+    pack.passages[0];
+  const effKind: ContentKind =
+    params.contentKind ??
+    (passage.unknown_text_eligible === false || passage.content_kind === "known_text"
+      ? "known_text"
+      : "unknown_text");
   const grade = params.gradeOverride ?? passage.grade;
   const pTokens = tokenizePassage(passage.text, pack);
 
@@ -905,7 +921,8 @@ export function scoreAssessment(params: {
     params.durationMs,
     params.comprehension ?? null,
     obsNotes,
-    Boolean(params.isPractice)
+    Boolean(params.isPractice),
+    effKind
   );
 
   return {
@@ -917,6 +934,7 @@ export function scoreAssessment(params: {
     stage_mode: benchmark.stage_mode,
     mode: params.mode ?? "simulator",
     readiness_level: pack.profile?.readiness_level ?? pack.manifest.readiness_level ?? "L0",
+    content_kind: effKind,
     is_practice: Boolean(params.isPractice),
     approved: false,
     override_count: 0,
@@ -967,7 +985,8 @@ export function applyWordOverride(
     Math.round(result.metrics.elapsed_sec * 1000),
     result.comprehension,
     result.notes,
-    result.is_practice
+    result.is_practice,
+    result.content_kind ?? "unknown_text"
   );
 
   return {
@@ -996,7 +1015,8 @@ export function applyComprehensionAndNotes(
     Math.round(result.metrics.elapsed_sec * 1000),
     comprehension,
     notes,
-    result.is_practice
+    result.is_practice,
+    result.content_kind ?? "unknown_text"
   );
 
   return {

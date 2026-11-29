@@ -19,6 +19,7 @@ from vaani_engine.contracts import (
     CadenceLabel,
     ComprehensionResult,
     ComprehensionTarget,
+    ContentKind,
     FluencyMetrics,
     InsertedWordToken,
     ProsodyMetrics,
@@ -185,6 +186,7 @@ def compute_metrics_and_benchmark(
     comprehension: ComprehensionResult | None = None,
     notes: TeacherObservationNotes | None = None,
     is_practice: bool = False,
+    content_kind: ContentKind = "unknown_text",
 ) -> tuple[FluencyMetrics, BenchmarkEvaluation]:
     hesitation_ms = int(bench_row.get("hesitation_ms", 3000))
     max_dur_sec = float(bench_row.get("max_duration_sec", 60))
@@ -263,6 +265,9 @@ def compute_metrics_and_benchmark(
     if is_practice:
         status_typed = "observation_only"
         reason = "Practice reading session — unscored and stress-free [S1:p24, S1:p136]."
+    elif content_kind == "known_text":
+        status_typed = "observation_only"
+        reason = "Known syllabus text observation — not eligible for NIPUN reference status (targets require unknown text [S1:p200, S1:p201])."
     elif stage_mode == "letter_sound_word_checklist":
         chk = notes.balvatika_checklist if notes else None
         if chk is None:
@@ -377,12 +382,19 @@ def score_assessment(
     mode: AssessmentMode = "simulator",
     state: str = "NATIONAL_REFERENCE",
     grade_override: int | None = None,
-    comprehension: ComprehensionResult | None = None,
-    notes: TeacherObservationNotes | None = None,
+    comprehension: ComprehensionResult | dict[str, Any] | None = None,
+    notes: TeacherObservationNotes | dict[str, Any] | None = None,
     is_practice: bool = False,
     override_bench_row: dict[str, Any] | None = None,
+    custom_passage: dict[str, Any] | None = None,
+    content_kind: ContentKind | None = None,
 ) -> AssessmentScoringResult:
-    passage = next((p for p in pack["passages"] if p["id"] == passage_id), pack["passages"][0])
+    passage = custom_passage or next((p for p in pack["passages"] if p["id"] == passage_id), pack["passages"][0])
+    eff_kind: ContentKind = (
+        content_kind
+        if content_kind in ("known_text", "unknown_text")
+        else ("known_text" if passage.get("unknown_text_eligible") is False or passage.get("content_kind") == "known_text" else "unknown_text")
+    )
     p_tokens = tokenize_passage(passage["text"], pack)
     grade = int(grade_override) if grade_override is not None else int(passage["grade"])
 
@@ -399,16 +411,26 @@ def score_assessment(
 
     quality = _assign_approximate_timings(words, segments or [], duration_ms)
     bench_row = _select_benchmark(pack, grade, state, override_bench_row)
-    obs_notes = notes or TeacherObservationNotes()
+    comp_obj = (
+        ComprehensionResult.model_validate(comprehension)
+        if isinstance(comprehension, dict)
+        else comprehension
+    )
+    obs_notes = (
+        TeacherObservationNotes.model_validate(notes)
+        if isinstance(notes, dict)
+        else (notes or TeacherObservationNotes())
+    )
     metrics, benchmark = compute_metrics_and_benchmark(
         words=words,
         insertions=insertions,
         bench_row=bench_row,
         prosody_quality=quality,
         explicit_duration_ms=duration_ms,
-        comprehension=comprehension,
+        comprehension=comp_obj,
         notes=obs_notes,
         is_practice=is_practice,
+        content_kind=eff_kind,
     )
 
     manifest = pack["manifest"]
@@ -430,11 +452,12 @@ def score_assessment(
         stage_mode=benchmark.stage_mode,
         mode=mode,
         readiness_level=readiness,
+        content_kind=eff_kind,
         is_practice=is_practice,
         approved=False,
         override_count=0,
         metrics=metrics,
-        comprehension=comprehension,
+        comprehension=comp_obj,
         notes=obs_notes,
         benchmark=benchmark,
         words=words,
@@ -471,6 +494,7 @@ def apply_word_override(
         comprehension=result.comprehension,
         notes=result.notes,
         is_practice=result.is_practice,
+        content_kind=result.content_kind,
     )
 
     return result.model_copy(
@@ -486,13 +510,15 @@ def apply_word_override(
 def apply_comprehension_and_notes(
     result: AssessmentScoringResult,
     pack: dict[str, Any],
-    comprehension: ComprehensionResult | None = None,
-    notes: TeacherObservationNotes | None = None,
+    comprehension: ComprehensionResult | dict[str, Any] | None = None,
+    notes: TeacherObservationNotes | dict[str, Any] | None = None,
     state: str = "NATIONAL_REFERENCE",
     override_bench_row: dict[str, Any] | None = None,
 ) -> AssessmentScoringResult:
-    new_comp = comprehension if comprehension is not None else result.comprehension
-    new_notes = notes if notes is not None else result.notes
+    comp_in = ComprehensionResult.model_validate(comprehension) if isinstance(comprehension, dict) else comprehension
+    notes_in = TeacherObservationNotes.model_validate(notes) if isinstance(notes, dict) else notes
+    new_comp = comp_in if comp_in is not None else result.comprehension
+    new_notes = notes_in if notes_in is not None else result.notes
     bench_row = _select_benchmark(pack, result.grade, state, override_bench_row)
     metrics, benchmark = compute_metrics_and_benchmark(
         words=result.words,
@@ -503,6 +529,7 @@ def apply_comprehension_and_notes(
         comprehension=new_comp,
         notes=new_notes,
         is_practice=result.is_practice,
+        content_kind=result.content_kind,
     )
     return result.model_copy(
         update={

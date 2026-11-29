@@ -28,6 +28,7 @@ BenchmarkStatus = Literal[
 ]
 
 SbaProgressLevel = Literal["level_1", "level_2", "level_3", "level_4"]
+ContentKind = Literal["known_text", "unknown_text"]
 ComprehensionQuestionType = Literal["literal", "vocabulary", "inference"]
 ComprehensionMark = Literal["understood", "needs_prompt", "not_yet"]
 
@@ -231,6 +232,7 @@ class AssessmentScoringResult(BaseModel):
     stage_mode: StageAssessmentMode
     mode: AssessmentMode
     readiness_level: LanguageReadinessLevel = "L0"
+    content_kind: ContentKind = "unknown_text"
     is_practice: bool = False
     approved: bool = False
     override_count: int = 0
