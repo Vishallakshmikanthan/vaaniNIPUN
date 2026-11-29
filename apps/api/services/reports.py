@@ -1,8 +1,9 @@
 """
-MOD-09: Disaggregated HPC Reading Observation Renderer (WeasyPrint / HarfBuzz HTML-Print),
-Local-Language Parent PTM Slip (Abhibhavak Baithak [S3:p76]), open `reading_observation.v1` JSON,
-and Honest Draft-Mapping CSV Exporter.
-All dynamic values are strictly HTML-escaped (MOD-11 AppSec).
+MOD-09 + SP-07 + SP-10 + SP-11: Disaggregated HPC Reading Observation Renderer,
+4-Dimension Rubric Evidence & Versioned Rating Display, Family-Language Guardian Report
+(zero phone numbers stored, wa.me teacher-phone share link [S1:p137]), Bulk Class Reports,
+open `reading_observation.v1` JSON, and Honest Draft-Mapping CSV Exporter.
+All dynamic values are strictly HTML-escaped.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 import csv
 import html
 import io
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
@@ -27,10 +29,25 @@ STATUS_BADGE_MAP = {
 }
 
 SBA_LEVEL_LABELS = {
-    "level_1": "Level I — Trying with teacher's support [S1:p137]",
-    "level_2": "Level II — Achieves with teacher's support [S1:p137]",
-    "level_3": "Level III — Achieves independently [S1:p137]",
-    "level_4": "Level IV — Achieves & supports peers [S1:p137]",
+    "level_1": "Level I — Needs a lot of support [S1:p137, S1:p138]",
+    "level_2": "Level II — Can do with teacher's support [S1:p137, S1:p138]",
+    "level_3": "Level III — Age-appropriate (achieves on own) [S1:p137, S1:p138]",
+    "level_4": "Level IV — More than expected (helps peers) [S1:p137, S1:p138]",
+}
+
+PLAIN_PARENT_LEVEL_WORDS: dict[str, dict[str, str]] = {
+    "en-IN": {
+        "level_1": "Needs regular reading support together",
+        "level_2": "Reads with gentle support and encouragement",
+        "level_3": "Reading comfortably at an age-appropriate pace",
+        "level_4": "Reading confidently and helping classmates",
+    },
+    "hi-IN": {
+        "level_1": "नियमित सहयोग के साथ पढ़ने का अभ्यास कर रहे हैं",
+        "level_2": "थोड़े सहयोग और प्रोत्साहन से पढ़ लेते हैं",
+        "level_3": "आयु के अनुरूप आत्मविश्वास से स्वतंत्र पठन कर रहे हैं",
+        "level_4": "सहज प्रवाह से पढ़ते हैं और साथियों की भी मदद करते हैं",
+    },
 }
 
 
@@ -74,6 +91,9 @@ def build_reading_observation_v1(
     student_ref: str,
     school_udise: str,
     created_at: str,
+    cycle_id: str | None = None,
+    rubric_rating: dict[str, Any] | None = None,
+    reading_level: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Open, versioned `reading_observation.v1` JSON payload aligned with NDEAR interoperability [S1:pp249-250]."""
     metrics = assessment["metrics"]
@@ -82,12 +102,15 @@ def build_reading_observation_v1(
     notes = assessment.get("notes") or {}
     stage_mode = assessment.get("stage_mode", bench.get("stage_mode", "orf_min_plus_comprehension"))
     speed_applicable = stage_mode in ("orf_band", "orf_min_plus_comprehension", "observation_only")
+    content_kind = assessment.get("content_kind", "unknown_text")
 
     return {
         "schema_version": "reading_observation.v1",
         "assessment_id": assessment["assessment_id"],
         "observed_at": created_at,
+        "cycle_id": cycle_id,
         "hpc_term": notes.get("hpc_term", "Term 1 (Baseline)"),
+        "content_kind": content_kind,
         "student_ref": student_ref,
         "school_udise": school_udise,
         "lang": assessment["lang"],
@@ -142,6 +165,8 @@ def build_reading_observation_v1(
             "language_caveat": bench.get("language_caveat", ""),
             "source_refs": bench.get("source_refs", []),
         },
+        "rubric_rating": rubric_rating,
+        "reading_level": reading_level,
         "versions": assessment["versions"],
     }
 
@@ -156,6 +181,7 @@ def render_report_card_html(
     pack_manifest: dict[str, Any],
     passage_title: str,
     created_at: str,
+    rubric_rating: dict[str, Any] | None = None,
 ) -> str:
     esc = html.escape
     dir_attr = "rtl" if pack_manifest.get("dir") == "rtl" else "ltr"
@@ -167,6 +193,7 @@ def render_report_card_html(
     stage_mode = assessment.get("stage_mode", bench.get("stage_mode", "orf_min_plus_comprehension"))
     readiness = assessment.get("readiness_level", pack_manifest.get("readiness_level", "L0"))
     speed_applicable = stage_mode in ("orf_band", "orf_min_plus_comprehension", "observation_only")
+    content_kind = assessment.get("content_kind", "unknown_text")
 
     word_chips_html = []
     for w in assessment["words"]:
@@ -184,11 +211,12 @@ def render_report_card_html(
         )
 
     student_label = f"{esc(student_name)} ({esc(student_ref)})" if student_name else esc(student_ref)
-    ref_badge = (
-        '<span style="background:#DCFCE7;color:#166534;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">STATE SCERT CONFIRMED</span>'
-        if bench.get("reference_status") == "state_scert_confirmed"
-        else '<span style="background:#FEF3C7;color:#92400E;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">NATIONAL REFERENCE · LANG VALUE PENDING</span>'
-    )
+    if content_kind == "known_text":
+        ref_badge = '<span style="background:#E0E7FF;color:#3730A3;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">KNOWN SYLLABUS TEXT · NOT NIPUN REFERENCE</span>'
+    elif bench.get("reference_status") == "state_scert_confirmed":
+        ref_badge = '<span style="background:#DCFCE7;color:#166534;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">STATE SCERT CONFIRMED</span>'
+    else:
+        ref_badge = '<span style="background:#FEF3C7;color:#92400E;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">NATIONAL REFERENCE · LANG VALUE PENDING</span>'
 
     comp_str = (
         f"{comp['correct']} / {comp['asked']} Understood (Teacher-marked)"
@@ -201,6 +229,18 @@ def render_report_card_html(
         f"[{sr['source']}:p{sr['pdf_page']}]" if sr.get("pdf_page") else f"[{sr['source']}:s{sr['slide']}]"
         for sr in (bench.get("source_refs") or [])
     )
+
+    rubric_html = ""
+    if rubric_rating and rubric_rating.get("ratings"):
+        r_map = rubric_rating["ratings"]
+        rubric_html = (
+            f'<tr><th>7. 4-Dimension Rubric (v{esc(str(rubric_rating.get("rubric_version", 1)))})</th>'
+            f'<td>Accuracy: <strong>L{esc(str(r_map.get("accuracy", "—")))}</strong> · '
+            f'Speed: <strong>L{esc(str(r_map.get("speed", "—")))}</strong> · '
+            f'Expression: <strong>L{esc(str(r_map.get("expression", "—")))}</strong> · '
+            f'Comprehension: <strong>L{esc(str(r_map.get("comprehension", "—")))}</strong> '
+            f'<span style="font-size:11px;color:#57534E;">({esc(str(rubric_rating.get("rubric_id", "")))})</span></td></tr>'
+        )
 
     referral_html = ""
     if notes.get("consider_specialist_referral"):
@@ -223,7 +263,7 @@ def render_report_card_html(
                  'Noto Sans Gujarati', 'Noto Sans Gurmukhi', 'Noto Sans Oriya', 'Noto Sans Arabic', sans-serif;
     color: #141413; background: #FAF8F4; margin: 0; padding: 20px;
   }}
-  .sheet {{ max-width: 790px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 18px; padding: 26px; }}
+  .sheet {{ max-width: 790px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 18px; padding: 26px; page-break-after: always; }}
   .hdr {{ display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #ECE9E2; padding-bottom: 14px; }}
   .obs-table {{ width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }}
   .obs-table th, .obs-table td {{ border: 1px solid #EAE6DF; padding: 10px 12px; text-align: left; vertical-align: top; }}
@@ -251,7 +291,7 @@ def render_report_card_html(
       </div>
       <div style="text-align:right;font-size:12px;color:#57534E;">
         <div><strong>Language:</strong> {esc(pack_manifest['name'])} ({esc(pack_manifest['name_native'])}) · <strong>Readiness: {esc(readiness)}</strong></div>
-        <div><strong>Stage Mode:</strong> {esc(stage_mode.replace('_', ' '))}</div>
+        <div><strong>Stage Mode:</strong> {esc(stage_mode.replace('_', ' '))} ({esc(content_kind)})</div>
         <div><strong>Passage:</strong> {esc(passage_title)} · <strong>Date:</strong> {esc(created_at[:10])}</div>
       </div>
     </div>
@@ -291,6 +331,7 @@ def render_report_card_html(
         <th>6. Oral Language &amp; Teacher Note</th>
         <td>{esc(str(notes.get('oral_language_remark') or '—'))} {(' · Note: ' + esc(str(notes.get('teacher_note')))) if notes.get('teacher_note') else ''}</td>
       </tr>
+      {rubric_html}
     </table>
 
     {referral_html}
@@ -307,9 +348,112 @@ def render_report_card_html(
     </div>
 
     <div class="footer">
-      <div><strong>Stress-Free SBA &amp; Privacy Notice:</strong> Teacher-only reading observation aid ({esc('Teacher Verified' if assessment.get('approved') else 'Pending teacher sign-off')}, {assessment.get('override_count', 0)} override(s)). Never used to rank children. Designed for child data minimisation (NDEAR-aligned open posture; DPDP legal review pending); default child audio retention = 0 days.</div>
+      <div><strong>Stress-Free SBA &amp; Privacy Notice:</strong> Teacher-only reading observation aid ({esc('Teacher Verified' if assessment.get('approved') else 'Pending teacher sign-off')}, {assessment.get('override_count', 0)} override(s)). Never used to rank children. Designed for data minimisation, legal review pending; default child audio retention = 0 days.</div>
       <div style="margin-top:4px;font-family:monospace;">Versions: schema={esc(str(versions.get('schema', 'reading_observation.v1')))} · engine={esc(versions['engine'])} · pack={esc(versions['pack'])} · benchmarks={esc(versions['benchmarks'])}</div>
     </div>
+  </div>
+</body>
+</html>"""
+
+
+def build_guardian_report_payload(
+    student_name_or_ref: str,
+    school_name: str,
+    cycle_label: str,
+    passage_title: str,
+    sba_level: str,
+    pack: dict[str, Any],
+) -> dict[str, Any]:
+    """SP-10: One-page parent report in family's language from pack strings — zero ranking, zero phone storage."""
+    ui = pack.get("ui", {})
+    lang = pack["manifest"]["code"]
+    lang_native = pack["manifest"]["name_native"]
+    lvl_key = sba_level if sba_level in ("level_1", "level_2", "level_3", "level_4") else "level_3"
+
+    plain_lvl = (
+        ui.get(f"parent.level.{lvl_key}")
+        or PLAIN_PARENT_LEVEL_WORDS.get(lang, PLAIN_PARENT_LEVEL_WORDS["en-IN"]).get(lvl_key)
+        or PLAIN_PARENT_LEVEL_WORDS["en-IN"]["level_3"]
+    )
+    heading = ui.get("parent.report_heading", "Family Reading Progress Note")
+    practice_tip = ui.get(
+        "parent.practice_suggestion",
+        "Read one short story, shop sign, or storybook page aloud together for 5 joyful minutes every evening and ask 'What happened in the story?' [S1:p137, S1:p204].",
+    )
+    no_rank_note = ui.get(
+        "parent.no_ranking_note",
+        "This note celebrates your child's own reading journey — children are never ranked or compared against classmates [S1:p136, S1:p137].",
+    )
+
+    wa_text = (
+        f"*{heading} ({school_name} — {cycle_label})*\n"
+        f"Child: {student_name_or_ref}\n"
+        f"Read in {lang_native}: \"{passage_title}\"\n"
+        f"Reading Stage: {plain_lvl}\n"
+        f"Home Practice: {practice_tip}"
+    )
+    wa_url = f"https://wa.me/?text={urllib.parse.quote(wa_text)}"
+
+    return {
+        "language": lang,
+        "language_native": lang_native,
+        "dir": pack["manifest"].get("dir", "ltr"),
+        "heading": heading,
+        "school_name": school_name,
+        "cycle_label": cycle_label,
+        "student_label": student_name_or_ref,
+        "what_child_read": passage_title,
+        "level_code": lvl_key,
+        "level_plain_words": plain_lvl,
+        "practice_suggestion": practice_tip,
+        "no_ranking_note": no_rank_note,
+        "legal_notice": "Designed for data minimisation, legal review pending. Guardian phone numbers are never stored.",
+        "whatsapp_share_url": wa_url,
+    }
+
+
+def render_guardian_report_html(report_data: dict[str, Any]) -> str:
+    esc = html.escape
+    dir_attr = "rtl" if report_data.get("dir") == "rtl" else "ltr"
+    return f"""<!DOCTYPE html>
+<html lang="{esc(report_data['language'])}" dir="{dir_attr}">
+<head>
+<meta charset="utf-8" />
+<title>{esc(report_data['heading'])} — {esc(report_data['student_label'])}</title>
+<style>
+  @page {{ size: A5 portrait; margin: 12mm; }}
+  body {{ font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif; background: #FAF8F4; color: #141413; padding: 20px; }}
+  .card {{ max-width: 620px; margin: 0 auto; background: #FFF; border: 1.5px solid #E5E2DC; border-radius: 20px; padding: 26px; }}
+  .box {{ background: #FFFDF7; border: 1px solid #EAE6DF; border-radius: 14px; padding: 14px 16px; margin-top: 14px; }}
+  @media print {{ .no-print {{ display: none !important; }} body {{ background: #FFF; padding: 0; }} .card {{ border: none; }} }}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="no-print" style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px;">
+      <button onclick="window.print()" style="background:#141413;color:#fff;border:none;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;">Print One-Page Family Slip</button>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:#EA580C;text-transform:uppercase;">{esc(report_data['school_name'])} · {esc(report_data['cycle_label'])}</div>
+    <h1 style="margin:6px 0 8px;font-size:22px;">{esc(report_data['heading'])}</h1>
+    <div style="font-size:15px;"><strong>{esc(report_data['student_label'])}</strong> · {esc(report_data['language_native'])}</div>
+
+    <div class="box">
+      <div style="font-size:12px;color:#57534E;text-transform:uppercase;font-weight:700;">What your child read</div>
+      <div style="font-size:16px;margin-top:4px;font-weight:600;">&ldquo;{esc(report_data['what_child_read'])}&rdquo;</div>
+    </div>
+
+    <div class="box">
+      <div style="font-size:12px;color:#57534E;text-transform:uppercase;font-weight:700;">Reading progress [S1:p137, S1:p138]</div>
+      <div style="font-size:16px;margin-top:4px;font-weight:600;color:#166534;">{esc(report_data['level_plain_words'])}</div>
+    </div>
+
+    <div class="box">
+      <div style="font-size:12px;color:#9A3412;text-transform:uppercase;font-weight:700;">One 5-minute joyful practice at home [S1:p204]</div>
+      <div style="font-size:14px;margin-top:4px;line-height:1.6;">{esc(report_data['practice_suggestion'])}</div>
+    </div>
+
+    <p style="font-size:12px;color:#57534E;margin-top:16px;line-height:1.5;">{esc(report_data['no_ranking_note'])}</p>
+    <div style="font-size:10px;color:#78716C;border-top:1px solid #ECE9E2;padding-top:8px;margin-top:10px;">{esc(report_data['legal_notice'])}</div>
   </div>
 </body>
 </html>"""
