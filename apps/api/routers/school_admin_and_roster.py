@@ -1428,7 +1428,8 @@ def api_reseed_demo_data(
     caller: CallerContext = Depends(get_caller),
 ):
     require_head_teacher(caller)
-    init_and_seed_db()
+    db.commit()
+    init_and_seed_db(force_reseed_demo=True)
     append_audit_log(db, caller.user_id, "DEMO_DATA_RESEEDED", "system", "is_demo", {})
     db.commit()
     return {"seeded": True}

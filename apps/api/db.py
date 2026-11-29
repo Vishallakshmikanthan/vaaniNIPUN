@@ -1123,18 +1123,18 @@ def _ensure_v2_schema() -> None:
     _upgrade_existing_columns_idempotent(engine)
 
 
-def init_and_seed_db() -> None:
+def init_and_seed_db(force_reseed_demo: bool = False) -> None:
     _ensure_v2_schema()
     app_mode = get_app_mode()
     with SessionLocal() as db:
         ensure_system_reference_rows(db)
         existing = db.scalar(select(OrgModel).where(OrgModel.id == "sch-bharatpur-01"))
-        if existing:
+        if existing and not force_reseed_demo:
             backfill_cycles_and_demo_accounts(db)
             db.commit()
             return
 
-        if app_mode == "production":
+        if app_mode == "production" and not force_reseed_demo:
             # Production fresh install: seed NO demo school/classes/students; Head Teacher Setup Wizard runs first (SP-01.8)
             db.commit()
             return
@@ -1178,7 +1178,9 @@ def init_and_seed_db() -> None:
                 is_demo=True,
             ),
         ]
-        db.add_all(orgs)
+        for o in orgs:
+            if not db.get(OrgModel, o.id):
+                db.add(o)
 
         pw_hash = hash_password("Vaani@2026")
         users = [
@@ -1231,26 +1233,32 @@ def init_and_seed_db() -> None:
                 is_demo=True,
             ),
         ]
-        db.add_all(users)
+        for u in users:
+            if not db.get(UserModel, u.id):
+                db.add(u)
 
-        ay = AcademicYearModel(
-            id="ay-2026-27",
-            school_id="sch-bharatpur-01",
-            org_path="in_state.dist_01.blk_sevapuri.sch_01",
-            label="2026-27",
-            start_date="2026-04-01",
-            end_date="2027-03-31",
-            status="active",
-            is_demo=True,
-        )
-        db.add(ay)
+        if not db.get(AcademicYearModel, "ay-2026-27"):
+            db.add(
+                AcademicYearModel(
+                    id="ay-2026-27",
+                    school_id="sch-bharatpur-01",
+                    org_path="in_state.dist_01.blk_sevapuri.sch_01",
+                    label="2026-27",
+                    start_date="2026-04-01",
+                    end_date="2027-03-31",
+                    status="active",
+                    is_demo=True,
+                )
+            )
 
         cycles = [
             CycleModel(id="cyc-2026-baseline", school_id="sch-bharatpur-01", org_path="in_state.dist_01.blk_sevapuri.sch_01", academic_year_id="ay-2026-27", label="Term 1 (Baseline)", start_date="2026-04-01", end_date="2026-08-31", kind="baseline", is_demo=True),
             CycleModel(id="cyc-2026-midline", school_id="sch-bharatpur-01", org_path="in_state.dist_01.blk_sevapuri.sch_01", academic_year_id="ay-2026-27", label="Term 2 (Midline)", start_date="2026-09-01", end_date="2026-12-31", kind="midline", is_demo=True),
             CycleModel(id="cyc-2026-endline", school_id="sch-bharatpur-01", org_path="in_state.dist_01.blk_sevapuri.sch_01", academic_year_id="ay-2026-27", label="Term 3 (Endline)", start_date="2027-01-01", end_date="2027-03-31", kind="endline", is_demo=True),
         ]
-        db.add_all(cycles)
+        for cy in cycles:
+            if not db.get(CycleModel, cy.id):
+                db.add(cy)
 
         classes = [
             ClassModel(id="cls-3a", school_id="sch-bharatpur-01", org_path="in_state.dist_01.blk_sevapuri.sch_01", grade=3, section="A", label="Class 3-A", is_multigrade=False, academic_year="2026-27", academic_year_id="ay-2026-27", medium_lang="hi-IN", rubric_id=SYSTEM_RUBRIC_ID, status="active", is_demo=True),
@@ -1258,13 +1266,17 @@ def init_and_seed_db() -> None:
             ClassModel(id="cls-2b", school_id="sch-bharatpur-01", org_path="in_state.dist_01.blk_sevapuri.sch_01", grade=2, section="B", label="Class 2-B", is_multigrade=False, academic_year="2026-27", academic_year_id="ay-2026-27", medium_lang="hi-IN", rubric_id=SYSTEM_RUBRIC_ID, status="active", is_demo=True),
             ClassModel(id="cls-other-3a", school_id="sch-neighbor-02", org_path="in_state.dist_01.blk_sevapuri.sch_02", grade=3, section="A", label="Class 3-A (Neighbor)", is_multigrade=False, academic_year="2026-27", medium_lang="hi-IN", status="active", is_demo=True),
         ]
-        db.add_all(classes)
+        for cl in classes:
+            if not db.get(ClassModel, cl.id):
+                db.add(cl)
 
-        db.add_all([
+        for tca in [
             TeacherClassAssignmentModel(id="tca-sunita-3a", user_id="usr-teacher-01", class_id="cls-3a", org_path="in_state.dist_01.blk_sevapuri.sch_01", role="class_teacher", created_at=now_iso(), is_demo=True),
             TeacherClassAssignmentModel(id="tca-sunita-mg", user_id="usr-teacher-01", class_id="cls-mg-13", org_path="in_state.dist_01.blk_sevapuri.sch_01", role="class_teacher", created_at=now_iso(), is_demo=True),
             TeacherClassAssignmentModel(id="tca-ravi-2b", user_id="usr-teacher-02", class_id="cls-2b", org_path="in_state.dist_01.blk_sevapuri.sch_01", role="class_teacher", created_at=now_iso(), is_demo=True),
-        ])
+        ]:
+            if not db.get(TeacherClassAssignmentModel, tca.id):
+                db.add(tca)
 
         roster_specs = [
             ("stu-01", "cls-3a", 3, 1, "VN-3A-001", "Aarav", "hi-IN"),
@@ -1292,6 +1304,8 @@ def init_and_seed_db() -> None:
 
         now = datetime.now(timezone.utc)
         for sid, cid, sgrade, roll, sref, name, plang in roster_specs:
+            if db.get(StudentModel, sid):
+                continue
             opath = (
                 "in_state.dist_01.blk_sevapuri.sch_02"
                 if cid == "cls-other-3a"
@@ -1299,19 +1313,20 @@ def init_and_seed_db() -> None:
             )
             consent_id = f"con-{sid}"
             granted_ts = (now - timedelta(days=30)).isoformat()
-            db.add(
-                ConsentModel(
-                    id=consent_id,
-                    student_id=sid,
-                    org_path=opath,
-                    guardian_type="school_parent_committee",
-                    scopes_json=json.dumps(["scores_only"]),
-                    notice_lang=plang,
-                    informed_via="ptm_in_person",
-                    informed_at=granted_ts,
-                    granted_at=granted_ts,
+            if not db.get(ConsentModel, consent_id):
+                db.add(
+                    ConsentModel(
+                        id=consent_id,
+                        student_id=sid,
+                        org_path=opath,
+                        guardian_type="school_parent_committee",
+                        scopes_json=json.dumps(["scores_only"]),
+                        notice_lang=plang,
+                        informed_via="ptm_in_person",
+                        informed_at=granted_ts,
+                        granted_at=granted_ts,
+                    )
                 )
-            )
             db.add(
                 StudentModel(
                     id=sid,

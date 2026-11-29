@@ -17,7 +17,10 @@ target_metadata = Base.metadata
 
 
 def get_url() -> str:
-    return os.getenv("DATABASE_URL") or config.get_main_option("sqlalchemy.url") or _resolve_db_url()
+    explicit = config.get_main_option("sqlalchemy.url")
+    if explicit and explicit != "sqlite:///./data/vaani_nipun.db":
+        return explicit
+    return os.getenv("DATABASE_URL") or explicit or _resolve_db_url()
 
 
 def run_migrations_offline() -> None:
@@ -42,14 +45,17 @@ def run_migrations_online() -> None:
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
     )
-    with connectable.connect() as connection:
-        context.configure(
-            connection=connection,
-            target_metadata=target_metadata,
-            render_as_batch=url.startswith("sqlite"),
-        )
-        with context.begin_transaction():
-            context.run_migrations()
+    try:
+        with connectable.connect() as connection:
+            context.configure(
+                connection=connection,
+                target_metadata=target_metadata,
+                render_as_batch=url.startswith("sqlite"),
+            )
+            with context.begin_transaction():
+                context.run_migrations()
+    finally:
+        connectable.dispose()
 
 
 if context.is_offline_mode():

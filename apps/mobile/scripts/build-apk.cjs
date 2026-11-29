@@ -32,7 +32,11 @@ console.log("[mobile] Building Android APK via Gradle...");
 if (process.platform !== "win32") {
   fs.chmodSync(path.join(androidDir, "gradlew"), 0o755);
 }
-const gradleCmd = process.platform === "win32" ? "gradlew.bat assembleDebug" : "./gradlew assembleDebug";
+const gradleFlags = process.env.CI ? " --no-daemon --stacktrace" : "";
+const gradleCmd =
+  process.platform === "win32"
+    ? `gradlew.bat assembleDebug${gradleFlags}`
+    : `./gradlew assembleDebug${gradleFlags}`;
 execSync(gradleCmd, { cwd: androidDir, stdio: "inherit", env });
 
 const builtApk = path.join(androidDir, "app", "build", "outputs", "apk", "debug", "app-debug.apk");

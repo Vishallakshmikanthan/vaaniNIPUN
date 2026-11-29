@@ -2087,11 +2087,10 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                           key={lv}
                           type="button"
                           onClick={() => setRubricRatings((prev) => ({ ...prev, [row.key]: lv }))}
-                          className={`rounded-lg px-2.5 py-1 font-mono-tech text-xs font-bold transition ${
-                            rubricRatings[row.key] === lv
-                              ? "bg-[#141413] text-white"
-                              : "border border-stone-200 bg-[#FAF8F4] text-[#5C5952] hover:bg-stone-100"
-                          }`}
+                          className={`rounded-lg px-2.5 py-1 font-mono-tech text-xs font-bold transition ${rubricRatings[row.key] === lv
+                            ? "bg-[#141413] text-white"
+                            : "border border-stone-200 bg-[#FAF8F4] text-[#5C5952] hover:bg-stone-100"
+                            }`}
                         >
                           L{lv}
                         </button>
