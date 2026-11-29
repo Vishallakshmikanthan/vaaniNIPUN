@@ -1,0 +1,26 @@
+{
+  "name": "vaaninipun-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "VaaniNIPUN — Voice-first, multilingual Oral Reading Fluency (ORF) platform for Indian classrooms (NIPUN Bharat / FLN)",
+  "workspaces": [
+    "packages/contracts",
+    "packages/orf-engine",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=@vaani/web run dev",
+    "build": "npm --workspace=@vaani/contracts run build && npm --workspace=@vaani/orf-engine run build && npm --workspace=@vaani/web run build",
+    "typecheck": "npm --workspace=@vaani/contracts run typecheck && npm --workspace=@vaani/orf-engine run typecheck && npm --workspace=@vaani/web run typecheck",
+    "test:ts": "npm --workspace=@vaani/orf-engine run test",
+    "test:e2e": "node scripts/e2e_playwright_verify.mjs",
+    "packs:validate": "python -m vaani_engine.validate_packs",
+    "eval:run": "python -m eval.run --lang all --dataset pilot_synthetic_v1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}
