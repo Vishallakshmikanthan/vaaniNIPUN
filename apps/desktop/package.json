@@ -1,0 +1,16 @@
+{
+  "name": "@vaani/desktop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "VaaniNIPUN Standalone Desktop Application (Windows / macOS / Linux)",
+  "main": "main.cjs",
+  "scripts": {
+    "sync-web": "node scripts/sync-web.cjs",
+    "start": "npm run sync-web && electron .",
+    "package:win": "npm run sync-web && node scripts/package-win.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^35.1.5"
+  }
+}
