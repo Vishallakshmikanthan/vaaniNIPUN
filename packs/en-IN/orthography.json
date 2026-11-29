@@ -1,0 +1,35 @@
+{
+  "nfc": true,
+  "strip_zw": true,
+  "lowercase_latin": true,
+  "canonical_replacements": {},
+  "schwa_deletion_word_final": false,
+  "positional_voicing": false,
+  "numeral_map": {},
+  "sentence_boundaries": [
+    ".",
+    "?",
+    "!",
+    "।",
+    "॥",
+    "؟"
+  ],
+  "phrase_boundaries": [
+    ",",
+    ";",
+    ":",
+    "،",
+    "—"
+  ],
+  "virama_chars": [
+    "्",
+    "্",
+    "੍",
+    "્",
+    "୍",
+    "்",
+    "్",
+    "್",
+    "്"
+  ]
+}

@@ -1,0 +1,986 @@
+[
+  {
+    "id": "en-g3-forest",
+    "lang": "en-IN",
+    "grade": 3,
+    "level": 2,
+    "title": "The Monsoon Train",
+    "title_en": "The Monsoon Train",
+    "text": "Early in the morning, Kavya stood near the quiet station platform with her grandfather. Silver rain fell gently across the green forest behind the hills. Soon the blue train arrived with a warm yellow lantern glowing in front. Kavya waved happily to the friendly guard and stepped inside with her dry school bag.",
+    "word_count": 53,
+    "akshara_count": 255,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      3,
+      13,
+      24,
+      37,
+      52
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "comprehension_prompt": "Where did Kavya stand with her grandfather?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "English (India) Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 52550,
+      "transcript": "Early in the morning Kavya stood near the quiet station with her grandfather Silver rain fell gently across the green farest behind the hills Soon the blue ye train lamp with a warm yellow lantern glowing glowing in front Kavya waved happily to the friendly guard and stepped inside with her dry school bag",
+      "words": [
+        {
+          "text": "Early",
+          "start_ms": 320,
+          "end_ms": 1155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "in",
+          "start_ms": 1235,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 1805,
+          "end_ms": 2410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "morning",
+          "start_ms": 2490,
+          "end_ms": 3555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Kavya",
+          "start_ms": 3635,
+          "end_ms": 4470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stood",
+          "start_ms": 4550,
+          "end_ms": 5385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "near",
+          "start_ms": 5465,
+          "end_ms": 6185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 6265,
+          "end_ms": 6870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "quiet",
+          "start_ms": 6950,
+          "end_ms": 7785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "station",
+          "start_ms": 7865,
+          "end_ms": 8930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "with",
+          "start_ms": 12260,
+          "end_ms": 12980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "her",
+          "start_ms": 13060,
+          "end_ms": 13665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "grandfather",
+          "start_ms": 13745,
+          "end_ms": 15270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Silver",
+          "start_ms": 15710,
+          "end_ms": 16660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "rain",
+          "start_ms": 16740,
+          "end_ms": 17460,
+          "gop_score": 0.93
+        },
+        {
+          "text": "fell",
+          "start_ms": 17540,
+          "end_ms": 18260,
+          "gop_score": 0.93
+        },
+        {
+          "text": "gently",
+          "start_ms": 18340,
+          "end_ms": 19290,
+          "gop_score": 0.93
+        },
+        {
+          "text": "across",
+          "start_ms": 19370,
+          "end_ms": 20320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 20400,
+          "end_ms": 21005,
+          "gop_score": 0.93
+        },
+        {
+          "text": "green",
+          "start_ms": 21085,
+          "end_ms": 21920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "farest",
+          "start_ms": 22000,
+          "end_ms": 23010,
+          "gop_score": 0.54
+        },
+        {
+          "text": "behind",
+          "start_ms": 23090,
+          "end_ms": 24040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 24120,
+          "end_ms": 24725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "hills",
+          "start_ms": 24805,
+          "end_ms": 25640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Soon",
+          "start_ms": 26080,
+          "end_ms": 26800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 26880,
+          "end_ms": 27485,
+          "gop_score": 0.93
+        },
+        {
+          "text": "blue",
+          "start_ms": 27565,
+          "end_ms": 28285,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ye",
+          "start_ms": 28365,
+          "end_ms": 28675,
+          "gop_score": 0.44
+        },
+        {
+          "text": "train",
+          "start_ms": 28785,
+          "end_ms": 29620,
+          "gop_score": 0.89
+        },
+        {
+          "text": "lamp",
+          "start_ms": 29710,
+          "end_ms": 30775,
+          "gop_score": 0.28
+        },
+        {
+          "text": "with",
+          "start_ms": 30870,
+          "end_ms": 31590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "a",
+          "start_ms": 31670,
+          "end_ms": 32045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "warm",
+          "start_ms": 32125,
+          "end_ms": 32845,
+          "gop_score": 0.93
+        },
+        {
+          "text": "yellow",
+          "start_ms": 32925,
+          "end_ms": 33875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "lantern",
+          "start_ms": 33955,
+          "end_ms": 35020,
+          "gop_score": 0.93
+        },
+        {
+          "text": "glowing",
+          "start_ms": 35100,
+          "end_ms": 36125,
+          "gop_score": 0.86
+        },
+        {
+          "text": "glowing",
+          "start_ms": 36235,
+          "end_ms": 37300,
+          "gop_score": 0.91
+        },
+        {
+          "text": "in",
+          "start_ms": 37385,
+          "end_ms": 37875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "front",
+          "start_ms": 37955,
+          "end_ms": 38790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Kavya",
+          "start_ms": 39230,
+          "end_ms": 40065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "waved",
+          "start_ms": 40145,
+          "end_ms": 40980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "happily",
+          "start_ms": 41060,
+          "end_ms": 42125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "to",
+          "start_ms": 42205,
+          "end_ms": 42695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 42775,
+          "end_ms": 43380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "friendly",
+          "start_ms": 43460,
+          "end_ms": 44640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "guard",
+          "start_ms": 44720,
+          "end_ms": 45555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 45635,
+          "end_ms": 46240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stepped",
+          "start_ms": 46320,
+          "end_ms": 47385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "inside",
+          "start_ms": 47465,
+          "end_ms": 48415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "with",
+          "start_ms": 48495,
+          "end_ms": 49215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "her",
+          "start_ms": 49295,
+          "end_ms": 49900,
+          "gop_score": 0.93
+        },
+        {
+          "text": "dry",
+          "start_ms": 49980,
+          "end_ms": 50585,
+          "gop_score": 0.93
+        },
+        {
+          "text": "school",
+          "start_ms": 50665,
+          "end_ms": 51615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bag",
+          "start_ms": 51695,
+          "end_ms": 52300,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 9010
+        },
+        {
+          "start_ms": 12260,
+          "end_ms": 15270
+        },
+        {
+          "start_ms": 15710,
+          "end_ms": 25640
+        },
+        {
+          "start_ms": 26080,
+          "end_ms": 38790
+        },
+        {
+          "start_ms": 39230,
+          "end_ms": 52300
+        }
+      ]
+    }
+  },
+  {
+    "id": "en-g2-kite",
+    "lang": "en-IN",
+    "grade": 2,
+    "level": 1,
+    "title": "Paper Boats on the Stream",
+    "title_en": "Paper Boats on the Stream",
+    "text": "Rohan folded two little paper boats after the afternoon rain stopped. His sister Tara painted bright stars on both sails. They placed the boats carefully on the shallow stream near the banyan tree and watched them float together.",
+    "word_count": 38,
+    "akshara_count": 189,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      10,
+      19,
+      37
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31
+    ],
+    "comprehension_prompt": "What did Tara paint on the sails?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "English (India) Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 36265,
+      "transcript": "Rohan folded two little little paper boats after the afternoon rain stopped His sister Tara painted bright careful on both sails They placed boats carefully on the shallow stream near the banyan tree and watched them float together",
+      "words": [
+        {
+          "text": "Rohan",
+          "start_ms": 320,
+          "end_ms": 1155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "folded",
+          "start_ms": 1235,
+          "end_ms": 2185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "two",
+          "start_ms": 2265,
+          "end_ms": 2870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "little",
+          "start_ms": 2950,
+          "end_ms": 3860,
+          "gop_score": 0.86
+        },
+        {
+          "text": "little",
+          "start_ms": 3970,
+          "end_ms": 4920,
+          "gop_score": 0.91
+        },
+        {
+          "text": "paper",
+          "start_ms": 5005,
+          "end_ms": 5840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "boats",
+          "start_ms": 5920,
+          "end_ms": 6755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "after",
+          "start_ms": 6835,
+          "end_ms": 7670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 7750,
+          "end_ms": 8355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "afternoon",
+          "start_ms": 8435,
+          "end_ms": 9730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "rain",
+          "start_ms": 9810,
+          "end_ms": 10530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stopped",
+          "start_ms": 10610,
+          "end_ms": 11675,
+          "gop_score": 0.93
+        },
+        {
+          "text": "His",
+          "start_ms": 12115,
+          "end_ms": 12720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sister",
+          "start_ms": 12800,
+          "end_ms": 13750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "Tara",
+          "start_ms": 13830,
+          "end_ms": 14550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "painted",
+          "start_ms": 14630,
+          "end_ms": 15695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bright",
+          "start_ms": 15775,
+          "end_ms": 16725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "careful",
+          "start_ms": 16805,
+          "end_ms": 17700,
+          "gop_score": 0.49
+        },
+        {
+          "text": "on",
+          "start_ms": 17780,
+          "end_ms": 18270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "both",
+          "start_ms": 18350,
+          "end_ms": 19070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sails",
+          "start_ms": 19150,
+          "end_ms": 19985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "They",
+          "start_ms": 20425,
+          "end_ms": 21145,
+          "gop_score": 0.93
+        },
+        {
+          "text": "placed",
+          "start_ms": 21225,
+          "end_ms": 22175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "boats",
+          "start_ms": 22255,
+          "end_ms": 23090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "carefully",
+          "start_ms": 23170,
+          "end_ms": 24465,
+          "gop_score": 0.93
+        },
+        {
+          "text": "on",
+          "start_ms": 24545,
+          "end_ms": 25035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 25115,
+          "end_ms": 25720,
+          "gop_score": 0.93
+        },
+        {
+          "text": "shallow",
+          "start_ms": 25800,
+          "end_ms": 26865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stream",
+          "start_ms": 26945,
+          "end_ms": 27895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "near",
+          "start_ms": 27975,
+          "end_ms": 28695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 28775,
+          "end_ms": 29380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "banyan",
+          "start_ms": 29460,
+          "end_ms": 30410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "tree",
+          "start_ms": 30490,
+          "end_ms": 31210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 31290,
+          "end_ms": 31895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "watched",
+          "start_ms": 31975,
+          "end_ms": 33040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "them",
+          "start_ms": 33120,
+          "end_ms": 33840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "float",
+          "start_ms": 33920,
+          "end_ms": 34755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "together",
+          "start_ms": 34835,
+          "end_ms": 36015,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 11675
+        },
+        {
+          "start_ms": 12115,
+          "end_ms": 19985
+        },
+        {
+          "start_ms": 20425,
+          "end_ms": 36015
+        }
+      ]
+    }
+  },
+  {
+    "id": "en-g4-solar",
+    "lang": "en-IN",
+    "grade": 4,
+    "level": 2,
+    "title": "Sunlight on the School Roof",
+    "title_en": "Sunlight on the School Roof",
+    "text": "Last month, technicians installed six shiny solar panels on the roof of our primary school. During sunny afternoons, the panels turn bright sunlight into clean electricity. Now the ceiling fans spin smoothly and our science corner lamp stays bright even when village power goes off.",
+    "word_count": 45,
+    "akshara_count": 233,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      1,
+      14,
+      17,
+      25,
+      44
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39
+    ],
+    "comprehension_prompt": "What do the solar panels turn sunlight into?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "English (India) Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 43810,
+      "transcript": "Last month technicians teknishans six shiny solar panels on the roof of our primary school During sunny afternoons the electric turn bright sunlight into clean smu electricity Now the ceiling fans spin smoothly and our science corner lamp stays bright even when village power goes off",
+      "words": [
+        {
+          "text": "Last",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "month",
+          "start_ms": 1120,
+          "end_ms": 1955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "technicians",
+          "start_ms": 2035,
+          "end_ms": 3560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "teknishans",
+          "start_ms": 3640,
+          "end_ms": 4995,
+          "gop_score": 0.52
+        },
+        {
+          "text": "six",
+          "start_ms": 5075,
+          "end_ms": 5680,
+          "gop_score": 0.93
+        },
+        {
+          "text": "shiny",
+          "start_ms": 5760,
+          "end_ms": 6595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "solar",
+          "start_ms": 6675,
+          "end_ms": 7510,
+          "gop_score": 0.93
+        },
+        {
+          "text": "panels",
+          "start_ms": 7590,
+          "end_ms": 8540,
+          "gop_score": 0.93
+        },
+        {
+          "text": "on",
+          "start_ms": 8620,
+          "end_ms": 9110,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 9190,
+          "end_ms": 9795,
+          "gop_score": 0.93
+        },
+        {
+          "text": "roof",
+          "start_ms": 9875,
+          "end_ms": 10595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "of",
+          "start_ms": 10675,
+          "end_ms": 11165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "our",
+          "start_ms": 11245,
+          "end_ms": 11850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "primary",
+          "start_ms": 11930,
+          "end_ms": 12995,
+          "gop_score": 0.93
+        },
+        {
+          "text": "school",
+          "start_ms": 13075,
+          "end_ms": 14025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "During",
+          "start_ms": 14465,
+          "end_ms": 15415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sunny",
+          "start_ms": 15495,
+          "end_ms": 16330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "afternoons",
+          "start_ms": 16410,
+          "end_ms": 17820,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 17900,
+          "end_ms": 18505,
+          "gop_score": 0.93
+        },
+        {
+          "text": "electric",
+          "start_ms": 18585,
+          "end_ms": 19535,
+          "gop_score": 0.36
+        },
+        {
+          "text": "turn",
+          "start_ms": 19630,
+          "end_ms": 20350,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bright",
+          "start_ms": 20430,
+          "end_ms": 21380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "sunlight",
+          "start_ms": 21460,
+          "end_ms": 22640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "into",
+          "start_ms": 22720,
+          "end_ms": 23440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "clean",
+          "start_ms": 23520,
+          "end_ms": 24355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "smu",
+          "start_ms": 24435,
+          "end_ms": 24745,
+          "gop_score": 0.44
+        },
+        {
+          "text": "electricity",
+          "start_ms": 24855,
+          "end_ms": 26380,
+          "gop_score": 0.89
+        },
+        {
+          "text": "Now",
+          "start_ms": 26830,
+          "end_ms": 27435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "the",
+          "start_ms": 27515,
+          "end_ms": 28120,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ceiling",
+          "start_ms": 28200,
+          "end_ms": 29265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "fans",
+          "start_ms": 29345,
+          "end_ms": 30065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "spin",
+          "start_ms": 30145,
+          "end_ms": 30865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "smoothly",
+          "start_ms": 30945,
+          "end_ms": 32125,
+          "gop_score": 0.93
+        },
+        {
+          "text": "and",
+          "start_ms": 32205,
+          "end_ms": 32810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "our",
+          "start_ms": 32890,
+          "end_ms": 33495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "science",
+          "start_ms": 33575,
+          "end_ms": 34640,
+          "gop_score": 0.93
+        },
+        {
+          "text": "corner",
+          "start_ms": 34720,
+          "end_ms": 35670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "lamp",
+          "start_ms": 35750,
+          "end_ms": 36470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "stays",
+          "start_ms": 36550,
+          "end_ms": 37385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "bright",
+          "start_ms": 37465,
+          "end_ms": 38415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "even",
+          "start_ms": 38495,
+          "end_ms": 39215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "when",
+          "start_ms": 39295,
+          "end_ms": 40015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "village",
+          "start_ms": 40095,
+          "end_ms": 41160,
+          "gop_score": 0.93
+        },
+        {
+          "text": "power",
+          "start_ms": 41240,
+          "end_ms": 42075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "goes",
+          "start_ms": 42155,
+          "end_ms": 42875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "off",
+          "start_ms": 42955,
+          "end_ms": 43560,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 14025
+        },
+        {
+          "start_ms": 14465,
+          "end_ms": 26390
+        },
+        {
+          "start_ms": 26830,
+          "end_ms": 43560
+        }
+      ]
+    }
+  }
+]

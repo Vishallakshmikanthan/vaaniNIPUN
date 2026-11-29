@@ -1,0 +1,904 @@
+[
+  {
+    "id": "hi-g2-bazaar",
+    "lang": "hi-IN",
+    "grade": 2,
+    "level": 1,
+    "title": "सुबह की बगिया",
+    "title_en": "Morning Little Garden",
+    "text": "सुबह का सूरज निकला। मीना ने लोटा भर पानी लिया। उसने तुलसी और गेंदे के पौधों में पानी डाला। पीली तितली फूल पर आकर बैठी। ठंडी हवा चली तो पत्ते धीरे से झूमे। मीना खुश होकर पाठशाला गई।",
+    "word_count": 38,
+    "akshara_count": 80,
+    "conjunct_ratio": 0.013,
+    "phrase_break_indices": [
+      3,
+      9,
+      18,
+      24,
+      32,
+      37
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31
+    ],
+    "comprehension_prompt": "मीना ने पौधों में क्या डाला?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Hindi Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 28060,
+      "transcript": "सुबह का सुरज निकला मीना ने लोटा भर पानी तुल लिया उसने तुलसी पौधे गेंदे के पौधों में पानी डाला तितली फूल पर आकर बैठी ठंडी ठंडी हवा चली तो पत्ते धीरे से झूमे मीना खुश होकर पाठशाला गई",
+      "words": [
+        {
+          "text": "सुबह",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "का",
+          "start_ms": 1005,
+          "end_ms": 1380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुरज",
+          "start_ms": 1460,
+          "end_ms": 2125,
+          "gop_score": 0.56
+        },
+        {
+          "text": "निकला",
+          "start_ms": 2205,
+          "end_ms": 2810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मीना",
+          "start_ms": 3250,
+          "end_ms": 3740,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ने",
+          "start_ms": 3820,
+          "end_ms": 4195,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लोटा",
+          "start_ms": 4275,
+          "end_ms": 4765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भर",
+          "start_ms": 4845,
+          "end_ms": 5335,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पानी",
+          "start_ms": 5415,
+          "end_ms": 5905,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तुल",
+          "start_ms": 5985,
+          "end_ms": 6295,
+          "gop_score": 0.44
+        },
+        {
+          "text": "लिया",
+          "start_ms": 6405,
+          "end_ms": 6895,
+          "gop_score": 0.89
+        },
+        {
+          "text": "उसने",
+          "start_ms": 7345,
+          "end_ms": 7950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तुलसी",
+          "start_ms": 8030,
+          "end_ms": 8635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पौधे",
+          "start_ms": 8715,
+          "end_ms": 9205,
+          "gop_score": 0.34
+        },
+        {
+          "text": "गेंदे",
+          "start_ms": 9300,
+          "end_ms": 9790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "के",
+          "start_ms": 9870,
+          "end_ms": 10245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पौधों",
+          "start_ms": 10325,
+          "end_ms": 10815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "में",
+          "start_ms": 10895,
+          "end_ms": 11270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पानी",
+          "start_ms": 11350,
+          "end_ms": 11840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "डाला",
+          "start_ms": 11920,
+          "end_ms": 12410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तितली",
+          "start_ms": 16000,
+          "end_ms": 16605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "फूल",
+          "start_ms": 16685,
+          "end_ms": 17175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पर",
+          "start_ms": 17255,
+          "end_ms": 17745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आकर",
+          "start_ms": 17825,
+          "end_ms": 18430,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बैठी",
+          "start_ms": 18510,
+          "end_ms": 19000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ठंडी",
+          "start_ms": 19440,
+          "end_ms": 19890,
+          "gop_score": 0.86
+        },
+        {
+          "text": "ठंडी",
+          "start_ms": 20000,
+          "end_ms": 20490,
+          "gop_score": 0.91
+        },
+        {
+          "text": "हवा",
+          "start_ms": 20575,
+          "end_ms": 21065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "चली",
+          "start_ms": 21145,
+          "end_ms": 21635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तो",
+          "start_ms": 21715,
+          "end_ms": 22090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पत्ते",
+          "start_ms": 22170,
+          "end_ms": 22660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "धीरे",
+          "start_ms": 22740,
+          "end_ms": 23230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "से",
+          "start_ms": 23310,
+          "end_ms": 23685,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झूमे",
+          "start_ms": 23765,
+          "end_ms": 24255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मीना",
+          "start_ms": 24695,
+          "end_ms": 25185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "खुश",
+          "start_ms": 25265,
+          "end_ms": 25755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होकर",
+          "start_ms": 25835,
+          "end_ms": 26440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाठशाला",
+          "start_ms": 26520,
+          "end_ms": 27240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गई",
+          "start_ms": 27320,
+          "end_ms": 27810,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 2810
+        },
+        {
+          "start_ms": 3250,
+          "end_ms": 6905
+        },
+        {
+          "start_ms": 7345,
+          "end_ms": 12410
+        },
+        {
+          "start_ms": 16000,
+          "end_ms": 19000
+        },
+        {
+          "start_ms": 19440,
+          "end_ms": 24255
+        },
+        {
+          "start_ms": 24695,
+          "end_ms": 27810
+        }
+      ]
+    }
+  },
+  {
+    "id": "hi-g3-mela",
+    "lang": "hi-IN",
+    "grade": 3,
+    "level": 2,
+    "title": "गाँव का पुस्तकालय",
+    "title_en": "The Village Library",
+    "text": "हमारे गाँव के पंचायत भवन में एक छोटा पुस्तकालय खुला है। हर शनिवार बच्चे वहाँ रंगीन कहानियों की किताबें पढ़ने जाते हैं। रवि को अंतरिक्ष और तारों वाली पुस्तक सबसे अच्छी लगी। दीदी ने सबको बारी बारी से कहानी सुनाने का मौका दिया। शाम को सबने अपनी मनपसंद किताब घर ले जाने के लिए नाम लिखवाया।",
+    "word_count": 56,
+    "akshara_count": 129,
+    "conjunct_ratio": 0.039,
+    "phrase_break_indices": [
+      10,
+      21,
+      31,
+      42,
+      55
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47
+    ],
+    "comprehension_prompt": "रवि को कौन सी पुस्तक सबसे अच्छी लगी?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Hindi Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 37940,
+      "transcript": "हमारे गाँव के पंचायत भवन पुस्तकाला एक छोटा पुस्तकालय खुला है हर शनिवार बच्चे रंगीन कहानियों की किताबें पढ़ने अंतर जाते हैं रवि को अंतरिक्ष और तारों वाली पुस्तक सबसे अच्छी सुनाया दीदी ने सबको बारी बारी से कहानी सुनाने का मौका दिया शाम को सबने अपनी मनपसंद किताब घर ले जाने के लिए नाम लिखवाया",
+      "words": [
+        {
+          "text": "हमारे",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गाँव",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "के",
+          "start_ms": 1575,
+          "end_ms": 1950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पंचायत",
+          "start_ms": 2030,
+          "end_ms": 2750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भवन",
+          "start_ms": 2830,
+          "end_ms": 3435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पुस्तकाला",
+          "start_ms": 3515,
+          "end_ms": 3950,
+          "gop_score": 0.48
+        },
+        {
+          "text": "एक",
+          "start_ms": 4030,
+          "end_ms": 4520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "छोटा",
+          "start_ms": 4600,
+          "end_ms": 5090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पुस्तकालय",
+          "start_ms": 5170,
+          "end_ms": 6005,
+          "gop_score": 0.93
+        },
+        {
+          "text": "खुला",
+          "start_ms": 6085,
+          "end_ms": 6575,
+          "gop_score": 0.93
+        },
+        {
+          "text": "है",
+          "start_ms": 6655,
+          "end_ms": 7030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हर",
+          "start_ms": 7470,
+          "end_ms": 7960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शनिवार",
+          "start_ms": 8040,
+          "end_ms": 8760,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बच्चे",
+          "start_ms": 8840,
+          "end_ms": 9330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रंगीन",
+          "start_ms": 11610,
+          "end_ms": 12215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कहानियों",
+          "start_ms": 12295,
+          "end_ms": 13015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "की",
+          "start_ms": 13095,
+          "end_ms": 13470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "किताबें",
+          "start_ms": 13550,
+          "end_ms": 14155,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पढ़ने",
+          "start_ms": 14235,
+          "end_ms": 14840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अंतर",
+          "start_ms": 14920,
+          "end_ms": 15230,
+          "gop_score": 0.44
+        },
+        {
+          "text": "जाते",
+          "start_ms": 15340,
+          "end_ms": 15830,
+          "gop_score": 0.89
+        },
+        {
+          "text": "हैं",
+          "start_ms": 15920,
+          "end_ms": 16295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रवि",
+          "start_ms": 16735,
+          "end_ms": 17225,
+          "gop_score": 0.93
+        },
+        {
+          "text": "को",
+          "start_ms": 17305,
+          "end_ms": 17680,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अंतरिक्ष",
+          "start_ms": 17760,
+          "end_ms": 18480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "और",
+          "start_ms": 18560,
+          "end_ms": 19050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तारों",
+          "start_ms": 19130,
+          "end_ms": 19620,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वाली",
+          "start_ms": 19700,
+          "end_ms": 20190,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पुस्तक",
+          "start_ms": 20270,
+          "end_ms": 20875,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सबसे",
+          "start_ms": 20955,
+          "end_ms": 21560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अच्छी",
+          "start_ms": 21640,
+          "end_ms": 22130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुनाया",
+          "start_ms": 22210,
+          "end_ms": 22700,
+          "gop_score": 0.29
+        },
+        {
+          "text": "दीदी",
+          "start_ms": 23155,
+          "end_ms": 23645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ने",
+          "start_ms": 23725,
+          "end_ms": 24100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सबको",
+          "start_ms": 24180,
+          "end_ms": 24785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बारी",
+          "start_ms": 24865,
+          "end_ms": 25355,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बारी",
+          "start_ms": 25435,
+          "end_ms": 25925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "से",
+          "start_ms": 26005,
+          "end_ms": 26380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "कहानी",
+          "start_ms": 26460,
+          "end_ms": 27065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुनाने",
+          "start_ms": 27145,
+          "end_ms": 27750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "का",
+          "start_ms": 27830,
+          "end_ms": 28205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मौका",
+          "start_ms": 28285,
+          "end_ms": 28775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "दिया",
+          "start_ms": 28855,
+          "end_ms": 29345,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शाम",
+          "start_ms": 29785,
+          "end_ms": 30275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "को",
+          "start_ms": 30355,
+          "end_ms": 30730,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सबने",
+          "start_ms": 30810,
+          "end_ms": 31415,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अपनी",
+          "start_ms": 31495,
+          "end_ms": 32100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मनपसंद",
+          "start_ms": 32180,
+          "end_ms": 33015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "किताब",
+          "start_ms": 33095,
+          "end_ms": 33700,
+          "gop_score": 0.93
+        },
+        {
+          "text": "घर",
+          "start_ms": 33780,
+          "end_ms": 34270,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ले",
+          "start_ms": 34350,
+          "end_ms": 34725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जाने",
+          "start_ms": 34805,
+          "end_ms": 35295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "के",
+          "start_ms": 35375,
+          "end_ms": 35750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लिए",
+          "start_ms": 35830,
+          "end_ms": 36320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "नाम",
+          "start_ms": 36400,
+          "end_ms": 36890,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लिखवाया",
+          "start_ms": 36970,
+          "end_ms": 37690,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 7030
+        },
+        {
+          "start_ms": 7470,
+          "end_ms": 9410
+        },
+        {
+          "start_ms": 11610,
+          "end_ms": 16295
+        },
+        {
+          "start_ms": 16735,
+          "end_ms": 22715
+        },
+        {
+          "start_ms": 23155,
+          "end_ms": 29345
+        },
+        {
+          "start_ms": 29785,
+          "end_ms": 37690
+        }
+      ]
+    }
+  },
+  {
+    "id": "hi-g1-khel",
+    "lang": "hi-IN",
+    "grade": 1,
+    "level": 1,
+    "title": "लाल गेंद",
+    "title_en": "The Red Ball",
+    "text": "अमन के पास एक लाल गेंद है। वह आँगन में गेंद उछालता है। छोटी बिल्ली गेंद के पीछे भागी। अमन ज़ोर से हँसा और गेंद पकड़ ली।",
+    "word_count": 27,
+    "akshara_count": 53,
+    "conjunct_ratio": 0.019,
+    "phrase_break_indices": [
+      6,
+      12,
+      18,
+      26
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23
+    ],
+    "comprehension_prompt": "गेंद का रंग कैसा है?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Hindi Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 16335,
+      "transcript": "अमन के पास एक लाल गेंद है वह आंगन में गेंद उछालता है छोटी बिल्ली के पीछे भागी अमन ज़ोर से हँसा और गेंद पकड़ ली",
+      "words": [
+        {
+          "text": "अमन",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "के",
+          "start_ms": 1005,
+          "end_ms": 1380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पास",
+          "start_ms": 1460,
+          "end_ms": 1950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "एक",
+          "start_ms": 2030,
+          "end_ms": 2520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लाल",
+          "start_ms": 2600,
+          "end_ms": 3090,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गेंद",
+          "start_ms": 3170,
+          "end_ms": 3660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "है",
+          "start_ms": 3740,
+          "end_ms": 4115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वह",
+          "start_ms": 4555,
+          "end_ms": 5045,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आंगन",
+          "start_ms": 5125,
+          "end_ms": 5790,
+          "gop_score": 0.61
+        },
+        {
+          "text": "में",
+          "start_ms": 5870,
+          "end_ms": 6245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गेंद",
+          "start_ms": 6325,
+          "end_ms": 6815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "उछालता",
+          "start_ms": 6895,
+          "end_ms": 7615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "है",
+          "start_ms": 7695,
+          "end_ms": 8070,
+          "gop_score": 0.93
+        },
+        {
+          "text": "छोटी",
+          "start_ms": 8510,
+          "end_ms": 9000,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बिल्ली",
+          "start_ms": 9080,
+          "end_ms": 9570,
+          "gop_score": 0.93
+        },
+        {
+          "text": "के",
+          "start_ms": 9650,
+          "end_ms": 10025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पीछे",
+          "start_ms": 10105,
+          "end_ms": 10595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "भागी",
+          "start_ms": 10675,
+          "end_ms": 11165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अमन",
+          "start_ms": 11605,
+          "end_ms": 12210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ज़ोर",
+          "start_ms": 12290,
+          "end_ms": 12780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "से",
+          "start_ms": 12860,
+          "end_ms": 13235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हँसा",
+          "start_ms": 13315,
+          "end_ms": 13805,
+          "gop_score": 0.93
+        },
+        {
+          "text": "और",
+          "start_ms": 13885,
+          "end_ms": 14375,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गेंद",
+          "start_ms": 14455,
+          "end_ms": 14945,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पकड़",
+          "start_ms": 15025,
+          "end_ms": 15630,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ली",
+          "start_ms": 15710,
+          "end_ms": 16085,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4115
+        },
+        {
+          "start_ms": 4555,
+          "end_ms": 8070
+        },
+        {
+          "start_ms": 8510,
+          "end_ms": 11165
+        },
+        {
+          "start_ms": 11605,
+          "end_ms": 16085
+        }
+      ]
+    }
+  }
+]
