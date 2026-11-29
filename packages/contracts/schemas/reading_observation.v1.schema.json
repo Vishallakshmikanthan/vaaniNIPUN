@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vaaninipun.in/schemas/reading_observation.v1.schema.json",
+  "title": "VaaniNIPUN Reading Observation v1 (NDEAR-Aligned Open Exchange Schema)",
+  "description": "Disaggregated, teacher-verified foundational literacy observation record feeding Holistic Progress Cards (HPC) and state/district aggregate pipelines [S1:pp205,249-250]. Never contains Aadhaar or exact date of birth.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "assessment_id",
+    "student_ref",
+    "lang",
+    "grade",
+    "stage_mode",
+    "readiness_level",
+    "approved",
+    "disaggregated_observation",
+    "benchmark",
+    "versions"
+  ],
+  "properties": {
+    "schema_version": { "const": "reading_observation.v1" },
+    "assessment_id": { "type": "string" },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "hpc_term": { "type": "string" },
+    "student_ref": { "type": "string", "description": "Pseudonymous classroom reference ID" },
+    "school_udise": { "type": "string" },
+    "lang": { "type": "string", "pattern": "^[a-z]{2,3}-IN$" },
+    "grade": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "stage_mode": {
+      "type": "string",
+      "enum": [
+        "letter_sound_word_checklist",
+        "sentence_reading",
+        "orf_band",
+        "orf_min_plus_comprehension",
+        "observation_only"
+      ]
+    },
+    "readiness_level": { "type": "string", "enum": ["L0", "L1", "L2", "L3", "L4"] },
+    "capture_mode": { "type": "string" },
+    "approved": { "type": "boolean" },
+    "override_count": { "type": "integer", "minimum": 0 },
+    "disaggregated_observation": {
+      "type": "object",
+      "required": ["speed", "accuracy_observation", "prosody", "comprehension", "sba_qualitative"],
+      "properties": {
+        "speed": {
+          "type": "object",
+          "properties": {
+            "wcpm": { "type": ["number", "null"] },
+            "aksharas_per_min": { "type": ["number", "null"] },
+            "elapsed_sec": { "type": "number" },
+            "applicable_to_stage": { "type": "boolean" }
+          }
+        },
+        "accuracy_observation": {
+          "type": "object",
+          "description": "Observation metric only; does not gate NIPUN Lakshya status (AC-05).",
+          "properties": {
+            "accuracy_pct": { "type": "number" },
+            "omissions": { "type": "integer" },
+            "substitutions": { "type": "integer" },
+            "self_corrections": { "type": "integer" },
+            "repetitions": { "type": "integer" }
+          }
+        },
+        "prosody": {
+          "type": "object",
+          "properties": {
+            "cadence": { "type": "string", "enum": ["fluent", "hesitant", "word_by_word"] },
+            "quality": { "type": "string", "enum": ["exact", "approximate"] },
+            "pause_count": { "type": "integer" },
+            "long_hesitation_count": { "type": "integer" }
+          }
+        },
+        "comprehension": {
+          "type": ["object", "null"],
+          "properties": {
+            "asked": { "type": "integer" },
+            "correct": { "type": "integer" },
+            "teacher_marked": { "const": true }
+          }
+        },
+        "sba_qualitative": {
+          "type": "object",
+          "properties": {
+            "sba_level": { "type": ["string", "null"], "enum": ["level_1", "level_2", "level_3", "level_4", null] },
+            "ecl_codes": { "type": "array", "items": { "type": "string" } },
+            "oral_language_remark": { "type": ["string", "null"] },
+            "teacher_note": { "type": ["string", "null"] },
+            "consider_specialist_referral": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "benchmark": {
+      "type": "object",
+      "required": ["status", "reference_status", "language_specific_value", "source_refs"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["within_reference", "above_reference", "below_reference", "incomplete", "observation_only"]
+        },
+        "state": { "type": "string" },
+        "reference_status": { "type": "string", "enum": ["national_reference", "state_scert_confirmed"] },
+        "language_specific_value": { "type": "string", "enum": ["pending", "confirmed"] },
+        "language_caveat": { "type": "string" },
+        "source_refs": { "type": "array", "minItems": 1 }
+      }
+    },
+    "versions": {
+      "type": "object",
+      "required": ["schema", "engine", "pack", "benchmarks"],
+      "properties": {
+        "schema": { "type": "string" },
+        "engine": { "type": "string" },
+        "pack": { "type": "string" },
+        "benchmarks": { "type": "string" }
+      }
+    }
+  }
+}
