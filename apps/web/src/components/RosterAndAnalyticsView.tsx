@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import type { PackManifest, UserRole } from "@vaani/contracts";
 import {
   BarChart3,
@@ -11,9 +12,14 @@ import {
   Shuffle,
   TrendingUp,
   UserPlus,
+  X,
 } from "lucide-react";
 import {
+  downloadClassCsvOfflineSafe,
+  fetchBlockAggregateOfflineSafe,
+  fetchClassAnalyticsOfflineSafe,
   fetchMentorSpotCheck,
+  importRosterStudentsOfflineSafe,
   type ClassSummaryItem,
   type StudentRosterItem,
 } from "../lib/apiClient";
@@ -43,6 +49,7 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
   onRefreshRoster,
   onStartStudent,
 }) => {
+  const location = useLocation();
   const [classAnalytics, setClassAnalytics] = useState<any>(null);
   const [blockAggregate, setBlockAggregate] = useState<any>(null);
   const [exportTemplate, setExportTemplate] = useState("vaaninipun_observation_v1");
@@ -56,51 +63,36 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
   } | null>(null);
 
   const isAggregateOnlyRole = role === "crp_brp" || role === "diet_analyst";
+  const wantSpotCheckFromQuery = new URLSearchParams(location.search).get("spotCheck") === "1";
 
   useEffect(() => {
-    if (simulateOffline) return;
     if (isAggregateOnlyRole) {
-      fetch("/v1/analytics/aggregate?org_id=blk-01", {
-        headers: { "X-Vaani-Role": role },
-      })
-        .then((r) => r.json())
-        .then(setBlockAggregate)
-        .catch(() => null);
+      fetchBlockAggregateOfflineSafe(role, simulateOffline).then(setBlockAggregate).catch(() => null);
     } else {
-      fetch(`/v1/analytics/class/${activeClassId}`, {
-        headers: { "X-Vaani-Role": role },
-      })
-        .then((r) => r.json())
+      fetchClassAnalyticsOfflineSafe(activeClassId, role, simulateOffline)
         .then(setClassAnalytics)
         .catch(() => null);
-
-      fetch("/v1/analytics/aggregate?org_id=blk-01", {
-        headers: { "X-Vaani-Role": role },
-      })
-        .then((r) => r.json())
-        .then(setBlockAggregate)
-        .catch(() => null);
+      fetchBlockAggregateOfflineSafe(role, simulateOffline).then(setBlockAggregate).catch(() => null);
     }
-  }, [role, activeClassId, simulateOffline, roster.length]);
+  }, [role, activeClassId, simulateOffline, roster.length, isAggregateOnlyRole]);
 
   const handleAddStudent = async () => {
     setImporting(true);
     try {
       const nextRoll = roster.reduce((max, s) => Math.max(max, s.roll_no), 0) + 1;
-      await fetch(`/v1/classes/${activeClassId}/roster/import`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Vaani-Role": role },
-        body: JSON.stringify({
-          students: [
-            {
-              roll_no: nextRoll,
-              grade: newGrade,
-              display_name: newName.trim() || `Student Roll ${nextRoll}`,
-              preferred_lang: newLang,
-            },
-          ],
-        }),
-      });
+      await importRosterStudentsOfflineSafe(
+        activeClassId,
+        [
+          {
+            roll_no: nextRoll,
+            grade: newGrade,
+            display_name: newName.trim() || `Student Roll ${nextRoll}`,
+            preferred_lang: newLang,
+          },
+        ],
+        role,
+        simulateOffline
+      );
       setNewName("");
       onRefreshRoster();
     } finally {
@@ -118,11 +110,7 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
         display_name: null,
         preferred_lang: newLang,
       }));
-      await fetch(`/v1/classes/${activeClassId}/roster/import`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Vaani-Role": role },
-        body: JSON.stringify({ students: batch }),
-      });
+      await importRosterStudentsOfflineSafe(activeClassId, batch, role, simulateOffline);
       onRefreshRoster();
     } finally {
       setImporting(false);
@@ -130,16 +118,8 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
   };
 
   const handleDrawSpotCheck = async () => {
-    if (simulateOffline) {
-      const shuffled = [...roster].sort(() => Math.random() - 0.5).slice(0, 3);
-      setSpotSample({
-        protocol_note: "Offline random 3-student mentoring draw (SHIKSHA MP / Palli Paarvai pattern [S3:pp46,51]).",
-        selected: shuffled,
-      });
-      return;
-    }
     try {
-      const data = await fetchMentorSpotCheck(activeClassId, 3, role);
+      const data = await fetchMentorSpotCheck(activeClassId, 3, role, simulateOffline);
       setSpotSample(data);
     } catch {
       // ignore
@@ -147,10 +127,10 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
   };
 
   useEffect(() => {
-    if (spotCheckMode && !isAggregateOnlyRole && roster.length > 0 && !spotSample) {
+    if ((spotCheckMode || wantSpotCheckFromQuery) && !isAggregateOnlyRole && roster.length > 0 && !spotSample) {
       void handleDrawSpotCheck();
     }
-  }, [spotCheckMode, isAggregateOnlyRole, roster.length, activeClassId]);
+  }, [spotCheckMode, wantSpotCheckFromQuery, isAggregateOnlyRole, roster.length, activeClassId]);
 
   if (isAggregateOnlyRole) {
     return (
@@ -216,11 +196,11 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top Toolbar: Class/Multigrade Switcher + Honest Draft Mapping CSV Exporter */}
+      {/* Top Toolbar: Class/Multigrade Switcher + ARP Spot Check + Honest Draft Mapping CSV Exporter */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs">
         <div>
           <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#6B6860]">
-            [ MOD-10 · INSTRUCTIONAL DRILL, MULTIGRADE ROSTER &amp; OPEN DRAFT EXPORTS ]
+            [ ROSTER, BLACKBOARD DRILL, ARP 3-CHILD SPOT CHECK &amp; OPEN CSV EXPORTS ]
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <h2 className="font-editorial text-3xl text-[#141413]">
@@ -268,18 +248,18 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
             <option value="research_full">Anonymized Research CSV</option>
           </select>
 
-          <a
-            href={`/v1/classes/${activeClassId}/export.csv?template=${exportTemplate}`}
-            download
+          <button
+            type="button"
+            onClick={() => void downloadClassCsvOfflineSafe(activeClassId, exportTemplate, simulateOffline)}
             className="flex items-center gap-1.5 rounded-full bg-[#141413] px-4 py-2 text-xs font-semibold text-white hover:bg-[#FF4F1F]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export Draft CSV</span>
-          </a>
+          </button>
         </div>
       </div>
 
-      {/* ARP / Mentor Random 3-Student Spot-Check Drawer (S3:p46, S3:p51) */}
+      {/* ARP / Mentor Random 3-Student Spot-Check Drawer (Merged cleanly inside Roster & Drill) */}
       {spotSample && (
         <div className="rounded-[28px] border border-sky-300 bg-sky-50/80 p-5 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -289,13 +269,23 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
               </div>
               <p className="mt-0.5 text-xs text-sky-950">{spotSample.protocol_note}</p>
             </div>
-            <button
-              type="button"
-              onClick={() => void handleDrawSpotCheck()}
-              className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-sky-950 ring-1 ring-sky-300"
-            >
-              Re-Draw 3 Students
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => void handleDrawSpotCheck()}
+                className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-sky-950 ring-1 ring-sky-300 hover:bg-sky-100"
+              >
+                Re-Draw 3 Students
+              </button>
+              <button
+                type="button"
+                onClick={() => setSpotSample(null)}
+                aria-label="Close Spot Check Drawer"
+                className="rounded-full bg-white p-1 text-sky-950 ring-1 ring-sky-300 hover:bg-sky-100"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {spotSample.selected.map((stu) => (
@@ -327,7 +317,6 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
       {/* NEXT-PERIOD 10-MINUTE BLACKBOARD MINI-LESSON + AKSHARA HEATMAP */}
       {classAnalytics && (
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Reference & SBA Level I-IV Distribution (Non-Judgmental!) */}
           <div className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs lg:col-span-5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B6BCB]">
               <BarChart3 className="h-4 w-4" />
@@ -362,7 +351,6 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
               ))}
             </div>
 
-            {/* 10-Minute Next-Period Blackboard Mini-Lesson Card */}
             {drill && (
               <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-950">
                 <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider">
@@ -378,7 +366,6 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
             )}
           </div>
 
-          {/* Akshara & Sight-Word Bottleneck Heatmap */}
           <div className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs lg:col-span-7">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF4F1F]">
               <Flame className="h-4 w-4" />
@@ -543,6 +530,7 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
                   </td>
                   <td className="py-3 text-right">
                     <button
+                      type="button"
                       onClick={() => onStartStudent(stu)}
                       className="rounded-full bg-[#141413] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#FF4F1F]"
                     >
