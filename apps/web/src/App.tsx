@@ -20,6 +20,14 @@ import { RosterAndAnalyticsView } from "./components/RosterAndAnalyticsView";
 import { PacksAndGovernanceView } from "./components/PacksAndGovernanceView";
 import { DocsAndMiscHubView } from "./components/DocsAndMiscHubView";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { AuthAndSetupModal } from "./components/AuthAndSetupModal";
+import { ClassesAndRolloverView } from "./components/ClassesAndRolloverView";
+import { StudentsAndImportView } from "./components/StudentsAndImportView";
+import { ContentLibraryView } from "./components/ContentLibraryView";
+import { RubricsHubView } from "./components/RubricsHubView";
+import { MonitorAndReportsView } from "./components/MonitorAndReportsView";
+import { AdminAndHelpView } from "./components/AdminAndHelpView";
+import { clearAuthTokens, fetchAuthStatus, logoutSession, type AuthUserSession } from "./lib/schoolApi";
 
 const LanguageTypoRedirect: React.FC = () => {
   const { langCode } = useParams<{ langCode?: string }>();
@@ -52,6 +60,27 @@ export const App: React.FC = () => {
   const [simulateOffline, setSimulateOffline] = useState<boolean>(false);
   const [pendingOutbox, setPendingOutbox] = useState<number>(0);
   const [demoTrigger, setDemoTrigger] = useState<number>(0);
+
+  const [demoBanner, setDemoBanner] = useState<boolean>(true);
+  const [authUser, setAuthUser] = useState<AuthUserSession | null>(null);
+  const [authModal, setAuthModal] = useState<"login" | "setup" | "change_password" | null>(null);
+
+  const applyAuthUser = (u: AuthUserSession | null) => {
+    setAuthUser(u);
+    if (u) {
+      setRole(u.role);
+      setAuthModal(u.must_change_password ? "change_password" : null);
+    }
+  };
+
+  useEffect(() => {
+    void fetchAuthStatus(false).then((st) => {
+      setDemoBanner(st.demo_banner);
+      if (st.authenticated_user) applyAuthUser(st.authenticated_user);
+      else if (st.needs_initial_setup && st.app_mode === "production") setAuthModal("setup");
+      else if (st.app_mode === "production") setAuthModal("login");
+    });
+  }, []);
 
   const refreshOutboxCount = useCallback(async () => {
     const cnt = await localDB.sync_outbox.where("synced").equals(0).count();
@@ -190,7 +219,29 @@ export const App: React.FC = () => {
           await refreshRosterData();
         }}
         onQuickDemo={() => handleQuickDemo()}
+        demoBanner={demoBanner}
+        authUser={authUser}
+        onOpenSignIn={() => setAuthModal("login")}
+        onSignOut={async () => {
+          await logoutSession();
+          clearAuthTokens();
+          setAuthUser(null);
+          setRole("teacher");
+          await refreshRosterData();
+        }}
       />
+
+      {authModal && (
+        <AuthAndSetupModal
+          mode={authModal}
+          manifests={manifests}
+          onClose={authModal === "login" && demoBanner ? () => setAuthModal(null) : undefined}
+          onAuthenticated={(u) => {
+            applyAuthUser(u);
+            void refreshRosterData();
+          }}
+        />
+      )}
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         <ErrorBoundary key={location.pathname.split("/")[1] || "home"}>
@@ -213,6 +264,104 @@ export const App: React.FC = () => {
                 />
               }
             />
+
+            <Route
+              path="/classes"
+              element={
+                <ClassesAndRolloverView
+                  role={role}
+                  classes={classes}
+                  activeClassId={activeClassId}
+                  onSelectClass={setActiveClassId}
+                  roster={roster}
+                  manifests={manifests}
+                  simulateOffline={simulateOffline}
+                  onRefresh={() => void refreshRosterData()}
+                />
+              }
+            />
+            <Route
+              path="/students"
+              element={
+                <StudentsAndImportView
+                  role={role}
+                  classes={classes}
+                  activeClassId={activeClassId}
+                  onSelectClass={setActiveClassId}
+                  roster={roster}
+                  manifests={manifests}
+                  simulateOffline={simulateOffline}
+                  onRefresh={() => void refreshRosterData()}
+                  onObserveStudent={(stu) => handleLaunchStudentObservation(stu)}
+                />
+              }
+            />
+            <Route
+              path="/library"
+              element={
+                <ContentLibraryView
+                  role={role}
+                  manifests={manifests}
+                  readingLang={readingLang}
+                  simulateOffline={simulateOffline}
+                  onLaunchObserveWithPassage={(lang, pid, g) => {
+                    if (lang !== readingLang) setReadingLang(lang);
+                    setSelectedStudent(null);
+                    navigate(`/assess/ready?grade=${g}&passage=${encodeURIComponent(pid)}`);
+                  }}
+                />
+              }
+            />
+            <Route
+              path="/rubrics"
+              element={
+                <RubricsHubView
+                  role={role}
+                  classes={classes}
+                  activeClassId={activeClassId}
+                  uiLang={uiLang}
+                  simulateOffline={simulateOffline}
+                  onRefresh={() => void refreshRosterData()}
+                />
+              }
+            />
+            {["/monitor", "/reports"].map((p) => (
+              <Route
+                key={p}
+                path={p}
+                element={
+                  <MonitorAndReportsView
+                    initialTab={p === "/monitor" ? "monitor" : "reports"}
+                    role={role}
+                    classes={classes}
+                    activeClassId={activeClassId}
+                    onSelectClass={setActiveClassId}
+                    roster={roster}
+                    simulateOffline={simulateOffline}
+                    onObserveStudent={(stu) => handleLaunchStudentObservation(stu)}
+                    onRefresh={() => void refreshRosterData()}
+                  />
+                }
+              />
+            ))}
+            {["/admin", "/help"].map((p) => (
+              <Route
+                key={p}
+                path={p}
+                element={
+                  <AdminAndHelpView
+                    mode={p === "/admin" ? "admin" : "help"}
+                    role={role}
+                    classes={classes}
+                    roster={roster}
+                    manifests={manifests}
+                    uiLang={uiLang}
+                    simulateOffline={simulateOffline}
+                    onRefresh={() => void refreshRosterData()}
+                  />
+                }
+              />
+            ))}
 
             <Route path="/assess" element={<Navigate to="/assess/ready" replace />} />
             <Route

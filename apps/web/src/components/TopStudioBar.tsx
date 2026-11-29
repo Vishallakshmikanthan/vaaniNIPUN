@@ -5,6 +5,8 @@ import {
   CloudOff,
   Globe,
   Lock,
+  LogIn,
+  LogOut,
   RefreshCw,
   Route as RouteIcon,
   ShieldCheck,
@@ -13,6 +15,7 @@ import {
   Wifi,
 } from "lucide-react";
 import { setClassroomPin, unlockClassroomPin } from "../lib/localStore";
+import type { AuthUserSession } from "../lib/schoolApi";
 
 export type StudioTab =
   | "brief"
@@ -39,6 +42,10 @@ interface TopStudioBarProps {
   setSimulateOffline: (val: boolean) => void;
   onFlushSync: () => void;
   onQuickDemo: () => void;
+  demoBanner?: boolean;
+  authUser?: AuthUserSession | null;
+  onOpenSignIn?: () => void;
+  onSignOut?: () => void;
 }
 
 export const TopStudioBar: React.FC<TopStudioBarProps> = ({
@@ -55,6 +62,10 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
   setSimulateOffline,
   onFlushSync,
   onQuickDemo,
+  demoBanner = true,
+  authUser = null,
+  onOpenSignIn,
+  onSignOut,
 }) => {
   const location = useLocation();
   const [pinModalOpen, setPinModalOpen] = useState(false);
@@ -66,11 +77,19 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
 
   const navItems: { to: string; matchPrefixes?: string[]; label: string; isNew?: boolean }[] = [
     { to: "/", label: t("nav.brief", "Classroom Brief") },
-    { to: "/assess/ready", matchPrefixes: ["/assess"], label: t("nav.assess", "Reading Observation") },
+    { to: "/classes", matchPrefixes: ["/classes"], label: t("nav.classes", "Classes") },
+    { to: "/students", matchPrefixes: ["/students"], label: t("nav.students", "Students") },
+    { to: "/library", matchPrefixes: ["/library"], label: t("nav.library", "Library") },
+    { to: "/assess/ready", matchPrefixes: ["/assess"], label: "Reading Observation" },
+    { to: "/rubrics", matchPrefixes: ["/rubrics"], label: t("nav.rubrics", "Rubrics") },
+    { to: "/monitor", matchPrefixes: ["/monitor"], label: t("nav.monitor", "Monitor") },
+    { to: "/reports", matchPrefixes: ["/reports"], label: t("nav.reports", "Reports") },
     { to: "/multigrade", matchPrefixes: ["/multigrade"], label: "Multigrade", isNew: true },
-    { to: "/roster", matchPrefixes: ["/roster", "/spot-check"], label: t("nav.roster", "Roster & Drill") },
+    { to: "/roster", matchPrefixes: ["/roster", "/spot-check"], label: "Roster & Drill" },
     { to: "/languages", matchPrefixes: ["/languages"], label: "18 Languages", isNew: true },
     { to: "/docs/nipun", matchPrefixes: ["/docs", "/nipun", "/scert", "/privacy"], label: "Docs & Misc" },
+    { to: "/admin", matchPrefixes: ["/admin"], label: t("nav.admin", "Admin") },
+    { to: "/help", matchPrefixes: ["/help"], label: t("nav.help", "Help") },
   ];
 
   const handlePinAction = async () => {
@@ -98,6 +117,14 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
 
   return (
     <>
+      {demoBanner && (
+        <div className="no-print bg-amber-100/95 border-b border-amber-300 px-4 py-1 text-center font-mono-tech text-[11px] font-semibold text-amber-950">
+          {t(
+            "banner.demo_mode",
+            "DEMO MODE — Sample school active. Sign in with school credentials or set APP_MODE=production for live deployment."
+          )}
+        </div>
+      )}
       <header className="no-print sticky top-0 z-40 border-b border-black/[0.07] bg-[#F7F5F0]/95 backdrop-blur-md">
         <div className="mx-auto max-w-7xl space-y-2.5 px-4 py-2.5 sm:px-6">
           {/* Row 1: Brand, Live Route Indicator, Dual Language Pickers, Role & Offline */}
@@ -227,6 +254,29 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
               >
                 {pinLocked ? <Lock className="h-3.5 w-3.5 text-[#FF4F1F]" /> : <Unlock className="h-3.5 w-3.5" />}
               </button>
+
+              {authUser ? (
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  className="flex items-center gap-1 rounded-full border border-black/15 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#141413]"
+                  title={`Signed in as ${authUser.display_name}`}
+                >
+                  <LogOut className="h-3 w-3" />
+                  <span>{authUser.username || "Sign Out"}</span>
+                </button>
+              ) : (
+                onOpenSignIn && (
+                  <button
+                    type="button"
+                    onClick={onOpenSignIn}
+                    className="flex items-center gap-1 rounded-full border border-black/15 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#141413]"
+                  >
+                    <LogIn className="h-3 w-3" />
+                    <span>{t("action.login", "Sign In")}</span>
+                  </button>
+                )
+              )}
             </div>
           </div>
 

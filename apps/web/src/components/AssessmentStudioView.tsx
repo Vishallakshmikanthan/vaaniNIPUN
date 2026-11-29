@@ -47,6 +47,11 @@ import {
   type StudentRosterItem,
 } from "../lib/apiClient";
 import {
+  fetchMergedSchoolPassages,
+  fetchRubricSuggestion,
+  saveRubricRatingOfflineSafe,
+} from "../lib/schoolApi";
+import {
   ClassroomAudioSession,
   replayWordAudioSlice,
   runAmbientNoisePrecheck,
@@ -182,6 +187,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
   const queryParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
   const urlStudentId = queryParams.get("student");
   const urlGradeParam = queryParams.get("grade");
+  const urlPassageParam = queryParams.get("passage");
   const resolvedStudent = useMemo(
     () =>
       initialStudent ??
@@ -201,10 +207,18 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
   );
   const [studentId, setStudentId] = useState<string>(resolvedStudent?.id ?? "stu-01");
   const [selectedPassageId, setSelectedPassageId] = useState<string>(
-    pack.passages.find((p) => p.grade === initialGradeVal)?.id ?? pack.passages[0]?.id ?? ""
+    urlPassageParam ?? pack.passages.find((p) => p.grade === initialGradeVal)?.id ?? pack.passages[0]?.id ?? ""
   );
+  const [schoolPassages, setSchoolPassages] = useState<PassageItem[]>([]);
   const [seenPassageIds, setSeenPassageIds] = useState<Set<string>>(new Set());
   const [isPractice, setIsPractice] = useState<boolean>(false);
+  const [rubricRatings, setRubricRatings] = useState<{
+    accuracy: number;
+    speed: number;
+    expression: number;
+    comprehension: number;
+  }>({ accuracy: 3, speed: 3, expression: 3, comprehension: 3 });
+  const [rubricMeta, setRubricMeta] = useState<any | null>(null);
 
   // Smart default capture mode: L0 languages default to Manual Tap Running-Record!
   const [mode, setMode] = useState<AssessmentMode>(
@@ -276,16 +290,38 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
 
   useEffect(() => {
     let active = true;
-    const srvSeen = resolvedStudent?.seen_passage_ids ?? [];
-    void selectNextUnseenPassage(studentId, pack, grade, srvSeen).then(({ passage: nextP, seenSet }) => {
-      if (!active || !nextP) return;
-      setSelectedPassageId(nextP.id);
-      setSeenPassageIds(seenSet);
+    void fetchMergedSchoolPassages(pack.manifest.code, "teacher", simulateOffline).then((extra) => {
+      if (!active) return;
+      setSchoolPassages(extra);
+      if (urlPassageParam && extra.some((ep) => ep.id === urlPassageParam)) {
+        setSelectedPassageId(urlPassageParam);
+        return;
+      }
+      const srvSeen = resolvedStudent?.seen_passage_ids ?? [];
+      void selectNextUnseenPassage(studentId, pack, grade, srvSeen, extra).then(({ passage: nextP, seenSet }) => {
+        if (!active || !nextP) return;
+        if (!urlPassageParam) setSelectedPassageId(nextP.id);
+        setSeenPassageIds(seenSet);
+      });
     });
     return () => {
       active = false;
     };
-  }, [pack.manifest.code, grade, studentId, resolvedStudent]);
+  }, [pack.manifest.code, grade, studentId, resolvedStudent, simulateOffline, urlPassageParam]);
+
+  useEffect(() => {
+    if (stage === "OBSERVATION" && result && !result.is_practice) {
+      void fetchRubricSuggestion(result.assessment_id, "teacher", simulateOffline).then((meta) => {
+        if (!meta) return;
+        setRubricMeta(meta);
+        setRubricRatings((prev) => ({
+          ...prev,
+          speed: meta.suggestions?.speed?.level ?? prev.speed,
+          comprehension: meta.suggestions?.comprehension?.level ?? prev.comprehension,
+        }));
+      });
+    }
+  }, [stage, result?.assessment_id, simulateOffline]);
 
   // Adjust default capture tier cleanly when language pack readiness changes
   useEffect(() => {
@@ -310,20 +346,25 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
     window.scrollTo(0, 0);
   }, [stage]);
 
+  const allPassages = useMemo(
+    () => [...pack.passages, ...schoolPassages],
+    [pack.passages, schoolPassages]
+  );
+
   const passage: PassageItem = useMemo(() => {
     const targetG = grade >= 4 ? 3 : grade;
     return (
-      pack.passages.find((p) => p.id === selectedPassageId && p.grade === targetG) ??
-      pack.passages.find((p) => p.grade === targetG) ??
-      pack.passages[0]
+      allPassages.find((p) => p.id === selectedPassageId) ??
+      allPassages.find((p) => p.grade === targetG) ??
+      allPassages[0]
     );
-  }, [pack.passages, selectedPassageId, grade]);
+  }, [allPassages, selectedPassageId, grade]);
 
   const gradePassages = useMemo(() => {
     const targetG = grade >= 4 ? 3 : grade;
-    const filtered = pack.passages.filter((p) => p.grade === targetG);
-    return filtered.length ? filtered : pack.passages;
-  }, [pack.passages, grade]);
+    const filtered = allPassages.filter((p) => p.grade === targetG);
+    return filtered.length ? filtered : allPassages;
+  }, [allPassages, grade]);
 
   const passageWords = useMemo(
     () => (passage?.text || "").trim().split(/\s+/).filter(Boolean),
@@ -486,6 +527,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
       notes: buildCurrentNotes(),
       isPractice,
       forceOffline: simulateOffline,
+      customPassage: targetPas.is_school_content ? targetPas : undefined,
     });
 
     setUndoStack([]);
@@ -592,6 +634,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
         notes: buildCurrentNotes(),
         isPractice,
         forceOffline: simulateOffline,
+        customPassage: passage.is_school_content ? passage : undefined,
       });
       setUndoStack([]);
       setResult(scored);
@@ -616,6 +659,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
         notes: buildCurrentNotes(),
         isPractice,
         forceOffline: simulateOffline,
+        customPassage: passage.is_school_content ? passage : undefined,
       });
       setUndoStack([]);
       setResult(scored);
@@ -654,6 +698,7 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
         isPractice,
         opusBlob: captured.opusBlob,
         forceOffline: simulateOffline,
+        customPassage: passage.is_school_content ? passage : undefined,
       });
 
       setUndoStack([]);
@@ -746,6 +791,16 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
       classId,
       forceOffline: simulateOffline,
     });
+    if (!approved.is_practice) {
+      await saveRubricRatingOfflineSafe(
+        approved.assessment_id,
+        studentId,
+        rubricRatings,
+        sbaLevel,
+        "teacher",
+        simulateOffline
+      );
+    }
     setResult(approved);
     onAssessmentSaved();
 
@@ -844,13 +899,12 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                   key={s}
                   disabled={!enabled}
                   onClick={() => enabled && setStage(s)}
-                  className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-mono-tech text-[11px] font-semibold transition ${
-                    active
-                      ? "bg-[#141413] text-white"
-                      : enabled
-                        ? "text-[#5C5952] hover:bg-black/[0.05]"
-                        : "cursor-not-allowed text-stone-300"
-                  }`}
+                  className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-mono-tech text-[11px] font-semibold transition ${active
+                    ? "bg-[#141413] text-white"
+                    : enabled
+                      ? "text-[#5C5952] hover:bg-black/[0.05]"
+                      : "cursor-not-allowed text-stone-300"
+                    }`}
                 >
                   <span>0{idx + 1}</span>
                   <span>{s}</span>
@@ -918,6 +972,12 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                   className="h-4 w-4 accent-emerald-700"
                 />
               </div>
+
+              {passage?.content_kind === "known_text" && (
+                <div className="mt-3 rounded-2xl border border-indigo-300 bg-indigo-50 px-4 py-2.5 text-xs font-semibold text-indigo-950">
+                  Known Syllabus Text — Practice &amp; classroom observation only; never produces NIPUN reference status [S1:p200, S1:p201].
+                </div>
+              )}
 
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <label className="col-span-2 block">
@@ -992,17 +1052,15 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                       key={m.id}
                       type="button"
                       onClick={() => setMode(m.id)}
-                      className={`rounded-xl border p-2.5 text-left transition ${
-                        mode === m.id
-                          ? "border-[#141413] bg-[#141413] text-white"
-                          : "border-black/10 bg-[#FAF8F4] text-[#141413] hover:bg-black/[0.04]"
-                      }`}
+                      className={`rounded-xl border p-2.5 text-left transition ${mode === m.id
+                        ? "border-[#141413] bg-[#141413] text-white"
+                        : "border-black/10 bg-[#FAF8F4] text-[#141413] hover:bg-black/[0.04]"
+                        }`}
                     >
                       <div className="text-xs font-bold">{m.title}</div>
                       <div
-                        className={`mt-0.5 text-[10px] ${
-                          mode === m.id ? "text-white/75" : "text-[#6B6860]"
-                        }`}
+                        className={`mt-0.5 text-[10px] ${mode === m.id ? "text-white/75" : "text-[#6B6860]"
+                          }`}
                       >
                         {m.sub}
                       </div>
@@ -1095,11 +1153,10 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                     <div
                       key={p.id}
                       onClick={() => setSelectedPassageId(p.id)}
-                      className={`tactile-sleeve cursor-pointer rounded-2xl border p-4 transition ${
-                        active
-                          ? "border-[#141413] bg-[#FAF8F4] ring-2 ring-[#141413]/10"
-                          : "border-black/[0.08] bg-white hover:border-black/25"
-                      }`}
+                      className={`tactile-sleeve cursor-pointer rounded-2xl border p-4 transition ${active
+                        ? "border-[#141413] bg-[#FAF8F4] ring-2 ring-[#141413]/10"
+                        : "border-black/[0.08] bg-white hover:border-black/25"
+                        }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
@@ -1112,11 +1169,10 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                         </div>
                         <div className="flex flex-wrap gap-1.5 font-mono-tech text-[10px]">
                           <span
-                            className={`rounded-full px-2 py-0.5 font-semibold ${
-                              alreadySeen
-                                ? "bg-amber-100 text-amber-900"
-                                : "bg-emerald-100 text-emerald-900"
-                            }`}
+                            className={`rounded-full px-2 py-0.5 font-semibold ${alreadySeen
+                              ? "bg-amber-100 text-amber-900"
+                              : "bg-emerald-100 text-emerald-900"
+                              }`}
                           >
                             {alreadySeen ? "Already Read" : "Unseen ✓"}
                           </span>
@@ -1197,9 +1253,8 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                 {!isPractice && isSpeedApplicable && (
                   <div className="flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 font-mono-tech text-xs font-semibold">
                     <span
-                      className={`h-2.5 w-2.5 rounded-full ${
-                        isRecording ? "animate-ping bg-[#FF4F1F]" : "bg-stone-300"
-                      }`}
+                      className={`h-2.5 w-2.5 rounded-full ${isRecording ? "animate-ping bg-[#FF4F1F]" : "bg-stone-300"
+                        }`}
                     />
                     <span>{isRecording ? "LISTENING" : "READY"}</span>
                     <span className="text-[#6B6860]" title="Configurable operational window">
@@ -1321,11 +1376,10 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setSettingCutoff((v) => !v)}
-                      className={`rounded-full px-3.5 py-1.5 font-semibold transition ${
-                        settingCutoff
-                          ? "bg-[#FF4F1F] text-white"
-                          : "border border-black/15 bg-white text-[#141413]"
-                      }`}
+                      className={`rounded-full px-3.5 py-1.5 font-semibold transition ${settingCutoff
+                        ? "bg-[#FF4F1F] text-white"
+                        : "border border-black/15 bg-white text-[#141413]"
+                        }`}
                     >
                       {settingCutoff
                         ? "Tap the LAST word the child read…"
@@ -1371,21 +1425,20 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                             }));
                           }
                         }}
-                        className={`mx-1.5 inline-block rounded-xl px-2 py-0.5 transition-all duration-150 ${
-                          afterCutoff
-                            ? "opacity-35"
-                            : isHighlighted
-                              ? "bg-amber-200/70 text-[#141413] shadow-2xs"
-                              : tapMark === "omitted"
-                                ? "bg-stone-200 text-stone-600 underline decoration-dotted"
-                                : tapMark === "substituted"
-                                  ? "bg-stone-200/90 text-[#141413] ring-1 ring-stone-400"
-                                  : tapMark === "self_corrected"
-                                    ? "bg-sky-100/80 text-sky-950"
-                                    : (mode === "manual" && isRecording) || isPractice
-                                      ? "cursor-pointer hover:bg-stone-100"
-                                      : ""
-                        }`}
+                        className={`mx-1.5 inline-block rounded-xl px-2 py-0.5 transition-all duration-150 ${afterCutoff
+                          ? "opacity-35"
+                          : isHighlighted
+                            ? "bg-amber-200/70 text-[#141413] shadow-2xs"
+                            : tapMark === "omitted"
+                              ? "bg-stone-200 text-stone-600 underline decoration-dotted"
+                              : tapMark === "substituted"
+                                ? "bg-stone-200/90 text-[#141413] ring-1 ring-stone-400"
+                                : tapMark === "self_corrected"
+                                  ? "bg-sky-100/80 text-sky-950"
+                                  : (mode === "manual" && isRecording) || isPractice
+                                    ? "cursor-pointer hover:bg-stone-100"
+                                    : ""
+                          }`}
                       >
                         {w}
                         {mode === "manual" && tapMark && tapMark !== "correct" && (
@@ -1407,22 +1460,20 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setClass1Confirmed(true)}
-                      className={`rounded-full px-3.5 py-1.5 font-semibold ${
-                        class1Confirmed === true
-                          ? "bg-emerald-700 text-white"
-                          : "border border-black/15 bg-[#FAF8F4]"
-                      }`}
+                      className={`rounded-full px-3.5 py-1.5 font-semibold ${class1Confirmed === true
+                        ? "bg-emerald-700 text-white"
+                        : "border border-black/15 bg-[#FAF8F4]"
+                        }`}
                     >
                       ✓ Reads short sentences independently
                     </button>
                     <button
                       type="button"
                       onClick={() => setClass1Confirmed(false)}
-                      className={`rounded-full px-3.5 py-1.5 font-semibold ${
-                        class1Confirmed === false
-                          ? "bg-amber-600 text-white"
-                          : "border border-black/15 bg-[#FAF8F4]"
-                      }`}
+                      className={`rounded-full px-3.5 py-1.5 font-semibold ${class1Confirmed === false
+                        ? "bg-amber-600 text-white"
+                        : "border border-black/15 bg-[#FAF8F4]"
+                        }`}
                     >
                       Needs teacher decoding support
                     </button>
@@ -1569,11 +1620,10 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                       <button
                         type="button"
                         onClick={() => captureSpokenAnswerHint(qItem.id)}
-                        className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${
-                          listeningQId === qItem.id
-                            ? "border-[#FF4F1F] bg-[#FF4F1F] text-white"
-                            : "border-black/15 bg-white text-[#141413]"
-                        }`}
+                        className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold ${listeningQId === qItem.id
+                          ? "border-[#FF4F1F] bg-[#FF4F1F] text-white"
+                          : "border-black/15 bg-white text-[#141413]"
+                          }`}
                         title="Optional speech helper — teacher still decides mark"
                       >
                         <Mic className="h-3.5 w-3.5" />
@@ -1601,11 +1651,10 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                           onClick={() =>
                             setCompMarks((prev) => ({ ...prev, [qItem.id]: opt.id }))
                           }
-                          className={`rounded-xl border py-2.5 text-xs font-semibold transition ${
-                            chosen === opt.id
-                              ? opt.activeCls
-                              : "border-black/10 bg-white text-[#141413] hover:bg-black/[0.04]"
-                          }`}
+                          className={`rounded-xl border py-2.5 text-xs font-semibold transition ${chosen === opt.id
+                            ? opt.activeCls
+                            : "border-black/10 bg-white text-[#141413] hover:bg-black/[0.04]"
+                            }`}
                         >
                           {opt.label}
                         </button>
@@ -1757,9 +1806,8 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#FAF8F4] px-3.5 py-2 text-xs">
               <div>
                 <span
-                  className={`mr-2 inline-block rounded-full border px-2 py-0.5 font-mono-tech text-[10px] font-bold uppercase ${
-                    STATUS_BADGE_STYLES[result.benchmark.status] ?? STATUS_BADGE_STYLES.observation_only
-                  }`}
+                  className={`mr-2 inline-block rounded-full border px-2 py-0.5 font-mono-tech text-[10px] font-bold uppercase ${STATUS_BADGE_STYLES[result.benchmark.status] ?? STATUS_BADGE_STYLES.observation_only
+                    }`}
                 >
                   {result.benchmark.status.replaceAll("_", " ")}
                 </span>
@@ -1816,9 +1864,8 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                         key={w.idx}
                         type="button"
                         onClick={() => setSelectedWordIdx(w.idx)}
-                        className={`flex min-h-[44px] items-center gap-1.5 rounded-2xl border px-3 py-1.5 text-base font-medium transition ${
-                          st.classes
-                        } ${selected ? "scale-[1.04] ring-2 ring-[#141413]" : ""}`}
+                        className={`flex min-h-[44px] items-center gap-1.5 rounded-2xl border px-3 py-1.5 text-base font-medium transition ${st.classes
+                          } ${selected ? "scale-[1.04] ring-2 ring-[#141413]" : ""}`}
                       >
                         <span className="font-mono-tech text-xs font-bold opacity-80">{st.icon}</span>
                         <span>{w.expected}</span>
@@ -1951,22 +1998,99 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
                   key={lvl.id}
                   type="button"
                   onClick={() => setSbaLevel(lvl.id)}
-                  className={`rounded-2xl border p-3.5 text-left transition ${
-                    sbaLevel === lvl.id
-                      ? "border-[#141413] bg-[#141413] text-white"
-                      : "border-black/10 bg-[#FAF8F4] text-[#141413] hover:bg-black/[0.04]"
-                  }`}
+                  className={`rounded-2xl border p-3.5 text-left transition ${sbaLevel === lvl.id
+                    ? "border-[#141413] bg-[#141413] text-white"
+                    : "border-black/10 bg-[#FAF8F4] text-[#141413] hover:bg-black/[0.04]"
+                    }`}
                 >
                   <div className="text-sm font-bold">{lvl.label}</div>
                   <div
-                    className={`mt-1 text-[11px] ${
-                      sbaLevel === lvl.id ? "text-white/80" : "text-[#5C5952]"
-                    }`}
+                    className={`mt-1 text-[11px] ${sbaLevel === lvl.id ? "text-white/80" : "text-[#5C5952]"
+                      }`}
                   >
                     {lvl.desc}
                   </div>
                 </button>
               ))}
+            </div>
+
+            {/* SP-07: COMPACT 4x4 NIPUN READING RUBRIC RATING PANEL (<20 SECONDS) */}
+            <div className="mt-4 rounded-2xl border border-stone-200 bg-[#FAF8F4] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-[#141413]">
+                  4-Dimension Reading Rubric [S1:p75, S1:p138] — Teacher Confirms
+                </span>
+                <span className="font-mono-tech text-[10px] text-[#5C5952]">
+                  {rubricMeta?.rubric?.name || "System Rubric"} (v{rubricMeta?.rubric?.version ?? 1})
+                </span>
+              </div>
+              <div className="mt-2.5 space-y-2">
+                {(
+                  [
+                    {
+                      key: "accuracy" as const,
+                      label: "Accuracy",
+                      ev: `${result.metrics.words_correct}/${result.metrics.words_attempted} words · ${result.metrics.omissions} omit`,
+                      sug: null,
+                    },
+                    {
+                      key: "speed" as const,
+                      label: "Speed",
+                      ev: isSpeedApplicable ? `${result.metrics.wcpm} WCPM` : "Untimed stage",
+                      sug: rubricMeta?.suggestions?.speed,
+                    },
+                    {
+                      key: "expression" as const,
+                      label: "Expression",
+                      ev: `${result.metrics.prosody.cadence} · ${result.metrics.prosody.pause_count} pauses`,
+                      sug: null,
+                    },
+                    {
+                      key: "comprehension" as const,
+                      label: "Comprehension",
+                      ev: result.comprehension
+                        ? `${result.comprehension.correct}/${result.comprehension.asked} Qs`
+                        : "Teacher oral check",
+                      sug: rubricMeta?.suggestions?.comprehension,
+                    },
+                  ]
+                ).map((row) => (
+                  <div
+                    key={row.key}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-xs border border-stone-200"
+                  >
+                    <div>
+                      <span className="font-bold text-[#141413]">{row.label}</span>{" "}
+                      <span className="text-[11px] text-[#5C5952]">({row.ev})</span>
+                      {row.sug ? (
+                        <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-emerald-900">
+                          Suggested L{row.sug.level} {row.sug.source}
+                        </span>
+                      ) : (
+                        <span className="ml-2 font-mono-tech text-[10px] text-stone-500">
+                          Teacher-only
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex gap-1">
+                      {[1, 2, 3, 4].map((lv) => (
+                        <button
+                          key={lv}
+                          type="button"
+                          onClick={() => setRubricRatings((prev) => ({ ...prev, [row.key]: lv }))}
+                          className={`rounded-lg px-2.5 py-1 font-mono-tech text-xs font-bold transition ${
+                            rubricRatings[row.key] === lv
+                              ? "bg-[#141413] text-white"
+                              : "border border-stone-200 bg-[#FAF8F4] text-[#5C5952] hover:bg-stone-100"
+                          }`}
+                        >
+                          L{lv}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">

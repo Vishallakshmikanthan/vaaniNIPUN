@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import type { PackManifest } from "@vaani/contracts";
 import {
@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { ClassSummaryItem, StudentRosterItem } from "../lib/apiClient";
+import { fetchClassCoverage, markStudentCycleStatusOfflineSafe } from "../lib/schoolApi";
 
 interface ClassroomBriefViewProps {
   manifests: PackManifest[];
@@ -58,6 +59,16 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
   ).length;
   const nextUnassessed =
     roster.find((s) => s.latest_status === null) ?? roster[0] ?? null;
+
+  const [coverage, setCoverage] = useState<any | null>(null);
+
+  const reloadCoverage = () => {
+    void fetchClassCoverage(activeClassId, undefined, "teacher").then(setCoverage).catch(() => null);
+  };
+
+  useEffect(() => {
+    reloadCoverage();
+  }, [activeClassId, roster.length]);
 
   return (
     <div className="space-y-8">
@@ -202,6 +213,55 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
           </div>
         </div>
       </section>
+
+      {/* SP-08: CYCLE COVERAGE & ONE-TAP NEXT CHILD BAR */}
+      {coverage && (
+        <section className="rounded-[26px] border border-black/[0.08] bg-white p-5 shadow-2xs">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="font-mono-tech text-[10px] font-bold uppercase text-[#0B6BCB]">
+                [ SP-08 · CYCLE COVERAGE QUEUE — {coverage.cycle_label} ]
+              </div>
+              <div className="mt-0.5 text-sm font-bold text-[#141413]">
+                Observed: {coverage.counts?.observed ?? 0} · Pending: {coverage.counts?.pending ?? 0} · Absent Today:{" "}
+                {coverage.counts?.absent ?? 0}
+              </div>
+              {coverage.soft_reminder && (
+                <p className="text-xs text-[#5C5952]">{coverage.soft_reminder}</p>
+              )}
+            </div>
+            {coverage.next_child && (
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const st = roster.find((r) => r.id === coverage.next_child.student_id) ?? nextUnassessed;
+                    if (st) onStartStudentAssessment(st);
+                  }}
+                  className="rounded-full bg-[#141413] px-4 py-2 text-xs font-semibold text-white hover:bg-[#FF4F1F]"
+                >
+                  Next Child: {coverage.next_child.display_name || coverage.next_child.student_ref} →
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await markStudentCycleStatusOfflineSafe(
+                      activeClassId,
+                      coverage.next_child.student_id,
+                      "absent",
+                      coverage.cycle_id
+                    );
+                    reloadCoverage();
+                  }}
+                  className="rounded-full border border-black/15 px-3.5 py-2 text-xs font-semibold text-[#5C5952] hover:bg-black/5"
+                >
+                  Mark Absent
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* V2 MULTI-ROUTE FEATURE LAUNCHER (IMMEDIATELY VISIBLE ON /) */}
       <section className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs sm:p-7">
