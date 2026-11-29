@@ -1,0 +1,46 @@
+{
+  "nfc": true,
+  "strip_zw": true,
+  "lowercase_latin": true,
+  "canonical_replacements": {},
+  "schwa_deletion_word_final": false,
+  "positional_voicing": false,
+  "numeral_map": {
+    "೦": "0",
+    "೧": "1",
+    "೨": "2",
+    "೩": "3",
+    "೪": "4",
+    "೫": "5",
+    "೬": "6",
+    "೭": "7",
+    "೮": "8",
+    "೯": "9"
+  },
+  "sentence_boundaries": [
+    ".",
+    "?",
+    "!",
+    "।",
+    "॥",
+    "؟"
+  ],
+  "phrase_boundaries": [
+    ",",
+    ";",
+    ":",
+    "،",
+    "—"
+  ],
+  "virama_chars": [
+    "्",
+    "্",
+    "੍",
+    "્",
+    "୍",
+    "்",
+    "్",
+    "್",
+    "്"
+  ]
+}

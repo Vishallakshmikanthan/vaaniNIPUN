@@ -1,0 +1,41 @@
+{
+  "code": "te-IN",
+  "name": "Telugu",
+  "name_native": "తెలుగు",
+  "script": "Telu",
+  "dir": "ltr",
+  "tier": "A",
+  "version": "1.0.0",
+  "status": "beta",
+  "reviewed_by": null,
+  "accent_color": "#4F46E5",
+  "region_label": "Telugu Script · Akshara Density Tracked",
+  "review_log": [
+    {
+      "date": "2026-11-28",
+      "reviewer": "VaaniNIPUN Curriculum Engineering (Self-Reviewed)",
+      "status": "beta",
+      "note": "Original copyright-clean classroom passages authored; NFC verified; educator sign-off scheduled for Phase-1 school pilot."
+    }
+  ],
+  "fonts": [
+    "Noto Sans Telugu",
+    "Plus Jakarta Sans"
+  ],
+  "asr": {
+    "webspeech": "te-IN",
+    "whisper": "te",
+    "mms": "tel",
+    "sarvam": "te-IN",
+    "bhashini": "te",
+    "constrained_decoding": true
+  },
+  "files": {
+    "orthography": "orthography.json",
+    "phonemes": "phonemes.json",
+    "commands": "commands.json",
+    "passages": "passages.json",
+    "benchmarks": "benchmarks.json",
+    "ui": "ui.json"
+  }
+}

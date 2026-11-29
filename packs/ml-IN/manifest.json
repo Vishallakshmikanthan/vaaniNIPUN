@@ -1,0 +1,41 @@
+{
+  "code": "ml-IN",
+  "name": "Malayalam",
+  "name_native": "മലയാളം",
+  "script": "Mlym",
+  "dir": "ltr",
+  "tier": "B",
+  "version": "1.0.0",
+  "status": "beta",
+  "reviewed_by": null,
+  "accent_color": "#0D9488",
+  "region_label": "Malayalam Script · Chillaksharam Aware",
+  "review_log": [
+    {
+      "date": "2026-11-28",
+      "reviewer": "VaaniNIPUN Curriculum Engineering (Self-Reviewed)",
+      "status": "beta",
+      "note": "Original copyright-clean classroom passages authored; NFC verified; educator sign-off scheduled for Phase-1 school pilot."
+    }
+  ],
+  "fonts": [
+    "Noto Sans Malayalam",
+    "Plus Jakarta Sans"
+  ],
+  "asr": {
+    "webspeech": "ml-IN",
+    "whisper": "ml",
+    "mms": "mal",
+    "sarvam": "ml-IN",
+    "bhashini": "ml",
+    "constrained_decoding": true
+  },
+  "files": {
+    "orthography": "orthography.json",
+    "phonemes": "phonemes.json",
+    "commands": "commands.json",
+    "passages": "passages.json",
+    "benchmarks": "benchmarks.json",
+    "ui": "ui.json"
+  }
+}

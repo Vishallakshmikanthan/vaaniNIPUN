@@ -1,0 +1,430 @@
+[
+  {
+    "id": "ta-g2-mazhai",
+    "lang": "ta-IN",
+    "grade": 2,
+    "level": 1,
+    "title": "முதல் மழைத் துளி",
+    "title_en": "First Raindrop",
+    "text": "வானத்தில் கருமேகம் திரண்டது. குளிர்ந்த காற்று மெதுவாக வீசியது. நிலா தன் சிறிய குடையை எடுத்துக் கொண்டாள். தோட்டத்தில் மயில் தோகை விரித்து ஆடியது. மழை நின்றதும் வானவில் அழகாகத் தெரிந்தது.",
+    "word_count": 23,
+    "akshara_count": 78,
+    "conjunct_ratio": 0.141,
+    "phrase_break_indices": [
+      2,
+      6,
+      12,
+      17,
+      22
+    ],
+    "line_break_indices": [
+      7,
+      15
+    ],
+    "comprehension_prompt": "நிலா எதை எடுத்துக் கொண்டாள்?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Tamil Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 21755,
+      "transcript": "வானத்தில் கருமேகம் திரண்டது குளிர்ந்த குலிர்ந்த மெதுவாக வீசியது நிலா தன் சிறிய குடை குடையை எடுத்துக் கொண்டாள் தோட்டத்தில் மயில் விரித்து ஆடியது மழை வானம் வானவில் அழகாகத் தெரிந்தது",
+      "words": [
+        {
+          "text": "வானத்தில்",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "கருமேகம்",
+          "start_ms": 1120,
+          "end_ms": 1955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "திரண்டது",
+          "start_ms": 2035,
+          "end_ms": 2755,
+          "gop_score": 0.93
+        },
+        {
+          "text": "குளிர்ந்த",
+          "start_ms": 3195,
+          "end_ms": 3800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "குலிர்ந்த",
+          "start_ms": 3880,
+          "end_ms": 4430,
+          "gop_score": 0.55
+        },
+        {
+          "text": "மெதுவாக",
+          "start_ms": 4510,
+          "end_ms": 5230,
+          "gop_score": 0.93
+        },
+        {
+          "text": "வீசியது",
+          "start_ms": 5310,
+          "end_ms": 6030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "நிலா",
+          "start_ms": 6470,
+          "end_ms": 6960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "தன்",
+          "start_ms": 7040,
+          "end_ms": 7530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "சிறிய",
+          "start_ms": 7610,
+          "end_ms": 8215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "குடை",
+          "start_ms": 8295,
+          "end_ms": 8605,
+          "gop_score": 0.44
+        },
+        {
+          "text": "குடையை",
+          "start_ms": 8715,
+          "end_ms": 9320,
+          "gop_score": 0.89
+        },
+        {
+          "text": "எடுத்துக்",
+          "start_ms": 9410,
+          "end_ms": 10130,
+          "gop_score": 0.93
+        },
+        {
+          "text": "கொண்டாள்",
+          "start_ms": 10210,
+          "end_ms": 10815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "தோட்டத்தில்",
+          "start_ms": 11255,
+          "end_ms": 11975,
+          "gop_score": 0.93
+        },
+        {
+          "text": "மயில்",
+          "start_ms": 12055,
+          "end_ms": 12660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "விரித்து",
+          "start_ms": 15840,
+          "end_ms": 16445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ஆடியது",
+          "start_ms": 16525,
+          "end_ms": 17245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "மழை",
+          "start_ms": 17685,
+          "end_ms": 18175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "வானம்",
+          "start_ms": 18255,
+          "end_ms": 18975,
+          "gop_score": 0.33
+        },
+        {
+          "text": "வானவில்",
+          "start_ms": 19070,
+          "end_ms": 19790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "அழகாகத்",
+          "start_ms": 19870,
+          "end_ms": 20705,
+          "gop_score": 0.93
+        },
+        {
+          "text": "தெரிந்தது",
+          "start_ms": 20785,
+          "end_ms": 21505,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 2755
+        },
+        {
+          "start_ms": 3195,
+          "end_ms": 6030
+        },
+        {
+          "start_ms": 6470,
+          "end_ms": 10815
+        },
+        {
+          "start_ms": 11255,
+          "end_ms": 12740
+        },
+        {
+          "start_ms": 15840,
+          "end_ms": 17245
+        },
+        {
+          "start_ms": 17685,
+          "end_ms": 21505
+        }
+      ]
+    }
+  },
+  {
+    "id": "ta-g3-chola",
+    "lang": "ta-IN",
+    "grade": 3,
+    "level": 2,
+    "title": "பள்ளித் தோட்டம்",
+    "title_en": "The School Garden",
+    "text": "எங்கள் தொடக்கப் பள்ளியில் ஒரு பசுமையான காய்கறித் தோட்டம் உள்ளது. மாணவர்கள் தினமும் காலையில் செடிகளுக்குத் தண்ணீர் ஊற்றுவார்கள். இந்த வாரம் தக்காளி மற்றும் வெண்டைக்காய் செடிகளில் பூக்கள் மலர்ந்துள்ளன. சமையல் அக்கா புதிய காய்கறிகளைப் பறித்து மதிய உணவில் சேர்த்தார்.",
+    "word_count": 30,
+    "akshara_count": 111,
+    "conjunct_ratio": 0.207,
+    "phrase_break_indices": [
+      7,
+      13,
+      21,
+      29
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23
+    ],
+    "comprehension_prompt": "மாணவர்கள் காலையில் என்ன செய்வார்கள்?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Tamil Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 24245,
+      "transcript": "எங்கள் தொடக்கப் பள்ளியில் ஒரு பசுமையான காய்கரி தோட்டம் உள்ளது மாணவர்கள் தினமும் காலையில் தண்ணீர் ஊற்றுவார்கள் இந்த வாரம் தக்காளி மற்றும் மற்றும் வெண்டைக்காய் செடிகளில் பூக்கள் மலர்ந்துள்ளன சமையல் அக்கா புதிய காய்கறிகளைப் பறித்து மதிய உணவில் சேர்த்தார்",
+      "words": [
+        {
+          "text": "எங்கள்",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "தொடக்கப்",
+          "start_ms": 1005,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "பள்ளியில்",
+          "start_ms": 1805,
+          "end_ms": 2525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ஒரு",
+          "start_ms": 2605,
+          "end_ms": 3095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "பசுமையான",
+          "start_ms": 3175,
+          "end_ms": 4010,
+          "gop_score": 0.93
+        },
+        {
+          "text": "காய்கரி",
+          "start_ms": 4090,
+          "end_ms": 4870,
+          "gop_score": 0.51
+        },
+        {
+          "text": "தோட்டம்",
+          "start_ms": 4950,
+          "end_ms": 5555,
+          "gop_score": 0.93
+        },
+        {
+          "text": "உள்ளது",
+          "start_ms": 5635,
+          "end_ms": 6240,
+          "gop_score": 0.93
+        },
+        {
+          "text": "மாணவர்கள்",
+          "start_ms": 6680,
+          "end_ms": 7515,
+          "gop_score": 0.93
+        },
+        {
+          "text": "தினமும்",
+          "start_ms": 7595,
+          "end_ms": 8315,
+          "gop_score": 0.93
+        },
+        {
+          "text": "காலையில்",
+          "start_ms": 8395,
+          "end_ms": 9115,
+          "gop_score": 0.93
+        },
+        {
+          "text": "தண்ணீர்",
+          "start_ms": 9195,
+          "end_ms": 9800,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ஊற்றுவார்கள்",
+          "start_ms": 9880,
+          "end_ms": 10715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "இந்த",
+          "start_ms": 11155,
+          "end_ms": 11645,
+          "gop_score": 0.93
+        },
+        {
+          "text": "வாரம்",
+          "start_ms": 11725,
+          "end_ms": 12330,
+          "gop_score": 0.93
+        },
+        {
+          "text": "தக்காளி",
+          "start_ms": 12410,
+          "end_ms": 13015,
+          "gop_score": 0.93
+        },
+        {
+          "text": "மற்றும்",
+          "start_ms": 13095,
+          "end_ms": 13660,
+          "gop_score": 0.86
+        },
+        {
+          "text": "மற்றும்",
+          "start_ms": 13770,
+          "end_ms": 14375,
+          "gop_score": 0.91
+        },
+        {
+          "text": "வெண்டைக்காய்",
+          "start_ms": 14460,
+          "end_ms": 15180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "செடிகளில்",
+          "start_ms": 15260,
+          "end_ms": 16095,
+          "gop_score": 0.93
+        },
+        {
+          "text": "பூக்கள்",
+          "start_ms": 16175,
+          "end_ms": 16780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "மலர்ந்துள்ளன",
+          "start_ms": 16860,
+          "end_ms": 17695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "சமையல்",
+          "start_ms": 18135,
+          "end_ms": 18855,
+          "gop_score": 0.93
+        },
+        {
+          "text": "அக்கா",
+          "start_ms": 18935,
+          "end_ms": 19425,
+          "gop_score": 0.93
+        },
+        {
+          "text": "புதிய",
+          "start_ms": 19505,
+          "end_ms": 20110,
+          "gop_score": 0.93
+        },
+        {
+          "text": "காய்கறிகளைப்",
+          "start_ms": 20190,
+          "end_ms": 21140,
+          "gop_score": 0.93
+        },
+        {
+          "text": "பறித்து",
+          "start_ms": 21220,
+          "end_ms": 21825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "மதிய",
+          "start_ms": 21905,
+          "end_ms": 22510,
+          "gop_score": 0.93
+        },
+        {
+          "text": "உணவில்",
+          "start_ms": 22590,
+          "end_ms": 23310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "சேர்த்தார்",
+          "start_ms": 23390,
+          "end_ms": 23995,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 6240
+        },
+        {
+          "start_ms": 6680,
+          "end_ms": 10715
+        },
+        {
+          "start_ms": 11155,
+          "end_ms": 17695
+        },
+        {
+          "start_ms": 18135,
+          "end_ms": 23995
+        }
+      ]
+    }
+  }
+]

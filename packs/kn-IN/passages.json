@@ -1,0 +1,188 @@
+[
+  {
+    "id": "kn-g2-male",
+    "lang": "kn-IN",
+    "grade": 2,
+    "level": 1,
+    "title": "ಚಿಟ್ಟೆಯ ತೋಟ",
+    "title_en": "Butterfly Garden",
+    "text": "ಬೆಳಿಗ್ಗೆ ಬಿಸಿಲು ಮೆಲ್ಲಗೆ ಮೂಡಿತು. ಕಾವೇರಿ ತನ್ನ ಮನೆಯ ಮುಂದಿನ ಹೂವಿನ ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕಿದಳು. ಬಣ್ಣದ ಚಿಟ್ಟೆ ಮಲ್ಲಿಗೆ ಹೂವಿನ ಮೇಲೆ ಕುಳಿತಿತು. ತಂಪಾದ ಗಾಳಿ ಬೀಸಿದಾಗ ಎಲೆಗಳು ಅಲುಗಾಡಿದವು.",
+    "word_count": 23,
+    "akshara_count": 73,
+    "conjunct_ratio": 0.082,
+    "phrase_break_indices": [
+      3,
+      11,
+      17,
+      22
+    ],
+    "line_break_indices": [
+      7,
+      15
+    ],
+    "comprehension_prompt": "ಕಾವೇರಿ ಗಿಡಗಳಿಗೆ ಏನು ಹಾಕಿದಳು?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Kannada Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 20260,
+      "transcript": "ಬೆಳಿಗ್ಗೆ ಬಿಸಿಲು ಮೆಲ್ಲಗೆ ಮೂಡಿತು ಕಾವೇರಿ ತನ್ನ ಮನೆಯ ಮುಂದಿನ ಹೂವಿನಾ ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕಿದಳು ಬಣ್ಣದ ಚಿಟ್ಟೆ ಹೂವಿನ ಮೇಲೆ ಕುಳಿತಿತು ತಂಪಾದ ಗಾಳಿ ಬೀಸಿದಾಗ ಎಲೆಗಳು ಅಲುಗಾಡಿದವು",
+      "words": [
+        {
+          "text": "ಬೆಳಿಗ್ಗೆ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬಿಸಿಲು",
+          "start_ms": 1005,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮೆಲ್ಲಗೆ",
+          "start_ms": 1690,
+          "end_ms": 2295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮೂಡಿತು",
+          "start_ms": 2375,
+          "end_ms": 2980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕಾವೇರಿ",
+          "start_ms": 3420,
+          "end_ms": 4025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತನ್ನ",
+          "start_ms": 4105,
+          "end_ms": 4595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮನೆಯ",
+          "start_ms": 4675,
+          "end_ms": 5280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮುಂದಿನ",
+          "start_ms": 5360,
+          "end_ms": 5965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೂವಿನಾ",
+          "start_ms": 6045,
+          "end_ms": 6710,
+          "gop_score": 0.54
+        },
+        {
+          "text": "ಗಿಡಗಳಿಗೆ",
+          "start_ms": 6790,
+          "end_ms": 7625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ನೀರು",
+          "start_ms": 7705,
+          "end_ms": 8195,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹಾಕಿದಳು",
+          "start_ms": 8275,
+          "end_ms": 8995,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬಣ್ಣದ",
+          "start_ms": 9435,
+          "end_ms": 10040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಚಿಟ್ಟೆ",
+          "start_ms": 10120,
+          "end_ms": 10610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಹೂವಿನ",
+          "start_ms": 13790,
+          "end_ms": 14395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಮೇಲೆ",
+          "start_ms": 14475,
+          "end_ms": 14965,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಕುಳಿತಿತು",
+          "start_ms": 15045,
+          "end_ms": 15765,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ತಂಪಾದ",
+          "start_ms": 16205,
+          "end_ms": 16810,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಗಾಳಿ",
+          "start_ms": 16890,
+          "end_ms": 17380,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಬೀಸಿದಾಗ",
+          "start_ms": 17460,
+          "end_ms": 18180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಎಲೆಗಳು",
+          "start_ms": 18260,
+          "end_ms": 18980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ಅಲುಗಾಡಿದವು",
+          "start_ms": 19060,
+          "end_ms": 20010,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 2980
+        },
+        {
+          "start_ms": 3420,
+          "end_ms": 8995
+        },
+        {
+          "start_ms": 9435,
+          "end_ms": 10690
+        },
+        {
+          "start_ms": 13790,
+          "end_ms": 15765
+        },
+        {
+          "start_ms": 16205,
+          "end_ms": 20010
+        }
+      ]
+    }
+  }
+]

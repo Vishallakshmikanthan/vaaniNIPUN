@@ -1,0 +1,309 @@
+{
+  "grapheme_to_phoneme": {
+    "ക": "k",
+    "ഗ": "g",
+    "ച": "c",
+    "ജ": "j",
+    "ട": "T",
+    "ഡ": "D",
+    "ത": "t",
+    "ദ": "d",
+    "ന": "n",
+    "പ": "p",
+    "ബ": "b",
+    "മ": "m",
+    "യ": "y",
+    "ര": "r",
+    "ല": "l",
+    "വ": "v",
+    "സ": "s",
+    "ഹ": "h"
+  },
+  "features": {
+    "a": {
+      "symbol": "a",
+      "type": "vowel",
+      "place": 0.5,
+      "manner": 1.0,
+      "voiced": 1,
+      "length": 0
+    },
+    "aa": {
+      "symbol": "aa",
+      "type": "vowel",
+      "place": 0.5,
+      "manner": 1.0,
+      "voiced": 1,
+      "length": 1
+    },
+    "i": {
+      "symbol": "i",
+      "type": "vowel",
+      "place": 0.1,
+      "manner": 0.9,
+      "voiced": 1,
+      "length": 0
+    },
+    "ii": {
+      "symbol": "ii",
+      "type": "vowel",
+      "place": 0.1,
+      "manner": 0.9,
+      "voiced": 1,
+      "length": 1
+    },
+    "u": {
+      "symbol": "u",
+      "type": "vowel",
+      "place": 0.9,
+      "manner": 0.9,
+      "voiced": 1,
+      "length": 0
+    },
+    "uu": {
+      "symbol": "uu",
+      "type": "vowel",
+      "place": 0.9,
+      "manner": 0.9,
+      "voiced": 1,
+      "length": 1
+    },
+    "e": {
+      "symbol": "e",
+      "type": "vowel",
+      "place": 0.25,
+      "manner": 0.95,
+      "voiced": 1,
+      "length": 1
+    },
+    "o": {
+      "symbol": "o",
+      "type": "vowel",
+      "place": 0.75,
+      "manner": 0.95,
+      "voiced": 1,
+      "length": 1
+    },
+    "k": {
+      "symbol": "k",
+      "type": "consonant",
+      "place": 0.85,
+      "manner": 0.1,
+      "voiced": 0,
+      "length": 0
+    },
+    "kh": {
+      "symbol": "kh",
+      "type": "consonant",
+      "place": 0.85,
+      "manner": 0.15,
+      "voiced": 0,
+      "length": 1
+    },
+    "g": {
+      "symbol": "g",
+      "type": "consonant",
+      "place": 0.85,
+      "manner": 0.1,
+      "voiced": 1,
+      "length": 0
+    },
+    "gh": {
+      "symbol": "gh",
+      "type": "consonant",
+      "place": 0.85,
+      "manner": 0.15,
+      "voiced": 1,
+      "length": 1
+    },
+    "c": {
+      "symbol": "c",
+      "type": "consonant",
+      "place": 0.65,
+      "manner": 0.25,
+      "voiced": 0,
+      "length": 0
+    },
+    "j": {
+      "symbol": "j",
+      "type": "consonant",
+      "place": 0.65,
+      "manner": 0.25,
+      "voiced": 1,
+      "length": 0
+    },
+    "T": {
+      "symbol": "T",
+      "type": "consonant",
+      "place": 0.5,
+      "manner": 0.1,
+      "voiced": 0,
+      "length": 0
+    },
+    "D": {
+      "symbol": "D",
+      "type": "consonant",
+      "place": 0.5,
+      "manner": 0.1,
+      "voiced": 1,
+      "length": 0
+    },
+    "t": {
+      "symbol": "t",
+      "type": "consonant",
+      "place": 0.35,
+      "manner": 0.1,
+      "voiced": 0,
+      "length": 0
+    },
+    "th": {
+      "symbol": "th",
+      "type": "consonant",
+      "place": 0.35,
+      "manner": 0.15,
+      "voiced": 0,
+      "length": 1
+    },
+    "d": {
+      "symbol": "d",
+      "type": "consonant",
+      "place": 0.35,
+      "manner": 0.1,
+      "voiced": 1,
+      "length": 0
+    },
+    "dh": {
+      "symbol": "dh",
+      "type": "consonant",
+      "place": 0.35,
+      "manner": 0.15,
+      "voiced": 1,
+      "length": 1
+    },
+    "n": {
+      "symbol": "n",
+      "type": "consonant",
+      "place": 0.35,
+      "manner": 0.45,
+      "voiced": 1,
+      "length": 0
+    },
+    "p": {
+      "symbol": "p",
+      "type": "consonant",
+      "place": 0.1,
+      "manner": 0.1,
+      "voiced": 0,
+      "length": 0
+    },
+    "ph": {
+      "symbol": "ph",
+      "type": "consonant",
+      "place": 0.1,
+      "manner": 0.18,
+      "voiced": 0,
+      "length": 1
+    },
+    "b": {
+      "symbol": "b",
+      "type": "consonant",
+      "place": 0.1,
+      "manner": 0.1,
+      "voiced": 1,
+      "length": 0
+    },
+    "bh": {
+      "symbol": "bh",
+      "type": "consonant",
+      "place": 0.1,
+      "manner": 0.18,
+      "voiced": 1,
+      "length": 1
+    },
+    "m": {
+      "symbol": "m",
+      "type": "consonant",
+      "place": 0.1,
+      "manner": 0.45,
+      "voiced": 1,
+      "length": 0
+    },
+    "y": {
+      "symbol": "y",
+      "type": "consonant",
+      "place": 0.65,
+      "manner": 0.75,
+      "voiced": 1,
+      "length": 0
+    },
+    "r": {
+      "symbol": "r",
+      "type": "consonant",
+      "place": 0.45,
+      "manner": 0.65,
+      "voiced": 1,
+      "length": 0
+    },
+    "l": {
+      "symbol": "l",
+      "type": "consonant",
+      "place": 0.4,
+      "manner": 0.7,
+      "voiced": 1,
+      "length": 0
+    },
+    "v": {
+      "symbol": "v",
+      "type": "consonant",
+      "place": 0.15,
+      "manner": 0.72,
+      "voiced": 1,
+      "length": 0
+    },
+    "sh": {
+      "symbol": "sh",
+      "type": "consonant",
+      "place": 0.6,
+      "manner": 0.35,
+      "voiced": 0,
+      "length": 0
+    },
+    "s": {
+      "symbol": "s",
+      "type": "consonant",
+      "place": 0.38,
+      "manner": 0.35,
+      "voiced": 0,
+      "length": 0
+    },
+    "z": {
+      "symbol": "z",
+      "type": "consonant",
+      "place": 0.38,
+      "manner": 0.35,
+      "voiced": 1,
+      "length": 0
+    },
+    "h": {
+      "symbol": "h",
+      "type": "consonant",
+      "place": 0.95,
+      "manner": 0.38,
+      "voiced": 0,
+      "length": 0
+    }
+  },
+  "equivalence_pairs": [
+    [
+      "മഴ",
+      "മല"
+    ]
+  ],
+  "dialect_notes": [
+    "Malayalam zero-cost equivalence pairs prevent penalizing regional classroom pronunciation variants."
+  ],
+  "fillers": [
+    "അം",
+    "ഉം"
+  ]
+}
