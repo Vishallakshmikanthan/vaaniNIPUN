@@ -1,0 +1,41 @@
+{
+  "code": "en-IN",
+  "name": "English (India)",
+  "name_native": "English (India)",
+  "script": "Latn",
+  "dir": "ltr",
+  "tier": "A",
+  "version": "1.0.0",
+  "status": "beta",
+  "reviewed_by": null,
+  "accent_color": "#2563EB",
+  "region_label": "Indian English · Lexicon + Accent Rules",
+  "review_log": [
+    {
+      "date": "2026-11-28",
+      "reviewer": "VaaniNIPUN Curriculum Engineering (Self-Reviewed)",
+      "status": "beta",
+      "note": "Original copyright-clean classroom passages authored; NFC verified; educator sign-off scheduled for Phase-1 school pilot."
+    }
+  ],
+  "fonts": [
+    "Plus Jakarta Sans",
+    "Noto Sans"
+  ],
+  "asr": {
+    "webspeech": "en-IN",
+    "whisper": "en",
+    "mms": "eng",
+    "sarvam": "en-IN",
+    "bhashini": "en",
+    "constrained_decoding": true
+  },
+  "files": {
+    "orthography": "orthography.json",
+    "phonemes": "phonemes.json",
+    "commands": "commands.json",
+    "passages": "passages.json",
+    "benchmarks": "benchmarks.json",
+    "ui": "ui.json"
+  }
+}

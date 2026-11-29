@@ -1,0 +1,221 @@
+[
+  {
+    "id": "pa-g2-khet",
+    "lang": "pa-IN",
+    "grade": 2,
+    "level": 1,
+    "title": "ਸਵੇਰ ਦੀ ਸੈਰ",
+    "title_en": "Morning Walk",
+    "text": "ਸਵੇਰੇ ਤਾਜ਼ੀ ਹਵਾ ਚੱਲ ਰਹੀ ਸੀ। ਹਰਮਨ ਆਪਣੇ ਦਾਦਾ ਜੀ ਨਾਲ ਬਾਗ਼ ਵਿੱਚ ਗਿਆ। ਦਰੱਖਤਾਂ ਉੱਤੇ ਚਿੜੀਆਂ ਮਿੱਠੇ ਗੀਤ ਗਾ ਰਹੀਆਂ ਸਨ। ਦੋਵੇਂ ਖੁਸ਼ੀ ਨਾਲ ਘਰ ਵਾਪਸ ਆਏ।",
+    "word_count": 28,
+    "akshara_count": 62,
+    "conjunct_ratio": 0.0,
+    "phrase_break_indices": [
+      5,
+      13,
+      21,
+      27
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23
+    ],
+    "comprehension_prompt": "ਹਰਮਨ ਕਿਸ ਨਾਲ ਬਾਗ਼ ਵਿੱਚ ਗਿਆ?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Punjabi Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 18295,
+      "transcript": "ਸਵੇਰੇ ਤਾਜ਼ੀ ਹਵਾ ਚੱਲ ਰਹੀ ਸੀ ਹਰਮਨ ਆਪਣੇ ਦਾਦਾ ਜੀ ਨਾਲ ਬਾਗ ਵਿੱਚ ਗਿਆ ਦਰੱਖਤਾਂ ਉੱਤੇ ਚਿੜੀ ਮਿੱਠੇ ਗੀਤ ਗਾ ਰਹੀਆਂ ਸਨ ਦੋਵੇਂ ਖੁਸ਼ੀ ਨਾਲ ਘਰ ਵਾਪਸ ਆਏ",
+      "words": [
+        {
+          "text": "ਸਵੇਰੇ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਤਾਜ਼ੀ",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਹਵਾ",
+          "start_ms": 1575,
+          "end_ms": 2065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਚੱਲ",
+          "start_ms": 2145,
+          "end_ms": 2635,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਰਹੀ",
+          "start_ms": 2715,
+          "end_ms": 3205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਸੀ",
+          "start_ms": 3285,
+          "end_ms": 3660,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਹਰਮਨ",
+          "start_ms": 4100,
+          "end_ms": 4820,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਆਪਣੇ",
+          "start_ms": 4900,
+          "end_ms": 5505,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਦਾਦਾ",
+          "start_ms": 5585,
+          "end_ms": 6075,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਜੀ",
+          "start_ms": 6155,
+          "end_ms": 6530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਨਾਲ",
+          "start_ms": 6610,
+          "end_ms": 7100,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਬਾਗ",
+          "start_ms": 7180,
+          "end_ms": 7730,
+          "gop_score": 0.59
+        },
+        {
+          "text": "ਵਿੱਚ",
+          "start_ms": 7810,
+          "end_ms": 8300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਗਿਆ",
+          "start_ms": 8380,
+          "end_ms": 8870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਦਰੱਖਤਾਂ",
+          "start_ms": 9310,
+          "end_ms": 10030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਉੱਤੇ",
+          "start_ms": 10110,
+          "end_ms": 10600,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਚਿੜੀ",
+          "start_ms": 10680,
+          "end_ms": 11285,
+          "gop_score": 0.37
+        },
+        {
+          "text": "ਮਿੱਠੇ",
+          "start_ms": 11380,
+          "end_ms": 11870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਗੀਤ",
+          "start_ms": 11950,
+          "end_ms": 12440,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਗਾ",
+          "start_ms": 12520,
+          "end_ms": 12895,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਰਹੀਆਂ",
+          "start_ms": 12975,
+          "end_ms": 13580,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਸਨ",
+          "start_ms": 13660,
+          "end_ms": 14150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਦੋਵੇਂ",
+          "start_ms": 14590,
+          "end_ms": 15080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਖੁਸ਼ੀ",
+          "start_ms": 15160,
+          "end_ms": 15650,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਨਾਲ",
+          "start_ms": 15730,
+          "end_ms": 16220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਘਰ",
+          "start_ms": 16300,
+          "end_ms": 16790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਵਾਪਸ",
+          "start_ms": 16870,
+          "end_ms": 17475,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ਆਏ",
+          "start_ms": 17555,
+          "end_ms": 18045,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3660
+        },
+        {
+          "start_ms": 4100,
+          "end_ms": 8870
+        },
+        {
+          "start_ms": 9310,
+          "end_ms": 14150
+        },
+        {
+          "start_ms": 14590,
+          "end_ms": 18045
+        }
+      ]
+    }
+  }
+]

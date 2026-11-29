@@ -1,0 +1,41 @@
+{
+  "code": "kn-IN",
+  "name": "Kannada",
+  "name_native": "ಕನ್ನಡ",
+  "script": "Knda",
+  "dir": "ltr",
+  "tier": "B",
+  "version": "1.0.0",
+  "status": "beta",
+  "reviewed_by": null,
+  "accent_color": "#9333EA",
+  "region_label": "Kannada Script · Ottakshara Tracked",
+  "review_log": [
+    {
+      "date": "2026-11-28",
+      "reviewer": "VaaniNIPUN Curriculum Engineering (Self-Reviewed)",
+      "status": "beta",
+      "note": "Original copyright-clean classroom passages authored; NFC verified; educator sign-off scheduled for Phase-1 school pilot."
+    }
+  ],
+  "fonts": [
+    "Noto Sans Kannada",
+    "Plus Jakarta Sans"
+  ],
+  "asr": {
+    "webspeech": "kn-IN",
+    "whisper": "kn",
+    "mms": "kan",
+    "sarvam": "kn-IN",
+    "bhashini": "kn",
+    "constrained_decoding": true
+  },
+  "files": {
+    "orthography": "orthography.json",
+    "phonemes": "phonemes.json",
+    "commands": "commands.json",
+    "passages": "passages.json",
+    "benchmarks": "benchmarks.json",
+    "ui": "ui.json"
+  }
+}

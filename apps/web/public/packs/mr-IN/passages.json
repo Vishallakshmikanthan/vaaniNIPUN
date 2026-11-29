@@ -1,0 +1,456 @@
+[
+  {
+    "id": "mr-g2-shala",
+    "lang": "mr-IN",
+    "grade": 2,
+    "level": 1,
+    "title": "आमची परसबाग",
+    "title_en": "Our Kitchen Garden",
+    "text": "आमच्या शाळेच्या मागे एक सुंदर परसबाग आहे. मुलांनी तिथे मेथी आणि कोथिंबीर लावली आहे. रोज सकाळी आम्ही झाडांना झारीने पाणी देतो. हिरवीगार पाने पाहून बाईंना खूप आनंद झाला.",
+    "word_count": 28,
+    "akshara_count": 75,
+    "conjunct_ratio": 0.04,
+    "phrase_break_indices": [
+      6,
+      13,
+      20,
+      27
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23
+    ],
+    "comprehension_prompt": "मुलांनी परसबागेत काय लावले आहे?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Marathi Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 22035,
+      "transcript": "आमच्या शाळेच्या मागे एक सुंदर परसबाघ आहे मुलांनी तिथे मेथी आणि लावली आहे रोज सकाळी आम्ही झाडांना झारीने पानी देतो हिरवीगार पाने पाहून बाईंना खूप आनंद झाला",
+      "words": [
+        {
+          "text": "आमच्या",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "शाळेच्या",
+          "start_ms": 1005,
+          "end_ms": 1610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मागे",
+          "start_ms": 1690,
+          "end_ms": 2180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "एक",
+          "start_ms": 2260,
+          "end_ms": 2750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुंदर",
+          "start_ms": 2830,
+          "end_ms": 3435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "परसबाघ",
+          "start_ms": 3515,
+          "end_ms": 4410,
+          "gop_score": 0.52
+        },
+        {
+          "text": "आहे",
+          "start_ms": 4490,
+          "end_ms": 4980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मुलांनी",
+          "start_ms": 5420,
+          "end_ms": 6025,
+          "gop_score": 0.93
+        },
+        {
+          "text": "तिथे",
+          "start_ms": 6105,
+          "end_ms": 6595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मेथी",
+          "start_ms": 6675,
+          "end_ms": 7165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आणि",
+          "start_ms": 7245,
+          "end_ms": 7735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लावली",
+          "start_ms": 10815,
+          "end_ms": 11420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आहे",
+          "start_ms": 11500,
+          "end_ms": 11990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "रोज",
+          "start_ms": 12430,
+          "end_ms": 12920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सकाळी",
+          "start_ms": 13000,
+          "end_ms": 13605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आम्ही",
+          "start_ms": 13685,
+          "end_ms": 14175,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाडांना",
+          "start_ms": 14255,
+          "end_ms": 14860,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झारीने",
+          "start_ms": 14940,
+          "end_ms": 15545,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पानी",
+          "start_ms": 15625,
+          "end_ms": 16175,
+          "gop_score": 0.58
+        },
+        {
+          "text": "देतो",
+          "start_ms": 16255,
+          "end_ms": 16745,
+          "gop_score": 0.93
+        },
+        {
+          "text": "हिरवीगार",
+          "start_ms": 17185,
+          "end_ms": 18020,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाने",
+          "start_ms": 18100,
+          "end_ms": 18590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाहून",
+          "start_ms": 18670,
+          "end_ms": 19275,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बाईंना",
+          "start_ms": 19355,
+          "end_ms": 19960,
+          "gop_score": 0.93
+        },
+        {
+          "text": "खूप",
+          "start_ms": 20040,
+          "end_ms": 20530,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आनंद",
+          "start_ms": 20610,
+          "end_ms": 21215,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाला",
+          "start_ms": 21295,
+          "end_ms": 21785,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 4980
+        },
+        {
+          "start_ms": 5420,
+          "end_ms": 7815
+        },
+        {
+          "start_ms": 10815,
+          "end_ms": 11990
+        },
+        {
+          "start_ms": 12430,
+          "end_ms": 16745
+        },
+        {
+          "start_ms": 17185,
+          "end_ms": 21785
+        }
+      ]
+    }
+  },
+  {
+    "id": "mr-g3-paus",
+    "lang": "mr-IN",
+    "grade": 3,
+    "level": 2,
+    "title": "पहिला पाऊस",
+    "title_en": "The First Rain",
+    "text": "दुपारी आभाळात काळे ढग जमा झाले आणि गार वारा सुटला. थोड्याच वेळात टपोरे थेंब मातीवर पडू लागले. अंगणात मातीचा छान सुगंध पसरला. प्रणव आणि सईने कागदाच्या होड्या बनवून पाण्यात सोडल्या.",
+    "word_count": 30,
+    "akshara_count": 84,
+    "conjunct_ratio": 0.071,
+    "phrase_break_indices": [
+      9,
+      16,
+      21,
+      29
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23
+    ],
+    "comprehension_prompt": "प्रणव आणि सईने कशाच्या होड्या बनवल्या?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Marathi Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 21875,
+      "transcript": "दुपारी आभाळात काळे ढग जमा झाले आणि गार वारा सुटला थोड्याच टपो वेळात टपोरे थेंब मातीवर पडू लागले अंगणात मातीचा छान सुगंध पसरला प्रणव आणि होडी कागदाच्या होड्या बनवून पाण्यात सोडल्या",
+      "words": [
+        {
+          "text": "दुपारी",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आभाळात",
+          "start_ms": 1005,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "काळे",
+          "start_ms": 1805,
+          "end_ms": 2295,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ढग",
+          "start_ms": 2375,
+          "end_ms": 2865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "जमा",
+          "start_ms": 2945,
+          "end_ms": 3435,
+          "gop_score": 0.93
+        },
+        {
+          "text": "झाले",
+          "start_ms": 3515,
+          "end_ms": 4005,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आणि",
+          "start_ms": 4085,
+          "end_ms": 4575,
+          "gop_score": 0.93
+        },
+        {
+          "text": "गार",
+          "start_ms": 4655,
+          "end_ms": 5145,
+          "gop_score": 0.93
+        },
+        {
+          "text": "वारा",
+          "start_ms": 5225,
+          "end_ms": 5715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुटला",
+          "start_ms": 5795,
+          "end_ms": 6400,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थोड्याच",
+          "start_ms": 6840,
+          "end_ms": 7445,
+          "gop_score": 0.93
+        },
+        {
+          "text": "टपो",
+          "start_ms": 7525,
+          "end_ms": 7835,
+          "gop_score": 0.44
+        },
+        {
+          "text": "वेळात",
+          "start_ms": 7945,
+          "end_ms": 8550,
+          "gop_score": 0.89
+        },
+        {
+          "text": "टपोरे",
+          "start_ms": 8640,
+          "end_ms": 9245,
+          "gop_score": 0.93
+        },
+        {
+          "text": "थेंब",
+          "start_ms": 9325,
+          "end_ms": 9815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मातीवर",
+          "start_ms": 9895,
+          "end_ms": 10615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पडू",
+          "start_ms": 10695,
+          "end_ms": 11185,
+          "gop_score": 0.93
+        },
+        {
+          "text": "लागले",
+          "start_ms": 11265,
+          "end_ms": 11870,
+          "gop_score": 0.93
+        },
+        {
+          "text": "अंगणात",
+          "start_ms": 12310,
+          "end_ms": 13030,
+          "gop_score": 0.93
+        },
+        {
+          "text": "मातीचा",
+          "start_ms": 13110,
+          "end_ms": 13715,
+          "gop_score": 0.93
+        },
+        {
+          "text": "छान",
+          "start_ms": 13795,
+          "end_ms": 14285,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सुगंध",
+          "start_ms": 14365,
+          "end_ms": 14970,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पसरला",
+          "start_ms": 15050,
+          "end_ms": 15770,
+          "gop_score": 0.93
+        },
+        {
+          "text": "प्रणव",
+          "start_ms": 16210,
+          "end_ms": 16815,
+          "gop_score": 0.93
+        },
+        {
+          "text": "आणि",
+          "start_ms": 16895,
+          "end_ms": 17385,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होडी",
+          "start_ms": 17465,
+          "end_ms": 18070,
+          "gop_score": 0.35
+        },
+        {
+          "text": "कागदाच्या",
+          "start_ms": 18165,
+          "end_ms": 18885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "होड्या",
+          "start_ms": 18965,
+          "end_ms": 19455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "बनवून",
+          "start_ms": 19535,
+          "end_ms": 20255,
+          "gop_score": 0.93
+        },
+        {
+          "text": "पाण्यात",
+          "start_ms": 20335,
+          "end_ms": 20940,
+          "gop_score": 0.93
+        },
+        {
+          "text": "सोडल्या",
+          "start_ms": 21020,
+          "end_ms": 21625,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 6400
+        },
+        {
+          "start_ms": 6840,
+          "end_ms": 11870
+        },
+        {
+          "start_ms": 12310,
+          "end_ms": 15770
+        },
+        {
+          "start_ms": 16210,
+          "end_ms": 21625
+        }
+      ]
+    }
+  }
+]

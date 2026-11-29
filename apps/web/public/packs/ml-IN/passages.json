@@ -1,0 +1,176 @@
+[
+  {
+    "id": "ml-g2-puzha",
+    "lang": "ml-IN",
+    "grade": 2,
+    "level": 1,
+    "title": "പുഴയോരത്തെ പ്രഭാതം",
+    "title_en": "Morning by the Stream",
+    "text": "രാവിലെ ഇളം വെയിൽ മുറ്റത്ത് പരന്നു. അനു മുത്തച്ഛന്റെ കൂടെ പുഴയോരത്തേക്ക് നടന്നു. തെളിഞ്ഞ വെള്ളത്തിൽ ചെറിയ മീനുകൾ നീന്തിക്കളിച്ചു. മാവിന്റെ കൊമ്പിൽ കുയിൽ മധുരമായി പാടി.",
+    "word_count": 20,
+    "akshara_count": 66,
+    "conjunct_ratio": 0.258,
+    "phrase_break_indices": [
+      4,
+      9,
+      14,
+      19
+    ],
+    "line_break_indices": [
+      7,
+      15
+    ],
+    "comprehension_prompt": "അനു ആരുടെ കൂടെയാണ് നടന്നത്?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Malayalam Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 18655,
+      "transcript": "രാവിലെ ഇളം വെയിൽ മുറ്റത്ത് പരന്നു അനു മുത്ത മുത്തച്ഛന്റെ കൂടെ പുഴയോരത്തേക്ക് നടന്നു തെളിഞ്ഞ വെള്ളത്തിൽ മീനുകൾ നീന്തിക്കളിച്ചു മാവിന്റെ കൊമ്പിൽ കുയിൽ മധുരമായി പാടി",
+      "words": [
+        {
+          "text": "രാവിലെ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ഇളം",
+          "start_ms": 1005,
+          "end_ms": 1495,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വെയിൽ",
+          "start_ms": 1575,
+          "end_ms": 2180,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മുറ്റത്ത്",
+          "start_ms": 2260,
+          "end_ms": 2865,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പരന്നു",
+          "start_ms": 2945,
+          "end_ms": 3550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "അനു",
+          "start_ms": 3990,
+          "end_ms": 4480,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മുത്ത",
+          "start_ms": 4560,
+          "end_ms": 4870,
+          "gop_score": 0.44
+        },
+        {
+          "text": "മുത്തച്ഛന്റെ",
+          "start_ms": 4980,
+          "end_ms": 5700,
+          "gop_score": 0.89
+        },
+        {
+          "text": "കൂടെ",
+          "start_ms": 5790,
+          "end_ms": 6280,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പുഴയോരത്തേക്ക്",
+          "start_ms": 6360,
+          "end_ms": 7310,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നടന്നു",
+          "start_ms": 7390,
+          "end_ms": 7995,
+          "gop_score": 0.93
+        },
+        {
+          "text": "തെളിഞ്ഞ",
+          "start_ms": 8435,
+          "end_ms": 9040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "വെള്ളത്തിൽ",
+          "start_ms": 9120,
+          "end_ms": 9840,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മീനുകൾ",
+          "start_ms": 12870,
+          "end_ms": 13590,
+          "gop_score": 0.93
+        },
+        {
+          "text": "നീന്തിക്കളിച്ചു",
+          "start_ms": 13670,
+          "end_ms": 14505,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മാവിന്റെ",
+          "start_ms": 14945,
+          "end_ms": 15550,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കൊമ്പിൽ",
+          "start_ms": 15630,
+          "end_ms": 16235,
+          "gop_score": 0.93
+        },
+        {
+          "text": "കുയിൽ",
+          "start_ms": 16315,
+          "end_ms": 16920,
+          "gop_score": 0.93
+        },
+        {
+          "text": "മധുരമായി",
+          "start_ms": 17000,
+          "end_ms": 17835,
+          "gop_score": 0.93
+        },
+        {
+          "text": "പാടി",
+          "start_ms": 17915,
+          "end_ms": 18405,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3550
+        },
+        {
+          "start_ms": 3990,
+          "end_ms": 7995
+        },
+        {
+          "start_ms": 8435,
+          "end_ms": 9920
+        },
+        {
+          "start_ms": 12870,
+          "end_ms": 14505
+        },
+        {
+          "start_ms": 14945,
+          "end_ms": 18405
+        }
+      ]
+    }
+  }
+]

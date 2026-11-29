@@ -1,0 +1,41 @@
+{
+  "code": "gu-IN",
+  "name": "Gujarati",
+  "name_native": "ગુજરાતી",
+  "script": "Gujr",
+  "dir": "ltr",
+  "tier": "B",
+  "version": "1.0.0",
+  "status": "beta",
+  "reviewed_by": null,
+  "accent_color": "#E11D48",
+  "region_label": "Gujarati Script · Shirorekha-Free FLN",
+  "review_log": [
+    {
+      "date": "2026-11-28",
+      "reviewer": "VaaniNIPUN Curriculum Engineering (Self-Reviewed)",
+      "status": "beta",
+      "note": "Original copyright-clean classroom passages authored; NFC verified; educator sign-off scheduled for Phase-1 school pilot."
+    }
+  ],
+  "fonts": [
+    "Noto Sans Gujarati",
+    "Plus Jakarta Sans"
+  ],
+  "asr": {
+    "webspeech": "gu-IN",
+    "whisper": "gu",
+    "mms": "guj",
+    "sarvam": "gu-IN",
+    "bhashini": "gu",
+    "constrained_decoding": true
+  },
+  "files": {
+    "orthography": "orthography.json",
+    "phonemes": "phonemes.json",
+    "commands": "commands.json",
+    "passages": "passages.json",
+    "benchmarks": "benchmarks.json",
+    "ui": "ui.json"
+  }
+}

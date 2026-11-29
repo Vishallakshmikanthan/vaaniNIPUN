@@ -1,0 +1,197 @@
+[
+  {
+    "id": "or-g2-bagicha",
+    "lang": "or-IN",
+    "grade": 2,
+    "level": 1,
+    "title": "ସକାଳର ଫୁଲ ବଗିଚା",
+    "title_en": "Morning Flower Garden",
+    "text": "ସକାଳୁ ଆକାଶରେ ସୁନେଲି ଖରା ପଡ଼ିଲା। ମିଲି ବଗିଚାରେ ମନ୍ଦାର ଓ ମଲ୍ଲୀ ଗଛରେ ପାଣି ଦେଲା। ରଙ୍ଗବେରଙ୍ଗ ପ୍ରଜାପତି ଫୁଲ ଉପରେ ଉଡ଼ି ବୁଲିଲେ। ଥଣ୍ଡା ପବନରେ ଗଛର ପତ୍ର ଝୁଲି ଉଠିଲା।",
+    "word_count": 25,
+    "akshara_count": 69,
+    "conjunct_ratio": 0.101,
+    "phrase_break_indices": [
+      4,
+      12,
+      18,
+      24
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23
+    ],
+    "comprehension_prompt": "ମିଲି କେଉଁ ଗଛରେ ପାଣି ଦେଲା?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Odia Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 17495,
+      "transcript": "ସକାଳୁ ଆକାଶରେ ସୁନେଲି ଖରା ପଡ଼ିଲା ମିଲି ବଗିଚାରେ ମନ୍ଦାର ଓ ମଲ୍ଲୀ ଗଛରେ ପାନି ଦେଲା ରଙ୍ଗବେରଙ୍ଗ ପ୍ରଜାପତି ଉପରେ ଉଡ଼ି ବୁଲିଲେ ଥଣ୍ଡା ପବନରେ ଗଛର ପତ୍ର ଝୁଲି ଉଠିଲା",
+      "words": [
+        {
+          "text": "ସକାଳୁ",
+          "start_ms": 320,
+          "end_ms": 925,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଆକାଶରେ",
+          "start_ms": 1005,
+          "end_ms": 1725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ସୁନେଲି",
+          "start_ms": 1805,
+          "end_ms": 2410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଖରା",
+          "start_ms": 2490,
+          "end_ms": 2980,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପଡ଼ିଲା",
+          "start_ms": 3060,
+          "end_ms": 3665,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମିଲି",
+          "start_ms": 4105,
+          "end_ms": 4595,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବଗିଚାରେ",
+          "start_ms": 4675,
+          "end_ms": 5395,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମନ୍ଦାର",
+          "start_ms": 5475,
+          "end_ms": 6080,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଓ",
+          "start_ms": 6160,
+          "end_ms": 6535,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ମଲ୍ଲୀ",
+          "start_ms": 6615,
+          "end_ms": 7105,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗଛରେ",
+          "start_ms": 7185,
+          "end_ms": 7790,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପାନି",
+          "start_ms": 7870,
+          "end_ms": 8420,
+          "gop_score": 0.56
+        },
+        {
+          "text": "ଦେଲା",
+          "start_ms": 8500,
+          "end_ms": 8990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ରଙ୍ଗବେରଙ୍ଗ",
+          "start_ms": 9430,
+          "end_ms": 10265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପ୍ରଜାପତି",
+          "start_ms": 10345,
+          "end_ms": 11065,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଉପରେ",
+          "start_ms": 11145,
+          "end_ms": 11750,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଉଡ଼ି",
+          "start_ms": 11830,
+          "end_ms": 12320,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ବୁଲିଲେ",
+          "start_ms": 12400,
+          "end_ms": 13005,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଥଣ୍ଡା",
+          "start_ms": 13445,
+          "end_ms": 13935,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପବନରେ",
+          "start_ms": 14015,
+          "end_ms": 14735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଗଛର",
+          "start_ms": 14815,
+          "end_ms": 15420,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ପତ୍ର",
+          "start_ms": 15500,
+          "end_ms": 15990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଝୁଲି",
+          "start_ms": 16070,
+          "end_ms": 16560,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ଉଠିଲା",
+          "start_ms": 16640,
+          "end_ms": 17245,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3665
+        },
+        {
+          "start_ms": 4105,
+          "end_ms": 8990
+        },
+        {
+          "start_ms": 9430,
+          "end_ms": 13005
+        },
+        {
+          "start_ms": 13445,
+          "end_ms": 17245
+        }
+      ]
+    }
+  }
+]

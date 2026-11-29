@@ -1,0 +1,467 @@
+[
+  {
+    "id": "te-g2-cheruvu",
+    "lang": "te-IN",
+    "grade": 2,
+    "level": 1,
+    "title": "చెరువు గట్టున",
+    "title_en": "By the Village Pond",
+    "text": "మా ఊరి చివర పెద్ద చెరువు ఉంది. ఉదయాన్నే తెల్లని కొంగలు నీటిలో చేపల కోసం చూస్తాయి. చరణ్ తన తాతయ్యతో కలిసి చెరువు గట్టున నడిచాడు. చల్లని గాలికి తామర పూలు మెల్లగా ఊగాయి. సాయంత్రం పక్షులు గూళ్లకు తిరిగి వెళ్లాయి.",
+    "word_count": 31,
+    "akshara_count": 88,
+    "conjunct_ratio": 0.136,
+    "phrase_break_indices": [
+      5,
+      12,
+      19,
+      25,
+      30
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23
+    ],
+    "comprehension_prompt": "చరణ్ ఎవరితో కలిసి నడిచాడు?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Telugu Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 25445,
+      "transcript": "మా ఊరి చివర పెద్ద చెరువు ఉంది ఉదయాన్నే తెల్లని కొంగ నీటిలో చేపల కోసం చూస్తాయి చరణ్ తన తాతయ్యతో చెరువు గట్టున నడిచాడు చల్లని తామ గాలికి తామర పూలు మెల్లగా ఊగాయి సాయంత్రం పక్షులు గూళ్లకు తిరిగి వెళ్లాయి",
+      "words": [
+        {
+          "text": "మా",
+          "start_ms": 320,
+          "end_ms": 695,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఊరి",
+          "start_ms": 775,
+          "end_ms": 1265,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చివర",
+          "start_ms": 1345,
+          "end_ms": 1950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పెద్ద",
+          "start_ms": 2030,
+          "end_ms": 2520,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చెరువు",
+          "start_ms": 2600,
+          "end_ms": 3205,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉంది",
+          "start_ms": 3285,
+          "end_ms": 3775,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉదయాన్నే",
+          "start_ms": 4215,
+          "end_ms": 4935,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తెల్లని",
+          "start_ms": 5015,
+          "end_ms": 5620,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కొంగ",
+          "start_ms": 5700,
+          "end_ms": 6365,
+          "gop_score": 0.5
+        },
+        {
+          "text": "నీటిలో",
+          "start_ms": 6445,
+          "end_ms": 7050,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చేపల",
+          "start_ms": 7130,
+          "end_ms": 7735,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కోసం",
+          "start_ms": 7815,
+          "end_ms": 8305,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చూస్తాయి",
+          "start_ms": 8385,
+          "end_ms": 8990,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చరణ్",
+          "start_ms": 9430,
+          "end_ms": 10035,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తన",
+          "start_ms": 10115,
+          "end_ms": 10605,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తాతయ్యతో",
+          "start_ms": 10685,
+          "end_ms": 11405,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చెరువు",
+          "start_ms": 14535,
+          "end_ms": 15140,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గట్టున",
+          "start_ms": 15220,
+          "end_ms": 15825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "నడిచాడు",
+          "start_ms": 15905,
+          "end_ms": 16625,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చల్లని",
+          "start_ms": 17065,
+          "end_ms": 17670,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తామ",
+          "start_ms": 17750,
+          "end_ms": 18060,
+          "gop_score": 0.44
+        },
+        {
+          "text": "గాలికి",
+          "start_ms": 18170,
+          "end_ms": 18775,
+          "gop_score": 0.89
+        },
+        {
+          "text": "తామర",
+          "start_ms": 18865,
+          "end_ms": 19470,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పూలు",
+          "start_ms": 19550,
+          "end_ms": 20040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మెల్లగా",
+          "start_ms": 20120,
+          "end_ms": 20725,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఊగాయి",
+          "start_ms": 20805,
+          "end_ms": 21410,
+          "gop_score": 0.93
+        },
+        {
+          "text": "సాయంత్రం",
+          "start_ms": 21850,
+          "end_ms": 22455,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పక్షులు",
+          "start_ms": 22535,
+          "end_ms": 23140,
+          "gop_score": 0.93
+        },
+        {
+          "text": "గూళ్లకు",
+          "start_ms": 23220,
+          "end_ms": 23825,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తిరిగి",
+          "start_ms": 23905,
+          "end_ms": 24510,
+          "gop_score": 0.93
+        },
+        {
+          "text": "వెళ్లాయి",
+          "start_ms": 24590,
+          "end_ms": 25195,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 3775
+        },
+        {
+          "start_ms": 4215,
+          "end_ms": 8990
+        },
+        {
+          "start_ms": 9430,
+          "end_ms": 11485
+        },
+        {
+          "start_ms": 14535,
+          "end_ms": 16625
+        },
+        {
+          "start_ms": 17065,
+          "end_ms": 21410
+        },
+        {
+          "start_ms": 21850,
+          "end_ms": 25195
+        }
+      ]
+    }
+  },
+  {
+    "id": "te-g3-pustakam",
+    "lang": "te-IN",
+    "grade": 3,
+    "level": 2,
+    "title": "కొత్త బొమ్మల పుస్తకం",
+    "title_en": "The New Picture Book",
+    "text": "శనివారం పాఠశాలలో ఉపాధ్యాయురాలు పిల్లలకు రంగురంగుల బొమ్మల పుస్తకాలు పంచారు. అనన్య ఏనుగు మరియు కుందేలు కథను ఆసక్తిగా చదివింది. కథలోని ప్రతి పేజీలో అందమైన అడవి చిత్రాలు ఉన్నాయి. తరగతిలోని పిల్లలందరూ చప్పట్లు కొట్టి ఆనందించారు.",
+    "word_count": 27,
+    "akshara_count": 100,
+    "conjunct_ratio": 0.13,
+    "phrase_break_indices": [
+      7,
+      14,
+      21,
+      26
+    ],
+    "line_break_indices": [
+      7,
+      15,
+      23
+    ],
+    "comprehension_prompt": "అనన్య ఏ కథను చదివింది?",
+    "author_note": "Original VaaniNIPUN FLN passage — copyright-free for classroom use.",
+    "simulator": {
+      "label": "Telugu Classroom Demo Recording",
+      "description": "Includes natural pauses, 1 self-correction, 1 omission, 1 substitution, and 1 dialect/amber uncertain token.",
+      "duration_ms": 22945,
+      "transcript": "శనివారం పాఠశాలలో ఉపాధ్యాయురాలు పిల్లలకు రంగురంగుల బొమ్మ పుస్తకాలు పంచారు అనన్య ఏనుగు మరియు కుందేలు కథను కథను ఆసక్తిగా చదివింది కథలోని ప్రతి పేజీలో అందమైన అడవి చిత్రాలు ఉన్నాయి తరగతిలోని పిల్లలందరూ చప్పట్లు కొట్టి ఆనందించారు",
+      "words": [
+        {
+          "text": "శనివారం",
+          "start_ms": 320,
+          "end_ms": 1040,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పాఠశాలలో",
+          "start_ms": 1120,
+          "end_ms": 1955,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉపాధ్యాయురాలు",
+          "start_ms": 2035,
+          "end_ms": 2985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పిల్లలకు",
+          "start_ms": 3065,
+          "end_ms": 3785,
+          "gop_score": 0.93
+        },
+        {
+          "text": "రంగురంగుల",
+          "start_ms": 3865,
+          "end_ms": 4700,
+          "gop_score": 0.93
+        },
+        {
+          "text": "బొమ్మ",
+          "start_ms": 4780,
+          "end_ms": 5385,
+          "gop_score": 0.35
+        },
+        {
+          "text": "పుస్తకాలు",
+          "start_ms": 5480,
+          "end_ms": 6200,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పంచారు",
+          "start_ms": 6280,
+          "end_ms": 6885,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అనన్య",
+          "start_ms": 7325,
+          "end_ms": 7930,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఏనుగు",
+          "start_ms": 8010,
+          "end_ms": 8615,
+          "gop_score": 0.93
+        },
+        {
+          "text": "మరియు",
+          "start_ms": 8695,
+          "end_ms": 9300,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కుందేలు",
+          "start_ms": 9380,
+          "end_ms": 9985,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కథను",
+          "start_ms": 10065,
+          "end_ms": 10630,
+          "gop_score": 0.86
+        },
+        {
+          "text": "కథను",
+          "start_ms": 10740,
+          "end_ms": 11345,
+          "gop_score": 0.91
+        },
+        {
+          "text": "ఆసక్తిగా",
+          "start_ms": 11430,
+          "end_ms": 12150,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చదివింది",
+          "start_ms": 12230,
+          "end_ms": 12950,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కథలోని",
+          "start_ms": 13390,
+          "end_ms": 14110,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ప్రతి",
+          "start_ms": 14190,
+          "end_ms": 14680,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పేజీలో",
+          "start_ms": 14760,
+          "end_ms": 15365,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అందమైన",
+          "start_ms": 15445,
+          "end_ms": 16165,
+          "gop_score": 0.93
+        },
+        {
+          "text": "అడవి",
+          "start_ms": 16245,
+          "end_ms": 16850,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చిత్రాలు",
+          "start_ms": 16930,
+          "end_ms": 17535,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఉన్నాయి",
+          "start_ms": 17615,
+          "end_ms": 18220,
+          "gop_score": 0.93
+        },
+        {
+          "text": "తరగతిలోని",
+          "start_ms": 18660,
+          "end_ms": 19610,
+          "gop_score": 0.93
+        },
+        {
+          "text": "పిల్లలందరూ",
+          "start_ms": 19690,
+          "end_ms": 20525,
+          "gop_score": 0.93
+        },
+        {
+          "text": "చప్పట్లు",
+          "start_ms": 20605,
+          "end_ms": 21210,
+          "gop_score": 0.93
+        },
+        {
+          "text": "కొట్టి",
+          "start_ms": 21290,
+          "end_ms": 21780,
+          "gop_score": 0.93
+        },
+        {
+          "text": "ఆనందించారు",
+          "start_ms": 21860,
+          "end_ms": 22695,
+          "gop_score": 0.93
+        }
+      ],
+      "segments": [
+        {
+          "start_ms": 320,
+          "end_ms": 6885
+        },
+        {
+          "start_ms": 7325,
+          "end_ms": 12950
+        },
+        {
+          "start_ms": 13390,
+          "end_ms": 18220
+        },
+        {
+          "start_ms": 18660,
+          "end_ms": 22695
+        }
+      ]
+    }
+  }
+]
