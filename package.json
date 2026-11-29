@@ -18,6 +18,7 @@
     "typecheck": "npm --workspace=@vaani/contracts run typecheck && npm --workspace=@vaani/orf-engine run typecheck && npm --workspace=@vaani/web run typecheck",
     "test:ts": "npm --workspace=@vaani/orf-engine run test",
     "test:e2e": "node scripts/e2e_playwright_verify.mjs",
+    "test:e2e:school": "node scripts/run_full_e2e_suite.mjs",
     "packs:validate": "python -m vaani_engine.validate_packs",
     "eval:run": "python -m eval.run --lang all --dataset pilot_synthetic_v1"
   },
