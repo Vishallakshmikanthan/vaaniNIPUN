@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VaaniNIPUN</string>
+    <string name="title_activity_main">VaaniNIPUN</string>
+    <string name="package_name">in.vaaninipun.classroom</string>
+    <string name="custom_url_scheme">in.vaaninipun.classroom</string>
+</resources>

@@ -1,0 +1,13 @@
+{
+  "appId": "in.vaaninipun.classroom",
+  "appName": "VaaniNIPUN",
+  "webDir": "../web/dist",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["*"]
+  },
+  "android": {
+    "backgroundColor": "#F7F5F0",
+    "allowMixedContent": true
+  }
+}
