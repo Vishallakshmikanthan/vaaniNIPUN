@@ -1,13 +1,76 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "LanguagePack",
+  "title": "VaaniNIPUNLanguagePackManifest",
   "type": "object",
-  "required": ["code", "name", "script", "dir", "status"],
+  "required": [
+    "code",
+    "name",
+    "name_native",
+    "script",
+    "dir",
+    "tier",
+    "version",
+    "status",
+    "reviewed_by",
+    "review_log",
+    "fonts",
+    "asr",
+    "files"
+  ],
   "properties": {
-    "code": { "type": "string" },
-    "name": { "type": "string" },
-    "script": { "type": "string" },
+    "code": { "type": "string", "pattern": "^[a-z]{2,3}-IN$" },
+    "name": { "type": "string", "minLength": 2 },
+    "name_native": { "type": "string", "minLength": 1 },
+    "script": { "type": "string", "minLength": 4, "maxLength": 4 },
     "dir": { "type": "string", "enum": ["ltr", "rtl"] },
-    "status": { "type": "string", "enum": ["beta", "reviewed", "production"] }
+    "tier": { "type": "string", "enum": ["A", "B", "C"] },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "status": { "type": "string", "enum": ["draft", "beta", "educator_verified"] },
+    "reviewed_by": { "type": ["string", "null"] },
+    "accent_color": { "type": "string" },
+    "region_label": { "type": "string" },
+    "review_log": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["date", "reviewer", "status", "note"],
+        "properties": {
+          "date": { "type": "string" },
+          "reviewer": { "type": "string" },
+          "status": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "fonts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "asr": {
+      "type": "object",
+      "required": ["webspeech", "whisper", "constrained_decoding"],
+      "properties": {
+        "webspeech": { "type": "string" },
+        "whisper": { "type": "string" },
+        "mms": { "type": "string" },
+        "sarvam": { "type": "string" },
+        "bhashini": { "type": "string" },
+        "constrained_decoding": { "type": "boolean" }
+      }
+    },
+    "files": {
+      "type": "object",
+      "required": ["orthography", "phonemes", "commands", "passages", "benchmarks", "ui"],
+      "properties": {
+        "orthography": { "type": "string" },
+        "phonemes": { "type": "string" },
+        "commands": { "type": "string" },
+        "passages": { "type": "string" },
+        "benchmarks": { "type": "string" },
+        "ui": { "type": "string" }
+      }
+    }
   }
 }
