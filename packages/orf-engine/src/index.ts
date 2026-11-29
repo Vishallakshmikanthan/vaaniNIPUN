@@ -6,6 +6,7 @@
 
 import {
   ENGINE_VERSION,
+  OBSERVATION_SCHEMA_VERSION,
   type AlignedWordResult,
   type AssessmentMode,
   type AssessmentScoringResult,
@@ -14,6 +15,7 @@ import {
   type BenchmarkStatus,
   type CadenceLabel,
   type CommandParseResult,
+  type ComprehensionResult,
   type FluencyMetrics,
   type InsertedWordToken,
   type LanguagePackBundle,
@@ -24,6 +26,7 @@ import {
   type RecognizedWordInput,
   type SpeechSegment,
   type TeacherCommandIntent,
+  type TeacherObservationNotes,
   type WordStatus,
 } from "@vaani/contracts";
 
@@ -642,8 +645,10 @@ function computeProsody(
 function selectBenchmark(
   pack: LanguagePackBundle,
   grade: number,
-  state = "NATIONAL_DEFAULT"
+  state = "NATIONAL_REFERENCE",
+  overrideBenchRow?: BenchmarkRow
 ): BenchmarkRow {
+  if (overrideBenchRow) return overrideBenchRow;
   return (
     pack.benchmarks.find((r) => r.grade === grade && r.state === state) ??
     pack.benchmarks.find((r) => r.grade === grade) ??
@@ -656,7 +661,10 @@ export function computeMetricsAndBenchmark(
   insertions: InsertedWordToken[],
   benchRow: BenchmarkRow,
   prosodyQuality: ProsodyQuality,
-  explicitDurationMs?: number
+  explicitDurationMs?: number,
+  comprehension: ComprehensionResult | null = null,
+  notes: TeacherObservationNotes | null = null,
+  isPractice = false
 ): { metrics: FluencyMetrics; benchmark: BenchmarkEvaluation } {
   const hesitationMs = benchRow.hesitation_ms ?? 3000;
   const maxDurSec = benchRow.max_duration_sec ?? 60;
@@ -710,29 +718,94 @@ export function computeMetricsAndBenchmark(
       ? Math.round(((wordsCorrect / Math.max(1, wordsAttempted)) * 100) * 10) / 10
       : 0.0;
 
-  const wcpmTarget = benchRow.wcpm_min;
-  const wcpmApproaching = benchRow.wcpm_approaching ?? Math.round(wcpmTarget * 0.78);
-  const accTarget = benchRow.accuracy_min;
-  const isProv = benchRow.status !== "confirmed";
+  const stageMode = benchRow.stage_mode;
+  const scope = benchRow.scope ?? "nipun_lakshya";
+  const langVal = benchRow.language_specific_value ?? "pending";
+  const refStatus = benchRow.status ?? "national_reference";
+  const caveat =
+    refStatus === "state_scert_confirmed" && langVal === "confirmed"
+      ? `State SCERT confirmed value (${benchRow.state}, circular: ${benchRow.circular_ref ?? "recorded"}).`
+      : "National reference; language-specific SCERT/NCERT value pending [S1:p199].";
 
-  let baseStatus: "met" | "approaching" | "not_yet";
+  // Strict NIPUN Benchmark Model v2 (AC-02..AC-06: accuracy_pct NEVER gates status!)
+  let statusTyped: BenchmarkStatus;
   let reason: string;
-  if (wcpm >= wcpmTarget && accuracyPct >= accTarget) {
-    baseStatus = "met";
-    reason = `Meets grade ${benchRow.grade} target (${wcpm} >= ${wcpmTarget} WCPM and ${accuracyPct}% >= ${accTarget}% accuracy).`;
-  } else if (wcpm >= wcpmApproaching && accuracyPct >= accTarget - 8.0) {
-    baseStatus = "approaching";
-    reason = `Approaching grade ${benchRow.grade} target (${wcpm}/${wcpmTarget} WCPM, ${accuracyPct}% accuracy).`;
+
+  if (isPractice) {
+    statusTyped = "observation_only";
+    reason = "Practice reading session — unscored and stress-free [S1:p24, S1:p136].";
+  } else if (stageMode === "letter_sound_word_checklist") {
+    const chk = notes?.balvatika_checklist ?? null;
+    if (!chk) {
+      statusTyped = "incomplete";
+      reason =
+        "Balvatika checklist pending teacher observation (letters/sounds & 2-3 akshara words; no WCPM target) [S1:p199].";
+    } else if (chk.letters_and_sounds && chk.two_three_akshara_words) {
+      statusTyped = "within_reference";
+      reason =
+        "Balvatika observation within reference: recognises letters/sounds and reads simple 2-3 akshara words [S1:p199].";
+    } else {
+      statusTyped = "below_reference";
+      reason =
+        "Balvatika observation: building letter-sound recognition and 2-3 akshara word decoding with teacher support [S1:p199].";
+    }
+  } else if (stageMode === "sentence_reading") {
+    const confirmed = notes?.class1_sentence_confirmed;
+    if (confirmed === undefined || confirmed === null) {
+      statusTyped = "incomplete";
+      reason =
+        "Class 1 sentence reading observation pending teacher confirmation (4-5 simple words; no WCPM pass/fail) [S1:p200].";
+    } else if (confirmed) {
+      statusTyped = "within_reference";
+      reason =
+        "Class 1 sentence reading within reference: reads short sentences of 4-5 simple words in unknown text (no WCPM target) [S1:p200].";
+    } else {
+      statusTyped = "below_reference";
+      reason =
+        "Class 1 sentence reading: building confidence decoding short 4-5 word sentences with teacher support [S1:p200].";
+    }
+  } else if (stageMode === "orf_band" && benchRow.wcpm_band) {
+    const { lower, upper } = benchRow.wcpm_band;
+    if (wcpm > upper) {
+      statusTyped = "above_reference";
+      reason = `Observed speed (${wcpm} WCPM) is above the Class 2 approximate national reference band (${lower}–${upper} WCPM) [S1:p200].`;
+    } else if (wcpm >= lower) {
+      statusTyped = "within_reference";
+      reason = `Observed speed (${wcpm} WCPM) is within the Class 2 approximate national reference band (${lower}–${upper} WCPM) [S1:p200].`;
+    } else {
+      statusTyped = "below_reference";
+      reason = `Observed speed (${wcpm} WCPM) is below the Class 2 approximate national reference band (${lower}–${upper} WCPM) [S1:p200].`;
+    }
+  } else if (
+    stageMode === "orf_min_plus_comprehension" &&
+    benchRow.wcpm_min !== null &&
+    benchRow.comprehension
+  ) {
+    const minWcpm = benchRow.wcpm_min;
+    const reqAsked = benchRow.comprehension.asked;
+    const reqCorrect = benchRow.comprehension.min_correct ?? 3;
+    if (!comprehension || comprehension.asked < reqAsked) {
+      statusTyped = "incomplete";
+      reason = `Observed speed is ${wcpm} WCPM (Class 3 reference floor: >= ${minWcpm} WCPM), but all ${reqAsked} comprehension questions are required before completing Class 3 observation [S1:p201].`;
+    } else if (wcpm >= minWcpm && comprehension.correct >= reqCorrect) {
+      statusTyped = "within_reference";
+      reason = `Class 3 observation within reference: ${wcpm} WCPM (>= ${minWcpm}) and ${comprehension.correct}/${comprehension.asked} comprehension answers (>= ${reqCorrect}/${reqAsked}) [S1:p201].`;
+    } else {
+      statusTyped = "below_reference";
+      reason = `Class 3 observation below reference: ${wcpm} WCPM (reference >= ${minWcpm}) and ${comprehension.correct}/${comprehension.asked} comprehension (reference >= ${reqCorrect}/${reqAsked}) [S1:p201].`;
+    }
   } else {
-    baseStatus = "not_yet";
-    reason = `Needs foundational fluency practice (${wcpm}/${wcpmTarget} WCPM, ${accuracyPct}%/${accTarget}% accuracy).`;
+    statusTyped = "observation_only";
+    reason = `Grade ${benchRow.grade} catch-up observation (${wcpm} WCPM) — outside published NIPUN Lakshya (Balvatika–Class 3) [S4:s7].`;
   }
 
-  if (uncertainCount > 0) {
-    reason += ` Resolve ${uncertainCount} amber uncertain word(s) to lock final score (${wcpmPes}–${wcpmOpt} WCPM).`;
+  if (
+    uncertainCount > 0 &&
+    (stageMode === "orf_band" || stageMode === "orf_min_plus_comprehension") &&
+    !isPractice
+  ) {
+    reason += ` Resolve ${uncertainCount} amber uncertain word(s) to confirm speed range (${wcpmPes}–${wcpmOpt} WCPM).`;
   }
-
-  const statusTyped: BenchmarkStatus = isProv ? `provisional_${baseStatus}` : baseStatus;
 
   return {
     metrics: {
@@ -756,11 +829,21 @@ export function computeMetricsAndBenchmark(
       prosody,
     },
     benchmark: {
+      stage_mode: stageMode,
+      scope,
       status: statusTyped,
-      wcpm_target: wcpmTarget,
-      accuracy_target: accTarget,
-      is_provisional: isProv,
-      source: benchRow.source,
+      state: benchRow.state,
+      wcpm_min: benchRow.wcpm_min,
+      wcpm_band: benchRow.wcpm_band,
+      comprehension_target: benchRow.comprehension,
+      language_specific_value: langVal,
+      reference_status: refStatus,
+      language_caveat: caveat,
+      source_refs: benchRow.source_refs ?? [],
+      source_conflicts: benchRow.source_conflicts ?? [],
+      ecl_codes: benchRow.ecl_codes ?? [],
+      circular_ref: benchRow.circular_ref ?? null,
+      approved_by: benchRow.approved_by ?? null,
       reason,
     },
   };
@@ -777,10 +860,16 @@ export function scoreAssessment(params: {
   durationMs?: number;
   mode?: AssessmentMode;
   state?: string;
+  gradeOverride?: number;
+  comprehension?: ComprehensionResult | null;
+  notes?: TeacherObservationNotes;
+  isPractice?: boolean;
+  overrideBenchRow?: BenchmarkRow;
 }): AssessmentScoringResult {
   const { pack } = params;
   const passage =
     pack.passages.find((p) => p.id === params.passageId) ?? pack.passages[0];
+  const grade = params.gradeOverride ?? passage.grade;
   const pTokens = tokenizePassage(passage.text, pack);
 
   const recWords: RecognizedWordInput[] =
@@ -798,13 +887,25 @@ export function scoreAssessment(params: {
   );
 
   const quality = assignApproximateTimings(words, params.segments ?? [], params.durationMs);
-  const benchRow = selectBenchmark(pack, passage.grade, params.state ?? "NATIONAL_DEFAULT");
+  const benchRow = selectBenchmark(
+    pack,
+    grade,
+    params.state ?? "NATIONAL_REFERENCE",
+    params.overrideBenchRow
+  );
+  const obsNotes: TeacherObservationNotes = params.notes ?? {
+    hpc_term: "Term 1 (Baseline)",
+    consider_specialist_referral: false,
+  };
   const { metrics, benchmark } = computeMetricsAndBenchmark(
     words,
     insertions,
     benchRow,
     quality,
-    params.durationMs
+    params.durationMs,
+    params.comprehension ?? null,
+    obsNotes,
+    Boolean(params.isPractice)
   );
 
   return {
@@ -812,18 +913,24 @@ export function scoreAssessment(params: {
     student_id: params.studentId,
     passage_id: passage.id,
     lang: pack.manifest.code,
-    grade: passage.grade,
+    grade,
+    stage_mode: benchmark.stage_mode,
     mode: params.mode ?? "simulator",
+    readiness_level: pack.profile?.readiness_level ?? pack.manifest.readiness_level ?? "L0",
+    is_practice: Boolean(params.isPractice),
     approved: false,
     override_count: 0,
     metrics,
+    comprehension: params.comprehension ?? null,
+    notes: obsNotes,
     benchmark,
     words,
     insertions,
     versions: {
+      schema: OBSERVATION_SCHEMA_VERSION,
       engine: ENGINE_VERSION,
       pack: `${pack.manifest.code}@${pack.manifest.version}`,
-      benchmarks: `${benchRow.status}-${benchRow.source_date}`,
+      benchmarks: `${benchRow.state}:${benchRow.status}`,
     },
   };
 }
@@ -834,7 +941,8 @@ export function applyWordOverride(
   wordIdx: number,
   newStatus: WordStatus,
   reason = "teacher_override",
-  state = "NATIONAL_DEFAULT"
+  state = "NATIONAL_REFERENCE",
+  overrideBenchRow?: BenchmarkRow
 ): AssessmentScoringResult {
   const updatedWords: AlignedWordResult[] = result.words.map((w) => ({
     ...w,
@@ -850,18 +958,51 @@ export function applyWordOverride(
   }
 
   const overrideCount = updatedWords.filter((w) => w.status_final !== w.status_auto).length;
-  const benchRow = selectBenchmark(pack, result.grade, state);
+  const benchRow = selectBenchmark(pack, result.grade, state, overrideBenchRow);
   const { metrics, benchmark } = computeMetricsAndBenchmark(
     updatedWords,
     result.insertions,
     benchRow,
-    result.metrics.prosody.prosody_quality
+    result.metrics.prosody.prosody_quality,
+    Math.round(result.metrics.elapsed_sec * 1000),
+    result.comprehension,
+    result.notes,
+    result.is_practice
   );
 
   return {
     ...result,
     words: updatedWords,
     override_count: overrideCount,
+    metrics,
+    benchmark,
+  };
+}
+
+export function applyComprehensionAndNotes(
+  result: AssessmentScoringResult,
+  pack: LanguagePackBundle,
+  comprehension: ComprehensionResult | null,
+  notes: TeacherObservationNotes,
+  state = "NATIONAL_REFERENCE",
+  overrideBenchRow?: BenchmarkRow
+): AssessmentScoringResult {
+  const benchRow = selectBenchmark(pack, result.grade, state, overrideBenchRow);
+  const { metrics, benchmark } = computeMetricsAndBenchmark(
+    result.words,
+    result.insertions,
+    benchRow,
+    result.metrics.prosody.prosody_quality,
+    Math.round(result.metrics.elapsed_sec * 1000),
+    comprehension,
+    notes,
+    result.is_practice
+  );
+
+  return {
+    ...result,
+    comprehension,
+    notes,
     metrics,
     benchmark,
   };

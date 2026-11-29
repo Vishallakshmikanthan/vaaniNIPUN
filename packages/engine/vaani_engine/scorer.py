@@ -1,5 +1,6 @@
 """
-MOD-03 (Part 3): Timing, Prosody, WCPM Scoring, Benchmark Lookup, and Live Teacher Overrides.
+MOD-03 (Part 3): Timing, Prosody, WCPM Scoring, NIPUN Benchmark Model v2 (5 Stages),
+Comprehension Evaluation, State SCERT Overrides, and Live Teacher Overrides.
 """
 
 from __future__ import annotations
@@ -9,19 +10,27 @@ from typing import Any
 from vaani_engine.aligner import align_reading
 from vaani_engine.contracts import (
     ENGINE_VERSION,
+    OBSERVATION_SCHEMA_VERSION,
     AlignedWordResult,
     AssessmentMode,
     AssessmentScoringResult,
     BenchmarkEvaluation,
     BenchmarkStatus,
     CadenceLabel,
+    ComprehensionResult,
+    ComprehensionTarget,
     FluencyMetrics,
     InsertedWordToken,
     ProsodyMetrics,
     ProsodyQuality,
     RecognizedWordInput,
+    SourceConflict,
+    SourceRef,
     SpeechSegment,
+    StageAssessmentMode,
+    TeacherObservationNotes,
     VersionStamp,
+    WcpmBand,
     WordStatus,
 )
 from vaani_engine.linguistics import tokenize_passage
@@ -73,7 +82,13 @@ def _compute_prosody(
     hesitation_ms: int,
     quality: ProsodyQuality,
 ) -> ProsodyMetrics:
-    voiced = [w for w in words if w.status_final not in ("omitted", "unattempted") and w.start_ms is not None and w.end_ms is not None]
+    voiced = [
+        w
+        for w in words
+        if w.status_final not in ("omitted", "unattempted")
+        and w.start_ms is not None
+        and w.end_ms is not None
+    ]
     if len(voiced) < 2:
         return ProsodyMetrics(
             pause_count=0,
@@ -143,13 +158,20 @@ def _compute_prosody(
     )
 
 
-def _select_benchmark(pack: dict[str, Any], grade: int, state: str = "NATIONAL_DEFAULT") -> dict[str, Any]:
+def _select_benchmark(
+    pack: dict[str, Any],
+    grade: int,
+    state: str = "NATIONAL_REFERENCE",
+    override_bench_row: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    if override_bench_row is not None:
+        return override_bench_row
     rows = pack["benchmarks"]
     for r in rows:
-        if r["grade"] == grade and r.get("state") == state:
+        if int(r["grade"]) == int(grade) and r.get("state") == state:
             return r
     for r in rows:
-        if r["grade"] == grade:
+        if int(r["grade"]) == int(grade):
             return r
     return rows[0]
 
@@ -160,6 +182,9 @@ def compute_metrics_and_benchmark(
     bench_row: dict[str, Any],
     prosody_quality: ProsodyQuality,
     explicit_duration_ms: int | None = None,
+    comprehension: ComprehensionResult | None = None,
+    notes: TeacherObservationNotes | None = None,
+    is_practice: bool = False,
 ) -> tuple[FluencyMetrics, BenchmarkEvaluation]:
     hesitation_ms = int(bench_row.get("hesitation_ms", 3000))
     max_dur_sec = float(bench_row.get("max_duration_sec", 60))
@@ -177,19 +202,14 @@ def compute_metrics_and_benchmark(
     repetitions = sum(1 for w in attempted_words if w.is_repetition)
     line_skips = 1 if any(w.is_line_skip and w.status_final == "omitted" for w in attempted_words) else 0
 
-    # Unprompted hesitations on otherwise correct words count per state convention if >= hesitation_ms
     unprompted_hesitations = sum(
         1 for w in attempted_words if w.is_hesitation and w.status_final == "correct"
     )
-
     ins_errors = len(insertions) if count_ins else 0
 
-    # Pessimistic counts uncertain words as errors; optimistic counts uncertain words as correct
     errors_pessimistic = omissions + substitutions + uncertain_count + unprompted_hesitations + ins_errors
     errors_optimistic = omissions + substitutions + unprompted_hesitations + ins_errors
 
-    # Default displayed `errors` before teacher resolves uncertain words uses optimistic-neutral (uncertain held pending)
-    # Wait: per M8 spec, show optimistic & pessimistic bounds; primary wcpm uses resolved correct + half-weight or optimistic once resolved
     correct_optimistic = max(0, words_attempted - errors_optimistic)
     correct_pessimistic = max(0, words_attempted - errors_pessimistic)
     words_correct = correct_pessimistic if uncertain_count > 0 else correct_optimistic
@@ -213,27 +233,95 @@ def compute_metrics_and_benchmark(
         w.akshara_count for w in attempted_words if w.status_final in ("correct", "self_corrected")
     )
     aksharas_per_min = round((correct_aksharas / elapsed_sec) * 60.0, 1)
-    accuracy_pct = round((words_correct / max(1, words_attempted)) * 100.0, 1) if words_attempted > 0 else 0.0
+    accuracy_pct = (
+        round((words_correct / max(1, words_attempted)) * 100.0, 1) if words_attempted > 0 else 0.0
+    )
 
-    wcpm_target = float(bench_row["wcpm_min"])
-    wcpm_approaching = float(bench_row.get("wcpm_approaching", round(wcpm_target * 0.78)))
-    acc_target = float(bench_row["accuracy_min"])
-    is_prov = bench_row.get("status", "provisional") != "confirmed"
+    stage_mode: StageAssessmentMode = bench_row["stage_mode"]
+    scope = bench_row.get("scope", "nipun_lakshya")
+    wcpm_min = float(bench_row["wcpm_min"]) if bench_row.get("wcpm_min") is not None else None
+    wcpm_band_raw = bench_row.get("wcpm_band")
+    wcpm_band = WcpmBand(**wcpm_band_raw) if wcpm_band_raw else None
+    comp_raw = bench_row.get("comprehension")
+    comp_target = ComprehensionTarget(**comp_raw) if comp_raw else None
 
-    if wcpm >= wcpm_target and accuracy_pct >= acc_target:
-        base_status = "met"
-        reason = f"Meets grade {bench_row['grade']} target ({wcpm} >= {wcpm_target} WCPM and {accuracy_pct}% >= {acc_target}% accuracy)."
-    elif wcpm >= wcpm_approaching and accuracy_pct >= (acc_target - 8.0):
-        base_status = "approaching"
-        reason = f"Approaching grade {bench_row['grade']} target ({wcpm}/{wcpm_target} WCPM, {accuracy_pct}% accuracy)."
+    lang_val = bench_row.get("language_specific_value", "pending")
+    ref_status = bench_row.get("status", "national_reference")
+    circular_ref = bench_row.get("circular_ref")
+    approved_by = bench_row.get("approved_by")
+    state_code = bench_row.get("state", "NATIONAL_REFERENCE")
+
+    if ref_status == "state_scert_confirmed" and lang_val == "confirmed":
+        caveat = f"State SCERT confirmed value ({state_code}, circular: {circular_ref or 'recorded'})."
     else:
-        base_status = "not_yet"
-        reason = f"Needs foundational fluency practice ({wcpm}/{wcpm_target} WCPM, {accuracy_pct}%/{acc_target}% accuracy)."
+        caveat = "National reference; language-specific SCERT/NCERT value pending [S1:p199]."
 
-    if uncertain_count > 0:
-        reason += f" Resolve {uncertain_count} amber uncertain word(s) to lock final score ({wcpm_pes}–{wcpm_opt} WCPM)."
+    # Strict NIPUN Benchmark Model v2 (AC-02..AC-06: NO accuracy_min gating!)
+    status_typed: BenchmarkStatus
+    reason: str
 
-    status_typed: BenchmarkStatus = f"provisional_{base_status}" if is_prov else base_status  # type: ignore[assignment]
+    if is_practice:
+        status_typed = "observation_only"
+        reason = "Practice reading session — unscored and stress-free [S1:p24, S1:p136]."
+    elif stage_mode == "letter_sound_word_checklist":
+        chk = notes.balvatika_checklist if notes else None
+        if chk is None:
+            status_typed = "incomplete"
+            reason = "Balvatika checklist pending teacher observation (letters/sounds & 2-3 akshara words; no WCPM target) [S1:p199]."
+        elif chk.letters_and_sounds and chk.two_three_akshara_words:
+            status_typed = "within_reference"
+            reason = "Balvatika observation within reference: recognises letters/sounds and reads simple 2-3 akshara words [S1:p199]."
+        else:
+            status_typed = "below_reference"
+            reason = "Balvatika observation: building letter-sound recognition and 2-3 akshara word decoding with teacher support [S1:p199]."
+    elif stage_mode == "sentence_reading":
+        confirmed = notes.class1_sentence_confirmed if notes else None
+        if confirmed is None:
+            status_typed = "incomplete"
+            reason = "Class 1 sentence reading observation pending teacher confirmation (4-5 simple words; no WCPM pass/fail) [S1:p200]."
+        elif confirmed:
+            status_typed = "within_reference"
+            reason = "Class 1 sentence reading within reference: reads short sentences of 4-5 simple words in unknown text (no WCPM target) [S1:p200]."
+        else:
+            status_typed = "below_reference"
+            reason = "Class 1 sentence reading: building confidence decoding short 4-5 word sentences with teacher support [S1:p200]."
+    elif stage_mode == "orf_band" and wcpm_band is not None:
+        if wcpm > wcpm_band.upper:
+            status_typed = "above_reference"
+            reason = f"Observed speed ({wcpm} WCPM) is above the Class 2 approximate national reference band ({wcpm_band.lower:.0f}–{wcpm_band.upper:.0f} WCPM) [S1:p200]."
+        elif wcpm >= wcpm_band.lower:
+            status_typed = "within_reference"
+            reason = f"Observed speed ({wcpm} WCPM) is within the Class 2 approximate national reference band ({wcpm_band.lower:.0f}–{wcpm_band.upper:.0f} WCPM) [S1:p200]."
+        else:
+            status_typed = "below_reference"
+            reason = f"Observed speed ({wcpm} WCPM) is below the Class 2 approximate national reference band ({wcpm_band.lower:.0f}–{wcpm_band.upper:.0f} WCPM) [S1:p200]."
+    elif stage_mode == "orf_min_plus_comprehension" and wcpm_min is not None and comp_target is not None:
+        req_asked = comp_target.asked
+        req_correct = comp_target.min_correct or 3
+        if comprehension is None or comprehension.asked < req_asked:
+            status_typed = "incomplete"
+            reason = (
+                f"Observed speed is {wcpm} WCPM (Class 3 reference floor: >= {wcpm_min:.0f} WCPM), "
+                f"but all {req_asked} comprehension questions are required before completing Class 3 observation [S1:p201]."
+            )
+        elif wcpm >= wcpm_min and comprehension.correct >= req_correct:
+            status_typed = "within_reference"
+            reason = (
+                f"Class 3 observation within reference: {wcpm} WCPM (>= {wcpm_min:.0f}) and "
+                f"{comprehension.correct}/{comprehension.asked} comprehension answers (>= {req_correct}/{req_asked}) [S1:p201]."
+            )
+        else:
+            status_typed = "below_reference"
+            reason = (
+                f"Class 3 observation below reference: {wcpm} WCPM (reference >= {wcpm_min:.0f}) and "
+                f"{comprehension.correct}/{comprehension.asked} comprehension (reference >= {req_correct}/{req_asked}) [S1:p201]."
+            )
+    else:
+        status_typed = "observation_only"
+        reason = f"Grade {bench_row['grade']} catch-up observation ({wcpm} WCPM) — outside published NIPUN Lakshya (Balvatika–Class 3) [S4:s7]."
+
+    if uncertain_count > 0 and stage_mode in ("orf_band", "orf_min_plus_comprehension") and not is_practice:
+        reason += f" Resolve {uncertain_count} amber uncertain word(s) to confirm speed range ({wcpm_pes}–{wcpm_opt} WCPM)."
 
     metrics = FluencyMetrics(
         words_total=len(words),
@@ -257,11 +345,21 @@ def compute_metrics_and_benchmark(
     )
 
     benchmark = BenchmarkEvaluation(
+        stage_mode=stage_mode,
+        scope=scope,
         status=status_typed,
-        wcpm_target=wcpm_target,
-        accuracy_target=acc_target,
-        is_provisional=is_prov,
-        source=bench_row["source"],
+        state=state_code,
+        wcpm_min=wcpm_min,
+        wcpm_band=wcpm_band,
+        comprehension_target=comp_target,
+        language_specific_value=lang_val,
+        reference_status=ref_status,
+        language_caveat=caveat,
+        source_refs=[SourceRef(**sr) for sr in bench_row.get("source_refs", [])],
+        source_conflicts=[SourceConflict(**sc) for sc in bench_row.get("source_conflicts", [])],
+        ecl_codes=list(bench_row.get("ecl_codes", [])),
+        circular_ref=circular_ref,
+        approved_by=approved_by,
         reason=reason,
     )
     return metrics, benchmark
@@ -277,10 +375,16 @@ def score_assessment(
     segments: list[SpeechSegment] | None = None,
     duration_ms: int | None = None,
     mode: AssessmentMode = "simulator",
-    state: str = "NATIONAL_DEFAULT",
+    state: str = "NATIONAL_REFERENCE",
+    grade_override: int | None = None,
+    comprehension: ComprehensionResult | None = None,
+    notes: TeacherObservationNotes | None = None,
+    is_practice: bool = False,
+    override_bench_row: dict[str, Any] | None = None,
 ) -> AssessmentScoringResult:
     passage = next((p for p in pack["passages"] if p["id"] == passage_id), pack["passages"][0])
     p_tokens = tokenize_passage(passage["text"], pack)
+    grade = int(grade_override) if grade_override is not None else int(passage["grade"])
 
     if recognized_words is None:
         raw_t = transcript or ""
@@ -294,20 +398,27 @@ def score_assessment(
     )
 
     quality = _assign_approximate_timings(words, segments or [], duration_ms)
-    bench_row = _select_benchmark(pack, int(passage["grade"]), state)
+    bench_row = _select_benchmark(pack, grade, state, override_bench_row)
+    obs_notes = notes or TeacherObservationNotes()
     metrics, benchmark = compute_metrics_and_benchmark(
         words=words,
         insertions=insertions,
         bench_row=bench_row,
         prosody_quality=quality,
         explicit_duration_ms=duration_ms,
+        comprehension=comprehension,
+        notes=obs_notes,
+        is_practice=is_practice,
     )
 
     manifest = pack["manifest"]
+    readiness = pack.get("profile", {}).get("readiness_level", manifest.get("readiness_level", "L0"))
+    bench_stamp = f"{bench_row['state']}:{bench_row['status']}"
     versions = VersionStamp(
+        schema=OBSERVATION_SCHEMA_VERSION,
         engine=ENGINE_VERSION,
         pack=f"{manifest['code']}@{manifest['version']}",
-        benchmarks=f"{bench_row['status']}-{bench_row['source_date']}",
+        benchmarks=bench_stamp,
     )
 
     return AssessmentScoringResult(
@@ -315,11 +426,16 @@ def score_assessment(
         student_id=student_id,
         passage_id=passage["id"],
         lang=manifest["code"],
-        grade=int(passage["grade"]),
+        grade=grade,
+        stage_mode=benchmark.stage_mode,
         mode=mode,
+        readiness_level=readiness,
+        is_practice=is_practice,
         approved=False,
         override_count=0,
         metrics=metrics,
+        comprehension=comprehension,
+        notes=obs_notes,
         benchmark=benchmark,
         words=words,
         insertions=insertions,
@@ -333,7 +449,8 @@ def apply_word_override(
     word_idx: int,
     new_status: WordStatus,
     reason: str | None = None,
-    state: str = "NATIONAL_DEFAULT",
+    state: str = "NATIONAL_REFERENCE",
+    override_bench_row: dict[str, Any] | None = None,
 ) -> AssessmentScoringResult:
     updated_words = [w.model_copy(deep=True) for w in result.words]
     if 0 <= word_idx < len(updated_words):
@@ -344,18 +461,53 @@ def apply_word_override(
             target.is_hesitation = False
 
     override_count = sum(1 for w in updated_words if w.status_final != w.status_auto)
-    bench_row = _select_benchmark(pack, result.grade, state)
+    bench_row = _select_benchmark(pack, result.grade, state, override_bench_row)
     metrics, benchmark = compute_metrics_and_benchmark(
         words=updated_words,
         insertions=result.insertions,
         bench_row=bench_row,
         prosody_quality=result.metrics.prosody.prosody_quality,
+        explicit_duration_ms=int(result.metrics.elapsed_sec * 1000),
+        comprehension=result.comprehension,
+        notes=result.notes,
+        is_practice=result.is_practice,
     )
 
     return result.model_copy(
         update={
             "words": updated_words,
             "override_count": override_count,
+            "metrics": metrics,
+            "benchmark": benchmark,
+        }
+    )
+
+
+def apply_comprehension_and_notes(
+    result: AssessmentScoringResult,
+    pack: dict[str, Any],
+    comprehension: ComprehensionResult | None = None,
+    notes: TeacherObservationNotes | None = None,
+    state: str = "NATIONAL_REFERENCE",
+    override_bench_row: dict[str, Any] | None = None,
+) -> AssessmentScoringResult:
+    new_comp = comprehension if comprehension is not None else result.comprehension
+    new_notes = notes if notes is not None else result.notes
+    bench_row = _select_benchmark(pack, result.grade, state, override_bench_row)
+    metrics, benchmark = compute_metrics_and_benchmark(
+        words=result.words,
+        insertions=result.insertions,
+        bench_row=bench_row,
+        prosody_quality=result.metrics.prosody.prosody_quality,
+        explicit_duration_ms=int(result.metrics.elapsed_sec * 1000),
+        comprehension=new_comp,
+        notes=new_notes,
+        is_practice=result.is_practice,
+    )
+    return result.model_copy(
+        update={
+            "comprehension": new_comp,
+            "notes": new_notes,
             "metrics": metrics,
             "benchmark": benchmark,
         }

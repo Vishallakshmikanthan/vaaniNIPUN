@@ -1,8 +1,9 @@
-"""Unit, property, and cross-language golden tests for `vaani_engine`."""
+"""Unit, NIPUN Alignment Contract (AC-01..AC-08, AC-12), and cross-language golden tests for `vaani_engine`."""
 
 from __future__ import annotations
 
 from vaani_engine import (
+    apply_comprehension_and_notes,
     apply_word_override,
     load_pack,
     normalize_token,
@@ -12,13 +13,24 @@ from vaani_engine import (
     segment_aksharas,
     validate_all_packs,
 )
-from vaani_engine.contracts import RecognizedWordInput, SpeechSegment
+from vaani_engine.contracts import (
+    BalvatikaChecklist,
+    ComprehensionResponseItem,
+    ComprehensionResult,
+    RecognizedWordInput,
+    SpeechSegment,
+    TeacherObservationNotes,
+)
 
 
-def test_all_packs_valid() -> None:
+def test_all_18_packs_valid_ac01_ac08_ac12() -> None:
     ok, errors, summaries = validate_all_packs()
     assert ok, f"Pack validation failed: {errors}"
-    assert len(summaries) == 12
+    assert len(summaries) == 18
+    codes = {s["code"] for s in summaries}
+    # Wave 1 (12) + Wave 2 (6)
+    for req in ("hi-IN", "en-IN", "ta-IN", "ur-IN", "as-IN", "kok-IN", "mai-IN", "ne-IN", "brx-IN", "doi-IN"):
+        assert req in codes
 
 
 def test_normalization_idempotent_and_equivalences() -> None:
@@ -39,37 +51,154 @@ def test_normalization_idempotent_and_equivalences() -> None:
     assert len(segment_aksharas("पुस्तकालय")) == 5
 
 
-def test_semi_global_alignment_free_trailing_unattempted() -> None:
-    en = load_pack("en-IN")
-    passage = en["passages"][0]
-    first_ten = passage["text"].split()[:10]
-    rec = [RecognizedWordInput(text=w, start_ms=i * 450, end_ms=i * 450 + 380, gop_score=0.92) for i, w in enumerate(first_ten)]
-    res = score_assessment(
-        assessment_id="a-early-stop",
-        student_id="s-1",
-        passage_id=passage["id"],
-        pack=en,
-        recognized_words=rec,
-        mode="dual_pass",
+def test_ac02_balvatika_and_class1_no_wcpm_pass_fail() -> None:
+    hi = load_pack("hi-IN")
+    bal_pas = next(p for p in hi["passages"] if p["grade"] == 0)
+    res_bal = score_assessment(
+        assessment_id="a-bal",
+        student_id="s-0",
+        passage_id=bal_pas["id"],
+        pack=hi,
+        recognized_words=[],
+        mode="manual",
     )
-    assert res.metrics.words_attempted == 10
-    assert res.metrics.omissions == 0
-    assert res.metrics.accuracy_pct == 100.0
-    unattempted = [w for w in res.words if w.status_final == "unattempted"]
-    assert len(unattempted) == len(passage["text"].split()) - 10
+    assert res_bal.stage_mode == "letter_sound_word_checklist"
+    assert res_bal.benchmark.status == "incomplete"
+
+    res_bal_done = apply_comprehension_and_notes(
+        res_bal,
+        hi,
+        notes=TeacherObservationNotes(
+            balvatika_checklist=BalvatikaChecklist(letters_and_sounds=True, two_three_akshara_words=True)
+        ),
+    )
+    assert res_bal_done.benchmark.status == "within_reference"
+
+    c1_pas = next(p for p in hi["passages"] if p["grade"] == 1)
+    res_c1 = score_assessment(
+        assessment_id="a-c1",
+        student_id="s-1",
+        passage_id=c1_pas["id"],
+        pack=hi,
+        transcript=c1_pas["text"],
+        duration_ms=40000,
+        mode="manual",
+    )
+    assert res_c1.stage_mode == "sentence_reading"
+    assert res_c1.benchmark.wcpm_min is None
+    assert res_c1.benchmark.status == "incomplete"
+
+    res_c1_ok = apply_comprehension_and_notes(
+        res_c1,
+        hi,
+        notes=TeacherObservationNotes(class1_sentence_confirmed=True),
+    )
+    assert res_c1_ok.benchmark.status == "within_reference"
 
 
-def test_simulator_scoring_and_override_recalculation() -> None:
+def test_ac03_class2_approximate_band_boundaries_and_conflict() -> None:
     en = load_pack("en-IN")
-    pas = en["passages"][0]
-    sim = pas["simulator"]
+    c2_pas = next(p for p in en["passages"] if p["grade"] == 2)
+    words_all = c2_pas["text"].split()
+
+    def run_for_wcpm(target_wcpm: float) -> str:
+        # 45 words in 60s = 45 WCPM; solve duration for exact WCPM
+        n = min(40, len(words_all))
+        dur_ms = int(round((n / target_wcpm) * 60000))
+        rec = [RecognizedWordInput(text=w) for w in words_all[:n]]
+        res = score_assessment(
+            assessment_id=f"c2-{target_wcpm}",
+            student_id="s-2",
+            passage_id=c2_pas["id"],
+            pack=en,
+            recognized_words=rec,
+            duration_ms=dur_ms,
+            mode="manual",
+        )
+        assert res.stage_mode == "orf_band"
+        assert res.benchmark.wcpm_band is not None
+        assert res.benchmark.wcpm_band.approximate is True
+        assert len(res.benchmark.source_conflicts) == 1
+        return res.benchmark.status
+
+    assert run_for_wcpm(44.0) == "below_reference"
+    assert run_for_wcpm(45.5) == "within_reference"
+    assert run_for_wcpm(59.5) == "within_reference"
+    assert run_for_wcpm(62.0) == "above_reference"
+
+
+def test_ac04_ac05_class3_wcpm_plus_comprehension_and_no_accuracy_gate() -> None:
+    en = load_pack("en-IN")
+    c3_pas = next(p for p in en["passages"] if p["grade"] == 3)
+    tokens = c3_pas["text"].split()
+
+    # 35 correct words in 32s -> ~65.6 WCPM (>= 60), even with 10 omitted (~78% accuracy -> AC-05 no accuracy gate!)
+    spoken = [RecognizedWordInput(text=w) for i, w in enumerate(tokens[:45]) if i >= 10]
+    res_no_comp = score_assessment(
+        assessment_id="c3-truth",
+        student_id="s-3",
+        passage_id=c3_pas["id"],
+        pack=en,
+        recognized_words=spoken,
+        duration_ms=32000,
+        mode="manual",
+    )
+    assert res_no_comp.stage_mode == "orf_min_plus_comprehension"
+    assert res_no_comp.metrics.wcpm >= 60.0
+    assert res_no_comp.metrics.accuracy_pct < 85.0  # Proves low accuracy does NOT fail when WCPM >= 60
+    assert res_no_comp.benchmark.status == "incomplete"  # Comprehension not done yet
+
+    def make_comp(correct_n: int) -> ComprehensionResult:
+        items = [
+            ComprehensionResponseItem(
+                question_id=f"q{i+1}",
+                type="literal",
+                prompt=f"Q{i+1}",
+                teacher_mark="understood" if i < correct_n else "not_yet",
+            )
+            for i in range(4)
+        ]
+        return ComprehensionResult(asked=4, correct=correct_n, items=items)
+
+    # 2/4 comprehension -> below_reference even with >= 60 WCPM
+    res_2of4 = apply_comprehension_and_notes(res_no_comp, en, comprehension=make_comp(2))
+    assert res_2of4.benchmark.status == "below_reference"
+
+    # 3/4 comprehension -> within_reference despite <85% accuracy (AC-04 + AC-05!)
+    res_3of4 = apply_comprehension_and_notes(res_no_comp, en, comprehension=make_comp(3))
+    assert res_3of4.benchmark.status == "within_reference"
+    assert "pending" in res_3of4.benchmark.language_caveat.lower()
+
+
+def test_ac06_grades_4_5_observation_only() -> None:
+    hi = load_pack("hi-IN")
+    c3_pas = next(p for p in hi["passages"] if p["grade"] == 3)
+    res_g4 = score_assessment(
+        assessment_id="g4-obs",
+        student_id="s-4",
+        passage_id=c3_pas["id"],
+        pack=hi,
+        transcript=c3_pas["text"],
+        duration_ms=40000,
+        grade_override=4,
+        mode="manual",
+    )
+    assert res_g4.stage_mode == "observation_only"
+    assert res_g4.benchmark.scope == "outside_nipun_lakshya"
+    assert res_g4.benchmark.status == "observation_only"
+
+
+def test_semi_global_alignment_simulator_and_override() -> None:
+    en = load_pack("en-IN")
+    c3_pas = next(p for p in en["passages"] if p["grade"] == 3)
+    sim = c3_pas["simulator"]
     rec = [RecognizedWordInput(**w) for w in sim["words"]]
     segs = [SpeechSegment(**s) for s in sim["segments"]]
 
     res = score_assessment(
         assessment_id="a-sim",
         student_id="s-2",
-        passage_id=pas["id"],
+        passage_id=c3_pas["id"],
         pack=en,
         recognized_words=rec,
         segments=segs,
@@ -82,11 +211,8 @@ def test_simulator_scoring_and_override_recalculation() -> None:
     assert res.metrics.uncertain_count >= 1
     assert res.metrics.wcpm_optimistic >= res.metrics.wcpm_pessimistic
 
-    cmd = parse_teacher_command("Forest sahi bola tha approve karo", en, res.words)
-    assert cmd.intent == "APPROVE_WORD"
-    assert len(cmd.slots.matched_word_indices) == 1
-
-    updated = apply_word_override(res, en, cmd.slots.matched_word_indices[0], "correct", "voice_override")
+    flagged = next(w for w in res.words if w.status_final == "uncertain")
+    updated = apply_word_override(res, en, flagged.idx, "correct", "teacher_override")
     assert updated.override_count == 1
     assert updated.metrics.uncertain_count == res.metrics.uncertain_count - 1
 

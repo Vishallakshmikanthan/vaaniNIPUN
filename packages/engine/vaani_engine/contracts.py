@@ -1,12 +1,35 @@
-"""MOD-01: Shared Pydantic v2 Contracts for VaaniNIPUN Engine & API."""
+"""MOD-01: Shared Pydantic v2 Contracts (v2.0.0) for VaaniNIPUN Engine & API."""
 
 from __future__ import annotations
 
 from typing import Literal
 from pydantic import BaseModel, Field
 
-ENGINE_VERSION = "1.0.0"
-CONTRACT_VERSION = "1.0.0"
+ENGINE_VERSION = "2.0.0"
+CONTRACT_VERSION = "2.0.0"
+OBSERVATION_SCHEMA_VERSION = "reading_observation.v1"
+
+LanguageReadinessLevel = Literal["L0", "L1", "L2", "L3", "L4"]
+
+StageAssessmentMode = Literal[
+    "letter_sound_word_checklist",
+    "sentence_reading",
+    "orf_band",
+    "orf_min_plus_comprehension",
+    "observation_only",
+]
+
+BenchmarkStatus = Literal[
+    "within_reference",
+    "above_reference",
+    "below_reference",
+    "incomplete",
+    "observation_only",
+]
+
+SbaProgressLevel = Literal["level_1", "level_2", "level_3", "level_4"]
+ComprehensionQuestionType = Literal["literal", "vocabulary", "inference"]
+ComprehensionMark = Literal["understood", "needs_prompt", "not_yet"]
 
 WordStatus = Literal[
     "correct",
@@ -19,15 +42,6 @@ WordStatus = Literal[
 
 CadenceLabel = Literal["fluent", "hesitant", "word_by_word"]
 ProsodyQuality = Literal["exact", "approximate"]
-
-BenchmarkStatus = Literal[
-    "met",
-    "approaching",
-    "not_yet",
-    "provisional_met",
-    "provisional_approaching",
-    "provisional_not_yet",
-]
 
 AssessmentMode = Literal[
     "simulator", "webspeech", "dual_pass", "manual", "sarvam", "bhashini"
@@ -45,6 +59,32 @@ TeacherCommandIntent = Literal[
     "START_READING",
     "UNKNOWN",
 ]
+
+
+class SourceRef(BaseModel):
+    source: str
+    pdf_page: int | None = None
+    printed_page: int | None = None
+    slide: int | None = None
+    note: str | None = None
+
+
+class SourceConflict(BaseModel):
+    id: str
+    description: str
+    ref: SourceRef
+    resolution: str
+
+
+class WcpmBand(BaseModel):
+    lower: float
+    upper: float
+    approximate: bool = True
+
+
+class ComprehensionTarget(BaseModel):
+    asked: int
+    min_correct: int | None = None
 
 
 class SpeechSegment(BaseModel):
@@ -123,19 +163,63 @@ class FluencyMetrics(BaseModel):
     prosody: ProsodyMetrics
 
 
+class ComprehensionResponseItem(BaseModel):
+    question_id: str
+    type: ComprehensionQuestionType
+    prompt: str
+    spoken_hint: str | None = None
+    teacher_mark: ComprehensionMark
+
+
+class ComprehensionResult(BaseModel):
+    asked: int
+    correct: int
+    items: list[ComprehensionResponseItem] = Field(default_factory=list)
+
+
+class BalvatikaChecklist(BaseModel):
+    letters_and_sounds: bool = False
+    two_three_akshara_words: bool = False
+    picture_story_attempt: bool = False
+
+
+class TeacherObservationNotes(BaseModel):
+    sba_level: SbaProgressLevel | None = None
+    oral_language_remark: str | None = None
+    teacher_note: str | None = None
+    consider_specialist_referral: bool = False
+    referral_note: str | None = None
+    hpc_term: str = "Term 1 (Baseline)"
+    balvatika_checklist: BalvatikaChecklist | None = None
+    class1_sentence_confirmed: bool | None = None
+
+
 class BenchmarkEvaluation(BaseModel):
+    stage_mode: StageAssessmentMode
+    scope: Literal["nipun_lakshya", "outside_nipun_lakshya"]
     status: BenchmarkStatus
-    wcpm_target: float
-    accuracy_target: float
-    is_provisional: bool
-    source: str
+    state: str
+    wcpm_min: float | None = None
+    wcpm_band: WcpmBand | None = None
+    comprehension_target: ComprehensionTarget | None = None
+    language_specific_value: Literal["pending", "confirmed"]
+    reference_status: Literal["national_reference", "state_scert_confirmed"]
+    language_caveat: str
+    source_refs: list[SourceRef] = Field(default_factory=list)
+    source_conflicts: list[SourceConflict] = Field(default_factory=list)
+    ecl_codes: list[str] = Field(default_factory=list)
+    circular_ref: str | None = None
+    approved_by: str | None = None
     reason: str
 
 
 class VersionStamp(BaseModel):
+    schema_version: str = Field(default=OBSERVATION_SCHEMA_VERSION, alias="schema")
     engine: str = ENGINE_VERSION
     pack: str
     benchmarks: str
+
+    model_config = {"populate_by_name": True}
 
 
 class AssessmentScoringResult(BaseModel):
@@ -144,10 +228,15 @@ class AssessmentScoringResult(BaseModel):
     passage_id: str
     lang: str
     grade: int
+    stage_mode: StageAssessmentMode
     mode: AssessmentMode
+    readiness_level: LanguageReadinessLevel = "L0"
+    is_practice: bool = False
     approved: bool = False
     override_count: int = 0
     metrics: FluencyMetrics
+    comprehension: ComprehensionResult | None = None
+    notes: TeacherObservationNotes = Field(default_factory=TeacherObservationNotes)
     benchmark: BenchmarkEvaluation
     words: list[AlignedWordResult]
     insertions: list[InsertedWordToken] = Field(default_factory=list)
