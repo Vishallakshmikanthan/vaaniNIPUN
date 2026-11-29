@@ -1,7 +1,8 @@
 """
-MOD-05: Standalone Async Speech Worker (`apps/speech-worker/worker.py`).
-Consumes Redis `vaani:speech_jobs` queue when `REDIS_URL` is configured, processes
-Pass-1 CTC Forced Alignment + Pass-2 Disfluency ASR inside `tmpfs` RAM, and wipes audio buffers.
+MOD-05: Optional Standalone Async Speech Worker (`apps/speech-worker/worker.py`).
+Consumes Redis `vaani:speech_jobs` queue when `REDIS_URL` is configured, invokes the
+configured optional ASR adapter (e.g. `WHISPER_URL` or `SARVAM_API_KEY`) inside `tmpfs` RAM,
+and explicitly zero-wipes raw audio buffers immediately after transcription.
 """
 
 from __future__ import annotations
@@ -45,7 +46,7 @@ async def run_worker_loop() -> None:
         await client.setex(
             f"vaani:speech_result:{job['assessment_id']}",
             3600,
-            json.dumps({"result": scored.model_dump(), "meta": meta}),
+            json.dumps({"result": scored.model_dump(by_alias=True), "meta": meta}),
         )
         logger.info("Completed speech job %s in %sms (RAM wiped=%s)", job["assessment_id"], meta["latency_ms"], meta["audio_zeroed_in_ram"])
 

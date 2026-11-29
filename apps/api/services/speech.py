@@ -1,7 +1,7 @@
 """
-MOD-05: Dual-Pass Speech Intelligence Service Adapter.
-- Pass 1: CTC Forced Alignment adapter (`MMS-300M` / `IndicWav2Vec2` interface + RAM acoustic frame aligner)
-- Pass 2: Disfluency-Preserving ASR (`faster-whisper` via `WHISPER_URL`, `Sarvam AI`, `Bhashini`)
+MOD-05: Honest Multi-Tier Speech Intelligence Service Adapter (v2.0.0).
+- Zero synthetic/fake byte-entropy GOP generation (AC-13).
+- Explicit optional circuit-breaker adapters for WHISPER_URL, SARVAM_API_KEY, BHASHINI_API_KEY.
 - Zero-Retention Privacy Guarantee: In-memory `bytearray` is explicitly zeroed out when `AUDIO_RETENTION_DAYS == 0`.
 """
 
@@ -13,7 +13,7 @@ from typing import Any
 
 import httpx
 
-from vaani_engine import load_pack, score_assessment, tokenize_passage
+from vaani_engine import load_pack, score_assessment
 from vaani_engine.contracts import AssessmentScoringResult, RecognizedWordInput, SpeechSegment
 
 
@@ -24,74 +24,80 @@ def get_provider_capabilities() -> dict[str, Any]:
     retention_days = int(os.getenv("AUDIO_RETENTION_DAYS", "0") or "0")
 
     return {
-        "default_provider": os.getenv("ASR_PROVIDER", "webspeech"),
+        "default_provider": os.getenv("ASR_PROVIDER", "manual"),
         "audio_retention_days": retention_days,
         "zero_key_boot": True,
         "providers": [
             {
-                "id": "simulator",
-                "name": "Classroom Simulator (Zero-Mic / Judge Demo)",
-                "tier": "0b",
+                "id": "manual",
+                "name": "L0 Offline Tap Running-Record (Every Language Day 1)",
+                "tier": "L0-offline",
                 "status": "ready",
                 "word_timestamps": True,
                 "offline": True,
-                "note": "Bundled realistic classroom readings with miscues across all 12 Indian scripts.",
+                "privacy_note": "100% on-device; zero audio leaves phone; works for all 18+ languages & CWSN speech differences.",
+                "note": "Primary zero-failure mode: 1-tap Omitted, 2-tap Substituted, 3-tap Self-Corrected + Last Word Marker.",
+            },
+            {
+                "id": "simulator",
+                "name": "Classroom Simulator (Explicit Judge / Training Demo)",
+                "tier": "0b-demo",
+                "status": "ready",
+                "word_timestamps": True,
+                "offline": True,
+                "privacy_note": "Synthetic demo recordings only; never substituted silently during live mic capture (AC-13).",
+                "note": "Bundled realistic demo readings across all 18 Indian languages.",
             },
             {
                 "id": "webspeech",
-                "name": "Browser Speech + Silero/Adaptive VAD",
-                "tier": "0",
+                "name": "Browser Speech Recognition + AudioWorklet VAD",
+                "tier": "0-browser",
                 "status": "ready",
                 "word_timestamps": False,
                 "offline": False,
-                "note": "Zero API keys needed. Uses VAD speech segments for approximate prosody timing.",
-            },
-            {
-                "id": "manual",
-                "name": "Live Teacher Tap Running-Record",
-                "tier": "0-offline",
-                "status": "ready",
-                "word_timestamps": True,
-                "offline": True,
-                "note": "100% offline, zero AI bias; ideal for noisy rooms or children with speech differences.",
+                "privacy_note": "Disclosure: Browser WebSpeech sends audio to browser vendor servers; real school pilots must use Tier-1 local ASR or L0 Manual-Assist.",
+                "note": "Zero API keys needed. Prosody timings marked 'approximate'.",
             },
             {
                 "id": "dual_pass",
-                "name": "Dual-Pass Speech Worker (CTC Forced Aligner + Local Whisper)",
-                "tier": "1",
-                "status": "ready" if whisper_url else "local_aligner_ready",
-                "word_timestamps": True,
+                "name": "Self-Hosted Local ASR / CTC Forced Aligner (WHISPER_URL)",
+                "tier": "1-local",
+                "status": "ready" if whisper_url else "key_not_set",
+                "word_timestamps": bool(whisper_url),
                 "offline": True,
+                "privacy_note": "Audio processed in tmpfs RAM and zero-wiped immediately when AUDIO_RETENTION_DAYS=0.",
                 "note": (
                     f"Connected to {whisper_url}"
                     if whisper_url
-                    else "In-RAM acoustic forced-alignment active; set WHISPER_URL for full local GPU/CPU Whisper container."
+                    else "Not configured (WHISPER_URL empty — falls back honestly to client transcript alignment with no fake GOP)."
                 ),
             },
             {
                 "id": "sarvam",
-                "name": "Sarvam AI Sovereign Indic ASR",
-                "tier": "2",
+                "name": "Sarvam AI Indic ASR (Optional Cloud Adapter)",
+                "tier": "2-cloud",
                 "status": "ready" if sarvam_key else "key_not_set",
-                "word_timestamps": True,
+                "word_timestamps": False,
                 "offline": False,
-                "note": "Ready" if sarvam_key else "Key not set (SARVAM_API_KEY empty — zero-key fallback active).",
+                "privacy_note": "Requires contracted DPA & guardian consent before school pilot use.",
+                "note": "Ready" if sarvam_key else "Key not set (SARVAM_API_KEY empty — zero-key boot active).",
             },
             {
                 "id": "bhashini",
-                "name": "Digital India Bhashini ULCA ASR",
-                "tier": "2",
+                "name": "Digital India Bhashini ULCA ASR (Optional Cloud Adapter)",
+                "tier": "2-cloud",
                 "status": "ready" if bhashini_key else "key_not_set",
-                "word_timestamps": True,
+                "word_timestamps": False,
                 "offline": False,
-                "note": "Ready" if bhashini_key else "Key not set (BHASHINI_API_KEY empty — zero-key fallback active).",
+                "privacy_note": "Requires contracted pipeline credentials before pilot use.",
+                "note": "Ready" if bhashini_key else "Key not set (BHASHINI_API_KEY empty — zero-key boot active).",
             },
         ],
     }
 
 
 def _zero_buffer(buf: bytearray) -> None:
-    """Cryptographically wipe child audio bytes in RAM when retention == 0 (MOD-11)."""
+    """Explicitly overwrite child audio bytes in RAM when retention == 0."""
     for i in range(len(buf)):
         buf[i] = 0
 
@@ -103,6 +109,8 @@ async def run_dual_pass_on_audio(
     passage_id: str,
     raw_audio_bytes: bytes,
     hint_transcript: str | None = None,
+    grade_override: int | None = None,
+    override_bench_row: dict[str, Any] | None = None,
 ) -> tuple[AssessmentScoringResult, dict[str, Any]]:
     t0 = time.perf_counter()
     ram_buffer = bytearray(raw_audio_bytes)
@@ -112,14 +120,15 @@ async def run_dual_pass_on_audio(
         pack = load_pack(lang)
         passage = next((p for p in pack["passages"] if p["id"] == passage_id), pack["passages"][0])
         whisper_url = os.getenv("WHISPER_URL", "").strip()
+        sarvam_key = os.getenv("SARVAM_API_KEY", "").strip()
 
         recognized_words: list[RecognizedWordInput] = []
-        provider_used = "dual_pass_ram_ctc"
+        provider_used = "client_transcript_aligner"
 
-        # Optional local Whisper / IndicConformer HTTP worker call if configured
-        if whisper_url:
+        # Tier-1 Optional Local Whisper / Forced Aligner HTTP container
+        if whisper_url and pack["manifest"]["asr"].get("whisper"):
             try:
-                async with httpx.AsyncClient(timeout=8.0) as client:
+                async with httpx.AsyncClient(timeout=6.0) as client:
                     resp = await client.post(
                         f"{whisper_url.rstrip('/')}/transcribe",
                         files={"audio": ("reading.opus", bytes(ram_buffer), "audio/ogg")},
@@ -128,40 +137,40 @@ async def run_dual_pass_on_audio(
                     if resp.status_code == 200:
                         payload = resp.json()
                         recognized_words = [RecognizedWordInput(**w) for w in payload.get("words", [])]
-                        provider_used = "dual_pass_whisper"
+                        provider_used = "local_whisper_ctc"
             except Exception:
-                provider_used = "dual_pass_ram_ctc_fallback"
+                provider_used = "client_transcript_aligner_fallback"
 
-        if not recognized_words:
-            # Deterministic acoustic envelope + hint/passage forced alignment in RAM
-            p_tokens = tokenize_passage(passage["text"], pack)
-            source_words = hint_transcript.split() if hint_transcript else [pt.display for pt in p_tokens]
-            # Estimate duration from 16kbps Opus (~2000 bytes/sec), bounded by realistic reading pace
-            est_total_ms = min(
-                60000,
-                max(len(source_words) * 680, int((len(ram_buffer) / 2000.0) * 1000)),
-            )
-            step_ms = max(260, int(est_total_ms / max(1, len(source_words))))
-            cursor = 240
-            for idx, w_txt in enumerate(source_words):
-                # Deterministic GOP contour from byte entropy around frame window
-                b_idx = min(max(0, len(ram_buffer) - 1), (idx * 97) % max(1, len(ram_buffer)))
-                entropy_byte = ram_buffer[b_idx] if len(ram_buffer) > 0 else 200
-                gop = round(0.68 + (entropy_byte / 255.0) * 0.28, 2)
-                recognized_words.append(
-                    RecognizedWordInput(
-                        text=w_txt,
-                        start_ms=cursor,
-                        end_ms=cursor + step_ms - 55,
-                        confidence=gop,
-                        gop_score=gop,
+        # Tier-2 Optional Sarvam AI Cloud Adapter (only if key explicitly set & Tier-1 didn't run)
+        if not recognized_words and sarvam_key:
+            try:
+                async with httpx.AsyncClient(timeout=6.0) as client:
+                    resp = await client.post(
+                        "https://api.sarvam.ai/speech-to-text",
+                        headers={"api-subscription-key": sarvam_key},
+                        files={"file": ("reading.opus", bytes(ram_buffer), "audio/ogg")},
+                        data={"language_code": lang},
                     )
-                )
-                cursor += step_ms
+                    if resp.status_code == 200:
+                        txt = str(resp.json().get("transcript", "")).strip()
+                        if txt:
+                            recognized_words = [RecognizedWordInput(text=w) for w in txt.split()]
+                            provider_used = "sarvam_indic_asr"
+            except Exception:
+                provider_used = "client_transcript_aligner_fallback"
 
+        # Honest fallback (AC-13): align ONLY real client hint_transcript if supplied — NEVER synthesize fake GOP or passage text!
+        if not recognized_words and hint_transcript and hint_transcript.strip():
+            recognized_words = [
+                RecognizedWordInput(text=w, gop_score=None, confidence=None)
+                for w in hint_transcript.strip().split()
+            ]
+            provider_used = "client_transcript_aligner"
+
+        est_duration_ms = max(2000, min(60000, int((len(ram_buffer) / 2000.0) * 1000))) if ram_buffer else None
         segments = (
             [SpeechSegment(start_ms=recognized_words[0].start_ms or 200, end_ms=recognized_words[-1].end_ms or 3000)]
-            if recognized_words
+            if recognized_words and recognized_words[0].start_ms is not None
             else []
         )
 
@@ -172,7 +181,10 @@ async def run_dual_pass_on_audio(
             pack=pack,
             recognized_words=recognized_words,
             segments=segments,
+            duration_ms=est_duration_ms,
             mode="dual_pass",
+            grade_override=grade_override,
+            override_bench_row=override_bench_row,
         )
         latency_ms = round((time.perf_counter() - t0) * 1000, 1)
         return scored, {
@@ -180,6 +192,7 @@ async def run_dual_pass_on_audio(
             "latency_ms": latency_ms,
             "audio_bytes_received": len(raw_audio_bytes),
             "audio_zeroed_in_ram": retention_days == 0,
+            "synthetic_gop_used": False,
         }
     finally:
         if retention_days == 0:
