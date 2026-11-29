@@ -108,6 +108,34 @@ export interface LocalAuditRecord {
   ts: string;
 }
 
+export interface LocalClassRecord {
+  id: string;
+  school_id: string;
+  school_name: string;
+  udise_code: string;
+  grade: number;
+  section: string;
+  label: string;
+  medium_lang: string;
+  is_multigrade: boolean;
+  academic_year: string;
+  status: string;
+  student_count: number;
+}
+
+export interface LocalContentItemRecord {
+  id: string;
+  title: string;
+  text: string;
+  lang: string;
+  kind: "known_text" | "unknown_text";
+  grade_min: number;
+  grade_max: number;
+  review_status: string;
+  questions: { id: string; type: "literal" | "vocabulary" | "inference"; prompt: string; prompt_en: string; expected_answers: string[] }[];
+  created_at: string;
+}
+
 class VaaniClassroomDB extends Dexie {
   students!: Table<LocalStudentRecord, string>;
   assessments!: Table<LocalAssessmentRecord, string>;
@@ -118,6 +146,8 @@ class VaaniClassroomDB extends Dexie {
   pin_vault!: Table<PinVaultRecord, string>;
   scert_overrides!: Table<LocalScertOverrideRecord, string>;
   local_audit!: Table<LocalAuditRecord, number>;
+  classes_cache!: Table<LocalClassRecord, string>;
+  content_cache!: Table<LocalContentItemRecord, string>;
 
   constructor() {
     super("VaaniNIPUNClassroomDB");
@@ -148,6 +178,19 @@ class VaaniClassroomDB extends Dexie {
       pin_vault: "id",
       scert_overrides: "id, state_code, lang, grade, created_at",
       local_audit: "++seq, action, ts",
+    });
+    this.version(4).stores({
+      students: "id, class_id, roll_no, student_ref",
+      assessments: "id, student_id, class_id, created_at, synced",
+      sync_outbox: "id, assessment_id, synced, client_ts",
+      audio_blobs: "assessment_id, expires_at_ms",
+      packs_cache: "code",
+      passage_history: "++id, [student_id+passage_id], student_id, used_at",
+      pin_vault: "id",
+      scert_overrides: "id, state_code, lang, grade, created_at",
+      local_audit: "++seq, action, ts",
+      classes_cache: "id, school_id, status",
+      content_cache: "id, lang, kind, review_status",
     });
   }
 }
@@ -330,9 +373,14 @@ export async function flushOutboxToServer(
   }
 
   try {
+    const token = typeof localStorage !== "undefined" ? localStorage.getItem("vaani_access_token") : null;
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
     const resp = await fetch(`${apiBase}/v1/sync/events`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({
         events: pendingItems.map((e) => ({
           id: e.id,

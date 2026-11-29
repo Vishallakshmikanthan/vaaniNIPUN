@@ -123,7 +123,7 @@ export function isValidV2PackBundle(b: unknown): b is LanguagePackBundle {
   );
 }
 
-async function fetchJsonWithRole<T>(
+export async function fetchJsonWithRole<T>(
   pathOrUrl: string,
   role: UserRole = "teacher",
   init?: RequestInit,
@@ -134,17 +134,23 @@ async function fetchJsonWithRole<T>(
   }
   const base = getApiBaseUrl();
   const fullUrl = pathOrUrl.startsWith("http") ? pathOrUrl : `${base}${pathOrUrl}`;
+  const token = typeof localStorage !== "undefined" ? localStorage.getItem("vaani_access_token") : null;
+  const authHdr: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
+  const isFormData = typeof FormData !== "undefined" && init?.body instanceof FormData;
+  const defaultContentType: Record<string, string> = isFormData ? {} : { "Content-Type": "application/json" };
+
   const resp = await fetch(fullUrl, {
     ...init,
     headers: {
-      "Content-Type": "application/json",
+      ...defaultContentType,
       "X-Vaani-Role": role,
+      ...authHdr,
       ...(init?.headers ?? {}),
     },
   });
   const ctype = resp.headers.get("content-type") || "";
-  if (!resp.ok || !ctype.includes("application/json")) {
-    const body = ctype.includes("application/json")
+  if (!resp.ok || !ctype.includes("json")) {
+    const body = ctype.includes("json")
       ? await resp.json().catch(() => ({ detail: `HTTP ${resp.status}` }))
       : { detail: `Non-JSON response (${resp.status})` };
     throw new Error(body.detail || `HTTP ${resp.status}`);
@@ -568,16 +574,21 @@ export async function selectNextUnseenPassage(
   studentId: string,
   pack: LanguagePackBundle,
   grade: number,
-  serverSeenIds: string[] = []
+  serverSeenIds: string[] = [],
+  extraPassages: PassageItem[] = []
 ): Promise<{ passage: PassageItem; seenSet: Set<string>; allSeen: boolean }> {
   const localSeen = await getSeenPassageIds(studentId);
   const seenSet = new Set<string>([...localSeen, ...serverSeenIds]);
 
   const targetGrade = grade >= 4 ? 3 : grade;
-  const matching = pack.passages.filter(
+  const combined = [
+    ...pack.passages,
+    ...extraPassages.filter((ep) => ep.lang === pack.manifest.code),
+  ];
+  const matching = combined.filter(
     (p) => p.grade === targetGrade && p.unknown_text_eligible !== false
   );
-  const pool = matching.length ? matching : pack.passages;
+  const pool = matching.length ? matching : combined;
   const unseen = pool.find((p) => !seenSet.has(p.id));
   return {
     passage: unseen ?? pool[0],
@@ -831,6 +842,7 @@ export async function scoreReadingSession(params: {
   isPractice?: boolean;
   opusBlob?: Blob | null;
   forceOffline?: boolean;
+  customPassage?: PassageItem;
 }): Promise<AssessmentScoringResult> {
   const effectiveOverride = await resolveEffectiveBenchmarkRow(
     params.pack,
@@ -855,6 +867,8 @@ export async function scoreReadingSession(params: {
     notes: params.notes,
     isPractice: params.isPractice,
     overrideBenchRow: effectiveOverride,
+    customPassage: params.customPassage,
+    contentKind: params.customPassage?.content_kind,
   });
 
   if (params.isPractice) {
