@@ -74,6 +74,11 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
   const [pinStatus, setPinStatus] = useState<string | null>(null);
 
   const t = (key: string, fallback: string) => uiStrings[key] || fallback;
+  const isAndroidApk =
+    typeof window !== "undefined" &&
+    (Boolean((window as any).Capacitor?.isNativePlatform?.()) ||
+      (window as any).Capacitor?.getPlatform?.() === "android" ||
+      /;\s*wv\)|Capacitor/i.test(navigator.userAgent));
 
   const navItems: { to: string; matchPrefixes?: string[]; label: string; isNew?: boolean }[] = [
     { to: "/", label: t("nav.brief", "Classroom Brief") },
@@ -125,7 +130,11 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
           )}
         </div>
       )}
-      <header className="no-print sticky top-0 z-40 border-b border-black/[0.07] bg-[#F7F5F0]/95 backdrop-blur-md">
+      <header
+        className={`no-print ${
+          isAndroidApk ? "relative" : "relative lg:sticky lg:top-0"
+        } z-40 border-b border-black/[0.07] bg-[#F7F5F0]/95 backdrop-blur-md`}
+      >
         <div className="mx-auto max-w-7xl space-y-2.5 px-4 py-2.5 sm:px-6">
           {/* Row 1: Brand, Live Route Indicator, Dual Language Pickers, Role & Offline */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -283,7 +292,7 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
           {/* Row 2: Dedicated Multi-Route Navigation Bar */}
           <nav
             aria-label="Primary URL routes"
-            className="flex w-full items-center gap-1 overflow-x-auto rounded-full border border-black/[0.08] bg-white/90 p-1 shadow-2xs"
+            className="flex w-full items-center gap-1 overflow-x-auto touch-pan-x rounded-full border border-black/[0.08] bg-white/90 p-1 shadow-2xs"
           >
             {navItems.map((item) => {
               const isCustomActive = item.matchPrefixes

@@ -70,6 +70,7 @@ recordings/
 # IDE / OS
 .DS_Store
 Thumbs.db
+WhatsApp Image*.jpeg
 .idea/
 .vscode/
 *.sublime-project

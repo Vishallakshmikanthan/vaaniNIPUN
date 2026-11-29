@@ -1695,8 +1695,17 @@ export const AssessmentStudioView: React.FC<AssessmentStudioViewProps> = ({
             </div>
           )}
 
-          {/* Sticky Disaggregated Observation Header */}
-          <div className="sticky top-[68px] z-30 rounded-[26px] border border-black/[0.09] bg-white/95 p-4 shadow-md backdrop-blur-md sm:p-5">
+          {/* Disaggregated Observation Header (non-sticky on mobile / APK for full reading scrollability) */}
+          <div
+            className={`${
+              typeof window !== "undefined" &&
+              (Boolean((window as any).Capacitor?.isNativePlatform?.()) ||
+                (window as any).Capacitor?.getPlatform?.() === "android" ||
+                /;\s*wv\)|Capacitor/i.test(navigator.userAgent))
+                ? "relative"
+                : "relative lg:sticky lg:top-[68px]"
+            } z-30 rounded-[26px] border border-black/[0.09] bg-white/95 p-4 shadow-md backdrop-blur-md sm:p-5`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                 <div>
