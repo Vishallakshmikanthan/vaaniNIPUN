@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-tamil/400.css";
+@import "@fontsource/noto-sans-tamil/600.css";
+@import "@fontsource/noto-sans-telugu/400.css";
+@import "@fontsource/noto-sans-telugu/600.css";
+@import "@fontsource/noto-sans-bengali/400.css";
+@import "@fontsource/noto-sans-bengali/600.css";
+@import "@fontsource/noto-sans-arabic/400.css";
+@import "@fontsource/noto-sans-arabic/600.css";
+
+:root {
+  --bg-canvas: #f7f5f0;
+  --bg-paper: #ffffff;
+  --bg-alabaster: #f9f7f2;
+  --ink-primary: #141413;
+  --ink-muted: #5c5952;
+  --accent-vermilion: #ff4f1f;
+  --accent-sky: #0b6bcb;
+  --border-hairline: rgba(20, 20, 19, 0.085);
+}
+
+body {
+  font-family: "Plus Jakarta Sans Variable", "Noto Sans Devanagari", "Noto Sans Tamil",
+    "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Arabic", system-ui, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, "Noto Sans Devanagari", serif;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-indic-passage {
+  font-family: "Plus Jakarta Sans Variable", "Noto Sans Devanagari", "Noto Sans Tamil",
+    "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Arabic", sans-serif;
+  line-height: 1.92;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Mellua-inspired subtle architectural micro-dot studio canvas (ref2.mp4) */
+.studio-dot-canvas {
+  background-color: #f7f5f0;
+  background-image: radial-gradient(rgba(20, 20, 19, 0.085) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Cora-inspired Morning Brief atmospheric gradient card (ref4.mp4) */
+.brief-atmosphere-card {
+  background: linear-gradient(
+    162deg,
+    #0e5cad 0%,
+    #1e78d6 38%,
+    #78b6eb 72%,
+    #efe1c6 92%,
+    #d89b44 100%
+  );
+}
+
+/* Taste-inspired tactile card sleeve shadow & spring transition (ref.mp4) */
+.tactile-sleeve {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 10px 26px -8px rgba(20, 20, 19, 0.08);
+}
+
+.tactile-sleeve:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(20, 20, 19, 0.06), 0 20px 36px -12px rgba(20, 20, 19, 0.14);
+}
+
+/* Apple-inspired calm alabaster sheet for Child Reading Persona (ref3.mp4) */
+.calm-reading-sheet {
+  background: linear-gradient(180deg, #fcfbf8 0%, #f6f4ee 100%);
+  box-shadow: 0 2px 6px rgba(20, 20, 19, 0.03), 0 28px 60px -20px rgba(20, 20, 19, 0.1);
+}
+
+/* Native HarfBuzz Offline Print-to-PDF Report Card Stylesheet (MOD-09a) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    display: block !important;
+    box-shadow: none !important;
+    border: 1px solid #d6d3cd !important;
+  }
+}
