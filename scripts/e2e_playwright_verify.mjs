@@ -58,20 +58,32 @@ await page.screenshot({
   path: path.join(outDir, "01_route_home_brief.png"),
   fullPage: true,
 });
-console.log("[E2E] Verified / (Classroom Brief + 8-card v2 Route Hub)");
+console.log("[E2E] Verified / (Classroom Brief + 6-card Focused Route Hub)");
 
-// 2. Direct Route: /multigrade + hard reload check!
+// 2. Test clicking "Observe Child" directly from Class 3-A Queue (across different reading languages!)
+await page.selectOption('select[aria-label="Child Reading Language"]', "te-IN");
+await page.waitForTimeout(200);
+await page.getByRole("button", { name: /Observe Child/i }).first().click();
+await page.getByRole("heading", { name: /Ready to Observe/i }).waitFor({ timeout: 10000 });
+assertPath("/assess/ready");
+console.log("[E2E] Verified clicking 'Observe Child' opens Assessment Studio with zero blank screen");
+
+// 3. Direct Route: /multigrade + test stage card click, student Observe click, and Start Multigrade Queue
 await page.goto(`${baseUrl}/multigrade`, { waitUntil: "networkidle" });
-await page.reload({ waitUntil: "networkidle" });
 assertPath("/multigrade");
 await page.getByText(/ROUTE \/multigrade/i).first().waitFor({ timeout: 10000 });
-await page.screenshot({
-  path: path.join(outDir, "02_route_multigrade_hub.png"),
-  fullPage: true,
-});
-console.log("[E2E] Verified /multigrade (with hard browser reload)");
 
-// 3. Switch to English & navigate to /assess/ready -> /assess/reading -> /assess/understanding -> /assess/observation -> /assess/report
+await page.getByRole("button", { name: /Observe/i }).first().click();
+await page.getByRole("heading", { name: /Ready to Observe/i }).waitFor({ timeout: 10000 });
+assertPath("/assess/ready");
+
+await page.goto(`${baseUrl}/multigrade`, { waitUntil: "networkidle" });
+await page.getByRole("button", { name: /Start Multigrade Queue/i }).click();
+await page.getByRole("heading", { name: /Ready to Observe/i }).waitFor({ timeout: 10000 });
+assertPath("/assess/ready");
+console.log("[E2E] Verified /multigrade Observe & Start Multigrade Queue options");
+
+// 4. Full 5-stage reading flow: /assess/ready -> /reading -> /understanding -> /observation -> /report
 await page.selectOption('select[aria-label="Child Reading Language"]', "en-IN");
 await page.getByRole("link", { name: /Reading Observation/i }).click();
 await page.waitForTimeout(300);
@@ -110,52 +122,41 @@ await page.getByText(/Parent PTM Slip \(Abhibhavak/i).first().waitFor({ timeout:
 assertPath("/assess/report");
 console.log("[E2E] Verified /assess/ready -> /reading -> /understanding -> /observation -> /report");
 
-// 4. Direct Route: /spot-check (auto-draws 3 ARP random students!)
-await page.getByRole("link", { name: /Spot Check/i }).click();
-await page.waitForTimeout(500);
-assertPath("/spot-check");
-await page.getByText(/SHIKSHA MP & PALLI PAARVAI PATTERN/i).first().waitFor({ timeout: 10000 });
-console.log("[E2E] Verified /spot-check (auto-drawn 3-student mentoring check)");
-
-// 5. Direct Route: /roster (Blackboard Drill & BRP k >= 10)
-await page.getByRole("link", { name: /Roster & Drill/i }).click();
-await page.waitForTimeout(400);
+// 5. Merged Roster & Spot Check (/roster and /spot-check redirect -> /roster?spotCheck=1)
+await page.goto(`${baseUrl}/spot-check`, { waitUntil: "networkidle" });
 assertPath("/roster");
+await page.getByText(/SHIKSHA MP & PALLI PAARVAI PATTERN/i).first().waitFor({ timeout: 10000 });
+console.log("[E2E] Verified /spot-check cleanly merges into /roster with active 3-student Spot Check");
 
-// 6. Deep-linked Wave 2 Language Route: /languages/as-IN
+// 6. /languages, /lanuguages typo redirect, and /languages/as-IN + Observe in Assamese
+await page.goto(`${baseUrl}/lanuguages`, { waitUntil: "networkidle" });
+assertPath("/languages");
+await page.getByText(/Validated Indian Packs/i).first().waitFor({ timeout: 10000 });
+
 await page.goto(`${baseUrl}/languages/as-IN`, { waitUntil: "networkidle" });
 assertPath("/languages/as-IN");
 await page.getByRole("heading", { name: /Assamese/i }).waitFor({ timeout: 10000 });
-console.log("[E2E] Verified /languages/as-IN deep link");
+await page.getByRole("button", { name: /Observe in Assamese/i }).click();
+await page.getByRole("heading", { name: /Ready to Observe/i }).waitFor({ timeout: 10000 });
+assertPath("/assess/ready");
+console.log("[E2E] Verified /languages, /lanuguages redirect, and /languages/as-IN launcher");
 
-// 7. Dedicated SCERT & ASR Route: /scert
-await page.getByRole("link", { name: /SCERT & ASR/i }).click();
-await page.waitForTimeout(400);
-assertPath("/scert");
-await page.getByText(/Active Benchmark Scope & SCERT Circular Registry/i).waitFor({ timeout: 10000 });
-console.log("[E2E] Verified /scert");
-
-// 8. Dedicated NIPUN & 7 PDFs Route: /nipun + hard reload
-await page.getByRole("link", { name: /NIPUN & PDFs/i }).click();
-await page.waitForTimeout(450);
-assertPath("/nipun");
-await page.reload({ waitUntil: "networkidle" });
+// 7. Unified Docs & Misc Hub (/docs/nipun, /docs/scert, /docs/privacy + legacy redirects)
+await page.getByRole("link", { name: /Docs & Misc/i }).click();
+await page.waitForTimeout(350);
+assertPath("/docs/nipun");
 await page.getByText(/7 PDFs Preserved in Repo/i).first().waitFor({ timeout: 10000 });
-await page.screenshot({
-  path: path.join(outDir, "03_route_nipun_pdfs_and_schema.png"),
-  fullPage: true,
-});
-console.log("[E2E] Verified /nipun (7 PDFs + Open Schema + hard reload)");
 
-// 9. Privacy & Audit Chain Route: /privacy
-await page.getByRole("link", { name: /Privacy & Audit/i }).click();
-await page.waitForTimeout(450);
-assertPath("/privacy");
-const chainVerified = await page.getByText(/CHAIN VERIFIED/i).first().isVisible();
-if (!chainVerified) {
-  throw new Error("Expected SHA-256 CHAIN VERIFIED badge on /privacy");
-}
-console.log("[E2E] Verified /privacy");
+await page.getByRole("link", { name: /SCERT & ASR Config/i }).click();
+await page.waitForTimeout(350);
+assertPath("/docs/scert");
+await page.getByText(/Active Benchmark Scope & SCERT Circular Registry/i).waitFor({ timeout: 10000 });
+
+await page.getByRole("link", { name: /Privacy, Consent & Audit/i }).click();
+await page.waitForTimeout(350);
+assertPath("/docs/privacy");
+await page.getByText(/CHAIN VERIFIED/i).first().waitFor({ timeout: 10000 });
+console.log("[E2E] Verified unified /docs/nipun, /docs/scert, and /docs/privacy hub");
 
 await browser.close();
 
@@ -165,5 +166,5 @@ if (consoleErrors.length > 0) {
 }
 
 console.log(
-  "PASS: All multi-route URLs (/, /multigrade, /assess/*, /spot-check, /roster, /languages/as-IN, /scert, /nipun, /privacy) verified with 0 console errors!"
+  "PASS: All routes, Observe Child, Multigrade options, /languages + /lanuguages, merged Roster/Spot-Check, and Docs & Misc verified with 0 console errors!"
 );

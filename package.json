@@ -11,6 +11,10 @@
   "scripts": {
     "dev:web": "npm --workspace=@vaani/web run dev",
     "build": "npm --workspace=@vaani/contracts run build && npm --workspace=@vaani/orf-engine run build && npm --workspace=@vaani/web run build",
+    "desktop:start": "npm run build && npm --prefix apps/desktop run start",
+    "desktop:build": "npm run build && npm --prefix apps/desktop run package:win",
+    "mobile:sync": "npm run build && npm --prefix apps/mobile run sync",
+    "mobile:apk": "npm run build && npm --prefix apps/mobile run build:apk",
     "typecheck": "npm --workspace=@vaani/contracts run typecheck && npm --workspace=@vaani/orf-engine run typecheck && npm --workspace=@vaani/web run typecheck",
     "test:ts": "npm --workspace=@vaani/orf-engine run test",
     "test:e2e": "node scripts/e2e_playwright_verify.mjs",
