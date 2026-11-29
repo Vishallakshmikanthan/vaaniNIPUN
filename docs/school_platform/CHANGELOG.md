@@ -1,0 +1,16 @@
+# VaaniNIPUN School Platform Changelog
+
+## v2.4.0 — Complete School Platform (`SP-01` through `SP-16`) — 2026-11-29
+
+- **SP-01 Identity, Accounts & Roles:** Added `argon2id` password authentication, 5-attempt / 15-minute lockout, forced password change on temporary credentials, JWT logout revocation, `teacher_class_assignments` isolation, first-run Head Teacher setup wizard, and `APP_MODE=demo|production` startup secret enforcement.
+- **SP-02 School Profile, Academic Year & Cycles:** Added `/v1/school`, `/v1/academic-years`, and `/v1/cycles` (3 default HPC cycles `[S1:p250]`, overlap validation, automatic `cycle_id` tagging on formal observations, `cycle_label` migration backfill).
+- **SP-03 Class Management & Rollover:** Added create/edit/archive classes, transactional year rollover preview/commit with per-student hold-back, Grade 4–5 catch-up track `[S4:s7]`, 24-hour undo token, and one-click `is_demo` removal.
+- **SP-04 Student Management & Safe Imports:** Added Fernet-encrypted optional PEN (`pen_enc`), HMAC duplicate lookup (`pen_hash`), Aadhaar/DOB/phone column rejection, CSV/XLSX preview + idempotent commit, guardian-requested transfer export, and full cascade purge.
+- **SP-05 Private School Content Library:** Added `.txt`, `.csv`, `.docx`, and text-based `.pdf` upload (with scanned-PDF OCR notice), Unicode script language detection, akshara/conjunct/sentence metrics, 8–10 sentence & 4-question validator, versioned `draft -> teacher_reviewed -> educator_signed_off` workflow, and strict engine rule preventing `known_text` from producing NIPUN reference status `[S1:p200, S1:p201]`.
+- **SP-06 Reading Ladder & Support Plans:** Added stage/tier reading ladder, evidence-backed next-tier & support-plan suggestions (`Accept` / `Decline` logged), and non-diagnostic classroom support plans.
+- **SP-07 Four-Level Reading Rubrics:** Added system & versioned class rubrics across `accuracy`, `speed`, `expression`, and `comprehension` (`Levels 1–4` `[S1:p75, S1:p138]`), with system suggestions restricted strictly to `speed` and `comprehension`.
+- **SP-08 & SP-09 Coverage & Monitoring:** Added cycle coverage (`observed`, `pending`, `absent`) with 1-tap *Next Child*, teacher & head-teacher monitoring views, `[S1:p137]` 5–15% context note, and strict privacy guard restricting named support lists to the class's own teacher.
+- **SP-10 Parent Reports & Consent:** Added 1-page family-language guardian reports, print/PDF & teacher-phone `wa.me` link sharing (zero guardian phone storage), informed-consent tracking, and consent withdrawal.
+- **SP-11 Interoperability:** Added OneRoster v1.1.1 CSV preview/commit, `hpc_draft_v1` CSV export, bulk class PDF reports, and scoped revocable read-only IT API tokens.
+- **SP-12 Offline Multi-Device Sync:** Extended Dexie & server idempotent event log across all school writes with `meta_version` last-writer-wins on student metadata and append-only observations/ratings.
+- **SP-13, SP-14, SP-15 & SP-16 Ops, Privacy, Onboarding & Verification:** Added Alembic migrations, encrypted backup/restore + rehearsal script, Caddy local HTTPS template, `docs/legal/*` templates, data rights request screens, Head Teacher onboarding checklist, quick-start guide, feedback endpoint, API/RLS/migration/load tests, Playwright E2E acceptance suite, and standalone `.exe` & `.apk` builds.

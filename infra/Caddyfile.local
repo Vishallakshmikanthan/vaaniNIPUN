@@ -1,0 +1,20 @@
+# Local LAN HTTPS Reverse Proxy for School Wi-Fi Microphone Support (SP-13.4)
+# Usage: caddy run --config infra/Caddyfile.local
+# Note: Install Caddy's local root CA certificate on classroom tablets & test on real phones before pilot.
+
+vaaninipun.local, 192.168.1.10 {
+    tls internal
+
+    handle /v1/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle /healthz {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle /readyz {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle {
+        reverse_proxy 127.0.0.1:3000
+    }
+}
