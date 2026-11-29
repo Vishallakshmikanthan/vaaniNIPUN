@@ -15,8 +15,10 @@ CREATE TABLE IF NOT EXISTS classes (
     id TEXT PRIMARY KEY,
     school_id TEXT NOT NULL REFERENCES orgs(id),
     org_path ltree NOT NULL,
-    grade INTEGER NOT NULL CHECK (grade BETWEEN 1 AND 8),
+    grade INTEGER NOT NULL CHECK (grade BETWEEN 0 AND 8),
     section TEXT NOT NULL,
+    label TEXT,
+    is_multigrade BOOLEAN NOT NULL DEFAULT FALSE,
     academic_year TEXT NOT NULL
 );
 
@@ -25,6 +27,7 @@ CREATE TABLE IF NOT EXISTS students (
     class_id TEXT NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
     org_path ltree NOT NULL,
     roll_no INTEGER NOT NULL,
+    grade INTEGER NOT NULL DEFAULT 3 CHECK (grade BETWEEN 0 AND 8),
     student_ref TEXT NOT NULL UNIQUE,
     display_name TEXT,
     active_consent_id TEXT
@@ -37,19 +40,37 @@ CREATE TABLE IF NOT EXISTS assessments (
     org_path ltree NOT NULL,
     passage_id TEXT NOT NULL,
     lang TEXT NOT NULL,
-    grade INTEGER NOT NULL,
+    grade INTEGER NOT NULL CHECK (grade BETWEEN 0 AND 8),
     mode TEXT NOT NULL,
+    stage_mode TEXT NOT NULL DEFAULT 'wcpm_and_comprehension',
     wcpm DOUBLE PRECISION NOT NULL,
     aksharas_per_min DOUBLE PRECISION NOT NULL,
     accuracy_pct DOUBLE PRECISION NOT NULL,
     cadence TEXT NOT NULL,
     benchmark_status TEXT NOT NULL,
+    comprehension_correct INTEGER NOT NULL DEFAULT 0,
+    comprehension_total INTEGER NOT NULL DEFAULT 0,
+    sba_level TEXT,
     override_count INTEGER NOT NULL DEFAULT 0,
     approved BOOLEAN NOT NULL DEFAULT FALSE,
     result_json JSONB NOT NULL,
     engine_ver TEXT NOT NULL,
     pack_ver TEXT NOT NULL,
     benchmark_ver TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS state_benchmark_overrides (
+    id TEXT PRIMARY KEY,
+    state_code TEXT NOT NULL,
+    state_name TEXT NOT NULL,
+    lang TEXT NOT NULL,
+    grade INTEGER NOT NULL CHECK (grade BETWEEN 0 AND 8),
+    stage_mode TEXT NOT NULL,
+    wcpm_min INTEGER,
+    wcpm_target INTEGER,
+    comprehension_min_pct INTEGER NOT NULL DEFAULT 75,
+    source_citation TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

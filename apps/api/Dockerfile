@@ -22,6 +22,8 @@ COPY apps/api/requirements.txt /app/apps/api/requirements.txt
 RUN pip install --no-cache-dir -r /app/apps/api/requirements.txt weasyprint>=61.0
 
 COPY packages/engine /app/packages/engine
+COPY packages/contracts/schemas /app/packages/contracts/schemas
+COPY docs/nipun_reference /app/docs/nipun_reference
 COPY packs /app/packs
 COPY configs /app/configs
 COPY apps/api /app/apps/api

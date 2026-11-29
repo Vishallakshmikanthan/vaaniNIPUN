@@ -1,12 +1,11 @@
 """
-VaaniNIPUN Production v1 FastAPI Service (MOD-01 through MOD-12).
-- RFC 7807 Problem Details error responses
-- Strict CSP & security headers (MOD-11)
-- Multi-tenant `org_path` isolation + Postgres RLS session hook (MOD-07b)
-- Idempotent offline outbox event ingestion (MOD-07a/b)
-- Dual-pass speech audio endpoint with zero-retention RAM wipe (MOD-05 / MOD-11)
-- Akshara bottleneck heatmaps & k>=10 k-anonymized district analytics (MOD-10)
-- Indic-safe Report Card HTML/PDF & YAML State Register CSV exports (MOD-09)
+VaaniNIPUN Production v2 FastAPI Service (MOD-01 through MOD-12).
+- Strictly aligned with NIPUN Bharat Guidelines (S1/S2/S4, AC-01..AC-15)
+- 18 Indian Language Packs + State SCERT Benchmark Override Registry
+- Multigrade Classrooms + ARP/Mentor Random 3-Student Spot-Check Mode
+- Disaggregated HPC Reading Observation PDF + Parent PTM Slip + `reading_observation.v1` JSON
+- 10-Minute Next-Period Blackboard Mini-Lesson Generator + `k >= 10` Block Analytics
+- Zero-Retention Audio Default (`AUDIO_RETENTION_DAYS=0`), RLS `org_path`, SHA-256 Hash-Chained Audit
 """
 
 from __future__ import annotations
@@ -14,17 +13,19 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import random
 import secrets
 import uuid
 from collections import Counter
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 import jwt
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
@@ -37,8 +38,8 @@ from apps.api.db import (
     ConsentModel,
     OrgModel,
     SessionLocal,
+    StateBenchmarkOverrideModel,
     StudentModel,
-    UserModel,
     append_audit_log,
     apply_rls_scope,
     init_and_seed_db,
@@ -47,6 +48,7 @@ from apps.api.db import (
     verify_audit_chain,
 )
 from apps.api.services.reports import (
+    build_reading_observation_v1,
     list_export_templates,
     render_class_csv,
     render_report_card_html,
@@ -55,6 +57,7 @@ from apps.api.services.reports import (
 from apps.api.services.speech import get_provider_capabilities, run_dual_pass_on_audio
 from vaani_engine import (
     ENGINE_VERSION,
+    apply_comprehension_and_notes,
     apply_word_override,
     list_pack_manifests,
     load_pack,
@@ -62,14 +65,18 @@ from vaani_engine import (
     score_assessment,
 )
 from vaani_engine.contracts import (
+    OBSERVATION_SCHEMA_VERSION,
     AlignedWordResult,
     AssessmentMode,
     AssessmentScoringResult,
+    ComprehensionResult,
     RecognizedWordInput,
     SpeechSegment,
+    TeacherObservationNotes,
     WordStatus,
 )
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
 JWT_SECRET = os.getenv("JWT_SECRET", "vaaninipun-local-dev-ephemeral-secret-change-in-prod")
 DEFAULT_SCHOOL_ORG_PATH = "in_state.dist_01.blk_sevapuri.sch_01"
 DEFAULT_BLOCK_ORG_PATH = "in_state.dist_01.blk_sevapuri"
@@ -82,9 +89,9 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="VaaniNIPUN Production API",
-    version="1.0.0",
-    description="Multilingual Oral Reading Fluency Assessment Engine & Classroom Sync Service",
+    title="VaaniNIPUN Production API v2",
+    version=ENGINE_VERSION,
+    description="Pan-India NIPUN Bharat Reading Observation Engine & Classroom Sync Service",
     lifespan=lifespan,
 )
 
@@ -106,7 +113,8 @@ async def security_headers_middleware(request: Request, call_next):
     response.headers["X-Vaani-Engine-Version"] = ENGINE_VERSION
     if not request.url.path.startswith("/docs") and not request.url.path.startswith("/openapi"):
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'"
+            "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data:; font-src 'self' data:; connect-src 'self'"
         )
     return response
 
@@ -187,7 +195,106 @@ def get_caller(
     )
 
 
-# ---------------- HEALTH & CAPABILITIES ----------------
+def _resolve_state_benchmark_override(
+    db: Session,
+    lang: str,
+    grade: int,
+    state: str,
+    pack: dict[str, Any],
+) -> dict[str, Any] | None:
+    if not state or state == "NATIONAL_REFERENCE":
+        return None
+    row = db.scalar(
+        select(StateBenchmarkOverrideModel)
+        .where(
+            StateBenchmarkOverrideModel.state_code == state,
+            StateBenchmarkOverrideModel.lang == lang,
+            StateBenchmarkOverrideModel.grade == grade,
+        )
+        .order_by(StateBenchmarkOverrideModel.created_at.desc())
+    )
+    if not row:
+        return None
+    base = next((b for b in pack["benchmarks"] if int(b["grade"]) == grade), pack["benchmarks"][0])
+    merged = dict(base)
+    merged.update({
+        "state": row.state_code,
+        "stage_mode": row.stage_mode,
+        "wcpm_min": row.wcpm_min,
+        "wcpm_band": json.loads(row.wcpm_band_json) if row.wcpm_band_json else None,
+        "comprehension": json.loads(row.comprehension_json) if row.comprehension_json else base.get("comprehension"),
+        "language_specific_value": "confirmed",
+        "status": "state_scert_confirmed",
+        "circular_ref": row.circular_ref,
+        "effective_date": row.effective_date,
+        "approved_by": row.approved_by,
+        "source_refs": [
+            *base.get("source_refs", []),
+            {"source": f"SCERT_{row.state_code.replace('IN-', '').upper()}_2026_CIRCULAR", "note": row.circular_ref},
+        ],
+    })
+    return merged
+
+
+# ---------------- ROOT, HEALTH, NIPUN REFERENCE & SCHEMAS ----------------
+
+
+@app.get("/")
+def api_root():
+    return {
+        "service": "VaaniNIPUN Foundational Reading Studio API",
+        "engine_version": ENGINE_VERSION,
+        "observation_schema": OBSERVATION_SCHEMA_VERSION,
+        "docs_url": "/docs",
+        "readyz_url": "/readyz",
+        "routes": {
+            "packs": "/v1/packs",
+            "classes": "/v1/classes",
+            "scert_overrides": "/v1/benchmarks/overrides",
+            "nipun_reference": "/v1/nipun/reference",
+            "observation_schema": "/v1/schemas/reading_observation.v1.json",
+            "provider_capabilities": "/v1/providers/capabilities",
+            "export_templates": "/v1/exports/templates",
+            "audit_logs": "/v1/audit/logs",
+        },
+    }
+
+
+@app.get("/v1/nipun/reference")
+def get_nipun_reference():
+    ref_path = REPO_ROOT / "docs" / "nipun_reference" / "lakshya.reference.json"
+    sources_dir = REPO_ROOT / "docs" / "nipun_reference" / "sources"
+    ref_data = json.loads(ref_path.read_text(encoding="utf-8")) if ref_path.exists() else {}
+    pdf_files = []
+    if sources_dir.exists():
+        for f in sorted(sources_dir.glob("*.pdf")):
+            pdf_files.append({
+                "filename": f.name,
+                "size_kb": round(f.stat().st_size / 1024, 1),
+                "url": f"/v1/nipun/sources/{f.name}",
+            })
+    return {
+        "reference": ref_data,
+        "pdf_sources": pdf_files,
+        "master_plan_path": "docs/nipun_reference/VAANINIPUN_NEXT_PHASE_MASTER_PLAN.md",
+    }
+
+
+@app.get("/v1/nipun/sources/{filename}")
+def get_nipun_source_pdf(filename: str):
+    sources_dir = (REPO_ROOT / "docs" / "nipun_reference" / "sources").resolve()
+    candidate = (sources_dir / filename).resolve()
+    if candidate.parent != sources_dir or not candidate.exists() or candidate.suffix.lower() != ".pdf":
+        raise HTTPException(status_code=404, detail="NIPUN source PDF not found")
+    return FileResponse(path=str(candidate), media_type="application/pdf", filename=candidate.name)
+
+
+@app.get("/v1/schemas/reading_observation.v1.json")
+def get_observation_json_schema():
+    schema_path = REPO_ROOT / "packages" / "contracts" / "schemas" / "reading_observation.v1.schema.json"
+    if not schema_path.exists():
+        raise HTTPException(status_code=404, detail="Schema file not found")
+    return json.loads(schema_path.read_text(encoding="utf-8"))
 
 
 @app.get("/healthz")
@@ -231,7 +338,6 @@ class OtpVerifyPayload(BaseModel):
 
 @app.post("/v1/auth/otp/request")
 def request_otp(payload: OtpRequestPayload):
-    # Demo-safe deterministic code `123456` when no SMS gateway is configured
     code = "123456"
     _OTP_CHALLENGES[payload.phone] = code
     return {
@@ -249,7 +355,7 @@ def verify_otp(payload: OtpVerifyPayload, db: Session = Depends(get_db)):
 
     org_path = (
         DEFAULT_BLOCK_ORG_PATH
-        if payload.role in ("crp_brp", "diet_analyst")
+        if payload.role in ("crp_brp", "diet_analyst", "state_admin")
         else DEFAULT_SCHOOL_ORG_PATH
     )
     user_id = f"usr-{hashlib.sha256(payload.phone.encode()).hexdigest()[:10]}"
@@ -273,7 +379,7 @@ def verify_otp(payload: OtpVerifyPayload, db: Session = Depends(get_db)):
     }
 
 
-# ---------------- LANGUAGE PACKS & PASSAGES (MOD-02) ----------------
+# ---------------- LANGUAGE PACKS, PASSAGES & STATE SCERT OVERRIDES ----------------
 
 
 @app.get("/v1/packs")
@@ -315,7 +421,99 @@ def api_list_passages(
     return {"passages": items, "count": len(items)}
 
 
-# ---------------- CLASSES & ROSTERS (MOD-07 / MOD-10) ----------------
+class StateBenchmarkOverrideIn(BaseModel):
+    state_code: str = Field(min_length=2, max_length=32)
+    lang: str = Field(min_length=4, max_length=16)
+    grade: int = Field(ge=0, le=5)
+    stage_mode: str = "orf_min_plus_comprehension"
+    wcpm_min: float | None = None
+    wcpm_band: dict[str, Any] | None = None
+    comprehension: dict[str, Any] | None = None
+    circular_ref: str = Field(min_length=4, max_length=160)
+    effective_date: str = Field(min_length=8, max_length=32)
+    approved_by: str = Field(min_length=3, max_length=120)
+
+
+@app.get("/v1/benchmarks/overrides")
+def api_list_benchmark_overrides(
+    lang: str | None = Query(default=None),
+    state: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+):
+    q = select(StateBenchmarkOverrideModel).order_by(StateBenchmarkOverrideModel.created_at.desc())
+    rows = db.scalars(q).all()
+    out = []
+    for r in rows:
+        if lang and r.lang != lang:
+            continue
+        if state and r.state_code != state:
+            continue
+        out.append({
+            "id": r.id,
+            "state_code": r.state_code,
+            "lang": r.lang,
+            "grade": r.grade,
+            "stage_mode": r.stage_mode,
+            "wcpm_min": r.wcpm_min,
+            "wcpm_band": json.loads(r.wcpm_band_json) if r.wcpm_band_json else None,
+            "comprehension": json.loads(r.comprehension_json) if r.comprehension_json else None,
+            "circular_ref": r.circular_ref,
+            "effective_date": r.effective_date,
+            "approved_by": r.approved_by,
+            "created_at": r.created_at,
+        })
+    return {"overrides": out, "count": len(out)}
+
+
+@app.post("/v1/benchmarks/overrides", status_code=201)
+def api_create_benchmark_override(
+    payload: StateBenchmarkOverrideIn,
+    db: Session = Depends(get_db),
+    caller: CallerContext = Depends(get_caller),
+):
+    oid = f"scert-{uuid.uuid4().hex[:10]}"
+    entry = StateBenchmarkOverrideModel(
+        id=oid,
+        state_code=payload.state_code.upper(),
+        lang=payload.lang,
+        grade=payload.grade,
+        stage_mode=payload.stage_mode,
+        wcpm_min=payload.wcpm_min,
+        wcpm_band_json=json.dumps(payload.wcpm_band) if payload.wcpm_band else None,
+        comprehension_json=json.dumps(payload.comprehension) if payload.comprehension else None,
+        circular_ref=payload.circular_ref.strip(),
+        effective_date=payload.effective_date.strip(),
+        approved_by=payload.approved_by.strip(),
+        created_at=now_iso(),
+    )
+    db.add(entry)
+    append_audit_log(
+        db,
+        caller.user_id,
+        "SCERT_BENCHMARK_OVERRIDE_CREATED",
+        "benchmark",
+        f"{entry.state_code}:{entry.lang}:G{entry.grade}",
+        {
+            "circular_ref": entry.circular_ref,
+            "approved_by": entry.approved_by,
+            "effective_date": entry.effective_date,
+            "wcpm_min": entry.wcpm_min,
+            "wcpm_band": payload.wcpm_band,
+        },
+    )
+    db.commit()
+    return {
+        "id": oid,
+        "state_code": entry.state_code,
+        "lang": entry.lang,
+        "grade": entry.grade,
+        "status": "state_scert_confirmed",
+        "circular_ref": entry.circular_ref,
+        "approved_by": entry.approved_by,
+    }
+
+
+# ---------------- CLASSES, MULTIGRADE ROSTERS & ARP SPOT CHECK ----------------
 
 
 @app.get("/v1/classes")
@@ -329,9 +527,7 @@ def api_list_classes(
     schools = {o.id: o for o in db.scalars(select(OrgModel)).all()}
     out = []
     for c in scoped:
-        stu_count = len(
-            db.scalars(select(StudentModel.id).where(StudentModel.class_id == c.id)).all()
-        )
+        stu_count = len(db.scalars(select(StudentModel.id).where(StudentModel.class_id == c.id)).all())
         sch = schools.get(c.school_id)
         out.append({
             "id": c.id,
@@ -341,6 +537,8 @@ def api_list_classes(
             "org_path": c.org_path,
             "grade": c.grade,
             "section": c.section,
+            "label": c.label or f"Class {c.grade}-{c.section}",
+            "is_multigrade": c.is_multigrade,
             "academic_year": c.academic_year,
             "student_count": stu_count,
         })
@@ -356,7 +554,7 @@ def api_list_students(
     if caller.role not in ("teacher", "head_teacher"):
         raise HTTPException(
             status_code=403,
-            detail="Individual student roster is restricted to school teachers (DPDP k-anonymity rule).",
+            detail="Individual student roster is restricted to school teachers (k-anonymity privacy rule).",
         )
     apply_rls_scope(db, caller.org_path)
     cls = db.get(ClassModel, class_id)
@@ -381,6 +579,7 @@ def api_list_students(
         out.append({
             "id": s.id,
             "class_id": s.class_id,
+            "grade": s.grade,
             "roll_no": s.roll_no,
             "student_ref": s.student_ref,
             "display_name": s.display_name,
@@ -390,14 +589,74 @@ def api_list_students(
             "latest_wcpm": latest.wcpm if latest else None,
             "latest_accuracy": latest.accuracy_pct if latest else None,
             "latest_status": latest.benchmark_status if latest else None,
+            "latest_stage_mode": latest.stage_mode if latest else None,
+            "latest_sba_level": latest.sba_level if latest else None,
+            "latest_comp": (
+                f"{latest.comprehension_correct}/{latest.comprehension_asked}"
+                if latest and latest.comprehension_asked
+                else None
+            ),
             "latest_assessment_id": latest.id if latest else None,
+            "seen_passage_ids": [h.passage_id for h in hist],
             "trend": [{"cycle": h.cycle_label, "wcpm": h.wcpm, "date": h.created_at[:10]} for h in hist],
         })
-    return {"class_id": class_id, "students": out}
+    return {"class_id": class_id, "is_multigrade": cls.is_multigrade, "students": out}
+
+
+@app.get("/v1/classes/{class_id}/spot-check")
+def api_mentor_spot_check(
+    class_id: str,
+    count: int = Query(default=3, ge=1, le=5),
+    db: Session = Depends(get_db),
+    caller: CallerContext = Depends(get_caller),
+):
+    """Unbiased ARP / Headmaster Random 3-Student Spot-Check Mode [S3:p46, S3:p51]."""
+    if caller.role not in ("teacher", "head_teacher"):
+        raise HTTPException(
+            status_code=403,
+            detail="On-site classroom spot-check sampling is restricted to school/mentor classroom sessions.",
+        )
+    cls = db.get(ClassModel, class_id)
+    if not cls or not is_within_org_scope(cls.org_path, caller.org_path):
+        raise HTTPException(status_code=403, detail="Unauthorized class spot-check")
+
+    students = db.scalars(
+        select(StudentModel).where(StudentModel.class_id == class_id).order_by(StudentModel.roll_no.asc())
+    ).all()
+    if not students:
+        return {"class_id": class_id, "selected": []}
+
+    sample = random.sample(students, k=min(count, len(students)))
+    append_audit_log(
+        db,
+        caller.user_id,
+        "ARP_RANDOM_SPOT_CHECK_DRAWN",
+        "class",
+        class_id,
+        {"sampled_count": len(sample), "refs": [s.student_ref for s in sample]},
+    )
+    db.commit()
+    return {
+        "class_id": class_id,
+        "protocol_note": "Unbiased random sampling inspired by SHIKSHA MP & Palli Paarvai supportive mentoring [S3:pp46,51]. Never used to rank children.",
+        "selected": [
+            {
+                "id": s.id,
+                "class_id": s.class_id,
+                "grade": s.grade,
+                "roll_no": s.roll_no,
+                "student_ref": s.student_ref,
+                "display_name": s.display_name,
+                "preferred_lang": s.preferred_lang,
+            }
+            for s in sample
+        ],
+    }
 
 
 class RosterStudentIn(BaseModel):
     roll_no: int
+    grade: int | None = None
     display_name: str | None = None
     preferred_lang: str = "hi-IN"
 
@@ -428,11 +687,14 @@ def api_import_roster(
         if existing:
             existing.display_name = item.display_name or existing.display_name
             existing.preferred_lang = item.preferred_lang
+            if item.grade is not None:
+                existing.grade = item.grade
             created.append(existing.id)
             continue
 
         sid = f"stu-{uuid.uuid4().hex[:10]}"
-        sref = f"VN-{cls.grade}{cls.section}-{item.roll_no:03d}-{uuid.uuid4().hex[:4].upper()}"
+        stu_grade = item.grade if item.grade is not None else cls.grade
+        sref = f"VN-{stu_grade}{cls.section}-{item.roll_no:03d}-{uuid.uuid4().hex[:4].upper()}"
         cid = f"con-{sid}"
         db.add(
             ConsentModel(
@@ -450,6 +712,7 @@ def api_import_roster(
                 id=sid,
                 class_id=class_id,
                 org_path=cls.org_path,
+                grade=stu_grade,
                 roll_no=item.roll_no,
                 student_ref=sref,
                 display_name=item.display_name,
@@ -471,98 +734,7 @@ def api_import_roster(
     return {"imported_count": len(created), "student_ids": created}
 
 
-# ---------------- ASSESSMENTS, SCORING & OVERRIDES ----------------
-
-
-class CreateAssessmentPayload(BaseModel):
-    assessment_id: str | None = None
-    student_id: str | None = None
-    class_id: str = "cls-3a"
-    roll_no: int = 1
-    student_name: str | None = None
-    lang: str = "hi-IN"
-    passage_id: str
-    mode: AssessmentMode = "simulator"
-
-
-@app.post("/v1/assessments")
-def api_create_assessment(
-    payload: CreateAssessmentPayload,
-    db: Session = Depends(get_db),
-    caller: CallerContext = Depends(get_caller),
-):
-    apply_rls_scope(db, caller.org_path)
-    cls = db.get(ClassModel, payload.class_id)
-    if not cls or not is_within_org_scope(cls.org_path, caller.org_path):
-        raise HTTPException(status_code=403, detail="Invalid or unauthorized class_id")
-
-    student = None
-    if payload.student_id:
-        student = db.get(StudentModel, payload.student_id)
-    if not student:
-        student = db.scalar(
-            select(StudentModel).where(
-                StudentModel.class_id == cls.id, StudentModel.roll_no == payload.roll_no
-            )
-        )
-    if not student:
-        sid = payload.student_id or f"stu-{uuid.uuid4().hex[:10]}"
-        sref = f"VN-{cls.grade}{cls.section}-{payload.roll_no:03d}"
-        student = StudentModel(
-            id=sid,
-            class_id=cls.id,
-            org_path=cls.org_path,
-            roll_no=payload.roll_no,
-            student_ref=sref,
-            display_name=payload.student_name,
-            preferred_lang=payload.lang,
-        )
-        db.add(student)
-        db.flush()
-
-    aid = payload.assessment_id or f"asm-{uuid.uuid4().hex[:12]}"
-    pack = load_pack(payload.lang)
-    init_res = score_assessment(
-        assessment_id=aid,
-        student_id=student.id,
-        passage_id=payload.passage_id,
-        pack=pack,
-        recognized_words=[],
-        mode=payload.mode,
-    )
-
-    row = AssessmentModel(
-        id=aid,
-        student_id=student.id,
-        class_id=cls.id,
-        org_path=cls.org_path,
-        passage_id=payload.passage_id,
-        cycle_label="Current",
-        lang=payload.lang,
-        grade=init_res.grade,
-        mode=payload.mode,
-        wcpm=0.0,
-        aksharas_per_min=0.0,
-        accuracy_pct=0.0,
-        cadence="hesitant",
-        benchmark_status=init_res.benchmark.status,
-        uncertain_count=0,
-        override_count=0,
-        approved=False,
-        result_json=init_res.model_dump_json(),
-        engine_ver=init_res.versions.engine,
-        pack_ver=init_res.versions.pack,
-        benchmark_ver=init_res.versions.benchmarks,
-        created_at=now_iso(),
-    )
-    db.merge(row)
-    db.commit()
-    return {
-        "assessment_id": aid,
-        "student_id": student.id,
-        "student_ref": student.student_ref,
-        "versions": init_res.versions.model_dump(),
-    }
+# ---------------- ASSESSMENTS, SCORING, COMPREHENSION & OVERRIDES ----------------
 
 
 class ScoreRequestPayload(BaseModel):
@@ -570,11 +742,16 @@ class ScoreRequestPayload(BaseModel):
     passage_id: str
     student_id: str = "stu-01"
     class_id: str = "cls-3a"
+    grade: int | None = None
+    state: str = "NATIONAL_REFERENCE"
     mode: AssessmentMode = "simulator"
     transcript: str | None = None
     words: list[RecognizedWordInput] | None = None
     segments: list[SpeechSegment] = Field(default_factory=list)
     duration_ms: int | None = None
+    comprehension: ComprehensionResult | None = None
+    notes: TeacherObservationNotes | None = None
+    is_practice: bool = False
 
 
 def _persist_scoring_result(
@@ -583,18 +760,31 @@ def _persist_scoring_result(
     class_id: str,
     org_path: str,
 ) -> None:
+    if res.is_practice:
+        return  # Unscored Practice Reading never pollutes formal HPC records [S1:p24,p136]
     existing = db.get(AssessmentModel, res.assessment_id)
+    term = res.notes.hpc_term if res.notes else "Term 1 (Baseline)"
+    comp_asked = res.comprehension.asked if res.comprehension else None
+    comp_correct = res.comprehension.correct if res.comprehension else None
+    sba_lvl = res.notes.sba_level if res.notes else None
+    payload_str = res.model_dump_json(by_alias=True)
+
     if existing:
         existing.wcpm = res.metrics.wcpm
         existing.aksharas_per_min = res.metrics.aksharas_per_min
         existing.accuracy_pct = res.metrics.accuracy_pct
         existing.cadence = res.metrics.prosody.cadence
+        existing.stage_mode = res.stage_mode
         existing.benchmark_status = res.benchmark.status
+        existing.comprehension_asked = comp_asked
+        existing.comprehension_correct = comp_correct
+        existing.sba_level = sba_lvl
+        existing.cycle_label = term
         existing.uncertain_count = res.metrics.uncertain_count
         existing.override_count = res.override_count
         existing.approved = res.approved
         existing.mode = res.mode
-        existing.result_json = res.model_dump_json()
+        existing.result_json = payload_str
     else:
         db.add(
             AssessmentModel(
@@ -603,19 +793,23 @@ def _persist_scoring_result(
                 class_id=class_id,
                 org_path=org_path,
                 passage_id=res.passage_id,
-                cycle_label="Current",
+                cycle_label=term,
                 lang=res.lang,
                 grade=res.grade,
+                stage_mode=res.stage_mode,
                 mode=res.mode,
                 wcpm=res.metrics.wcpm,
                 aksharas_per_min=res.metrics.aksharas_per_min,
                 accuracy_pct=res.metrics.accuracy_pct,
                 cadence=res.metrics.prosody.cadence,
                 benchmark_status=res.benchmark.status,
+                comprehension_asked=comp_asked,
+                comprehension_correct=comp_correct,
+                sba_level=sba_lvl,
                 uncertain_count=res.metrics.uncertain_count,
                 override_count=res.override_count,
                 approved=res.approved,
-                result_json=res.model_dump_json(),
+                result_json=payload_str,
                 engine_ver=res.versions.engine,
                 pack_ver=res.versions.pack,
                 benchmark_ver=res.versions.benchmarks,
@@ -632,6 +826,10 @@ def api_score_assessment(
     caller: CallerContext = Depends(get_caller),
 ):
     pack = load_pack(payload.lang)
+    pas = next((p for p in pack["passages"] if p["id"] == payload.passage_id), pack["passages"][0])
+    eff_grade = payload.grade if payload.grade is not None else int(pas["grade"])
+    override_row = _resolve_state_benchmark_override(db, payload.lang, eff_grade, payload.state, pack)
+
     res = score_assessment(
         assessment_id=assessment_id,
         student_id=payload.student_id,
@@ -642,10 +840,16 @@ def api_score_assessment(
         segments=payload.segments,
         duration_ms=payload.duration_ms,
         mode=payload.mode,
+        state=payload.state,
+        grade_override=eff_grade,
+        comprehension=payload.comprehension,
+        notes=payload.notes,
+        is_practice=payload.is_practice,
+        override_bench_row=override_row,
     )
     _persist_scoring_result(db, res, payload.class_id, caller.org_path)
     db.commit()
-    return res
+    return res.model_dump(by_alias=True)
 
 
 @app.put("/v1/assessments/{assessment_id}/audio", status_code=202)
@@ -655,6 +859,8 @@ async def api_upload_opus_audio(
     passage_id: str = Form(...),
     student_id: str = Form("stu-01"),
     class_id: str = Form("cls-3a"),
+    grade: int | None = Form(default=None),
+    state: str = Form("NATIONAL_REFERENCE"),
     hint_transcript: str | None = Form(default=None),
     audio: UploadFile = File(...),
     db: Session = Depends(get_db),
@@ -664,6 +870,11 @@ async def api_upload_opus_audio(
     if len(raw_bytes) > 5 * 1024 * 1024:
         raise HTTPException(status_code=413, detail="Audio payload exceeds 5 MB classroom safety cap")
 
+    pack = load_pack(lang)
+    pas = next((p for p in pack["passages"] if p["id"] == passage_id), pack["passages"][0])
+    eff_grade = grade if grade is not None else int(pas["grade"])
+    override_row = _resolve_state_benchmark_override(db, lang, eff_grade, state, pack)
+
     scored, speech_meta = await run_dual_pass_on_audio(
         assessment_id=assessment_id,
         student_id=student_id,
@@ -671,6 +882,8 @@ async def api_upload_opus_audio(
         passage_id=passage_id,
         raw_audio_bytes=raw_bytes,
         hint_transcript=hint_transcript,
+        grade_override=eff_grade,
+        override_bench_row=override_row,
     )
     _persist_scoring_result(db, scored, class_id, caller.org_path)
     append_audit_log(
@@ -685,7 +898,7 @@ async def api_upload_opus_audio(
     return {
         "status": "completed",
         "speech_pipeline": speech_meta,
-        "result": scored.model_dump(),
+        "result": scored.model_dump(by_alias=True),
     }
 
 
@@ -697,7 +910,7 @@ def api_get_assessment_result(
 ):
     row = db.get(AssessmentModel, assessment_id)
     if not row:
-        raise HTTPException(status_code=404, detail="Assessment not found")
+        raise HTTPException(status_code=404, detail="Observation not found")
     if not is_within_org_scope(row.org_path, caller.org_path):
         raise HTTPException(status_code=403, detail="Access denied by org_path RLS")
     return json.loads(row.result_json)
@@ -707,6 +920,7 @@ class WordOverridePayload(BaseModel):
     word_idx: int
     new_status: WordStatus
     reason: str = "teacher_tap_override"
+    state: str = "NATIONAL_REFERENCE"
 
 
 @app.post("/v1/assessments/{assessment_id}/overrides")
@@ -718,7 +932,7 @@ def api_override_word(
 ):
     row = db.get(AssessmentModel, assessment_id)
     if not row or not is_within_org_scope(row.org_path, caller.org_path):
-        raise HTTPException(status_code=404, detail="Assessment not found")
+        raise HTTPException(status_code=404, detail="Observation not found")
 
     current = AssessmentScoringResult.model_validate_json(row.result_json)
     old_status = (
@@ -727,12 +941,15 @@ def api_override_word(
         else "unknown"
     )
     pack = load_pack(current.lang)
+    override_row = _resolve_state_benchmark_override(db, current.lang, current.grade, payload.state, pack)
     updated = apply_word_override(
         result=current,
         pack=pack,
         word_idx=payload.word_idx,
         new_status=payload.new_status,
         reason=payload.reason,
+        state=payload.state,
+        override_bench_row=override_row,
     )
     _persist_scoring_result(db, updated, row.class_id, row.org_path)
     append_audit_log(
@@ -750,7 +967,56 @@ def api_override_word(
         },
     )
     db.commit()
-    return updated
+    return updated.model_dump(by_alias=True)
+
+
+class ComprehensionAndNotesPayload(BaseModel):
+    comprehension: ComprehensionResult | None = None
+    notes: TeacherObservationNotes | None = None
+    state: str = "NATIONAL_REFERENCE"
+
+
+@app.post("/v1/assessments/{assessment_id}/comprehension")
+def api_update_comprehension_and_notes(
+    assessment_id: str,
+    payload: ComprehensionAndNotesPayload,
+    db: Session = Depends(get_db),
+    caller: CallerContext = Depends(get_caller),
+):
+    row = db.get(AssessmentModel, assessment_id)
+    if not row or not is_within_org_scope(row.org_path, caller.org_path):
+        raise HTTPException(status_code=404, detail="Observation not found")
+
+    current = AssessmentScoringResult.model_validate_json(row.result_json)
+    pack = load_pack(current.lang)
+    override_row = _resolve_state_benchmark_override(db, current.lang, current.grade, payload.state, pack)
+    updated = apply_comprehension_and_notes(
+        result=current,
+        pack=pack,
+        comprehension=payload.comprehension,
+        notes=payload.notes,
+        state=payload.state,
+        override_bench_row=override_row,
+    )
+    _persist_scoring_result(db, updated, row.class_id, row.org_path)
+    append_audit_log(
+        db,
+        caller.user_id,
+        "COMPREHENSION_AND_NOTES_UPDATED",
+        "assessment",
+        assessment_id,
+        {
+            "comprehension": (
+                f"{updated.comprehension.correct}/{updated.comprehension.asked}"
+                if updated.comprehension
+                else None
+            ),
+            "sba_level": updated.notes.sba_level if updated.notes else None,
+            "reference_status": updated.benchmark.status,
+        },
+    )
+    db.commit()
+    return updated.model_dump(by_alias=True)
 
 
 @app.post("/v1/assessments/{assessment_id}/approve")
@@ -761,7 +1027,7 @@ def api_approve_assessment(
 ):
     row = db.get(AssessmentModel, assessment_id)
     if not row or not is_within_org_scope(row.org_path, caller.org_path):
-        raise HTTPException(status_code=404, detail="Assessment not found")
+        raise HTTPException(status_code=404, detail="Observation not found")
 
     current = AssessmentScoringResult.model_validate_json(row.result_json)
     current.approved = True
@@ -769,13 +1035,18 @@ def api_approve_assessment(
     append_audit_log(
         db,
         caller.user_id,
-        "ASSESSMENT_APPROVED",
+        "OBSERVATION_TEACHER_VERIFIED",
         "assessment",
         assessment_id,
-        {"wcpm": current.metrics.wcpm, "accuracy_pct": current.metrics.accuracy_pct},
+        {
+            "wcpm": current.metrics.wcpm,
+            "stage_mode": current.stage_mode,
+            "reference_status": current.benchmark.status,
+            "sba_level": current.notes.sba_level if current.notes else None,
+        },
     )
     db.commit()
-    return current
+    return current.model_dump(by_alias=True)
 
 
 # ---------------- VOICE COMMAND PARSER (MOD-06) ----------------
@@ -833,7 +1104,10 @@ def api_sync_events(
                 server_ts=now_iso(),
             )
         )
-        if ev.event_type in ("AUTO_SCORED", "ASSESSMENT_APPROVED") and "result" in ev.payload:
+        if (
+            ev.event_type in ("AUTO_SCORED", "COMPREHENSION_RECORDED", "OBSERVATION_UPDATED", "ASSESSMENT_APPROVED")
+            and "result" in ev.payload
+        ):
             res = AssessmentScoringResult.model_validate(ev.payload["result"])
             _persist_scoring_result(
                 db,
@@ -860,13 +1134,13 @@ def api_sync_events(
     }
 
 
-# ---------------- REPORTS & STATE EXPORTS (MOD-09) ----------------
+# ---------------- REPORTS & OPEN `reading_observation.v1` EXPORTS (MOD-09) ----------------
 
 
 def _build_report_html_for_id(assessment_id: str, db: Session, caller: CallerContext) -> str:
     row = db.get(AssessmentModel, assessment_id)
     if not row or not is_within_org_scope(row.org_path, caller.org_path):
-        raise HTTPException(status_code=404, detail="Assessment not found")
+        raise HTTPException(status_code=404, detail="Observation not found")
 
     stu = db.get(StudentModel, row.student_id)
     cls = db.get(ClassModel, row.class_id)
@@ -874,6 +1148,7 @@ def _build_report_html_for_id(assessment_id: str, db: Session, caller: CallerCon
     pack = load_pack(row.lang)
     pas = next((p for p in pack["passages"] if p["id"] == row.passage_id), pack["passages"][0])
     assessment_dict = json.loads(row.result_json)
+    grade_lbl = "Balvatika" if row.grade == 0 else f"Class {row.grade}"
 
     return render_report_card_html(
         assessment=assessment_dict,
@@ -881,7 +1156,7 @@ def _build_report_html_for_id(assessment_id: str, db: Session, caller: CallerCon
         student_name=stu.display_name if stu else None,
         school_name=sch.name if sch else "Government Primary School",
         udise_code=sch.udise_code if sch and sch.udise_code else "09140200102",
-        class_label=f"Class {cls.grade}-{cls.section}" if cls else f"Class {row.grade}",
+        class_label=f"{grade_lbl} ({cls.label or cls.section})" if cls else grade_lbl,
         pack_manifest=pack["manifest"],
         passage_title=pas["title"],
         created_at=row.created_at,
@@ -907,8 +1182,28 @@ def api_report_pdf(
     body, media_type = try_render_pdf_bytes(html_doc)
     headers = {}
     if media_type == "application/pdf":
-        headers["Content-Disposition"] = f'inline; filename="vaaninipun_{assessment_id}.pdf"'
+        headers["Content-Disposition"] = f'inline; filename="vaaninipun_observation_{assessment_id}.pdf"'
     return Response(content=body, media_type=media_type, headers=headers)
+
+
+@app.get("/v1/assessments/{assessment_id}/observation.v1.json")
+def api_export_reading_observation_v1(
+    assessment_id: str,
+    db: Session = Depends(get_db),
+    caller: CallerContext = Depends(get_caller),
+):
+    row = db.get(AssessmentModel, assessment_id)
+    if not row or not is_within_org_scope(row.org_path, caller.org_path):
+        raise HTTPException(status_code=404, detail="Observation not found")
+    stu = db.get(StudentModel, row.student_id)
+    cls = db.get(ClassModel, row.class_id)
+    sch = db.get(OrgModel, cls.school_id) if cls else None
+    return build_reading_observation_v1(
+        assessment=json.loads(row.result_json),
+        student_ref=stu.student_ref if stu else row.student_id,
+        school_udise=sch.udise_code if sch and sch.udise_code else "09140200102",
+        created_at=row.created_at,
+    )
 
 
 @app.get("/v1/assessments/{assessment_id}/export.json")
@@ -919,7 +1214,7 @@ def api_export_assessment_json(
 ):
     row = db.get(AssessmentModel, assessment_id)
     if not row or not is_within_org_scope(row.org_path, caller.org_path):
-        raise HTTPException(status_code=404, detail="Assessment not found")
+        raise HTTPException(status_code=404, detail="Observation not found")
     return json.loads(row.result_json)
 
 
@@ -931,7 +1226,7 @@ def api_export_templates():
 @app.get("/v1/classes/{class_id}/export.csv")
 def api_export_class_csv(
     class_id: str,
-    template: str = Query(default="nipun_lakshya"),
+    template: str = Query(default="vaaninipun_observation_v1"),
     db: Session = Depends(get_db),
     caller: CallerContext = Depends(get_caller),
 ):
@@ -955,23 +1250,31 @@ def api_export_class_csv(
         stu = students.get(a.student_id)
         res = json.loads(a.result_json)
         m = res["metrics"]
+        bench = res.get("benchmark", {})
         rows_ctx.append({
             "school_code": sch.udise_code if sch else "09140200102",
             "academic_year": cls.academic_year,
-            "grade": cls.grade,
+            "hpc_term": a.cycle_label,
+            "grade": a.grade,
             "section": cls.section,
             "roll_no": stu.roll_no if stu else 0,
             "student_ref": stu.student_ref if stu else a.student_id,
             "assessment_id": a.id,
             "assessment_date": a.created_at[:10],
             "lang": a.lang,
+            "readiness_level": res.get("readiness_level", "L0"),
+            "stage_mode": a.stage_mode,
             "passage_id": a.passage_id,
             "mode": a.mode,
             "words_attempted": m["words_attempted"],
             "words_correct": m["words_correct"],
-            "wcpm": a.wcpm,
-            "aksharas_per_min": a.aksharas_per_min,
+            "wcpm": a.wcpm if a.stage_mode not in ("letter_sound_word_checklist", "sentence_reading") else "",
+            "aksharas_per_min": a.aksharas_per_min if a.stage_mode not in ("letter_sound_word_checklist", "sentence_reading") else "",
             "accuracy_pct": a.accuracy_pct,
+            "comprehension_correct": a.comprehension_correct if a.comprehension_correct is not None else "",
+            "comprehension_asked": a.comprehension_asked if a.comprehension_asked is not None else "",
+            "sba_level": a.sba_level or "",
+            "ecl_codes": ";".join(bench.get("ecl_codes", [])),
             "omissions": m["omissions"],
             "substitutions": m["substitutions"],
             "insertions": m["insertions"],
@@ -985,14 +1288,14 @@ def api_export_class_csv(
             "engine_ver": a.engine_ver,
             "pack_ver": a.pack_ver,
             "benchmark_ver": a.benchmark_ver,
-            "version_stamp": f"{a.engine_ver}/{a.pack_ver}",
+            "version_stamp": f"{a.engine_ver}/{a.pack_ver}/{a.benchmark_ver}",
         })
 
     csv_text, filename = render_class_csv(rows_ctx, template)
     append_audit_log(
         db,
         caller.user_id,
-        "REGISTER_CSV_EXPORTED",
+        "OBSERVATION_CSV_EXPORTED",
         "class",
         class_id,
         {"template": template, "row_count": len(rows_ctx)},
@@ -1005,7 +1308,7 @@ def api_export_class_csv(
     )
 
 
-# ---------------- ANALYTICS & K-ANONYMITY (MOD-10) ----------------
+# ---------------- ANALYTICS, BLACKBOARD MINI-LESSON & K-ANONYMITY (MOD-10) ----------------
 
 
 @app.get("/v1/analytics/class/{class_id}")
@@ -1031,39 +1334,62 @@ def api_class_analytics(
     for a in assessments:
         latest_by_student[a.student_id] = a
 
-    dist = {"met": 0, "approaching": 0, "not_yet": 0}
-    akshara_Counter: Counter[str] = Counter()
-    word_Counter: Counter[str] = Counter()
+    ref_dist = {
+        "within_reference": 0,
+        "above_reference": 0,
+        "below_reference": 0,
+        "incomplete": 0,
+        "observation_only": 0,
+    }
+    sba_dist = {"level_1": 0, "level_2": 0, "level_3": 0, "level_4": 0}
+    akshara_counter: Counter[str] = Counter()
+    word_counter: Counter[str] = Counter()
 
     for a in latest_by_student.values():
-        st = a.benchmark_status.removeprefix("provisional_")
-        dist[st if st in dist else "not_yet"] += 1
+        ref_dist[a.benchmark_status if a.benchmark_status in ref_dist else "incomplete"] += 1
+        if a.sba_level in sba_dist:
+            sba_dist[a.sba_level] += 1
         res = json.loads(a.result_json)
         for w in res["words"]:
             if w["status_final"] in ("omitted", "substituted", "uncertain"):
-                word_Counter[w["expected"]] += 1
+                word_counter[w["expected"]] += 1
                 for ak in w.get("aksharas", []):
                     if len(ak) >= 2:
-                        akshara_Counter[ak] += 1
+                        akshara_counter[ak] += 1
+
+    top_aksharas = [{"akshara": k, "error_count": v} for k, v in akshara_counter.most_common(6)]
+    top_words = [{"word": k, "error_count": v} for k, v in word_counter.most_common(6)]
+    drill_aks = [x["akshara"] for x in top_aksharas[:3]]
+    drill_words = [x["word"] for x in top_words[:4]]
+
+    blackboard_drill = {
+        "duration_min": 10,
+        "title": "Next-Period 10-Minute Blackboard Blending Drill",
+        "target_aksharas": drill_aks,
+        "target_words": drill_words,
+        "steps": [
+            f"Minutes 0–3 (Sound-Symbol Warmup): Write {', '.join(drill_aks) if drill_aks else 'today’s matra blends'} large on the blackboard and clap each akshara aloud together.",
+            f"Minutes 3–7 (Word Decoding): Break {', '.join(drill_words) if drill_words else 'sight words'} into akshara chunks, then blend them smoothly without rushing.",
+            "Minutes 7–10 (Peer Buddy Read — SBA Level IV): Pair Level III/IV readers with Level I/II peers for joyful 2-sentence partner reading [S1:p137].",
+        ],
+    }
 
     return {
         "class_id": class_id,
         "students_assessed": len(latest_by_student),
-        "distribution": dist,
+        "reference_distribution": ref_dist,
+        "sba_distribution": sba_dist,
         "avg_wcpm": round(
             sum(a.wcpm for a in latest_by_student.values()) / max(1, len(latest_by_student)), 1
         ),
         "avg_accuracy": round(
             sum(a.accuracy_pct for a in latest_by_student.values()) / max(1, len(latest_by_student)), 1
         ),
-        "akshara_bottlenecks": [
-            {"akshara": k, "error_count": v} for k, v in akshara_Counter.most_common(6)
-        ],
-        "missed_words": [
-            {"word": k, "error_count": v} for k, v in word_Counter.most_common(6)
-        ],
+        "akshara_bottlenecks": top_aksharas,
+        "missed_words": top_words,
+        "blackboard_drill": blackboard_drill,
         "practice_recommendation": (
-            "Group foundational practice recommended: 10-minute choral reading focusing on conjuncts & matra blends above."
+            "10-minute joyful choral reading & peer-buddy practice focusing on the top missed akshara clusters above."
         ),
     }
 
@@ -1080,25 +1406,23 @@ def api_aggregate_analytics(
     all_assessments = db.scalars(select(AssessmentModel)).all()
     scoped = [a for a in all_assessments if is_within_org_scope(a.org_path, target_path)]
 
-    # Group by language & enforce strict k >= 10 k-anonymity suppression (MOD-10)
     by_lang: dict[str, list[AssessmentModel]] = {}
     for a in scoped:
         by_lang.setdefault(a.lang, []).append(a)
 
     cohorts = []
-    # Also compute overall block cohort (which has >= 12 seeded students)
     unique_students_total = len({a.student_id for a in scoped})
     if unique_students_total >= 10:
-        met_cnt = sum(1 for a in scoped if a.benchmark_status.endswith("met") and "not_yet" not in a.benchmark_status)
+        within_cnt = sum(1 for a in scoped if a.benchmark_status in ("within_reference", "above_reference"))
         cohorts.append({
-            "cohort": "All Block Languages Combined",
+            "cohort": "All Block Languages Combined (Non-Comparable WCPM Summary)",
             "student_count": unique_students_total,
             "suppressed_k_anonymity": False,
             "avg_wcpm": round(sum(a.wcpm for a in scoped) / len(scoped), 1),
             "avg_accuracy_pct": round(sum(a.accuracy_pct for a in scoped) / len(scoped), 1),
-            "pct_meeting_provisional": round((met_cnt / len(scoped)) * 100, 1),
+            "pct_within_reference": round((within_cnt / len(scoped)) * 100, 1),
             "override_rate_pct": round(
-                (sum(a.override_count for a in scoped) / max(1, len(scoped) * 30)) * 100, 2
+                (sum(a.override_count for a in scoped) / max(1, len(scoped) * 40)) * 100, 2
             ),
         })
 
@@ -1109,7 +1433,7 @@ def api_aggregate_analytics(
                 "cohort": lang_code,
                 "student_count": None,
                 "suppressed_k_anonymity": True,
-                "reason": "Cohort suppressed (n < 10 students) to protect child privacy under DPDP k-anonymity policy.",
+                "reason": "Cohort suppressed (n < 10 students) to protect child privacy under k-anonymity minimisation policy.",
             })
         else:
             cohorts.append({
@@ -1125,11 +1449,12 @@ def api_aggregate_analytics(
         "org_name": org.name if org else "Block Aggregate",
         "k_anonymity_threshold": 10,
         "pii_exposed": False,
+        "sba_caveat": "School-based observations (SBA) for teacher/block academic support — distinct from sample-based NAS/SAS surveys [S1:p24,p204].",
         "cohorts": cohorts,
     }
 
 
-# ---------------- DPDP 2023 CONSENT & AUDIT LEDGER (MOD-11) ----------------
+# ---------------- CHILD PRIVACY, CONSENT & AUDIT LEDGER (MOD-11) ----------------
 
 
 class ConsentCreatePayload(BaseModel):
@@ -1197,7 +1522,7 @@ def api_delete_student_data(
     append_audit_log(
         db,
         caller.user_id,
-        "DPDP_STUDENT_DATA_PURGED",
+        "STUDENT_DATA_PURGED",
         "student",
         student_ref,
         {"deleted_assessments": len(asm_ids)},
