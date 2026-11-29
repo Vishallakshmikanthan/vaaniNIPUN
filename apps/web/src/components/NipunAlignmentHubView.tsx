@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { BookMarked, CheckCircle2, ExternalLink, FileCode2, FileText, Scale } from "lucide-react";
+import { CheckCircle2, ExternalLink, FileCode2, Scale } from "lucide-react";
+import { getApiBaseUrl } from "../lib/apiClient";
 
 interface PdfSourceItem {
   filename: string;
@@ -57,14 +58,19 @@ export const NipunAlignmentHubView: React.FC = () => {
   const [schemaPreview, setSchemaPreview] = useState<string>("");
 
   useEffect(() => {
-    fetch("/v1/nipun/reference")
-      .then((r) => r.json())
-      .then((d) => setPdfSources(d.pdf_sources ?? []))
+    const base = getApiBaseUrl();
+    fetch(`${base}/v1/nipun/reference`)
+      .then((r) => (r.ok && (r.headers.get("content-type") || "").includes("application/json") ? r.json() : null))
+      .then((d) => {
+        if (d?.pdf_sources) setPdfSources(d.pdf_sources);
+      })
       .catch(() => null);
 
-    fetch("/v1/schemas/reading_observation.v1.json")
-      .then((r) => r.json())
-      .then((s) => setSchemaPreview(JSON.stringify(s, null, 2)))
+    fetch(`${base}/v1/schemas/reading_observation.v1.json`)
+      .then((r) => (r.ok && (r.headers.get("content-type") || "").includes("application/json") ? r.json() : null))
+      .then((s) => {
+        if (s) setSchemaPreview(JSON.stringify(s, null, 2));
+      })
       .catch(() => null);
   }, []);
 

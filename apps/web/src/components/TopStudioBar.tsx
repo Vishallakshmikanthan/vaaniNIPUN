@@ -64,16 +64,13 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
 
   const t = (key: string, fallback: string) => uiStrings[key] || fallback;
 
-  const navItems: { to: string; matchPrefix?: string; label: string; isNew?: boolean }[] = [
+  const navItems: { to: string; matchPrefixes?: string[]; label: string; isNew?: boolean }[] = [
     { to: "/", label: t("nav.brief", "Classroom Brief") },
-    { to: "/assess/ready", matchPrefix: "/assess", label: t("nav.assess", "Reading Observation") },
-    { to: "/multigrade", label: "Multigrade", isNew: true },
-    { to: "/roster", label: t("nav.roster", "Roster & Drill") },
-    { to: "/spot-check", label: "Spot Check", isNew: true },
-    { to: "/languages", matchPrefix: "/languages", label: "18 Languages", isNew: true },
-    { to: "/scert", label: "SCERT & ASR", isNew: true },
-    { to: "/nipun", label: "NIPUN & PDFs", isNew: true },
-    { to: "/privacy", label: t("nav.privacy", "Privacy & Audit") },
+    { to: "/assess/ready", matchPrefixes: ["/assess"], label: t("nav.assess", "Reading Observation") },
+    { to: "/multigrade", matchPrefixes: ["/multigrade"], label: "Multigrade", isNew: true },
+    { to: "/roster", matchPrefixes: ["/roster", "/spot-check"], label: t("nav.roster", "Roster & Drill") },
+    { to: "/languages", matchPrefixes: ["/languages"], label: "18 Languages", isNew: true },
+    { to: "/docs/nipun", matchPrefixes: ["/docs", "/nipun", "/scert", "/privacy"], label: "Docs & Misc" },
   ];
 
   const handlePinAction = async () => {
@@ -239,8 +236,8 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
             className="flex w-full items-center gap-1 overflow-x-auto rounded-full border border-black/[0.08] bg-white/90 p-1 shadow-2xs"
           >
             {navItems.map((item) => {
-              const isCustomActive = item.matchPrefix
-                ? location.pathname.startsWith(item.matchPrefix)
+              const isCustomActive = item.matchPrefixes
+                ? item.matchPrefixes.some((pfx) => location.pathname.startsWith(pfx))
                 : location.pathname === item.to;
               return (
                 <NavLink

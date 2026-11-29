@@ -215,11 +215,11 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
             </h2>
           </div>
           <span className="rounded-full bg-[#FAF8F4] px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#5C5952]">
-            9 Dedicated URL Routes · Bookmark &amp; Refresh Safe
+            6 Focused Classroom &amp; Docs Routes · Bookmark Safe
           </span>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
               to: "/assess/ready",
@@ -231,43 +231,31 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
               to: "/multigrade",
               badge: "/multigrade",
               title: "Multigrade Classroom Hub",
-              desc: "Balvatika + Classes 1–3 mixed room [S3:p28] — auto-switches rules per child.",
-            },
-            {
-              to: "/spot-check",
-              badge: "/spot-check",
-              title: "ARP 3-Child Spot Check",
-              desc: "Unbiased random 3-student mentoring draw modeled on SHIKSHA MP & Palli Paarvai [S3:pp46,51].",
+              desc: "Balvatika + Classes 1–3 mixed room [S3:p28] — auto-switches rules per child or stage.",
             },
             {
               to: "/roster",
               badge: "/roster",
-              title: "10-Min Blackboard Drill",
-              desc: "Turns class akshara bottlenecks into tomorrow's 10-minute blackboard lesson.",
+              title: "Roster, Spot Check & Drill",
+              desc: "Class roster, ARP 3-child mentoring spot check, 10-minute Blackboard Drill & CSV export.",
             },
             {
-              to: "/languages/as-IN",
-              badge: "/languages/:code",
+              to: "/languages",
+              badge: "/languages",
               title: "18 Live Indian Languages",
-              desc: "Wave 1 (12) + Wave 2 (Assamese, Konkani, Maithili, Nepali, Bodo, Dogri) + Tribal MLE template.",
+              desc: "Wave 1 (12) + Wave 2 (Assamese, Konkani, Maithili, Nepali, Bodo, Dogri) + instant launcher.",
             },
             {
-              to: "/scert",
-              badge: "/scert",
-              title: "State SCERT Circulars",
-              desc: "Register state-approved WCPM circulars (e.g. IN-UP, IN-MH) + honest L0–L4 ASR matrix.",
+              to: "/docs/nipun",
+              badge: "/docs/nipun",
+              title: "NIPUN PDFs & Open Schema",
+              desc: "Reference docs: 7 primary MoE PDFs in repo, 5-stage Lakshya table & reading_observation.v1.",
             },
             {
-              to: "/nipun",
-              badge: "/nipun",
-              title: "7 NIPUN PDFs & Open Schema",
-              desc: "Browse all 7 primary MoE PDFs in repo + live reading_observation.v1 JSON Schema.",
-            },
-            {
-              to: "/privacy",
-              badge: "/privacy",
-              title: "0-Day Audio & Audit Chain",
-              desc: "Guardian consent receipts, student erasure & SHA-256 tamper-evident ledger.",
+              to: "/docs/scert",
+              badge: "/docs/scert",
+              title: "Docs: SCERT, ASR & Privacy",
+              desc: "State SCERT circular overrides, speech provider diagnostics, consent & SHA-256 audit log.",
             },
           ].map((card) => (
             <Link

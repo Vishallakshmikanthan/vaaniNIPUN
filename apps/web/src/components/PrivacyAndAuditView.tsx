@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { AlertCircle, CheckCircle2, Link2, ShieldCheck, Trash2 } from "lucide-react";
-import type { StudentRosterItem } from "../lib/apiClient";
+import {
+  fetchAuditLogsOfflineSafe,
+  purgeStudentOfflineSafe,
+  recordConsentOfflineSafe,
+  type StudentRosterItem,
+} from "../lib/apiClient";
 
 interface PrivacyAndAuditViewProps {
   roster: StudentRosterItem[];
@@ -21,12 +26,14 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
   const loadAudit = () => {
-    if (simulateOffline) return;
-    fetch("/v1/audit/logs?limit=25")
-      .then((r) => r.json())
-      .then(setAuditData)
-      .catch(() => null);
+    fetchAuditLogsOfflineSafe(simulateOffline).then(setAuditData).catch(() => null);
   };
+
+  useEffect(() => {
+    if (!selectedStudentId && roster[0]?.id) {
+      setSelectedStudentId(roster[0].id);
+    }
+  }, [roster, selectedStudentId]);
 
   useEffect(() => {
     loadAudit();
@@ -40,24 +47,19 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
 
   const handleRecordConsent = async () => {
     if (!selectedStudentId) return;
-    await fetch("/v1/consents", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        student_id: selectedStudentId,
-        guardian_type: "parent_or_guardian",
-        scopes: scopes.length ? scopes : ["scores_only"],
-        notice_lang: uiLang,
-      }),
-    });
+    await recordConsentOfflineSafe(
+      selectedStudentId,
+      scopes.length ? scopes : ["scores_only"],
+      uiLang,
+      simulateOffline
+    );
     setStatusMsg("Guardian consent logged & hash-chained in child privacy ledger.");
     loadAudit();
   };
 
   const handlePurgeStudent = async (sid: string) => {
-    const resp = await fetch(`/v1/students/${sid}/data`, { method: "DELETE" });
-    if (resp.ok) {
-      const body = await resp.json();
+    const body = await purgeStudentOfflineSafe(sid, simulateOffline);
+    if (body.purged) {
       setStatusMsg(
         `Purged ${body.student_ref} (${body.deleted_assessments} observations deleted & consent revoked).`
       );
@@ -68,7 +70,6 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Honest Audio Data-Flow Transparency Disclosure (Section 5.8 / AC-11) */}
       <div className="rounded-[28px] border border-amber-300 bg-amber-50/80 p-5 text-xs text-amber-950">
         <div className="flex items-center gap-2 font-mono-tech text-[11px] font-bold uppercase">
           <AlertCircle className="h-4 w-4 text-amber-700" />
@@ -78,7 +79,7 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
           <div className="rounded-2xl bg-white p-3.5">
             <div className="font-bold text-emerald-900">1. L0 Manual Tap (Most Private)</div>
             <p className="mt-1 text-[#5C5952]">
-              Zero microphone recording; zero audio leaves the teacher’s phone. Works 100% offline.
+              Zero microphone recording; zero audio leaves the teacher’s device. Works 100% offline.
             </p>
           </div>
           <div className="rounded-2xl bg-white p-3.5">
@@ -100,7 +101,7 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
         <div className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs lg:col-span-6">
           <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase text-emerald-800">
             <ShieldCheck className="h-4 w-4" />
-            <span>[ MOD-11 · DESIGNED FOR DATA MINIMISATION · LEGAL REVIEW PENDING ]</span>
+            <span>[ DATA MINIMISATION &amp; LEARNER DATA MANAGEMENT ]</span>
           </div>
           <h2 className="mt-1 font-editorial text-3xl text-[#141413]">
             Guardian Consent &amp; Cascading Erasure
@@ -181,7 +182,6 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
           </div>
         </div>
 
-        {/* Tamper-Evident SHA-256 Hash-Chained Audit Log Viewer */}
         <div className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs lg:col-span-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase text-[#0B6BCB]">
@@ -210,7 +210,7 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
                   <span>
                     #{log.seq} · <strong className="text-[#141413]">{log.action}</strong>
                   </span>
-                  <span>{log.ts.slice(0, 19).replace("T", " ")}</span>
+                  <span>{String(log.ts || "").slice(0, 19).replace("T", " ")}</span>
                 </div>
                 <div className="mt-1 text-[11px] text-[#5C5952]">
                   Target: {log.target_type}/{log.target_id} · {JSON.stringify(log.diff)}
