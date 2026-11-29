@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import type { PackManifest } from "@vaani/contracts";
 import {
   ArrowUpRight,
@@ -27,6 +28,14 @@ interface ClassroomBriefViewProps {
   uiStrings: Record<string, string>;
 }
 
+const READINESS_BADGE: Record<string, string> = {
+  L0: "bg-stone-700 text-white",
+  L1: "bg-sky-600 text-white",
+  L2: "bg-emerald-600 text-white",
+  L3: "bg-indigo-600 text-white",
+  L4: "bg-amber-500 text-[#141413]",
+};
+
 export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
   manifests,
   readingLang,
@@ -43,82 +52,79 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
   const t = (key: string, fallback: string) => uiStrings[key] || fallback;
   const activeClass = classes.find((c) => c.id === activeClassId) ?? classes[0];
 
-  const assessedStudents = roster.filter((s) => s.latest_wcpm !== null);
-  const avgWcpm = assessedStudents.length
-    ? (
-        assessedStudents.reduce((acc, s) => acc + (s.latest_wcpm ?? 0), 0) /
-        assessedStudents.length
-      ).toFixed(1)
-    : "—";
-  const metCount = assessedStudents.filter(
-    (s) => s.latest_status?.endsWith("met") && !s.latest_status.includes("not_yet")
+  const assessedStudents = roster.filter((s) => s.latest_status !== null);
+  const withinRefCount = assessedStudents.filter(
+    (s) => s.latest_status === "within_reference" || s.latest_status === "above_reference"
   ).length;
+  const nextUnassessed =
+    roster.find((s) => s.latest_status === null) ?? roster[0] ?? null;
 
   return (
     <div className="space-y-8">
-      {/* HERO GRID: Left Editorial Pitch (ref2 Mellua) + Right Atmospheric Morning Brief Card (ref4 Cora) */}
+      {/* HERO GRID */}
       <section className="grid gap-6 lg:grid-cols-12">
-        {/* Left Column: Editorial Headline + Quick Actions */}
         <div className="flex flex-col justify-between rounded-[32px] border border-black/[0.08] bg-white p-7 shadow-xs sm:p-9 lg:col-span-7">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-[#FAF8F4] px-3 py-1 font-mono-tech text-[11px] text-[#5C5952]">
               <span className="h-2 w-2 rounded-full bg-[#FF4F1F]" />
-              <span>[ NIPUN BHARAT · ZERO-KEY OFFLINE ORF STUDIO ]</span>
+              <span>[ PAN-INDIA NIPUN BHARAT · 18 LANGUAGES · ASR-OPTIONAL ]</span>
             </div>
 
             <h1 className="mt-5 font-editorial text-5xl leading-[1.03] text-[#141413] sm:text-6xl">
-              Every child’s reading,{" "}
-              <span className="italic text-[#0B6BCB]">briefed</span> in 45 seconds.
+              Stress-free reading{" "}
+              <span className="italic text-[#0B6BCB]">observations</span> in 45 seconds.
             </h1>
 
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5C5952]">
-              Replace 8-minute stopwatch tallies with passage-constrained Indic speech alignment,
-              calm alabaster child reading sheets, <strong className="text-[#141413]">&lt;5ms</strong>{" "}
-              offline word-chip overrides, and HarfBuzz-accurate state register exports.
+              Built for real Indian primary &amp; multigrade classrooms: Balvatika checklists,
+              Class 1 sentences, Class 2 approximate bands (45–60 WCPM), Class 3 fluency + 3-of-4
+              comprehension <span className="font-mono-tech text-xs">[S1:pp199–201]</span>, offline
+              L0 tap running-records, Blackboard Mini-Lessons, and Parent PTM Slips.
             </p>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <button
               onClick={() => onQuickDemo(readingLang)}
               className="group flex items-center gap-2.5 rounded-full bg-[#141413] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#FF4F1F]"
             >
               <Sparkles className="h-4 w-4 text-[#FF4F1F] transition group-hover:text-white" />
-              <span>{t("action.start_demo", "Run 1-Click Live Sample Reading")}</span>
+              <span>{t("action.start_demo", "Run 1-Click Sample Demo")}</span>
               <ArrowUpRight className="h-4 w-4 opacity-75" />
             </button>
 
             <button
               onClick={() => {
-                if (roster[0]) onStartStudentAssessment(roster[0]);
+                if (nextUnassessed) onStartStudentAssessment(nextUnassessed);
               }}
               className="flex items-center gap-2 rounded-full border border-black/15 bg-[#FAF8F4] px-5 py-3.5 text-sm font-semibold text-[#141413] transition hover:bg-black/[0.05]"
             >
               <Mic className="h-4 w-4 text-[#FF4F1F]" />
-              <span>{t("action.start_reading", "Assess Student with Mic / Tap")}</span>
+              <span>
+                Fast-Lane: {nextUnassessed?.display_name || "Observe Next Child"}
+              </span>
             </button>
           </div>
 
-          {/* Technical Honesty Micro-Strip */}
           <div className="mt-7 grid grid-cols-3 gap-3 border-t border-black/[0.07] pt-5 text-xs">
             <div>
-              <div className="font-mono-tech text-[10px] uppercase text-[#6B6860]">ENGINE</div>
-              <div className="mt-0.5 font-semibold text-[#141413]">12 Language Packs</div>
+              <div className="font-mono-tech text-[10px] uppercase text-[#6B6860]">PAN-INDIA PACKS</div>
+              <div className="mt-0.5 font-semibold text-[#141413]">{manifests.length || 18} Languages (L0–L2)</div>
             </div>
             <div>
-              <div className="font-mono-tech text-[10px] uppercase text-[#6B6860]">BANDWIDTH</div>
-              <div className="mt-0.5 font-semibold text-[#141413]">~120 KB Opus / 60s</div>
+              <div className="font-mono-tech text-[10px] uppercase text-[#6B6860]">OFFLINE FIRST</div>
+              <div className="mt-0.5 font-semibold text-[#141413]">L0 Tap + Bundled Fonts</div>
             </div>
             <div>
-              <div className="font-mono-tech text-[10px] uppercase text-[#6B6860]">DPDP DEFAULT</div>
-              <div className="mt-0.5 font-semibold text-emerald-800">0-Day Audio Retention</div>
+              <div className="font-mono-tech text-[10px] uppercase text-[#6B6860]">CHILD PRIVACY</div>
+              <div className="mt-0.5 font-semibold text-emerald-800">0-Day Audio Default</div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Cora-inspired "Today's Classroom Brief" Dossier Card (ref4.mp4) */}
+        {/* Right: Today's Classroom Brief Dossier Card */}
         <div className="brief-atmosphere-card relative overflow-hidden rounded-[32px] p-6 text-white shadow-lg sm:p-7 lg:col-span-5">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
               <div className="font-mono-tech text-[10px] uppercase tracking-widest text-white/80">
                 {activeClass?.school_name || "PM SHRI Govt Primary School"}
@@ -130,67 +136,65 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
               aria-label="Select Active Classroom"
               value={activeClassId}
               onChange={(e) => onSelectClass(e.target.value)}
-              className="rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md focus:outline-none"
+              className="max-w-[190px] rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md focus:outline-none"
             >
               {classes.map((c) => (
                 <option key={c.id} value={c.id} className="text-[#141413]">
-                  Class {c.grade}-{c.section} ({c.student_count})
+                  {c.label || `Class ${c.grade}-${c.section}`} ({c.student_count})
                 </option>
               ))}
             </select>
           </div>
 
-          {/* Stacked White Dossier Cards Floating Inside Brief */}
           <div className="mt-5 space-y-3">
             <div className="rounded-2xl bg-white/95 p-4 text-[#141413] shadow-sm backdrop-blur-xs">
               <div className="flex items-center justify-between text-xs font-semibold text-[#5C5952]">
-                <span>Classroom Screening Pulse</span>
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 font-mono-tech text-[10px] text-amber-900">
-                  PROVISIONAL NIPUN
+                <span>HPC Observation Pulse (Teacher-Only)</span>
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 font-mono-tech text-[10px] text-amber-950">
+                  NATIONAL REF
                 </span>
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2">
                 <div className="rounded-xl bg-[#FAF8F4] p-2.5">
-                  <div className="font-mono-tech text-[10px] text-[#6B6860]">ASSESSED</div>
+                  <div className="font-mono-tech text-[10px] text-[#6B6860]">OBSERVED</div>
                   <div className="mt-0.5 text-xl font-bold">
                     {assessedStudents.length}/{roster.length || 12}
                   </div>
                 </div>
                 <div className="rounded-xl bg-[#FAF8F4] p-2.5">
-                  <div className="font-mono-tech text-[10px] text-[#6B6860]">MEAN WCPM</div>
-                  <div className="mt-0.5 text-xl font-bold">{avgWcpm}</div>
+                  <div className="font-mono-tech text-[10px] text-[#6B6860]">WITHIN REF</div>
+                  <div className="mt-0.5 text-xl font-bold text-emerald-700">{withinRefCount}</div>
                 </div>
                 <div className="rounded-xl bg-[#FAF8F4] p-2.5">
-                  <div className="font-mono-tech text-[10px] text-[#6B6860]">ON TRACK</div>
-                  <div className="mt-0.5 text-xl font-bold text-emerald-700">{metCount}</div>
+                  <div className="font-mono-tech text-[10px] text-[#6B6860]">MODE</div>
+                  <div className="mt-0.5 text-sm font-bold text-[#0B6BCB]">
+                    {activeClass?.is_multigrade ? "Multigrade" : `Grade ${activeClass?.grade ?? 3}`}
+                  </div>
                 </div>
               </div>
             </div>
 
             <div className="rounded-2xl bg-white/95 p-4 text-[#141413] shadow-sm">
               <div className="text-xs font-semibold uppercase tracking-wider text-[#5C5952]">
-                Recommended Next Actions
+                Why Teachers Prefer This Over Paper
               </div>
               <ul className="mt-2.5 space-y-2 text-xs">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <span>
-                    <strong>Teacher-in-the-loop:</strong> Resolve amber uncertain words in 1 tap or
-                    Hinglish voice override.
+                    <strong>ASR-Optional L0 Tapper:</strong> Works offline in every Indian language on Day 1 with 1-tap running records.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <FileSpreadsheet className="mt-0.5 h-4 w-4 shrink-0 text-[#0B6BCB]" />
                   <span>
-                    <strong>UDISE+ / NIPUN Ready:</strong> Export register-ready CSV without manual
-                    re-entry.
+                    <strong>Immediate Teaching Payback:</strong> Auto-builds a 10-minute Blackboard Drill &amp; Parent PTM Slip [S3:p76].
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#FF4F1F]" />
                   <span>
-                    <strong>Child Privacy:</strong> Only pseudonymous IDs stored; child sees calm
-                    passage only.
+                    <strong>No Child Ranking:</strong> Disaggregated HPC observations &amp; SBA Level I–IV continuum [S1:p137, p205].
                   </span>
                 </li>
               </ul>
@@ -199,21 +203,109 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
         </div>
       </section>
 
-      {/* TASTE-INSPIRED TACTILE LANGUAGE PACK SLEEVE DECK (ref.mp4) */}
+      {/* V2 MULTI-ROUTE FEATURE LAUNCHER (IMMEDIATELY VISIBLE ON /) */}
+      <section className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#FF4F1F]">
+              [ NEW IN VAANINIPUN V2 · DEDICATED MULTI-ROUTE WORKFLOWS ]
+            </div>
+            <h2 className="mt-0.5 font-editorial text-2xl text-[#141413] sm:text-3xl">
+              Explore Every Pan-India NIPUN Module by Route
+            </h2>
+          </div>
+          <span className="rounded-full bg-[#FAF8F4] px-3 py-1 font-mono-tech text-[11px] font-semibold text-[#5C5952]">
+            9 Dedicated URL Routes · Bookmark &amp; Refresh Safe
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              to: "/assess/ready",
+              badge: "/assess/:stage",
+              title: "5-Stage NIPUN Studio",
+              desc: "Practice mode, L0 3-tap running record, Class 3 3/4 Qs, SBA Level I–IV & Parent PTM Slip.",
+            },
+            {
+              to: "/multigrade",
+              badge: "/multigrade",
+              title: "Multigrade Classroom Hub",
+              desc: "Balvatika + Classes 1–3 mixed room [S3:p28] — auto-switches rules per child.",
+            },
+            {
+              to: "/spot-check",
+              badge: "/spot-check",
+              title: "ARP 3-Child Spot Check",
+              desc: "Unbiased random 3-student mentoring draw modeled on SHIKSHA MP & Palli Paarvai [S3:pp46,51].",
+            },
+            {
+              to: "/roster",
+              badge: "/roster",
+              title: "10-Min Blackboard Drill",
+              desc: "Turns class akshara bottlenecks into tomorrow's 10-minute blackboard lesson.",
+            },
+            {
+              to: "/languages/as-IN",
+              badge: "/languages/:code",
+              title: "18 Live Indian Languages",
+              desc: "Wave 1 (12) + Wave 2 (Assamese, Konkani, Maithili, Nepali, Bodo, Dogri) + Tribal MLE template.",
+            },
+            {
+              to: "/scert",
+              badge: "/scert",
+              title: "State SCERT Circulars",
+              desc: "Register state-approved WCPM circulars (e.g. IN-UP, IN-MH) + honest L0–L4 ASR matrix.",
+            },
+            {
+              to: "/nipun",
+              badge: "/nipun",
+              title: "7 NIPUN PDFs & Open Schema",
+              desc: "Browse all 7 primary MoE PDFs in repo + live reading_observation.v1 JSON Schema.",
+            },
+            {
+              to: "/privacy",
+              badge: "/privacy",
+              title: "0-Day Audio & Audit Chain",
+              desc: "Guardian consent receipts, student erasure & SHA-256 tamper-evident ledger.",
+            },
+          ].map((card) => (
+            <Link
+              key={card.to}
+              to={card.to}
+              className="group flex flex-col justify-between rounded-2xl border border-black/[0.08] bg-[#FAF8F4] p-4 transition hover:border-[#141413] hover:bg-white"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-[#141413] px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-white group-hover:bg-[#FF4F1F]">
+                    {card.badge}
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#5C5952] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#141413]" />
+                </div>
+                <h3 className="mt-2.5 text-sm font-bold text-[#141413]">{card.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#5C5952]">{card.desc}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* PAN-INDIA 18-LANGUAGE SLEEVE DECK WITH HONEST L0-L4 READINESS BADGES (AC-12) */}
       <section className="rounded-[32px] border border-black/[0.08] bg-[#141413] p-6 text-[#FAF8F4] shadow-md sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="font-mono-tech text-[11px] uppercase tracking-widest text-white/55">
-              ( ONE ENGINE · 12 DATA-ONLY LANGUAGE PACKS )
+              ( ONE OPEN ENGINE · 18 SCHEDULED + ENGLISH PACKS · COMMUNITY TRIBAL MLE TEMPLATE )
             </div>
             <h2 className="mt-1 font-editorial text-3xl text-white sm:text-4xl">
-              Select a Reading Script Sleeve
+              Pan-India Reading Script Deck
             </h2>
           </div>
-          <p className="max-w-md text-xs text-white/65">
-            Adding a scheduled Indian language requires zero engine code changes — orthography,
-            virama clusters, dialect equivalences, and benchmarks live purely in validated JSON packs.
-          </p>
+          <div className="flex flex-wrap gap-1.5 font-mono-tech text-[10px]">
+            <span className="rounded-full bg-stone-700 px-2.5 py-1 text-white">L0 Offline Tap</span>
+            <span className="rounded-full bg-sky-600 px-2.5 py-1 text-white">L1 Localized UI</span>
+            <span className="rounded-full bg-emerald-600 px-2.5 py-1 text-white">L2 Read-Speech Assisted</span>
+          </div>
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
@@ -230,21 +322,26 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
                     : "border-white/12 bg-white/[0.06] text-white hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.11]"
                 }`}
               >
-                {/* Top Color Sleeve Strip */}
-                <div
-                  className="mb-3 h-1.5 w-10 rounded-full"
-                  style={{ backgroundColor: m.accent_color || "#FF4F1F" }}
-                />
+                <div className="mb-2.5 flex items-center justify-between">
+                  <div
+                    className="h-1.5 w-8 rounded-full"
+                    style={{ backgroundColor: m.accent_color || "#FF4F1F" }}
+                  />
+                  <span
+                    className={`rounded-full px-2 py-0.5 font-mono-tech text-[10px] font-bold ${
+                      READINESS_BADGE[m.readiness_level] ?? READINESS_BADGE.L0
+                    }`}
+                  >
+                    {m.readiness_level}
+                  </span>
+                </div>
 
                 <div>
-                  <div
-                    dir={m.dir}
-                    className="text-2xl font-bold tracking-tight"
-                  >
+                  <div dir={m.dir} className="text-xl font-bold tracking-tight">
                     {m.name_native}
                   </div>
                   <div
-                    className={`mt-1 text-xs font-medium ${
+                    className={`mt-0.5 text-xs font-medium ${
                       selected ? "text-[#5C5952]" : "text-white/70"
                     }`}
                   >
@@ -252,19 +349,11 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-current/10 pt-2 font-mono-tech text-[10px]">
+                <div className="mt-3 flex items-center justify-between border-t border-current/10 pt-2 font-mono-tech text-[10px]">
                   <span>
                     {m.script} · {m.dir.toUpperCase()}
                   </span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 ${
-                      selected
-                        ? "bg-[#141413] text-white"
-                        : "bg-white/10 text-white/80"
-                    }`}
-                  >
-                    Tier {m.tier}
-                  </span>
+                  <span className="opacity-75">{m.wave === "wave_2" ? "W2" : "W1"}</span>
                 </div>
               </button>
             );
@@ -272,15 +361,15 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
         </div>
       </section>
 
-      {/* QUICK CLASSROOM ROSTER QUEUE */}
+      {/* FAST-LANE CLASS / MULTIGRADE READING QUEUE */}
       <section className="rounded-[32px] border border-black/[0.08] bg-white p-6 shadow-xs sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#6B6860]">
-              [ QUICK LAUNCH STUDENT QUEUE ]
+              [ 1-TAP FAST-LANE STUDENT QUEUE · AUTO-MATCHES STAGE &amp; UNSEEN PASSAGE ]
             </div>
             <h2 className="mt-1 font-editorial text-3xl text-[#141413]">
-              Class {activeClass?.grade}-{activeClass?.section} Reading Queue
+              {activeClass?.label || `Class ${activeClass?.grade}-${activeClass?.section}`} Queue
             </h2>
           </div>
           <button
@@ -288,58 +377,56 @@ export const ClassroomBriefView: React.FC<ClassroomBriefViewProps> = ({
             className="flex items-center gap-1.5 rounded-full border border-black/15 px-4 py-2 text-xs font-semibold text-[#141413] hover:bg-black/[0.04]"
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>Full Analytics &amp; Akshara Heatmap</span>
+            <span>Blackboard Drill, Spot Check &amp; Exports</span>
           </button>
         </div>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {roster.slice(0, 8).map((stu) => {
-            const isMet =
-              stu.latest_status?.endsWith("met") && !stu.latest_status.includes("not_yet");
-            return (
-              <div
-                key={stu.id}
-                className="tactile-sleeve flex flex-col justify-between rounded-2xl border border-black/[0.08] bg-[#FAF8F4]/70 p-4"
-              >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <span className="font-mono-tech text-[11px] text-[#6B6860]">
-                      Roll #{stu.roll_no} · {stu.student_ref}
-                    </span>
-                    <h3 className="mt-0.5 text-base font-bold text-[#141413]">
-                      {stu.display_name || stu.student_ref}
-                    </h3>
-                  </div>
-                  <span className="rounded-full border border-black/10 bg-white px-2 py-0.5 font-mono-tech text-[10px] font-semibold">
-                    {stu.preferred_lang}
+          {roster.slice(0, 8).map((stu) => (
+            <div
+              key={stu.id}
+              className="tactile-sleeve flex flex-col justify-between rounded-2xl border border-black/[0.08] bg-[#FAF8F4]/70 p-4"
+            >
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="font-mono-tech text-[10px] text-[#6B6860]">
+                    Roll #{stu.roll_no} · {stu.grade === 0 ? "Balvatika" : `Class ${stu.grade}`}
                   </span>
+                  <h3 className="mt-0.5 text-base font-bold text-[#141413]">
+                    {stu.display_name || stu.student_ref}
+                  </h3>
                 </div>
-
-                <div className="mt-4 flex items-center justify-between text-xs text-[#5C5952]">
-                  {stu.latest_wcpm !== null ? (
-                    <span className="font-semibold text-[#141413]">
-                      {stu.latest_wcpm} WCPM ·{" "}
-                      <span className={isMet ? "text-emerald-700" : "text-amber-700"}>
-                        {stu.latest_accuracy}%
-                      </span>
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-1 text-[#6B6860]">
-                      <Clock className="h-3.5 w-3.5" /> Awaiting baseline
-                    </span>
-                  )}
-                </div>
-
-                <button
-                  onClick={() => onStartStudentAssessment(stu)}
-                  className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#141413] py-2 text-xs font-semibold text-white transition hover:bg-[#FF4F1F]"
-                >
-                  <BookOpen className="h-3.5 w-3.5" />
-                  <span>Start Reading</span>
-                </button>
+                <span className="rounded-full border border-black/10 bg-white px-2 py-0.5 font-mono-tech text-[10px] font-semibold">
+                  {stu.preferred_lang}
+                </span>
               </div>
-            );
-          })}
+
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-1 text-xs text-[#5C5952]">
+                {stu.latest_status ? (
+                  <span className="font-semibold text-[#141413]">
+                    {stu.grade <= 1
+                      ? stu.latest_sba_level?.replace("_", " ").toUpperCase() || "Observed"
+                      : `${stu.latest_wcpm} WCPM`}
+                    {stu.latest_comp && (
+                      <span className="ml-1.5 text-emerald-700">· Q {stu.latest_comp}</span>
+                    )}
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-1 text-[#6B6860]">
+                    <Clock className="h-3.5 w-3.5" /> Ready for Term 1
+                  </span>
+                )}
+              </div>
+
+              <button
+                onClick={() => onStartStudentAssessment(stu)}
+                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#141413] py-2 text-xs font-semibold text-white transition hover:bg-[#FF4F1F]"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                <span>Observe Child</span>
+              </button>
+            </div>
+          ))}
         </div>
       </section>
     </div>

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import type { LanguagePackBundle, PackManifest, UserRole } from "@vaani/contracts";
 import {
   fetchClasses,
@@ -10,21 +11,28 @@ import {
   type StudentRosterItem,
 } from "./lib/apiClient";
 import { localDB, requestPersistentStorage } from "./lib/localStore";
-import { TopStudioBar, type StudioTab } from "./components/TopStudioBar";
+import { TopStudioBar } from "./components/TopStudioBar";
 import { ClassroomBriefView } from "./components/ClassroomBriefView";
 import { AssessmentStudioView } from "./components/AssessmentStudioView";
+import { MultigradeHubView } from "./components/MultigradeHubView";
 import { RosterAndAnalyticsView } from "./components/RosterAndAnalyticsView";
 import { PacksAndGovernanceView } from "./components/PacksAndGovernanceView";
+import { NipunAlignmentHubView } from "./components/NipunAlignmentHubView";
 import { PrivacyAndAuditView } from "./components/PrivacyAndAuditView";
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<StudioTab>("brief");
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [manifests, setManifests] = useState<PackManifest[]>([]);
   const [uiLang, setUiLang] = useState<string>(
     () => localStorage.getItem("vaani_ui_lang") || "en-IN"
   );
   const [readingLang, setReadingLang] = useState<string>(
     () => localStorage.getItem("vaani_reading_lang") || "hi-IN"
+  );
+  const [activeStateCode, setActiveStateCode] = useState<string>(
+    () => localStorage.getItem("vaani_state_code") || "NATIONAL_REFERENCE"
   );
   const [uiPack, setUiPack] = useState<LanguagePackBundle | null>(null);
   const [readingPack, setReadingPack] = useState<LanguagePackBundle | null>(null);
@@ -52,7 +60,7 @@ export const App: React.FC = () => {
         const stuList = await fetchClassRoster(activeClassId, role, simulateOffline);
         setRoster(stuList);
       } catch {
-        // Handled in role view
+        // Handled in aggregate role view
       }
     }
     await refreshOutboxCount();
@@ -74,10 +82,13 @@ export const App: React.FC = () => {
   }, [readingLang, simulateOffline]);
 
   useEffect(() => {
+    localStorage.setItem("vaani_state_code", activeStateCode);
+  }, [activeStateCode]);
+
+  useEffect(() => {
     void refreshRosterData();
   }, [refreshRosterData]);
 
-  // Auto-flush outbox when switching back online
   useEffect(() => {
     if (!simulateOffline) {
       flushOutboxToServer("", false)
@@ -86,17 +97,28 @@ export const App: React.FC = () => {
     }
   }, [simulateOffline, refreshRosterData]);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
   const handleQuickDemo = (langOverride?: string) => {
     if (langOverride && langOverride !== readingLang) {
       setReadingLang(langOverride);
     }
-    setActiveTab("assess");
+    navigate("/assess/reading");
     setDemoTrigger((n) => n + 1);
   };
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [activeTab]);
+  const handleLaunchStudentObservation = (stu: StudentRosterItem, classOverride?: string) => {
+    if (classOverride && classOverride !== activeClassId) {
+      setActiveClassId(classOverride);
+    }
+    setSelectedStudent(stu);
+    if (stu.preferred_lang) {
+      setReadingLang(stu.preferred_lang);
+    }
+    navigate(`/assess/ready?student=${encodeURIComponent(stu.id)}`);
+  };
 
   const activeClass = classes.find((c) => c.id === activeClassId) ?? classes[0];
   const uiStrings = uiPack?.ui ?? {};
@@ -104,8 +126,6 @@ export const App: React.FC = () => {
   return (
     <div className="studio-dot-canvas min-h-screen flex flex-col">
       <TopStudioBar
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
         manifests={manifests}
         uiLang={uiLang}
         setUiLang={setUiLang}
@@ -115,7 +135,7 @@ export const App: React.FC = () => {
         role={role}
         setRole={(r) => {
           setRole(r);
-          if (r === "crp_brp") setActiveTab("roster");
+          if (r === "crp_brp") navigate("/roster");
         }}
         pendingOutbox={pendingOutbox}
         simulateOffline={simulateOffline}
@@ -128,86 +148,210 @@ export const App: React.FC = () => {
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
-        {activeTab === "brief" && (
-          <ClassroomBriefView
-            manifests={manifests}
-            readingLang={readingLang}
-            onSelectReadingLang={(code) => {
-              setReadingLang(code);
-            }}
-            classes={classes}
-            activeClassId={activeClassId}
-            onSelectClass={setActiveClassId}
-            roster={roster}
-            onStartStudentAssessment={(stu) => {
-              setSelectedStudent(stu);
-              setReadingLang(stu.preferred_lang || readingLang);
-              setActiveTab("assess");
-            }}
-            onQuickDemo={handleQuickDemo}
-            onOpenRosterTab={() => setActiveTab("roster")}
-            uiStrings={uiStrings}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <ClassroomBriefView
+                manifests={manifests}
+                readingLang={readingLang}
+                onSelectReadingLang={(code) => setReadingLang(code)}
+                classes={classes}
+                activeClassId={activeClassId}
+                onSelectClass={setActiveClassId}
+                roster={roster}
+                onStartStudentAssessment={(stu) => handleLaunchStudentObservation(stu)}
+                onQuickDemo={handleQuickDemo}
+                onOpenRosterTab={() => navigate("/roster")}
+                uiStrings={uiStrings}
+              />
+            }
           />
-        )}
 
-        {activeTab === "assess" && readingPack && (
-          <AssessmentStudioView
-            pack={readingPack}
-            classId={activeClassId}
-            schoolName={activeClass?.school_name || "PM SHRI Govt Primary School, Rampur"}
-            udiseCode={activeClass?.udise_code || "09140200102"}
-            initialStudent={selectedStudent}
-            autoRunDemoTrigger={demoTrigger}
-            simulateOffline={simulateOffline}
-            onAssessmentSaved={() => {
-              void refreshRosterData();
-            }}
-            uiStrings={uiStrings}
+          <Route path="/assess" element={<Navigate to="/assess/ready" replace />} />
+          <Route
+            path="/assess/:stage"
+            element={
+              readingPack ? (
+                <AssessmentStudioView
+                  pack={readingPack}
+                  classId={activeClassId}
+                  schoolName={activeClass?.school_name || "PM SHRI Govt Primary School, Rampur"}
+                  udiseCode={activeClass?.udise_code || "09140200102"}
+                  activeStateCode={activeStateCode}
+                  roster={roster}
+                  initialStudent={selectedStudent}
+                  autoRunDemoTrigger={demoTrigger}
+                  simulateOffline={simulateOffline}
+                  onAssessmentSaved={() => {
+                    void refreshRosterData();
+                  }}
+                  onAdvanceToStudent={(nextStu) => {
+                    setSelectedStudent(nextStu);
+                    if (nextStu.preferred_lang && nextStu.preferred_lang !== readingLang) {
+                      setReadingLang(nextStu.preferred_lang);
+                    }
+                  }}
+                  uiStrings={uiStrings}
+                />
+              ) : (
+                <div className="rounded-3xl border border-black/10 bg-white p-8 text-center text-sm text-[#5C5952]">
+                  Loading {readingLang} language pack…
+                </div>
+              )
+            }
           />
-        )}
 
-        {activeTab === "roster" && (
-          <RosterAndAnalyticsView
-            role={role}
-            classes={classes}
-            activeClassId={activeClassId}
-            onSelectClass={setActiveClassId}
-            roster={roster}
-            simulateOffline={simulateOffline}
-            onRefreshRoster={() => void refreshRosterData()}
-            onStartStudent={(stu) => {
-              setSelectedStudent(stu);
-              setReadingLang(stu.preferred_lang || readingLang);
-              setActiveTab("assess");
-            }}
+          <Route
+            path="/multigrade"
+            element={
+              <MultigradeHubView
+                role={role}
+                classes={classes}
+                manifests={manifests}
+                simulateOffline={simulateOffline}
+                onLaunchStudent={(stu, clsId) => handleLaunchStudentObservation(stu, clsId)}
+              />
+            }
           />
-        )}
 
-        {activeTab === "packs" && (
-          <PacksAndGovernanceView
-            manifests={manifests}
-            simulateOffline={simulateOffline}
+          <Route
+            path="/roster"
+            element={
+              <RosterAndAnalyticsView
+                role={role}
+                classes={classes}
+                activeClassId={activeClassId}
+                onSelectClass={setActiveClassId}
+                roster={roster}
+                manifests={manifests}
+                simulateOffline={simulateOffline}
+                spotCheckMode={false}
+                onRefreshRoster={() => void refreshRosterData()}
+                onStartStudent={(stu) => handleLaunchStudentObservation(stu)}
+              />
+            }
           />
-        )}
 
-        {activeTab === "privacy" && (
-          <PrivacyAndAuditView
-            roster={roster}
-            uiLang={uiLang}
-            simulateOffline={simulateOffline}
-            onRosterChanged={() => void refreshRosterData()}
+          <Route
+            path="/spot-check"
+            element={
+              <RosterAndAnalyticsView
+                role={role}
+                classes={classes}
+                activeClassId={activeClassId}
+                onSelectClass={setActiveClassId}
+                roster={roster}
+                manifests={manifests}
+                simulateOffline={simulateOffline}
+                spotCheckMode={true}
+                onRefreshRoster={() => void refreshRosterData()}
+                onStartStudent={(stu) => handleLaunchStudentObservation(stu)}
+              />
+            }
           />
-        )}
+
+          <Route
+            path="/languages"
+            element={
+              <PacksAndGovernanceView
+                manifests={manifests}
+                activeStateCode={activeStateCode}
+                onSelectStateCode={setActiveStateCode}
+                simulateOffline={simulateOffline}
+                focusMode="languages"
+              />
+            }
+          />
+          <Route
+            path="/languages/:langCode"
+            element={
+              <PacksAndGovernanceView
+                manifests={manifests}
+                activeStateCode={activeStateCode}
+                onSelectStateCode={setActiveStateCode}
+                simulateOffline={simulateOffline}
+                focusMode="languages"
+              />
+            }
+          />
+
+          <Route
+            path="/scert"
+            element={
+              <PacksAndGovernanceView
+                manifests={manifests}
+                activeStateCode={activeStateCode}
+                onSelectStateCode={setActiveStateCode}
+                simulateOffline={simulateOffline}
+                focusMode="scert"
+              />
+            }
+          />
+          <Route path="/packs" element={<Navigate to="/languages" replace />} />
+
+          <Route path="/nipun" element={<NipunAlignmentHubView />} />
+
+          <Route
+            path="/privacy"
+            element={
+              <PrivacyAndAuditView
+                roster={roster}
+                uiLang={uiLang}
+                simulateOffline={simulateOffline}
+                onRosterChanged={() => void refreshRosterData()}
+              />
+            }
+          />
+
+          <Route
+            path="*"
+            element={
+              <div className="mx-auto max-w-2xl rounded-[32px] border border-black/[0.08] bg-white p-8 text-center shadow-xs">
+                <div className="font-mono-tech text-xs font-bold uppercase text-[#FF4F1F]">
+                  [ 404 · ROUTE NOT FOUND ]
+                </div>
+                <h1 className="mt-2 font-editorial text-3xl text-[#141413]">
+                  Route `{location.pathname}` is not mapped
+                </h1>
+                <p className="mt-2 text-xs text-[#5C5952]">
+                  Jump directly to any active VaaniNIPUN v2 classroom route below:
+                </p>
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
+                  {[
+                    ["/", "Classroom Brief"],
+                    ["/assess/ready", "5-Stage Studio"],
+                    ["/multigrade", "Multigrade Hub"],
+                    ["/roster", "Roster & Drill"],
+                    ["/spot-check", "ARP Spot Check"],
+                    ["/languages/hi-IN", "18 Languages"],
+                    ["/scert", "SCERT & ASR"],
+                    ["/nipun", "NIPUN & PDFs"],
+                    ["/privacy", "Privacy & Audit"],
+                  ].map(([path, lbl]) => (
+                    <Link
+                      key={path}
+                      to={path}
+                      className="rounded-full border border-black/15 bg-[#FAF8F4] px-4 py-2 text-xs font-semibold text-[#141413] hover:bg-[#141413] hover:text-white"
+                    >
+                      {lbl} ({path})
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            }
+          />
+        </Routes>
       </main>
 
       <footer className="no-print border-t border-black/[0.07] bg-white/60 py-4 text-center text-xs text-[#5C5952]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-6">
           <span>
             {uiStrings["ethics.footer"] ||
-              "Instructional screening aid — teacher verified. Never used for public ranking."}
+              "Stress-free school-based observation aid — teacher decides. Never used for child ranking [S1:p136]."}
           </span>
           <span className="font-mono-tech text-[11px]">
-            VaaniNIPUN Engine v1.0.0 · 12 Indic Packs · Register-Ready Export (No Public Write API Claimed)
+            VaaniNIPUN Engine v2.0.0 · 18 Indian Languages · Open reading_observation.v1 (Draft Mapping; No Live Gov API Claimed)
           </span>
         </div>
       </footer>

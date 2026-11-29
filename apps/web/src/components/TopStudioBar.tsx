@@ -1,10 +1,12 @@
 import React, { useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import type { PackManifest, UserRole } from "@vaani/contracts";
 import {
   CloudOff,
   Globe,
   Lock,
   RefreshCw,
+  Route as RouteIcon,
   ShieldCheck,
   Sparkles,
   Unlock,
@@ -12,11 +14,18 @@ import {
 } from "lucide-react";
 import { setClassroomPin, unlockClassroomPin } from "../lib/localStore";
 
-export type StudioTab = "brief" | "assess" | "roster" | "packs" | "privacy";
+export type StudioTab =
+  | "brief"
+  | "assess"
+  | "multigrade"
+  | "roster"
+  | "spot-check"
+  | "languages"
+  | "scert"
+  | "nipun"
+  | "privacy";
 
 interface TopStudioBarProps {
-  activeTab: StudioTab;
-  setActiveTab: (tab: StudioTab) => void;
   manifests: PackManifest[];
   uiLang: string;
   setUiLang: (code: string) => void;
@@ -33,8 +42,6 @@ interface TopStudioBarProps {
 }
 
 export const TopStudioBar: React.FC<TopStudioBarProps> = ({
-  activeTab,
-  setActiveTab,
   manifests,
   uiLang,
   setUiLang,
@@ -49,6 +56,7 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
   onFlushSync,
   onQuickDemo,
 }) => {
+  const location = useLocation();
   const [pinModalOpen, setPinModalOpen] = useState(false);
   const [pinLocked, setPinLocked] = useState(false);
   const [pinInput, setPinInput] = useState("");
@@ -56,12 +64,16 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
 
   const t = (key: string, fallback: string) => uiStrings[key] || fallback;
 
-  const navItems: { id: StudioTab; label: string }[] = [
-    { id: "brief", label: t("nav.brief", "Classroom Brief") },
-    { id: "assess", label: t("nav.assess", "New Assessment") },
-    { id: "roster", label: t("nav.roster", "Roster & Insights") },
-    { id: "packs", label: t("nav.packs", "Language Packs") },
-    { id: "privacy", label: t("nav.privacy", "Privacy & Audit") },
+  const navItems: { to: string; matchPrefix?: string; label: string; isNew?: boolean }[] = [
+    { to: "/", label: t("nav.brief", "Classroom Brief") },
+    { to: "/assess/ready", matchPrefix: "/assess", label: t("nav.assess", "Reading Observation") },
+    { to: "/multigrade", label: "Multigrade", isNew: true },
+    { to: "/roster", label: t("nav.roster", "Roster & Drill") },
+    { to: "/spot-check", label: "Spot Check", isNew: true },
+    { to: "/languages", matchPrefix: "/languages", label: "18 Languages", isNew: true },
+    { to: "/scert", label: "SCERT & ASR", isNew: true },
+    { to: "/nipun", label: "NIPUN & PDFs", isNew: true },
+    { to: "/privacy", label: t("nav.privacy", "Privacy & Audit") },
   ];
 
   const handlePinAction = async () => {
@@ -89,155 +101,178 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
 
   return (
     <>
-      <header className="no-print sticky top-0 z-40 border-b border-black/[0.07] bg-[#F7F5F0]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          {/* Mellua & Taste-inspired Obsidian Brand Pill */}
-          <div className="flex items-center gap-2.5">
-            <button
-              onClick={() => setActiveTab("brief")}
-              className="group flex items-center gap-2.5 rounded-full bg-[#141413] px-3.5 py-2 text-left text-[#FAF8F4] shadow-sm transition hover:bg-[#252422]"
-            >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF4F1F] font-serif text-sm font-bold text-white">
-                अ
-              </span>
-              <span className="text-sm font-semibold tracking-tight">VaaniNIPUN</span>
-              <span className="hidden rounded-full bg-white/10 px-2 py-0.5 font-mono-tech text-[10px] text-white/80 sm:inline">
-                v1.0
-              </span>
-            </button>
+      <header className="no-print sticky top-0 z-40 border-b border-black/[0.07] bg-[#F7F5F0]/95 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl space-y-2.5 px-4 py-2.5 sm:px-6">
+          {/* Row 1: Brand, Live Route Indicator, Dual Language Pickers, Role & Offline */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to="/"
+                className="group flex items-center gap-2.5 rounded-full bg-[#141413] px-3.5 py-2 text-left text-[#FAF8F4] shadow-sm transition hover:bg-[#252422]"
+              >
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF4F1F] font-serif text-sm font-bold text-white">
+                  अ
+                </span>
+                <span className="text-sm font-semibold tracking-tight">VaaniNIPUN</span>
+                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono-tech text-[10px] font-bold text-emerald-300">
+                  v2.0
+                </span>
+              </Link>
 
-            <button
-              onClick={onQuickDemo}
-              className="flex items-center gap-1.5 rounded-full bg-[#FF4F1F] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#e54114] active:scale-[0.98]"
-              title="Run instant 1-click sample reading with zero mic required"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>{t("action.start_demo", "1-Click Sample Demo")}</span>
-            </button>
+              <button
+                type="button"
+                onClick={onQuickDemo}
+                className="flex items-center gap-1.5 rounded-full bg-[#FF4F1F] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#e54114] active:scale-[0.98]"
+                title="Run instant 1-click sample reading with zero mic required"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>{t("action.start_demo", "1-Click Sample Demo")}</span>
+              </button>
+
+              <span
+                className="hidden items-center gap-1.5 rounded-full border border-black/10 bg-white px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#5C5952] md:inline-flex"
+                title="Active Browser URL Route"
+              >
+                <RouteIcon className="h-3 w-3 text-[#0B6BCB]" />
+                <span>{location.pathname}</span>
+              </span>
+            </div>
+
+            {/* Right Controls */}
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="flex items-center gap-1.5 rounded-full border border-black/[0.09] bg-white px-2.5 py-1.5 text-xs shadow-2xs">
+                <Globe className="h-3.5 w-3.5 text-[#5C5952]" />
+                <span className="hidden font-mono-tech text-[10px] uppercase text-[#6B6860] xl:inline">
+                  UI:
+                </span>
+                <select
+                  aria-label="Teacher UI Language"
+                  value={uiLang}
+                  onChange={(e) => setUiLang(e.target.value)}
+                  className="bg-transparent font-medium text-[#141413] focus:outline-none"
+                >
+                  {manifests.map((m) => (
+                    <option key={m.code} value={m.code}>
+                      {m.name_native} ({m.code.split("-")[0].toUpperCase()})
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="flex items-center gap-1.5 rounded-full border border-[#FF4F1F]/25 bg-[#FFF5F2] px-2.5 py-1.5 text-xs shadow-2xs">
+                <span className="font-mono-tech text-[10px] font-semibold uppercase text-[#C23B16]">
+                  Read:
+                </span>
+                <select
+                  aria-label="Child Reading Language"
+                  value={readingLang}
+                  onChange={(e) => setReadingLang(e.target.value)}
+                  className="bg-transparent font-semibold text-[#141413] focus:outline-none"
+                >
+                  {manifests.map((m) => (
+                    <option key={m.code} value={m.code}>
+                      {m.name_native} · {m.name} [{m.readiness_level}]
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <select
+                aria-label="Active Persona Role"
+                value={role}
+                onChange={(e) => setRole(e.target.value as UserRole)}
+                className="rounded-full border border-black/[0.09] bg-white px-2.5 py-1.5 text-xs font-medium text-[#141413] shadow-2xs focus:outline-none"
+              >
+                <option value="teacher">( Teacher View )</option>
+                <option value="head_teacher">( Headmaster )</option>
+                <option value="crp_brp">( BRP Block k≥10 )</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={() => setSimulateOffline(!simulateOffline)}
+                className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono-tech text-[11px] font-medium transition ${
+                  simulateOffline
+                    ? "border-amber-400 bg-amber-50 text-amber-900"
+                    : "border-emerald-300/80 bg-emerald-50/80 text-emerald-900"
+                }`}
+              >
+                {simulateOffline ? (
+                  <CloudOff className="h-3.5 w-3.5 text-amber-700" />
+                ) : (
+                  <Wifi className="h-3.5 w-3.5 text-emerald-700" />
+                )}
+                <span>{simulateOffline ? "OFFLINE" : "ONLINE"}</span>
+                {pendingOutbox > 0 && (
+                  <span className="rounded-full bg-[#141413] px-1.5 py-0.2 text-[10px] text-white">
+                    {pendingOutbox}Q
+                  </span>
+                )}
+              </button>
+
+              {pendingOutbox > 0 && !simulateOffline && (
+                <button
+                  type="button"
+                  onClick={onFlushSync}
+                  className="flex items-center gap-1 rounded-full bg-[#0B6BCB] px-2.5 py-1.5 text-[11px] font-semibold text-white"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  Sync
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setPinModalOpen(true)}
+                aria-label="Classroom Shared Tablet PIN Lock"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.09] bg-white text-[#141413] hover:bg-black/[0.04]"
+                title="4-Digit WebCrypto Classroom PIN Lock"
+              >
+                {pinLocked ? <Lock className="h-3.5 w-3.5 text-[#FF4F1F]" /> : <Unlock className="h-3.5 w-3.5" />}
+              </button>
+            </div>
           </div>
 
-          {/* Primary Navigation Tabs */}
+          {/* Row 2: Dedicated Multi-Route Navigation Bar */}
           <nav
-            aria-label="Primary sections"
-            className="order-3 flex w-full items-center gap-1 overflow-x-auto rounded-full border border-black/[0.08] bg-white/80 p-1 lg:order-2 lg:w-auto"
+            aria-label="Primary URL routes"
+            className="flex w-full items-center gap-1 overflow-x-auto rounded-full border border-black/[0.08] bg-white/90 p-1 shadow-2xs"
           >
             {navItems.map((item) => {
-              const active = activeTab === item.id;
+              const isCustomActive = item.matchPrefix
+                ? location.pathname.startsWith(item.matchPrefix)
+                : location.pathname === item.to;
               return (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveTab(item.id)}
-                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                    active
-                      ? "bg-[#141413] text-white shadow-xs"
-                      : "text-[#5C5952] hover:bg-black/[0.04] hover:text-[#141413]"
-                  }`}
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={() =>
+                    `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                      isCustomActive
+                        ? "bg-[#141413] text-white shadow-xs"
+                        : "text-[#5C5952] hover:bg-black/[0.04] hover:text-[#141413]"
+                    }`
+                  }
                 >
-                  {item.label}
-                </button>
+                  <span>{item.label}</span>
+                  {item.isNew && (
+                    <span
+                      className={`rounded-full px-1.5 py-0.2 font-mono-tech text-[9px] font-bold uppercase ${
+                        isCustomActive
+                          ? "bg-[#FF4F1F] text-white"
+                          : "bg-orange-100 text-[#9A3412]"
+                      }`}
+                    >
+                      v2
+                    </span>
+                  )}
+                </NavLink>
               );
             })}
           </nav>
-
-          {/* Right Controls: Dual Language Pickers, Role, Offline Toggle & PIN */}
-          <div className="order-2 flex flex-wrap items-center gap-2 lg:order-3">
-            {/* Independent Teacher UI Language (FR-01) */}
-            <label className="flex items-center gap-1.5 rounded-full border border-black/[0.09] bg-white px-2.5 py-1.5 text-xs shadow-2xs">
-              <Globe className="h-3.5 w-3.5 text-[#5C5952]" />
-              <span className="hidden font-mono-tech text-[10px] uppercase text-[#6B6860] xl:inline">
-                UI:
-              </span>
-              <select
-                aria-label="Teacher UI Language"
-                value={uiLang}
-                onChange={(e) => setUiLang(e.target.value)}
-                className="bg-transparent font-medium text-[#141413] focus:outline-none"
-              >
-                {manifests.map((m) => (
-                  <option key={m.code} value={m.code}>
-                    {m.name_native} ({m.code.split("-")[0].toUpperCase()})
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {/* Independent Child Reading Language */}
-            <label className="flex items-center gap-1.5 rounded-full border border-[#FF4F1F]/25 bg-[#FFF5F2] px-2.5 py-1.5 text-xs shadow-2xs">
-              <span className="font-mono-tech text-[10px] font-semibold uppercase text-[#C23B16]">
-                Read:
-              </span>
-              <select
-                aria-label="Child Reading Language"
-                value={readingLang}
-                onChange={(e) => setReadingLang(e.target.value)}
-                className="bg-transparent font-semibold text-[#141413] focus:outline-none"
-              >
-                {manifests.map((m) => (
-                  <option key={m.code} value={m.code}>
-                    {m.name_native} · {m.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {/* Persona / Role Selector (Tests RLS & k>=10 k-anonymity live) */}
-            <select
-              aria-label="Active Persona Role"
-              value={role}
-              onChange={(e) => setRole(e.target.value as UserRole)}
-              className="rounded-full border border-black/[0.09] bg-white px-2.5 py-1.5 text-xs font-medium text-[#141413] shadow-2xs focus:outline-none"
-            >
-              <option value="teacher">( Teacher View )</option>
-              <option value="head_teacher">( Headmaster )</option>
-              <option value="crp_brp">( BRP Block k≥10 )</option>
-            </select>
-
-            {/* Offline / 2G Outbox Control */}
-            <button
-              onClick={() => setSimulateOffline(!simulateOffline)}
-              className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono-tech text-[11px] font-medium transition ${
-                simulateOffline
-                  ? "border-amber-400 bg-amber-50 text-amber-900"
-                  : "border-emerald-300/80 bg-emerald-50/80 text-emerald-900"
-              }`}
-              title="Toggle simulated offline classroom mode to test Dexie IndexedDB queueing"
-            >
-              {simulateOffline ? (
-                <CloudOff className="h-3.5 w-3.5 text-amber-700" />
-              ) : (
-                <Wifi className="h-3.5 w-3.5 text-emerald-700" />
-              )}
-              <span>{simulateOffline ? "OFFLINE" : "ONLINE"}</span>
-              {pendingOutbox > 0 && (
-                <span className="rounded-full bg-[#141413] px-1.5 py-0.2 text-[10px] text-white">
-                  {pendingOutbox}Q
-                </span>
-              )}
-            </button>
-
-            {pendingOutbox > 0 && !simulateOffline && (
-              <button
-                onClick={onFlushSync}
-                className="flex items-center gap-1 rounded-full bg-[#0B6BCB] px-2.5 py-1.5 text-[11px] font-semibold text-white"
-              >
-                <RefreshCw className="h-3 w-3" />
-                Sync
-              </button>
-            )}
-
-            <button
-              onClick={() => setPinModalOpen(true)}
-              aria-label="Classroom Shared Tablet PIN Lock"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.09] bg-white text-[#141413] hover:bg-black/[0.04]"
-              title="4-Digit WebCrypto Classroom PIN Lock"
-            >
-              {pinLocked ? <Lock className="h-3.5 w-3.5 text-[#FF4F1F]" /> : <Unlock className="h-3.5 w-3.5" />}
-            </button>
-          </div>
         </div>
       </header>
 
-      {/* Classroom 4-Digit WebCrypto AES-GCM Lock Overlay */}
       {(pinModalOpen || pinLocked) && (
         <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs">
           <div className="w-full max-w-sm rounded-3xl border border-black/10 bg-[#FAF8F4] p-6 shadow-2xl">
@@ -264,6 +299,7 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
             <div className="mt-4 flex gap-2">
               {!pinLocked && (
                 <button
+                  type="button"
                   onClick={() => setPinModalOpen(false)}
                   className="flex-1 rounded-full border border-black/15 py-2.5 text-xs font-semibold text-[#141413]"
                 >
@@ -271,6 +307,7 @@ export const TopStudioBar: React.FC<TopStudioBarProps> = ({
                 </button>
               )}
               <button
+                type="button"
                 onClick={handlePinAction}
                 className="flex-1 rounded-full bg-[#141413] py-2.5 text-xs font-semibold text-white hover:bg-[#2a2927]"
               >

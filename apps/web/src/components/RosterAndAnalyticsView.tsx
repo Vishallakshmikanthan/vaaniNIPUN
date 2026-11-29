@@ -1,16 +1,22 @@
 import React, { useEffect, useState } from "react";
-import type { UserRole } from "@vaani/contracts";
+import type { PackManifest, UserRole } from "@vaani/contracts";
 import {
   BarChart3,
+  BookOpenCheck,
   Download,
   Flame,
   Lock,
   Plus,
   ShieldAlert,
+  Shuffle,
   TrendingUp,
   UserPlus,
 } from "lucide-react";
-import type { ClassSummaryItem, StudentRosterItem } from "../lib/apiClient";
+import {
+  fetchMentorSpotCheck,
+  type ClassSummaryItem,
+  type StudentRosterItem,
+} from "../lib/apiClient";
 
 interface RosterAndAnalyticsViewProps {
   role: UserRole;
@@ -18,7 +24,9 @@ interface RosterAndAnalyticsViewProps {
   activeClassId: string;
   onSelectClass: (id: string) => void;
   roster: StudentRosterItem[];
+  manifests: PackManifest[];
   simulateOffline: boolean;
+  spotCheckMode?: boolean;
   onRefreshRoster: () => void;
   onStartStudent: (stu: StudentRosterItem) => void;
 }
@@ -29,16 +37,23 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
   activeClassId,
   onSelectClass,
   roster,
+  manifests,
   simulateOffline,
+  spotCheckMode = false,
   onRefreshRoster,
   onStartStudent,
 }) => {
   const [classAnalytics, setClassAnalytics] = useState<any>(null);
   const [blockAggregate, setBlockAggregate] = useState<any>(null);
-  const [exportTemplate, setExportTemplate] = useState("nipun_lakshya");
+  const [exportTemplate, setExportTemplate] = useState("vaaninipun_observation_v1");
   const [newName, setNewName] = useState("");
+  const [newGrade, setNewGrade] = useState<number>(3);
   const [newLang, setNewLang] = useState("hi-IN");
   const [importing, setImporting] = useState(false);
+  const [spotSample, setSpotSample] = useState<{
+    protocol_note: string;
+    selected: StudentRosterItem[];
+  } | null>(null);
 
   const isAggregateOnlyRole = role === "crp_brp" || role === "diet_analyst";
 
@@ -71,8 +86,7 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
   const handleAddStudent = async () => {
     setImporting(true);
     try {
-      const nextRoll =
-        roster.reduce((max, s) => Math.max(max, s.roll_no), 0) + 1;
+      const nextRoll = roster.reduce((max, s) => Math.max(max, s.roll_no), 0) + 1;
       await fetch(`/v1/classes/${activeClassId}/roster/import`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Vaani-Role": role },
@@ -80,6 +94,7 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
           students: [
             {
               roll_no: nextRoll,
+              grade: newGrade,
               display_name: newName.trim() || `Student Roll ${nextRoll}`,
               preferred_lang: newLang,
             },
@@ -99,8 +114,9 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
       const startRoll = roster.reduce((max, s) => Math.max(max, s.roll_no), 0) + 1;
       const batch = Array.from({ length: 5 }, (_, i) => ({
         roll_no: startRoll + i,
-        display_name: null, // Pure pseudonymous UUID ref!
-        preferred_lang: "hi-IN",
+        grade: newGrade,
+        display_name: null,
+        preferred_lang: newLang,
       }));
       await fetch(`/v1/classes/${activeClassId}/roster/import`, {
         method: "POST",
@@ -113,6 +129,29 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
     }
   };
 
+  const handleDrawSpotCheck = async () => {
+    if (simulateOffline) {
+      const shuffled = [...roster].sort(() => Math.random() - 0.5).slice(0, 3);
+      setSpotSample({
+        protocol_note: "Offline random 3-student mentoring draw (SHIKSHA MP / Palli Paarvai pattern [S3:pp46,51]).",
+        selected: shuffled,
+      });
+      return;
+    }
+    try {
+      const data = await fetchMentorSpotCheck(activeClassId, 3, role);
+      setSpotSample(data);
+    } catch {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    if (spotCheckMode && !isAggregateOnlyRole && roster.length > 0 && !spotSample) {
+      void handleDrawSpotCheck();
+    }
+  }, [spotCheckMode, isAggregateOnlyRole, roster.length, activeClassId]);
+
   if (isAggregateOnlyRole) {
     return (
       <div className="space-y-6">
@@ -122,31 +161,28 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
             <span>BRP / DIET K-Anonymity Guard Active (k ≥ 10)</span>
           </div>
           <h2 className="mt-1 font-editorial text-3xl">
-            Sevapuri Block Resource Centre — Anonymized FLN Telemetry
+            Sevapuri Block Resource Centre — Anonymized SBA Telemetry
           </h2>
           <p className="mt-1 text-xs">
-            Individual child rows and cohorts with fewer than 10 assessed children are cryptographically
-            and policy-suppressed at the API &amp; PostgreSQL layer (MOD-10 / DPDP 2023).
+            Individual child rows and cohorts with fewer than 10 assessed children are suppressed at
+            the API &amp; PostgreSQL RLS layer. {blockAggregate?.sba_caveat}
           </p>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {(blockAggregate?.cohorts ?? []).map((c: any, idx: number) => (
-            <div
-              key={idx}
-              className="rounded-3xl border border-black/[0.08] bg-white p-6 shadow-xs"
-            >
-              <div className="flex items-center justify-between">
+            <div key={idx} className="rounded-3xl border border-black/[0.08] bg-white p-6 shadow-xs">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-mono-tech text-xs font-bold uppercase text-[#0B6BCB]">
                   {c.cohort}
                 </span>
                 {c.suppressed_k_anonymity ? (
-                  <span className="flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-0.5 font-mono-tech text-[10px] text-stone-700">
+                  <span className="flex shrink-0 items-center gap-1 rounded-full bg-stone-100 px-2.5 py-0.5 font-mono-tech text-[10px] text-stone-700">
                     <Lock className="h-3 w-3" /> k &lt; 10 Hidden
                   </span>
                 ) : (
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-emerald-900">
-                    n = {c.student_count} students
+                  <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-emerald-900">
+                    n = {c.student_count} children
                   </span>
                 )}
               </div>
@@ -160,8 +196,10 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
                     <div className="mt-0.5 text-2xl font-extrabold">{c.avg_wcpm}</div>
                   </div>
                   <div className="rounded-xl bg-[#FAF8F4] p-3">
-                    <div className="font-mono-tech text-[10px] text-[#6B6860]">ACCURACY</div>
-                    <div className="mt-0.5 text-2xl font-extrabold">{c.avg_accuracy_pct}%</div>
+                    <div className="font-mono-tech text-[10px] text-[#6B6860]">WITHIN REF</div>
+                    <div className="mt-0.5 text-2xl font-extrabold text-emerald-700">
+                      {c.pct_within_reference ?? "—"}%
+                    </div>
                   </div>
                 </div>
               )}
@@ -172,45 +210,62 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
     );
   }
 
+  const refDist = classAnalytics?.reference_distribution ?? {};
+  const sbaDist = classAnalytics?.sba_distribution ?? {};
+  const drill = classAnalytics?.blackboard_drill;
+
   return (
     <div className="space-y-6">
-      {/* Top Toolbar: Class Switcher + State Register CSV Exporter */}
+      {/* Top Toolbar: Class/Multigrade Switcher + Honest Draft Mapping CSV Exporter */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs">
         <div>
           <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#6B6860]">
-            [ MOD-10 · INSTRUCTIONAL HEATMAP &amp; STATE REGISTER EXPORT ]
+            [ MOD-10 · INSTRUCTIONAL DRILL, MULTIGRADE ROSTER &amp; OPEN DRAFT EXPORTS ]
           </div>
-          <div className="mt-1 flex items-center gap-3">
+          <div className="mt-1 flex flex-wrap items-center gap-3">
             <h2 className="font-editorial text-3xl text-[#141413]">
-              Classroom Roster &amp; Bottleneck Insights
+              Classroom Roster &amp; Teaching Insights
             </h2>
             <select
               value={activeClassId}
-              onChange={(e) => onSelectClass(e.target.value)}
+              onChange={(e) => {
+                onSelectClass(e.target.value);
+                setSpotSample(null);
+              }}
               className="rounded-full border border-black/15 bg-[#FAF8F4] px-3.5 py-1.5 text-xs font-semibold"
             >
               {classes.map((c) => (
                 <option key={c.id} value={c.id}>
-                  Class {c.grade}-{c.section}
+                  {c.label || `Class ${c.grade}-${c.section}`}
                 </option>
               ))}
             </select>
           </div>
         </div>
 
-        {/* Register-Ready CSV Export Bar (Honesty note: ready for data entry, zero fake API claims) */}
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void handleDrawSpotCheck()}
+            className="flex items-center gap-1.5 rounded-full border border-[#0B6BCB]/30 bg-sky-50 px-3.5 py-2 text-xs font-semibold text-sky-950 hover:bg-sky-100"
+            title="Unbiased random 3-student draw for supportive ARP/Mentor visits [S3:pp46,51]"
+          >
+            <Shuffle className="h-3.5 w-3.5" />
+            <span>ARP 3-Child Spot Check</span>
+          </button>
+
           <select
-            aria-label="State Register CSV Template"
+            aria-label="Observation CSV Draft Template"
             value={exportTemplate}
             onChange={(e) => setExportTemplate(e.target.value)}
-            className="rounded-full border border-black/15 bg-[#FAF8F4] px-3.5 py-2 text-xs font-semibold"
+            className="rounded-full border border-black/15 bg-[#FAF8F4] px-3 py-2 text-xs font-semibold"
           >
-            <option value="nipun_lakshya">NIPUN Lakshya Register CSV</option>
-            <option value="udise_plus">UDISE+ Samagra Shiksha CSV</option>
-            <option value="maharashtra_saral">Maharashtra SARAL CSV</option>
-            <option value="tamilnadu_emis">Tamil Nadu EMIS CSV</option>
-            <option value="research_full">Full Research Anonymized CSV</option>
+            <option value="vaaninipun_observation_v1">VaaniNIPUN Observation v1 (Open Draft)</option>
+            <option value="nipun_lakshya">NIPUN Reference Draft Mapping</option>
+            <option value="udise_plus">UDISE+ Community Draft (Pending Confirmation)</option>
+            <option value="maharashtra_saral">Maharashtra SARAL Draft (Pending SCERT)</option>
+            <option value="tamilnadu_emis">Tamil Nadu EMIS Draft (Pending SCERT)</option>
+            <option value="research_full">Anonymized Research CSV</option>
           </select>
 
           <a
@@ -219,52 +274,119 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
             className="flex items-center gap-1.5 rounded-full bg-[#141413] px-4 py-2 text-xs font-semibold text-white hover:bg-[#FF4F1F]"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>Download Register-Ready CSV</span>
+            <span>Export Draft CSV</span>
           </a>
         </div>
       </div>
 
-      {/* Instructional Analytics Grid: Benchmark Distribution + Akshara Bottleneck Heatmap */}
+      {/* ARP / Mentor Random 3-Student Spot-Check Drawer (S3:p46, S3:p51) */}
+      {spotSample && (
+        <div className="rounded-[28px] border border-sky-300 bg-sky-50/80 p-5 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="font-mono-tech text-[10px] font-bold uppercase text-sky-900">
+                [ ARP / MENTOR SUPPORTIVE SPOT CHECK · SHIKSHA MP &amp; PALLI PAARVAI PATTERN ]
+              </div>
+              <p className="mt-0.5 text-xs text-sky-950">{spotSample.protocol_note}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void handleDrawSpotCheck()}
+              className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-sky-950 ring-1 ring-sky-300"
+            >
+              Re-Draw 3 Students
+            </button>
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {spotSample.selected.map((stu) => (
+              <div
+                key={stu.id}
+                className="flex items-center justify-between rounded-2xl bg-white p-3.5 shadow-2xs"
+              >
+                <div>
+                  <div className="font-mono-tech text-[10px] text-[#6B6860]">
+                    Roll #{stu.roll_no} · {stu.grade === 0 ? "Balvatika" : `Class ${stu.grade}`} · {stu.preferred_lang}
+                  </div>
+                  <div className="text-sm font-bold text-[#141413]">
+                    {stu.display_name || stu.student_ref}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onStartStudent(stu)}
+                  className="rounded-full bg-[#141413] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#FF4F1F]"
+                >
+                  Observe →
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* NEXT-PERIOD 10-MINUTE BLACKBOARD MINI-LESSON + AKSHARA HEATMAP */}
       {classAnalytics && (
         <div className="grid gap-6 lg:grid-cols-12">
+          {/* Reference & SBA Level I-IV Distribution (Non-Judgmental!) */}
           <div className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs lg:col-span-5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B6BCB]">
               <BarChart3 className="h-4 w-4" />
-              <span>Provisional Benchmark Distribution</span>
+              <span>Reference Posture &amp; SBA Level I–IV [S1:p137]</span>
             </div>
 
-            <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-2xl bg-emerald-50 p-4 text-emerald-950">
-                <div className="text-2xl font-extrabold">{classAnalytics.distribution?.met ?? 0}</div>
-                <div className="mt-1 text-[11px] font-semibold">Met Target</div>
-              </div>
-              <div className="rounded-2xl bg-amber-50 p-4 text-amber-950">
+            <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
+              <div className="rounded-2xl bg-emerald-50 p-3 text-emerald-950">
                 <div className="text-2xl font-extrabold">
-                  {classAnalytics.distribution?.approaching ?? 0}
+                  {(refDist.within_reference ?? 0) + (refDist.above_reference ?? 0)}
                 </div>
-                <div className="mt-1 text-[11px] font-semibold">Approaching</div>
+                <div className="mt-0.5 text-[10px] font-semibold">Within / Above Ref</div>
               </div>
-              <div className="rounded-2xl bg-rose-50 p-4 text-rose-950">
+              <div className="rounded-2xl bg-amber-50 p-3 text-amber-950">
+                <div className="text-2xl font-extrabold">{refDist.below_reference ?? 0}</div>
+                <div className="mt-0.5 text-[10px] font-semibold">Building Support</div>
+              </div>
+              <div className="rounded-2xl bg-stone-100 p-3 text-stone-800">
                 <div className="text-2xl font-extrabold">
-                  {classAnalytics.distribution?.not_yet ?? 0}
+                  {(refDist.incomplete ?? 0) + (refDist.observation_only ?? 0)}
                 </div>
-                <div className="mt-1 text-[11px] font-semibold">Needs Support</div>
+                <div className="mt-0.5 text-[10px] font-semibold">Incomplete / Obs</div>
               </div>
             </div>
 
-            <p className="mt-4 rounded-xl bg-[#FAF8F4] p-3 text-xs leading-relaxed text-[#5C5952]">
-              <strong className="text-[#141413]">Next Period Action:</strong>{" "}
-              {classAnalytics.practice_recommendation}
-            </p>
+            <div className="mt-4 grid grid-cols-4 gap-2 text-center text-[11px]">
+              {(["level_1", "level_2", "level_3", "level_4"] as const).map((lvl, idx) => (
+                <div key={lvl} className="rounded-xl bg-[#FAF8F4] p-2">
+                  <div className="font-mono-tech text-[10px] text-[#6B6860]">L-{idx + 1}</div>
+                  <div className="text-lg font-bold text-[#141413]">{sbaDist[lvl] ?? 0}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* 10-Minute Next-Period Blackboard Mini-Lesson Card */}
+            {drill && (
+              <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-950">
+                <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider">
+                  <BookOpenCheck className="h-4 w-4 text-emerald-700" />
+                  <span>{drill.title}</span>
+                </div>
+                <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-[11px] leading-relaxed">
+                  {drill.steps.map((st: string, i: number) => (
+                    <li key={i}>{st}</li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </div>
 
+          {/* Akshara & Sight-Word Bottleneck Heatmap */}
           <div className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs lg:col-span-7">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF4F1F]">
               <Flame className="h-4 w-4" />
               <span>Akshara, Matra &amp; Sight-Word Bottleneck Heatmap</span>
             </div>
             <p className="mt-1 text-xs text-[#5C5952]">
-              Aggregated across class miscues so you know which exact conjuncts and words to drill on the blackboard.
+              Aggregated across class observations so you know which exact conjuncts and words to
+              practice on the blackboard in the very next period.
             </p>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -310,11 +432,11 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
         </div>
       )}
 
-      {/* Fast Roster Onboarding + Student Longitudinal Table */}
+      {/* Pseudonymous Roster Onboarding & Longitudinal Table */}
       <div className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] pb-4">
           <h3 className="text-base font-bold text-[#141413]">
-            Pseudonymous Class Roster ({roster.length} Students)
+            Teacher-Private Pseudonymous Roster ({roster.length} Learners)
           </h3>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -326,15 +448,29 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
               className="rounded-full border border-black/15 bg-[#FAF8F4] px-3.5 py-1.5 text-xs"
             />
             <select
+              value={newGrade}
+              onChange={(e) => setNewGrade(Number(e.target.value))}
+              className="rounded-full border border-black/15 bg-[#FAF8F4] px-3 py-1.5 text-xs font-semibold"
+            >
+              <option value={0}>Balvatika</option>
+              <option value={1}>Class 1</option>
+              <option value={2}>Class 2</option>
+              <option value={3}>Class 3</option>
+              <option value={4}>Class 4</option>
+              <option value={5}>Class 5</option>
+            </select>
+            <select
               value={newLang}
               onChange={(e) => setNewLang(e.target.value)}
               className="rounded-full border border-black/15 bg-[#FAF8F4] px-3 py-1.5 text-xs font-semibold"
             >
-              {["hi-IN", "en-IN", "ta-IN", "te-IN", "bn-IN", "mr-IN", "ur-IN"].map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
+              {(manifests.length ? manifests.map((m) => m.code) : ["hi-IN", "en-IN", "ta-IN"]).map(
+                (c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                )
+              )}
             </select>
             <button
               type="button"
@@ -343,7 +479,7 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
               className="flex items-center gap-1 rounded-full bg-[#141413] px-3.5 py-1.5 text-xs font-semibold text-white"
             >
               <UserPlus className="h-3.5 w-3.5" />
-              <span>Add Student</span>
+              <span>Add</span>
             </button>
             <button
               type="button"
@@ -352,7 +488,7 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
               className="flex items-center gap-1 rounded-full border border-black/15 px-3 py-1.5 text-xs font-semibold text-[#141413] hover:bg-black/[0.04]"
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>+5 Pseudonymous Rolls</span>
+              <span>+5 Rolls</span>
             </button>
           </div>
         </div>
@@ -362,12 +498,12 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
             <thead>
               <tr className="border-b border-black/[0.06] font-mono-tech text-[10px] uppercase text-[#6B6860]">
                 <th className="py-2.5 pr-3">Roll</th>
-                <th className="py-2.5 pr-3">Pseudonymous Ref</th>
-                <th className="py-2.5 pr-3">Name (Teacher Private)</th>
+                <th className="py-2.5 pr-3">Stage</th>
+                <th className="py-2.5 pr-3">Learner (Teacher Private)</th>
                 <th className="py-2.5 pr-3">Lang</th>
-                <th className="py-2.5 pr-3">Latest WCPM</th>
-                <th className="py-2.5 pr-3">Longitudinal Trend</th>
-                <th className="py-2.5 pr-3">Status</th>
+                <th className="py-2.5 pr-3">Observation</th>
+                <th className="py-2.5 pr-3">SBA / Qs</th>
+                <th className="py-2.5 pr-3">HPC Longitudinal</th>
                 <th className="py-2.5 text-right">Action</th>
               </tr>
             </thead>
@@ -375,31 +511,34 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
               {roster.map((stu) => (
                 <tr key={stu.id} className="hover:bg-[#FAF8F4]/70">
                   <td className="py-3 pr-3 font-mono-tech font-bold">#{stu.roll_no}</td>
-                  <td className="py-3 pr-3 font-mono-tech text-[#5C5952]">{stu.student_ref}</td>
+                  <td className="py-3 pr-3">
+                    <span className="rounded-full bg-stone-100 px-2 py-0.5 font-mono-tech text-[10px] font-semibold">
+                      {stu.grade === 0 ? "Balvatika" : `C${stu.grade}`}
+                    </span>
+                  </td>
                   <td className="py-3 pr-3 font-semibold text-[#141413]">
-                    {stu.display_name || "— (Pseudonymous Only)"}
+                    {stu.display_name || stu.student_ref}
                   </td>
                   <td className="py-3 pr-3 font-mono-tech">{stu.preferred_lang}</td>
                   <td className="py-3 pr-3 font-bold">
-                    {stu.latest_wcpm !== null ? `${stu.latest_wcpm} WCPM (${stu.latest_accuracy}%)` : "—"}
+                    {stu.latest_status
+                      ? stu.grade <= 1
+                        ? stu.latest_status.replaceAll("_", " ")
+                        : `${stu.latest_wcpm} WCPM`
+                      : "—"}
+                  </td>
+                  <td className="py-3 pr-3 font-mono-tech text-[11px]">
+                    {stu.latest_sba_level ? stu.latest_sba_level.replace("_", " ").toUpperCase() : "—"}
+                    {stu.latest_comp ? ` · Q ${stu.latest_comp}` : ""}
                   </td>
                   <td className="py-3 pr-3">
                     {stu.trend && stu.trend.length > 0 ? (
                       <div className="flex items-center gap-1 font-mono-tech text-[10px] text-[#0B6BCB]">
                         <TrendingUp className="h-3.5 w-3.5" />
-                        <span>{stu.trend.map((t) => `${t.cycle}:${t.wcpm}`).join(" → ")}</span>
+                        <span>{stu.trend.map((tr) => `${tr.cycle.split(" ")[0]}:${tr.wcpm}`).join(" → ")}</span>
                       </div>
                     ) : (
-                      <span className="text-stone-400">No baseline</span>
-                    )}
-                  </td>
-                  <td className="py-3 pr-3">
-                    {stu.latest_status ? (
-                      <span className="rounded-full bg-stone-100 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold uppercase">
-                        {stu.latest_status.replaceAll("_", " ")}
-                      </span>
-                    ) : (
-                      "—"
+                      <span className="text-stone-400">Awaiting Term 1</span>
                     )}
                   </td>
                   <td className="py-3 text-right">
@@ -407,7 +546,7 @@ export const RosterAndAnalyticsView: React.FC<RosterAndAnalyticsViewProps> = ({
                       onClick={() => onStartStudent(stu)}
                       className="rounded-full bg-[#141413] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#FF4F1F]"
                     >
-                      Assess
+                      Observe
                     </button>
                   </td>
                 </tr>

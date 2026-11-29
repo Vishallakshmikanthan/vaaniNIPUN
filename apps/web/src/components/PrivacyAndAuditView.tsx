@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, Link2, ShieldCheck, Trash2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, Link2, ShieldCheck, Trash2 } from "lucide-react";
 import type { StudentRosterItem } from "../lib/apiClient";
 
 interface PrivacyAndAuditViewProps {
@@ -22,7 +22,7 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
 
   const loadAudit = () => {
     if (simulateOffline) return;
-    fetch("/v1/audit/logs?limit=20")
+    fetch("/v1/audit/logs?limit=25")
       .then((r) => r.json())
       .then(setAuditData)
       .catch(() => null);
@@ -50,7 +50,7 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
         notice_lang: uiLang,
       }),
     });
-    setStatusMsg("Guardian consent logged & hash-chained in DPDP ledger.");
+    setStatusMsg("Guardian consent logged & hash-chained in child privacy ledger.");
     loadAudit();
   };
 
@@ -59,7 +59,7 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
     if (resp.ok) {
       const body = await resp.json();
       setStatusMsg(
-        `Purged ${body.student_ref} (${body.deleted_assessments} assessments deleted & consent revoked).`
+        `Purged ${body.student_ref} (${body.deleted_assessments} observations deleted & consent revoked).`
       );
       onRosterChanged();
       loadAudit();
@@ -68,25 +68,62 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* DPDP 2023 Safeguards Overview & Consent Capture */}
+      {/* Honest Audio Data-Flow Transparency Disclosure (Section 5.8 / AC-11) */}
+      <div className="rounded-[28px] border border-amber-300 bg-amber-50/80 p-5 text-xs text-amber-950">
+        <div className="flex items-center gap-2 font-mono-tech text-[11px] font-bold uppercase">
+          <AlertCircle className="h-4 w-4 text-amber-700" />
+          <span>Audio Data-Flow Transparency &amp; Honest Legal Posture (AC-11 / S1:p249)</span>
+        </div>
+        <div className="mt-2.5 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl bg-white p-3.5">
+            <div className="font-bold text-emerald-900">1. L0 Manual Tap (Most Private)</div>
+            <p className="mt-1 text-[#5C5952]">
+              Zero microphone recording; zero audio leaves the teacher’s phone. Works 100% offline.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white p-3.5">
+            <div className="font-bold text-sky-900">2. Self-Hosted Local ASR (School Pilots)</div>
+            <p className="mt-1 text-[#5C5952]">
+              16 kbps Opus processed in server tmpfs RAM and zero-wiped immediately (`AUDIO_RETENTION_DAYS=0`).
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white p-3.5">
+            <div className="font-bold text-amber-900">3. Browser WebSpeech (Demo Caution)</div>
+            <p className="mt-1 text-[#5C5952]">
+              Browser speech recognition sends audio to the browser vendor’s cloud — it is NOT private. Real child pilots must use Local ASR or L0 Manual mode.
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="rounded-[28px] border border-black/[0.08] bg-white p-6 shadow-xs lg:col-span-6">
           <div className="flex items-center gap-2 font-mono-tech text-[11px] uppercase text-emerald-800">
             <ShieldCheck className="h-4 w-4" />
-            <span>[ MOD-11 · DPDP ACT 2023 CHILD DATA SAFEGUARDS ]</span>
+            <span>[ MOD-11 · DESIGNED FOR DATA MINIMISATION · LEGAL REVIEW PENDING ]</span>
           </div>
           <h2 className="mt-1 font-editorial text-3xl text-[#141413]">
-            Guardian Consent &amp; Right to Erasure
+            Guardian Consent &amp; Cascading Erasure
           </h2>
           <ul className="mt-3 space-y-2 text-xs text-[#5C5952]">
-            <li>• <strong>Zero-Retention Audio Default:</strong> Child voice buffers are zeroed out in server RAM (`AUDIO_RETENTION_DAYS=0`).</li>
-            <li>• <strong>PII Minimization:</strong> No Aadhaar, no exact birth date, no behavioural tracking or advertising.</li>
-            <li>• <strong>Tier-0 Honesty Disclosure:</strong> Browser WebSpeech sends audio to the browser vendor’s cloud; real school pilots use self-hosted Tier-1 Dual-Pass ONNX/Whisper or offline manual mode.</li>
+            <li>
+              • <strong>NDEAR-Aligned Open Posture [S1:p249]:</strong> Pseudonymous learner IDs,
+              row-level school isolation, and k ≥ 10 aggregate suppression. Formal DPDP legal counsel
+              review is scheduled prior to live school pilots.
+            </li>
+            <li>
+              • <strong>Zero-Retention Audio Default:</strong> In-memory audio buffers are zeroed
+              out when `AUDIO_RETENTION_DAYS=0`.
+            </li>
+            <li>
+              • <strong>PII Minimisation:</strong> Zero Aadhaar, zero exact date of birth, zero
+              public child ranking.
+            </li>
           </ul>
 
           <div className="mt-5 space-y-3 rounded-2xl bg-[#FAF8F4] p-4">
             <label className="block text-xs font-semibold text-[#141413]">
-              Select Student Record
+              Select Learner Record
               <select
                 value={selectedStudentId}
                 onChange={(e) => setSelectedStudentId(e.target.value)}
@@ -107,7 +144,7 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
                   checked={scopes.includes("scores_only")}
                   onChange={() => toggleScope("scores_only")}
                 />
-                <span>Pseudonymous Fluency Scores Only (Default)</span>
+                <span>Pseudonymous Reading Observations Only (Default)</span>
               </label>
               <label className="flex items-center gap-2">
                 <input
@@ -115,7 +152,7 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
                   checked={scopes.includes("7d_teacher_review_audio")}
                   onChange={() => toggleScope("7d_teacher_review_audio")}
                 />
-                <span>7-Day Encrypted Teacher Audio Replay Opt-In</span>
+                <span>Optional Local 24h Teacher Word-Replay Opt-In</span>
               </label>
             </div>
 
@@ -135,14 +172,12 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
                   className="flex items-center gap-1.5 rounded-full border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-900 hover:bg-rose-100"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                  <span>Revoke &amp; Cascade Purge Student Data</span>
+                  <span>Revoke &amp; Cascade Purge Data</span>
                 </button>
               )}
             </div>
 
-            {statusMsg && (
-              <p className="text-xs font-semibold text-emerald-800">{statusMsg}</p>
-            )}
+            {statusMsg && <p className="text-xs font-semibold text-emerald-800">{statusMsg}</p>}
           </div>
         </div>
 
@@ -162,7 +197,7 @@ export const PrivacyAndAuditView: React.FC<PrivacyAndAuditViewProps> = ({
           </div>
 
           <h3 className="mt-1 font-editorial text-3xl text-[#141413]">
-            Immutable Override &amp; Privacy Trail
+            Immutable Override, SCERT &amp; Privacy Trail
           </h3>
 
           <div className="mt-4 max-h-[340px] space-y-2 overflow-y-auto pr-1">

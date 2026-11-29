@@ -1,7 +1,7 @@
 FROM node:22-alpine AS builder
 
 WORKDIR /build
-COPY package.json ./
+COPY package.json package-lock.json ./
 COPY packages/contracts ./packages/contracts
 COPY packages/orf-engine ./packages/orf-engine
 COPY apps/web ./apps/web

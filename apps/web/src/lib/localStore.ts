@@ -1,5 +1,6 @@
 /**
- * MOD-07a & MOD-11: Local-First Dexie IndexedDB Store, Idempotent Outbox Sync Queue,
+ * MOD-07a & MOD-11: Local-First Dexie IndexedDB Store (v2), Idempotent Outbox Sync Queue,
+ * Local Per-Student Unseen Passage History (AC-08 — stays on teacher device only),
  * 24h TTL Local Audio Ring, and WebCrypto AES-GCM 4-Digit Teacher PIN Vault.
  */
 
@@ -13,6 +14,7 @@ import type {
 export interface LocalStudentRecord {
   id: string;
   class_id: string;
+  grade: number;
   roll_no: number;
   student_ref: string;
   display_name: string | null;
@@ -20,7 +22,11 @@ export interface LocalStudentRecord {
   latest_wcpm: number | null;
   latest_accuracy: number | null;
   latest_status: string | null;
+  latest_stage_mode?: string | null;
+  latest_sba_level?: string | null;
+  latest_comp?: string | null;
   latest_assessment_id: string | null;
+  seen_passage_ids?: string[];
 }
 
 export interface LocalAssessmentRecord {
@@ -35,7 +41,7 @@ export interface LocalAssessmentRecord {
 }
 
 export interface OutboxEventRecord {
-  id: string; // UUID idempotency key
+  id: string;
   assessment_id: string;
   event_type: SyncEventType;
   payload: Record<string, unknown>;
@@ -59,6 +65,13 @@ export interface CachedPackRecord {
   bundle: LanguagePackBundle;
 }
 
+export interface PassageHistoryRecord {
+  id?: number;
+  student_id: string;
+  passage_id: string;
+  used_at: string;
+}
+
 export interface PinVaultRecord {
   id: string;
   salt_hex: string;
@@ -72,6 +85,7 @@ class VaaniClassroomDB extends Dexie {
   sync_outbox!: Table<OutboxEventRecord, string>;
   audio_blobs!: Table<LocalAudioSliceBlob, string>;
   packs_cache!: Table<CachedPackRecord, string>;
+  passage_history!: Table<PassageHistoryRecord, number>;
   pin_vault!: Table<PinVaultRecord, string>;
 
   constructor() {
@@ -84,10 +98,40 @@ class VaaniClassroomDB extends Dexie {
       packs_cache: "code",
       pin_vault: "id",
     });
+    this.version(2).stores({
+      students: "id, class_id, roll_no, student_ref",
+      assessments: "id, student_id, class_id, created_at, synced",
+      sync_outbox: "id, assessment_id, synced, client_ts",
+      audio_blobs: "assessment_id, expires_at_ms",
+      packs_cache: "code",
+      passage_history: "++id, [student_id+passage_id], student_id, used_at",
+      pin_vault: "id",
+    });
   }
 }
 
 export const localDB = new VaaniClassroomDB();
+
+export async function recordPassageUsed(studentId: string, passageId: string): Promise<void> {
+  if (!studentId || !passageId) return;
+  const existing = await localDB.passage_history
+    .where("[student_id+passage_id]")
+    .equals([studentId, passageId])
+    .first();
+  if (!existing) {
+    await localDB.passage_history.add({
+      student_id: studentId,
+      passage_id: passageId,
+      used_at: new Date().toISOString(),
+    });
+  }
+}
+
+export async function getSeenPassageIds(studentId: string): Promise<Set<string>> {
+  if (!studentId) return new Set();
+  const rows = await localDB.passage_history.where("student_id").equals(studentId).toArray();
+  return new Set(rows.map((r) => r.passage_id));
+}
 
 export async function requestPersistentStorage(): Promise<boolean> {
   if (typeof navigator !== "undefined" && navigator.storage?.persist) {
@@ -179,7 +223,7 @@ export async function flushOutboxToServer(
   }
 }
 
-// ---------------- WEBCRYPTO AES-GCM 4-DIGIT TEACHER PIN VAULT (MOD-07) ----------------
+// ---------------- WEBCRYPTO AES-GCM 4-DIGIT TEACHER PIN VAULT ----------------
 
 function bufToHex(buf: ArrayBuffer | Uint8Array): string {
   const arr = buf instanceof Uint8Array ? buf : new Uint8Array(buf);

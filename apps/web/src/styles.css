@@ -14,6 +14,16 @@
 @import "@fontsource/noto-sans-bengali/600.css";
 @import "@fontsource/noto-sans-arabic/400.css";
 @import "@fontsource/noto-sans-arabic/600.css";
+@import "@fontsource/noto-sans-kannada/400.css";
+@import "@fontsource/noto-sans-kannada/600.css";
+@import "@fontsource/noto-sans-malayalam/400.css";
+@import "@fontsource/noto-sans-malayalam/600.css";
+@import "@fontsource/noto-sans-gujarati/400.css";
+@import "@fontsource/noto-sans-gujarati/600.css";
+@import "@fontsource/noto-sans-gurmukhi/400.css";
+@import "@fontsource/noto-sans-gurmukhi/600.css";
+@import "@fontsource/noto-sans-oriya/400.css";
+@import "@fontsource/noto-sans-oriya/600.css";
 
 :root {
   --bg-canvas: #f7f5f0;
@@ -28,7 +38,9 @@
 
 body {
   font-family: "Plus Jakarta Sans Variable", "Noto Sans Devanagari", "Noto Sans Tamil",
-    "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Arabic", system-ui, sans-serif;
+    "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Kannada", "Noto Sans Malayalam",
+    "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Arabic",
+    system-ui, sans-serif;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
 }
@@ -44,19 +56,21 @@ body {
 
 .font-indic-passage {
   font-family: "Plus Jakarta Sans Variable", "Noto Sans Devanagari", "Noto Sans Tamil",
-    "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Arabic", sans-serif;
-  line-height: 1.92;
+    "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Kannada", "Noto Sans Malayalam",
+    "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Arabic",
+    sans-serif;
+  line-height: 1.94;
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
-/* Mellua-inspired subtle architectural micro-dot studio canvas (ref2.mp4) */
+/* Subtle architectural micro-dot studio canvas */
 .studio-dot-canvas {
   background-color: #f7f5f0;
   background-image: radial-gradient(rgba(20, 20, 19, 0.085) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
-/* Cora-inspired Morning Brief atmospheric gradient card (ref4.mp4) */
+/* Morning Brief atmospheric gradient card */
 .brief-atmosphere-card {
   background: linear-gradient(
     162deg,
@@ -68,7 +82,7 @@ body {
   );
 }
 
-/* Taste-inspired tactile card sleeve shadow & spring transition (ref.mp4) */
+/* Tactile card sleeve shadow & spring transition */
 .tactile-sleeve {
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -81,7 +95,7 @@ body {
   box-shadow: 0 4px 10px rgba(20, 20, 19, 0.06), 0 20px 36px -12px rgba(20, 20, 19, 0.14);
 }
 
-/* Apple-inspired calm alabaster sheet for Child Reading Persona (ref3.mp4) */
+/* Calm alabaster sheet for Child Reading Persona */
 .calm-reading-sheet {
   background: linear-gradient(180deg, #fcfbf8 0%, #f6f4ee 100%);
   box-shadow: 0 2px 6px rgba(20, 20, 19, 0.03), 0 28px 60px -20px rgba(20, 20, 19, 0.1);
