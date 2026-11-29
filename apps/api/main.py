@@ -1,11 +1,11 @@
 """
-VaaniNIPUN Production v2 FastAPI Service (MOD-01 through MOD-12).
+VaaniNIPUN School Platform FastAPI Service (v2.4.0 — MOD-01..MOD-12 + SP-01..SP-16).
 - Strictly aligned with NIPUN Bharat Guidelines (S1/S2/S4, AC-01..AC-15)
-- 18 Indian Language Packs + State SCERT Benchmark Override Registry
-- Multigrade Classrooms + ARP/Mentor Random 3-Student Spot-Check Mode
-- Disaggregated HPC Reading Observation PDF + Parent PTM Slip + `reading_observation.v1` JSON
-- 10-Minute Next-Period Blackboard Mini-Lesson Generator + `k >= 10` Block Analytics
-- Zero-Retention Audio Default (`AUDIO_RETENTION_DAYS=0`), RLS `org_path`, SHA-256 Hash-Chained Audit
+- Real Argon2id accounts, teacher-class assignments & `APP_MODE=demo|production` guard (SP-01)
+- Academic years, 3-cycle HPC calendar, class rollover, safe CSV/XLSX/OneRoster imports (SP-02..SP-04, SP-11)
+- Private School Content Library (`known_text` syllabus vs `unknown_text` passages [S1:p200-201]) (SP-05)
+- Reading Ladder, teacher-confirmed recommendations, support plans & 4-level rubrics (SP-06..SP-07)
+- Cycle coverage queue, privacy-preserving dashboards, zero-phone guardian slips, offline sync & backups (SP-08..SP-15)
 """
 
 from __future__ import annotations
@@ -22,31 +22,66 @@ from pathlib import Path
 from typing import Any
 
 import jwt
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Request, Response, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from apps.api.auth import (
+    CallerContext,
+    DEFAULT_BLOCK_ORG_PATH,
+    DEFAULT_SCHOOL_ORG_PATH,
+    can_caller_access_class,
+    evaluate_student_ladder_and_recommendations,
+    get_caller,
+    get_db,
+    get_jwt_secret,
+    require_head_teacher,
+    resolve_active_cycle,
+    validate_production_startup,
+)
 from apps.api.db import (
+    AnecdotalNoteModel,
     AssessmentEventModel,
     AssessmentModel,
     AuditLogModel,
     ClassModel,
     ConsentModel,
+    ContentItemModel,
+    ContentSourceModel,
+    CycleModel,
+    CycleStudentStatusModel,
+    LevelRecommendationModel,
     OrgModel,
-    SessionLocal,
+    RubricModel,
+    RubricRatingModel,
+    SYSTEM_RUBRIC_ID,
     StateBenchmarkOverrideModel,
+    StudentLevelStateModel,
     StudentModel,
+    SupportPlanModel,
+    TeacherClassAssignmentModel,
     append_audit_log,
     apply_rls_scope,
+    get_app_mode,
     init_and_seed_db,
     is_within_org_scope,
     now_iso,
     verify_audit_chain,
 )
+from apps.api.routers.pedagogy_and_monitoring import (
+    compute_rubric_evidence_and_suggestions,
+    content_item_to_passage_dict,
+    router as pedagogy_router,
+)
+from apps.api.routers.school_admin_and_roster import (
+    purge_single_student_cascade,
+    router as school_admin_router,
+)
+from apps.api.services.content_parser import compute_content_metrics, detect_script_and_lang
 from apps.api.services.reports import (
     build_reading_observation_v1,
     list_export_templates,
@@ -70,6 +105,7 @@ from vaani_engine.contracts import (
     AssessmentMode,
     AssessmentScoringResult,
     ComprehensionResult,
+    ContentKind,
     RecognizedWordInput,
     SpeechSegment,
     TeacherObservationNotes,
@@ -77,21 +113,19 @@ from vaani_engine.contracts import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-JWT_SECRET = os.getenv("JWT_SECRET", "vaaninipun-local-dev-ephemeral-secret-change-in-prod")
-DEFAULT_SCHOOL_ORG_PATH = "in_state.dist_01.blk_sevapuri.sch_01"
-DEFAULT_BLOCK_ORG_PATH = "in_state.dist_01.blk_sevapuri"
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    validate_production_startup()
     init_and_seed_db()
     yield
 
 
 app = FastAPI(
-    title="VaaniNIPUN Production API v2",
+    title="VaaniNIPUN School Platform API v2",
     version=ENGINE_VERSION,
-    description="Pan-India NIPUN Bharat Reading Observation Engine & Classroom Sync Service",
+    description="Pan-India NIPUN Bharat Reading Observation Studio & School Platform",
     lifespan=lifespan,
 )
 
@@ -111,6 +145,7 @@ async def security_headers_middleware(request: Request, call_next):
     response.headers["X-Frame-Options"] = "SAMEORIGIN"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["X-Vaani-Engine-Version"] = ENGINE_VERSION
+    response.headers["X-Vaani-App-Mode"] = get_app_mode()
     if not request.url.path.startswith("/docs") and not request.url.path.startswith("/openapi"):
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; "
@@ -152,48 +187,9 @@ async def validation_problem_handler(request: Request, exc: RequestValidationErr
     )
 
 
-class CallerContext(BaseModel):
-    user_id: str = "usr-teacher-01"
-    role: str = "teacher"
-    org_path: str = DEFAULT_SCHOOL_ORG_PATH
-
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
-def get_caller(
-    authorization: str | None = Header(default=None),
-    x_vaani_role: str | None = Header(default=None),
-    x_vaani_org_path: str | None = Header(default=None),
-) -> CallerContext:
-    if authorization and authorization.startswith("Bearer "):
-        token = authorization.removeprefix("Bearer ").strip()
-        try:
-            payload = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
-            return CallerContext(
-                user_id=payload["sub"],
-                role=payload["role"],
-                org_path=payload["org_path"],
-            )
-        except Exception as exc:
-            raise HTTPException(status_code=401, detail="Invalid or expired token") from exc
-
-    role = x_vaani_role or "teacher"
-    default_path = (
-        DEFAULT_BLOCK_ORG_PATH
-        if role in ("crp_brp", "diet_analyst", "state_admin")
-        else DEFAULT_SCHOOL_ORG_PATH
-    )
-    return CallerContext(
-        user_id="usr-brp-01" if role != "teacher" else "usr-teacher-01",
-        role=role,
-        org_path=x_vaani_org_path or default_path,
-    )
+# Mount SP-01..SP-15 School Platform routers
+app.include_router(school_admin_router)
+app.include_router(pedagogy_router)
 
 
 def _resolve_state_benchmark_override(
@@ -243,19 +239,26 @@ def _resolve_state_benchmark_override(
 @app.get("/")
 def api_root():
     return {
-        "service": "VaaniNIPUN Foundational Reading Studio API",
+        "service": "VaaniNIPUN Foundational Reading Studio & School Platform API",
+        "app_mode": get_app_mode(),
         "engine_version": ENGINE_VERSION,
         "observation_schema": OBSERVATION_SCHEMA_VERSION,
         "docs_url": "/docs",
         "readyz_url": "/readyz",
         "routes": {
+            "auth_status": "/v1/auth/status",
+            "school": "/v1/school",
             "packs": "/v1/packs",
             "classes": "/v1/classes",
+            "content": "/v1/content",
+            "rubrics": "/v1/rubrics",
+            "monitor_school": "/v1/monitor/school",
             "scert_overrides": "/v1/benchmarks/overrides",
             "nipun_reference": "/v1/nipun/reference",
             "observation_schema": "/v1/schemas/reading_observation.v1.json",
             "provider_capabilities": "/v1/providers/capabilities",
             "export_templates": "/v1/exports/templates",
+            "privacy_posture": "/v1/privacy/posture",
             "audit_logs": "/v1/audit/logs",
         },
     }
@@ -300,7 +303,7 @@ def get_observation_json_schema():
 
 @app.get("/healthz")
 def healthz():
-    return {"status": "ok", "engine_version": ENGINE_VERSION}
+    return {"status": "ok", "app_mode": get_app_mode(), "engine_version": ENGINE_VERSION}
 
 
 @app.get("/readyz")
@@ -309,6 +312,7 @@ def readyz(db: Session = Depends(get_db)):
     packs = list_pack_manifests()
     return {
         "status": "ready",
+        "app_mode": get_app_mode(),
         "database": "connected",
         "seeded_orgs": org_count,
         "language_packs_loaded": len(packs),
@@ -322,7 +326,7 @@ def providers_capabilities():
     return get_provider_capabilities()
 
 
-# ---------------- AUTHENTICATION (MOD-07) ----------------
+# ---------------- DEMO-ONLY OTP AUTHENTICATION (SP-01.5) ----------------
 
 _OTP_CHALLENGES: dict[str, str] = {}
 
@@ -339,17 +343,27 @@ class OtpVerifyPayload(BaseModel):
 
 @app.post("/v1/auth/otp/request")
 def request_otp(payload: OtpRequestPayload):
+    if get_app_mode() != "demo":
+        raise HTTPException(
+            status_code=403,
+            detail="Demo OTP flow is disabled in APP_MODE=production. Use /v1/auth/login with school credentials.",
+        )
     code = "123456"
     _OTP_CHALLENGES[payload.phone] = code
     return {
         "challenge_sent": True,
-        "demo_otp_hint": "123456 (Zero-key local mode — no SMS gateway configured)",
+        "demo_otp_hint": "123456 (DEMO MODE ONLY — disabled in production)",
         "expires_in_sec": 300,
     }
 
 
 @app.post("/v1/auth/otp/verify")
 def verify_otp(payload: OtpVerifyPayload, db: Session = Depends(get_db)):
+    if get_app_mode() != "demo":
+        raise HTTPException(
+            status_code=403,
+            detail="Demo OTP flow is disabled in APP_MODE=production. Use /v1/auth/login with school credentials.",
+        )
     expected = _OTP_CHALLENGES.get(payload.phone, "123456")
     if payload.otp != expected:
         raise HTTPException(status_code=401, detail="Invalid OTP code")
@@ -363,24 +377,26 @@ def verify_otp(payload: OtpVerifyPayload, db: Session = Depends(get_db)):
     token = jwt.encode(
         {
             "sub": user_id,
+            "typ": "access",
             "role": payload.role,
             "org_path": org_path,
             "jti": secrets.token_hex(8),
         },
-        JWT_SECRET,
+        get_jwt_secret(),
         algorithm="HS256",
     )
-    append_audit_log(db, user_id, "AUTH_OTP_VERIFIED", "user", user_id, {"role": payload.role})
+    append_audit_log(db, user_id, "AUTH_DEMO_OTP_VERIFIED", "user", user_id, {"role": payload.role})
     db.commit()
     return {
         "access_token": token,
         "token_type": "bearer",
         "role": payload.role,
         "org_path": org_path,
+        "demo_mode": True,
     }
 
 
-# ---------------- LANGUAGE PACKS, PASSAGES & STATE SCERT OVERRIDES ----------------
+# ---------------- LANGUAGE PACKS, PASSAGES (MERGED WITH SCHOOL LIBRARY) & SCERT ----------------
 
 
 @app.get("/v1/packs")
@@ -407,7 +423,11 @@ def api_get_pack(code_spec: str, response: Response):
 def api_list_passages(
     lang: str | None = Query(default=None),
     grade: int | None = Query(default=None),
+    include_known_text: bool = Query(default=True),
+    db: Session = Depends(get_db),
+    caller: CallerContext = Depends(get_caller),
 ):
+    """SP-05.6: Merges static pack passages with the caller school's approved library content."""
     manifests = list_pack_manifests()
     codes = [lang] if lang else [m["code"] for m in manifests]
     items: list[dict[str, Any]] = []
@@ -419,6 +439,25 @@ def api_list_passages(
         for p in pack["passages"]:
             if grade is None or int(p["grade"]) == grade:
                 items.append(p)
+
+    # Merge private school-approved content items scoped strictly to caller's org_path
+    all_school_items = db.scalars(
+        select(ContentItemModel).where(ContentItemModel.review_status == "educator_signed_off")
+    ).all()
+    superseded = {x.supersedes_id for x in all_school_items if x.supersedes_id}
+    for ci in all_school_items:
+        if ci.id in superseded:
+            continue
+        if not is_within_org_scope(ci.org_path, caller.org_path):
+            continue
+        if lang and ci.lang != lang:
+            continue
+        if grade is not None and not (ci.grade_min <= grade <= ci.grade_max):
+            continue
+        if not include_known_text and ci.kind == "known_text":
+            continue
+        items.append(content_item_to_passage_dict(ci))
+
     return {"passages": items, "count": len(items)}
 
 
@@ -514,21 +553,35 @@ def api_create_benchmark_override(
     }
 
 
-# ---------------- CLASSES, MULTIGRADE ROSTERS & ARP SPOT CHECK ----------------
+# ---------------- CLASSES, TEACHER ASSIGNMENT ISOLATION & MULTIGRADE ROSTERS ----------------
 
 
 @app.get("/v1/classes")
 def api_list_classes(
+    include_archived: bool = Query(default=False),
     db: Session = Depends(get_db),
     caller: CallerContext = Depends(get_caller),
 ):
     apply_rls_scope(db, caller.org_path)
     all_classes = db.scalars(select(ClassModel)).all()
-    scoped = [c for c in all_classes if is_within_org_scope(c.org_path, caller.org_path)]
+    scoped = [
+        c
+        for c in all_classes
+        if can_caller_access_class(
+            db,
+            caller,
+            c,
+            include_archived_for_admin=include_archived and caller.role != "teacher",
+        )
+    ]
     schools = {o.id: o for o in db.scalars(select(OrgModel)).all()}
     out = []
     for c in scoped:
-        stu_count = len(db.scalars(select(StudentModel.id).where(StudentModel.class_id == c.id)).all())
+        stu_count = len(
+            db.scalars(
+                select(StudentModel.id).where(StudentModel.class_id == c.id, StudentModel.status == "active")
+            ).all()
+        )
         sch = schools.get(c.school_id)
         out.append({
             "id": c.id,
@@ -539,8 +592,13 @@ def api_list_classes(
             "grade": c.grade,
             "section": c.section,
             "label": c.label or f"Class {c.grade}-{c.section}",
+            "medium_lang": c.medium_lang,
             "is_multigrade": c.is_multigrade,
             "academic_year": c.academic_year,
+            "academic_year_id": c.academic_year_id,
+            "rubric_id": c.rubric_id,
+            "status": c.status,
+            "is_demo": c.is_demo,
             "student_count": stu_count,
         })
     return {"classes": out}
@@ -549,6 +607,7 @@ def api_list_classes(
 @app.get("/v1/classes/{class_id}/students")
 def api_list_students(
     class_id: str,
+    include_inactive: bool = Query(default=False),
     db: Session = Depends(get_db),
     caller: CallerContext = Depends(get_caller),
 ):
@@ -559,12 +618,14 @@ def api_list_students(
         )
     apply_rls_scope(db, caller.org_path)
     cls = db.get(ClassModel, class_id)
-    if not cls or not is_within_org_scope(cls.org_path, caller.org_path):
-        raise HTTPException(status_code=403, detail="Cross-school access denied by org_path RLS policy")
+    if not cls or not can_caller_access_class(db, caller, cls):
+        raise HTTPException(status_code=403, detail="Class access denied by org_path RLS or teacher class assignment")
 
-    students = db.scalars(
-        select(StudentModel).where(StudentModel.class_id == class_id).order_by(StudentModel.roll_no.asc())
-    ).all()
+    q = select(StudentModel).where(StudentModel.class_id == class_id).order_by(StudentModel.roll_no.asc())
+    students = db.scalars(q).all()
+    if not include_inactive:
+        students = [s for s in students if s.status == "active"]
+
     assessments = db.scalars(
         select(AssessmentModel).where(AssessmentModel.class_id == class_id).order_by(AssessmentModel.created_at.asc())
     ).all()
@@ -585,6 +646,9 @@ def api_list_students(
             "student_ref": s.student_ref,
             "display_name": s.display_name,
             "preferred_lang": s.preferred_lang,
+            "home_lang": s.home_lang,
+            "status": s.status,
+            "support_note": s.support_note,
             "active_consent_id": s.active_consent_id,
             "assessment_count": len(hist),
             "latest_wcpm": latest.wcpm if latest else None,
@@ -618,11 +682,13 @@ def api_mentor_spot_check(
             detail="On-site classroom spot-check sampling is restricted to school/mentor classroom sessions.",
         )
     cls = db.get(ClassModel, class_id)
-    if not cls or not is_within_org_scope(cls.org_path, caller.org_path):
+    if not cls or not can_caller_access_class(db, caller, cls):
         raise HTTPException(status_code=403, detail="Unauthorized class spot-check")
 
     students = db.scalars(
-        select(StudentModel).where(StudentModel.class_id == class_id).order_by(StudentModel.roll_no.asc())
+        select(StudentModel)
+        .where(StudentModel.class_id == class_id, StudentModel.status == "active")
+        .order_by(StudentModel.roll_no.asc())
     ).all()
     if not students:
         return {"class_id": class_id, "selected": []}
@@ -675,8 +741,8 @@ def api_import_roster(
 ):
     apply_rls_scope(db, caller.org_path)
     cls = db.get(ClassModel, class_id)
-    if not cls or not is_within_org_scope(cls.org_path, caller.org_path):
-        raise HTTPException(status_code=403, detail="Cross-school roster write denied by RLS policy")
+    if not cls or not can_caller_access_class(db, caller, cls):
+        raise HTTPException(status_code=403, detail="Cross-school or unassigned class roster write denied")
 
     created = []
     for item in payload.students:
@@ -688,6 +754,7 @@ def api_import_roster(
         if existing:
             existing.display_name = item.display_name or existing.display_name
             existing.preferred_lang = item.preferred_lang
+            existing.home_lang = item.preferred_lang
             if item.grade is not None:
                 existing.grade = item.grade
             created.append(existing.id)
@@ -697,6 +764,7 @@ def api_import_roster(
         stu_grade = item.grade if item.grade is not None else cls.grade
         sref = f"VN-{stu_grade}{cls.section}-{item.roll_no:03d}-{uuid.uuid4().hex[:4].upper()}"
         cid = f"con-{sid}"
+        now_s = now_iso()
         db.add(
             ConsentModel(
                 id=cid,
@@ -705,7 +773,9 @@ def api_import_roster(
                 guardian_type="school_roster_onboarding",
                 scopes_json=json.dumps(["scores_only"]),
                 notice_lang=item.preferred_lang,
-                granted_at=now_iso(),
+                informed_via="school_admission_notice",
+                informed_at=now_s,
+                granted_at=now_s,
             )
         )
         db.add(
@@ -718,6 +788,9 @@ def api_import_roster(
                 student_ref=sref,
                 display_name=item.display_name,
                 preferred_lang=item.preferred_lang,
+                home_lang=item.preferred_lang,
+                status="active",
+                joined_on=now_s[:10],
                 active_consent_id=cid,
             )
         )
@@ -735,7 +808,7 @@ def api_import_roster(
     return {"imported_count": len(created), "student_ids": created}
 
 
-# ---------------- ASSESSMENTS, SCORING, COMPREHENSION & OVERRIDES ----------------
+# ---------------- ASSESSMENTS, CONTENT ITEM SCORING & ACTIVE CYCLE ATTACHMENT ----------------
 
 
 class ScoreRequestPayload(BaseModel):
@@ -743,6 +816,7 @@ class ScoreRequestPayload(BaseModel):
     passage_id: str
     student_id: str = "stu-01"
     class_id: str = "cls-3a"
+    cycle_id: str | None = None
     grade: int | None = None
     state: str = "NATIONAL_REFERENCE"
     mode: AssessmentMode = "simulator"
@@ -755,16 +829,52 @@ class ScoreRequestPayload(BaseModel):
     is_practice: bool = False
 
 
+def _resolve_passage_for_scoring(
+    db: Session,
+    caller: CallerContext,
+    pack: dict[str, Any],
+    passage_id: str,
+) -> tuple[dict[str, Any], ContentKind]:
+    pack_match = next((p for p in pack["passages"] if p["id"] == passage_id), None)
+    if pack_match:
+        ck: ContentKind = "known_text" if pack_match.get("unknown_text_eligible") is False else "unknown_text"
+        return pack_match, ck
+
+    cnt_item = db.get(ContentItemModel, passage_id)
+    if cnt_item:
+        if not is_within_org_scope(cnt_item.org_path, caller.org_path):
+            raise HTTPException(status_code=403, detail="Cross-school content access denied")
+        pas_dict = content_item_to_passage_dict(cnt_item)
+        ck = "known_text" if cnt_item.kind == "known_text" else "unknown_text"
+        return pas_dict, ck
+
+    return pack["passages"][0], "unknown_text"
+
+
 def _persist_scoring_result(
     db: Session,
     res: AssessmentScoringResult,
     class_id: str,
     org_path: str,
+    explicit_cycle_id: str | None = None,
 ) -> None:
     if res.is_practice:
-        return  # Unscored Practice Reading never pollutes formal HPC records [S1:p24,p136]
+        return  # SP-02.3 & SP-08.2: Practice sessions get no cycle and stay unscored/separate from formal HPC!
+
+    cls = db.get(ClassModel, class_id)
+    active_cyc = (
+        db.get(CycleModel, explicit_cycle_id)
+        if explicit_cycle_id
+        else (resolve_active_cycle(db, cls.school_id) if cls else None)
+    )
+    eff_cycle_id = active_cyc.id if active_cyc else explicit_cycle_id
+
     existing = db.get(AssessmentModel, res.assessment_id)
-    term = res.notes.hpc_term if res.notes else "Term 1 (Baseline)"
+    term = (
+        res.notes.hpc_term
+        if res.notes and res.notes.hpc_term
+        else (active_cyc.label if active_cyc else "Term 1 (Baseline)")
+    )
     comp_asked = res.comprehension.asked if res.comprehension else None
     comp_correct = res.comprehension.correct if res.comprehension else None
     sba_lvl = res.notes.sba_level if res.notes else None
@@ -776,11 +886,14 @@ def _persist_scoring_result(
         existing.accuracy_pct = res.metrics.accuracy_pct
         existing.cadence = res.metrics.prosody.cadence
         existing.stage_mode = res.stage_mode
+        existing.content_kind = res.content_kind
         existing.benchmark_status = res.benchmark.status
         existing.comprehension_asked = comp_asked
         existing.comprehension_correct = comp_correct
         existing.sba_level = sba_lvl
         existing.cycle_label = term
+        if eff_cycle_id:
+            existing.cycle_id = eff_cycle_id
         existing.uncertain_count = res.metrics.uncertain_count
         existing.override_count = res.override_count
         existing.approved = res.approved
@@ -794,7 +907,9 @@ def _persist_scoring_result(
                 class_id=class_id,
                 org_path=org_path,
                 passage_id=res.passage_id,
+                cycle_id=eff_cycle_id,
                 cycle_label=term,
+                content_kind=res.content_kind,
                 lang=res.lang,
                 grade=res.grade,
                 stage_mode=res.stage_mode,
@@ -817,6 +932,10 @@ def _persist_scoring_result(
                 created_at=now_iso(),
             )
         )
+    db.flush()
+    stu = db.get(StudentModel, res.student_id)
+    if stu and sba_lvl:
+        evaluate_student_ladder_and_recommendations(db, stu)
 
 
 @app.post("/v1/assessments/{assessment_id}/score")
@@ -827,14 +946,14 @@ def api_score_assessment(
     caller: CallerContext = Depends(get_caller),
 ):
     pack = load_pack(payload.lang)
-    pas = next((p for p in pack["passages"] if p["id"] == payload.passage_id), pack["passages"][0])
+    pas, content_kind = _resolve_passage_for_scoring(db, caller, pack, payload.passage_id)
     eff_grade = payload.grade if payload.grade is not None else int(pas["grade"])
     override_row = _resolve_state_benchmark_override(db, payload.lang, eff_grade, payload.state, pack)
 
     res = score_assessment(
         assessment_id=assessment_id,
         student_id=payload.student_id,
-        passage_id=payload.passage_id,
+        passage_id=pas["id"],
         pack=pack,
         recognized_words=payload.words,
         transcript=payload.transcript,
@@ -847,10 +966,15 @@ def api_score_assessment(
         notes=payload.notes,
         is_practice=payload.is_practice,
         override_bench_row=override_row,
+        custom_passage=pas,
+        content_kind=content_kind,
     )
-    _persist_scoring_result(db, res, payload.class_id, caller.org_path)
+    _persist_scoring_result(db, res, payload.class_id, caller.org_path, explicit_cycle_id=payload.cycle_id)
     db.commit()
-    return res.model_dump(by_alias=True)
+    out = res.model_dump(by_alias=True)
+    persisted = db.get(AssessmentModel, assessment_id)
+    out["cycle_id"] = None if payload.is_practice else (persisted.cycle_id if persisted else None)
+    return out
 
 
 @app.put("/v1/assessments/{assessment_id}/audio", status_code=202)
@@ -872,7 +996,7 @@ async def api_upload_opus_audio(
         raise HTTPException(status_code=413, detail="Audio payload exceeds 5 MB classroom safety cap")
 
     pack = load_pack(lang)
-    pas = next((p for p in pack["passages"] if p["id"] == passage_id), pack["passages"][0])
+    pas, _ = _resolve_passage_for_scoring(db, caller, pack, passage_id)
     eff_grade = grade if grade is not None else int(pas["grade"])
     override_row = _resolve_state_benchmark_override(db, lang, eff_grade, state, pack)
 
@@ -952,7 +1076,7 @@ def api_override_word(
         state=payload.state,
         override_bench_row=override_row,
     )
-    _persist_scoring_result(db, updated, row.class_id, row.org_path)
+    _persist_scoring_result(db, updated, row.class_id, row.org_path, explicit_cycle_id=row.cycle_id)
     append_audit_log(
         db,
         caller.user_id,
@@ -999,7 +1123,7 @@ def api_update_comprehension_and_notes(
         state=payload.state,
         override_bench_row=override_row,
     )
-    _persist_scoring_result(db, updated, row.class_id, row.org_path)
+    _persist_scoring_result(db, updated, row.class_id, row.org_path, explicit_cycle_id=row.cycle_id)
     append_audit_log(
         db,
         caller.user_id,
@@ -1032,7 +1156,7 @@ def api_approve_assessment(
 
     current = AssessmentScoringResult.model_validate_json(row.result_json)
     current.approved = True
-    _persist_scoring_result(db, current, row.class_id, row.org_path)
+    _persist_scoring_result(db, current, row.class_id, row.org_path, explicit_cycle_id=row.cycle_id)
     append_audit_log(
         db,
         caller.user_id,
@@ -1065,12 +1189,12 @@ def api_parse_command(payload: CommandParsePayload):
     return parse_teacher_command(payload.text, pack, payload.active_words)
 
 
-# ---------------- IDEMPOTENT OFFLINE OUTBOX SYNC (MOD-07) ----------------
+# ---------------- IDEMPOTENT OFFLINE OUTBOX SYNC (MOD-07 + SP-12) ----------------
 
 
 class SyncEventIn(BaseModel):
     id: str
-    assessment_id: str
+    assessment_id: str = "entity-sync"
     event_type: str
     payload: dict[str, Any]
     client_ts: str
@@ -1078,6 +1202,265 @@ class SyncEventIn(BaseModel):
 
 class SyncBatchPayload(BaseModel):
     events: list[SyncEventIn]
+
+
+def _apply_offline_entity_event(db: Session, caller: CallerContext, ev: SyncEventIn) -> None:
+    """SP-12: Apply offline-queued School Platform writes with idempotency & conflict rules."""
+    et = ev.event_type
+    p = ev.payload
+
+    if (
+        et in ("AUTO_SCORED", "COMPREHENSION_RECORDED", "OBSERVATION_UPDATED", "ASSESSMENT_APPROVED")
+        and "result" in p
+    ):
+        res = AssessmentScoringResult.model_validate(p["result"])
+        _persist_scoring_result(db, res, p.get("class_id", "cls-3a"), caller.org_path)
+        return
+
+    if et == "CLASS_CREATED":
+        cid = str(p.get("id") or f"cls-{uuid.uuid4().hex[:8]}")
+        if not db.get(ClassModel, cid):
+            cls = ClassModel(
+                id=cid,
+                school_id=caller.org_id,
+                org_path=caller.org_path,
+                grade=int(p.get("grade", 3)),
+                section=str(p.get("section", "A"))[:16],
+                label=str(p.get("label") or f"Class {p.get('grade', 3)}-{p.get('section', 'A')}")[:120],
+                medium_lang=str(p.get("medium_lang", "hi-IN")),
+                is_multigrade=bool(p.get("is_multigrade", False)),
+                academic_year=str(p.get("academic_year", "2026-27")),
+                rubric_id=SYSTEM_RUBRIC_ID,
+                status="active",
+                is_demo=False,
+            )
+            db.add(cls)
+            if caller.role == "teacher":
+                db.add(
+                    TeacherClassAssignmentModel(
+                        id=f"tca-{uuid.uuid4().hex[:8]}",
+                        user_id=caller.user_id,
+                        class_id=cid,
+                        org_path=caller.org_path,
+                        role="class_teacher",
+                        created_at=now_iso(),
+                    )
+                )
+        return
+
+    if et == "CLASS_EDITED":
+        cls = db.get(ClassModel, str(p.get("id", "")))
+        if cls and is_within_org_scope(cls.org_path, caller.org_path):
+            if "label" in p:
+                cls.label = str(p["label"])[:120]
+            if "medium_lang" in p:
+                cls.medium_lang = str(p["medium_lang"])
+            if "status" in p and p["status"] in ("active", "archived"):
+                cls.status = str(p["status"])
+        return
+
+    if et == "STUDENT_ADDED":
+        sid = str(p.get("id") or f"stu-{uuid.uuid4().hex[:10]}")
+        cls = db.get(ClassModel, str(p.get("class_id", "cls-3a")))
+        opath = cls.org_path if cls and is_within_org_scope(cls.org_path, caller.org_path) else caller.org_path
+        if not db.get(StudentModel, sid):
+            roll = int(p.get("roll_no", 1))
+            grade = int(p.get("grade", cls.grade if cls else 3))
+            lang = str(p.get("home_lang") or p.get("preferred_lang") or "hi-IN")
+            cid = f"con-{sid}"
+            db.add(
+                ConsentModel(
+                    id=cid,
+                    student_id=sid,
+                    org_path=opath,
+                    guardian_type="offline_sync_onboarding",
+                    scopes_json=json.dumps(["scores_only"]),
+                    notice_lang=lang,
+                    granted_at=ev.client_ts or now_iso(),
+                )
+            )
+            db.add(
+                StudentModel(
+                    id=sid,
+                    class_id=cls.id if cls else str(p.get("class_id", "cls-3a")),
+                    org_path=opath,
+                    grade=grade,
+                    roll_no=roll,
+                    student_ref=str(p.get("student_ref") or f"VN-{grade}A-{roll:03d}-{sid[-4:].upper()}"),
+                    display_name=str(p.get("display_name") or f"Student {roll}")[:120],
+                    preferred_lang=lang,
+                    home_lang=lang,
+                    status="active",
+                    support_note=p.get("support_note"),
+                    meta_version=int(p.get("meta_version", 1)),
+                    active_consent_id=cid,
+                )
+            )
+        return
+
+    if et == "STUDENT_EDITED":
+        # SP-12 Conflict Rule: Student metadata last-writer-wins using meta_version!
+        stu = db.get(StudentModel, str(p.get("id", "")))
+        if stu and is_within_org_scope(stu.org_path, caller.org_path):
+            cur_ver = stu.meta_version or 1
+            inc_ver = int(p.get("meta_version", 0))
+            if inc_ver >= cur_ver:
+                if "display_name" in p and p["display_name"]:
+                    stu.display_name = str(p["display_name"])[:120]
+                if "home_lang" in p and p["home_lang"]:
+                    stu.home_lang = str(p["home_lang"])
+                    stu.preferred_lang = stu.home_lang
+                if "grade" in p and p["grade"] is not None:
+                    stu.grade = int(p["grade"])
+                if "support_note" in p:
+                    stu.support_note = str(p["support_note"] or "") or None
+                stu.meta_version = inc_ver if inc_ver > cur_ver else cur_ver + 1
+        return
+
+    if et == "CONTENT_META_CREATED":
+        cid = str(p.get("id") or f"cnt-{uuid.uuid4().hex[:10]}")
+        if not db.get(ContentItemModel, cid) and p.get("text"):
+            src_id = f"csrc-{uuid.uuid4().hex[:8]}"
+            db.add(
+                ContentSourceModel(
+                    id=src_id,
+                    school_id=caller.org_id,
+                    org_path=caller.org_path,
+                    kind="curriculum" if p.get("kind") == "known_text" else "assessment_bank",
+                    title=str(p.get("title", "Offline Draft"))[:200],
+                    rights_attested=True,
+                    uploaded_by=caller.user_id,
+                    created_at=ev.client_ts or now_iso(),
+                )
+            )
+            txt = str(p["text"])
+            scr, sug_lang = detect_script_and_lang(txt)
+            lang = str(p.get("lang") or sug_lang)
+            kind = "unknown_text" if p.get("kind") == "unknown_text" else "known_text"
+            sents, mets, warns = compute_content_metrics(txt, lang, kind, int(p.get("grade", 3)), int(p.get("grade", 3)), p.get("questions", []))
+            db.add(
+                ContentItemModel(
+                    id=cid,
+                    source_id=src_id,
+                    school_id=caller.org_id,
+                    org_path=caller.org_path,
+                    lang=lang,
+                    script=scr,
+                    lang_confirmed=True,
+                    grade_min=int(p.get("grade", 3)),
+                    grade_max=int(p.get("grade", 3)),
+                    kind=kind,
+                    title=str(p.get("title", "Offline Unit"))[:200],
+                    text=txt,
+                    sentences_json=json.dumps(sents, ensure_ascii=False),
+                    metrics_json=json.dumps(mets),
+                    questions_json=json.dumps(p.get("questions", []), ensure_ascii=False),
+                    warnings_json=json.dumps(warns, ensure_ascii=False),
+                    review_status="draft",
+                    created_by=caller.user_id,
+                    created_at=ev.client_ts or now_iso(),
+                )
+            )
+        return
+
+    if et == "RUBRIC_RATED":
+        # SP-12: Ratings are append-only!
+        rr_id = f"rrat-{ev.id[:12]}"
+        if not db.get(RubricRatingModel, rr_id):
+            asm_id = str(p.get("assessment_id") or ev.assessment_id)
+            stu_id = str(p.get("student_id", ""))
+            rub_id = str(p.get("rubric_id") or SYSTEM_RUBRIC_ID)
+            rub = db.get(RubricModel, rub_id)
+            db.add(
+                RubricRatingModel(
+                    id=rr_id,
+                    assessment_id=asm_id,
+                    student_id=stu_id,
+                    org_path=caller.org_path,
+                    rubric_id=rub_id,
+                    rubric_version=rub.version if rub else 1,
+                    ratings_json=json.dumps(p.get("ratings", {})),
+                    rated_by=caller.user_id,
+                    rated_at=ev.client_ts or now_iso(),
+                    source="offline_teacher_confirmed",
+                )
+            )
+        return
+
+    if et == "SUPPORT_PLAN_SAVED":
+        pid = str(p.get("id") or f"sp-{ev.id[:10]}")
+        if not db.get(SupportPlanModel, pid) and p.get("student_id"):
+            db.add(
+                SupportPlanModel(
+                    id=pid,
+                    student_id=str(p["student_id"]),
+                    org_path=caller.org_path,
+                    focus=str(p.get("focus", "Reading support"))[:200],
+                    activities_json=json.dumps(p.get("activities", [])),
+                    review_date=str(p.get("review_date", "2026-12-15")),
+                    status="active",
+                    created_by=caller.user_id,
+                    created_at=ev.client_ts or now_iso(),
+                    updated_at=now_iso(),
+                )
+            )
+        return
+
+    if et == "RECOMMENDATION_DECIDED":
+        rec = db.get(LevelRecommendationModel, str(p.get("recommendation_id", "")))
+        if rec and is_within_org_scope(rec.org_path, caller.org_path):
+            rec.status = "accepted" if p.get("decision") == "accept" else "declined"
+            rec.decision_reason = p.get("reason")
+            rec.decided_by = caller.user_id
+            rec.decided_at = ev.client_ts or now_iso()
+        return
+
+    if et == "ANECDOTAL_NOTE_ADDED":
+        nid = str(p.get("id") or f"note-{ev.id[:10]}")
+        if not db.get(AnecdotalNoteModel, nid) and p.get("student_id") and p.get("text"):
+            db.add(
+                AnecdotalNoteModel(
+                    id=nid,
+                    student_id=str(p["student_id"]),
+                    org_path=caller.org_path,
+                    text=str(p["text"])[:600],
+                    tag=str(p.get("tag", "reading_habit")),
+                    by_user=caller.user_id,
+                    ts=ev.client_ts or now_iso(),
+                )
+            )
+        return
+
+    if et == "STUDENT_MARKED_ABSENT":
+        cid = str(p.get("cycle_id") or "cyc-default")
+        cls_id = str(p.get("class_id") or "cls-3a")
+        stu_id = str(p.get("student_id") or "")
+        if stu_id:
+            st_val = "absent" if p.get("status", "absent") == "absent" else "pending"
+            existing_st = db.scalar(
+                select(CycleStudentStatusModel).where(
+                    CycleStudentStatusModel.class_id == cls_id,
+                    CycleStudentStatusModel.cycle_id == cid,
+                    CycleStudentStatusModel.student_id == stu_id,
+                )
+            )
+            if existing_st:
+                existing_st.status = st_val
+                existing_st.marked_absent_at = ev.client_ts if st_val == "absent" else None
+                existing_st.updated_at = now_iso()
+            else:
+                db.add(
+                    CycleStudentStatusModel(
+                        id=f"css-{ev.id[:10]}",
+                        cycle_id=cid,
+                        class_id=cls_id,
+                        student_id=stu_id,
+                        org_path=caller.org_path,
+                        status=st_val,
+                        marked_absent_at=ev.client_ts if st_val == "absent" else None,
+                        updated_at=now_iso(),
+                    )
+                )
 
 
 @app.post("/v1/sync/events")
@@ -1105,17 +1488,8 @@ def api_sync_events(
                 server_ts=now_iso(),
             )
         )
-        if (
-            ev.event_type in ("AUTO_SCORED", "COMPREHENSION_RECORDED", "OBSERVATION_UPDATED", "ASSESSMENT_APPROVED")
-            and "result" in ev.payload
-        ):
-            res = AssessmentScoringResult.model_validate(ev.payload["result"])
-            _persist_scoring_result(
-                db,
-                res,
-                ev.payload.get("class_id", "cls-3a"),
-                caller.org_path,
-            )
+        _apply_offline_entity_event(db, caller, ev)
+        db.flush()
         accepted += 1
 
     if accepted:
@@ -1135,7 +1509,7 @@ def api_sync_events(
     }
 
 
-# ---------------- REPORTS & OPEN `reading_observation.v1` EXPORTS (MOD-09) ----------------
+# ---------------- REPORTS & OPEN `reading_observation.v1` EXPORTS (MOD-09 + SP-07 + SP-11) ----------------
 
 
 def _build_report_html_for_id(assessment_id: str, db: Session, caller: CallerContext) -> str:
@@ -1147,9 +1521,18 @@ def _build_report_html_for_id(assessment_id: str, db: Session, caller: CallerCon
     cls = db.get(ClassModel, row.class_id)
     sch = db.get(OrgModel, cls.school_id) if cls else None
     pack = load_pack(row.lang)
-    pas = next((p for p in pack["passages"] if p["id"] == row.passage_id), pack["passages"][0])
+    pas = next((p for p in pack["passages"] if p["id"] == row.passage_id), None)
+    cnt = db.get(ContentItemModel, row.passage_id) if not pas else None
+    pas_title = pas["title"] if pas else (cnt.title if cnt else row.passage_id)
     assessment_dict = json.loads(row.result_json)
     grade_lbl = "Balvatika" if row.grade == 0 else f"Class {row.grade}"
+
+    rr = db.scalar(select(RubricRatingModel).where(RubricRatingModel.assessment_id == row.id))
+    rr_dict = (
+        {"rubric_id": rr.rubric_id, "rubric_version": rr.rubric_version, "ratings": json.loads(rr.ratings_json)}
+        if rr
+        else None
+    )
 
     return render_report_card_html(
         assessment=assessment_dict,
@@ -1159,8 +1542,9 @@ def _build_report_html_for_id(assessment_id: str, db: Session, caller: CallerCon
         udise_code=sch.udise_code if sch and sch.udise_code else "09140200102",
         class_label=f"{grade_lbl} ({cls.label or cls.section})" if cls else grade_lbl,
         pack_manifest=pack["manifest"],
-        passage_title=pas["title"],
+        passage_title=pas_title,
         created_at=row.created_at,
+        rubric_rating=rr_dict,
     )
 
 
@@ -1199,11 +1583,23 @@ def api_export_reading_observation_v1(
     stu = db.get(StudentModel, row.student_id)
     cls = db.get(ClassModel, row.class_id)
     sch = db.get(OrgModel, cls.school_id) if cls else None
+    rr = db.scalar(select(RubricRatingModel).where(RubricRatingModel.assessment_id == row.id))
+    rr_dict = (
+        {"rubric_id": rr.rubric_id, "rubric_version": rr.rubric_version, "ratings": json.loads(rr.ratings_json)}
+        if rr
+        else None
+    )
+    sls = db.scalar(select(StudentLevelStateModel).where(StudentLevelStateModel.student_id == row.student_id))
+    lvl_dict = {"level_id": sls.level_id, "tier": sls.tier} if sls else None
+
     return build_reading_observation_v1(
         assessment=json.loads(row.result_json),
         student_ref=stu.student_ref if stu else row.student_id,
         school_udise=sch.udise_code if sch and sch.udise_code else "09140200102",
         created_at=row.created_at,
+        cycle_id=row.cycle_id,
+        rubric_rating=rr_dict,
+        reading_level=lvl_dict,
     )
 
 
@@ -1228,11 +1624,12 @@ def api_export_templates():
 def api_export_class_csv(
     class_id: str,
     template: str = Query(default="vaaninipun_observation_v1"),
+    cycle: str | None = Query(default=None),
     db: Session = Depends(get_db),
     caller: CallerContext = Depends(get_caller),
 ):
     cls = db.get(ClassModel, class_id)
-    if not cls or not is_within_org_scope(cls.org_path, caller.org_path):
+    if not cls or not can_caller_access_class(db, caller, cls):
         raise HTTPException(status_code=403, detail="Unauthorized class export")
 
     sch = db.get(OrgModel, cls.school_id)
@@ -1240,11 +1637,21 @@ def api_export_class_csv(
         s.id: s
         for s in db.scalars(select(StudentModel).where(StudentModel.class_id == class_id)).all()
     }
+    ratings_by_asm = {
+        r.assessment_id: r
+        for r in db.scalars(select(RubricRatingModel).where(RubricRatingModel.org_path == cls.org_path)).all()
+    }
+    levels_by_stu = {
+        l.student_id: l.level_id
+        for l in db.scalars(select(StudentLevelStateModel).where(StudentLevelStateModel.org_path == cls.org_path)).all()
+    }
     assessments = db.scalars(
         select(AssessmentModel)
         .where(AssessmentModel.class_id == class_id)
         .order_by(AssessmentModel.created_at.desc())
     ).all()
+    if cycle:
+        assessments = [a for a in assessments if a.cycle_id == cycle or a.cycle_label == cycle]
 
     rows_ctx: list[dict[str, Any]] = []
     for a in assessments:
@@ -1252,9 +1659,12 @@ def api_export_class_csv(
         res = json.loads(a.result_json)
         m = res["metrics"]
         bench = res.get("benchmark", {})
+        rr = ratings_by_asm.get(a.id)
+        rmap = json.loads(rr.ratings_json) if rr else {}
         rows_ctx.append({
             "school_code": sch.udise_code if sch else "09140200102",
             "academic_year": cls.academic_year,
+            "cycle_id": a.cycle_id or "",
             "hpc_term": a.cycle_label,
             "grade": a.grade,
             "section": cls.section,
@@ -1263,6 +1673,7 @@ def api_export_class_csv(
             "assessment_id": a.id,
             "assessment_date": a.created_at[:10],
             "lang": a.lang,
+            "content_kind": a.content_kind,
             "readiness_level": res.get("readiness_level", "L0"),
             "stage_mode": a.stage_mode,
             "passage_id": a.passage_id,
@@ -1275,6 +1686,12 @@ def api_export_class_csv(
             "comprehension_correct": a.comprehension_correct if a.comprehension_correct is not None else "",
             "comprehension_asked": a.comprehension_asked if a.comprehension_asked is not None else "",
             "sba_level": a.sba_level or "",
+            "rubric_accuracy": rmap.get("accuracy", ""),
+            "rubric_speed": rmap.get("speed", ""),
+            "rubric_expression": rmap.get("expression", ""),
+            "rubric_comprehension": rmap.get("comprehension", ""),
+            "rubric_version": rr.rubric_version if rr else "",
+            "reading_level": levels_by_stu.get(a.student_id, ""),
             "ecl_codes": ";".join(bench.get("ecl_codes", [])),
             "omissions": m["omissions"],
             "substitutions": m["substitutions"],
@@ -1293,15 +1710,16 @@ def api_export_class_csv(
         })
 
     csv_text, filename = render_class_csv(rows_ctx, template)
-    append_audit_log(
-        db,
-        caller.user_id,
-        "OBSERVATION_CSV_EXPORTED",
-        "class",
-        class_id,
-        {"template": template, "row_count": len(rows_ctx)},
-    )
-    db.commit()
+    if not caller.is_api_token:
+        append_audit_log(
+            db,
+            caller.user_id,
+            "OBSERVATION_CSV_EXPORTED",
+            "class",
+            class_id,
+            {"template": template, "row_count": len(rows_ctx)},
+        )
+        db.commit()
     return PlainTextResponse(
         content=csv_text,
         media_type="text/csv; charset=utf-8",
@@ -1315,6 +1733,7 @@ def api_export_class_csv(
 @app.get("/v1/analytics/class/{class_id}")
 def api_class_analytics(
     class_id: str,
+    cycle: str | None = Query(default=None),
     db: Session = Depends(get_db),
     caller: CallerContext = Depends(get_caller),
 ):
@@ -1322,14 +1741,16 @@ def api_class_analytics(
         raise HTTPException(status_code=403, detail="Teacher-level class analytics restricted to school staff")
 
     cls = db.get(ClassModel, class_id)
-    if not cls or not is_within_org_scope(cls.org_path, caller.org_path):
-        raise HTTPException(status_code=403, detail="Cross-school access denied")
+    if not cls or not can_caller_access_class(db, caller, cls):
+        raise HTTPException(status_code=403, detail="Cross-school or unassigned class access denied")
 
     assessments = db.scalars(
         select(AssessmentModel)
         .where(AssessmentModel.class_id == class_id)
         .order_by(AssessmentModel.created_at.asc())
     ).all()
+    if cycle:
+        assessments = [a for a in assessments if a.cycle_id == cycle or a.cycle_label == cycle]
 
     latest_by_student: dict[str, AssessmentModel] = {}
     for a in assessments:
@@ -1398,6 +1819,7 @@ def api_class_analytics(
 @app.get("/v1/analytics/aggregate")
 def api_aggregate_analytics(
     org_id: str = Query(default="blk-01"),
+    cycle: str | None = Query(default=None),
     db: Session = Depends(get_db),
     caller: CallerContext = Depends(get_caller),
 ):
@@ -1405,7 +1827,11 @@ def api_aggregate_analytics(
     target_path = org.org_path if org else DEFAULT_BLOCK_ORG_PATH
 
     all_assessments = db.scalars(select(AssessmentModel)).all()
-    scoped = [a for a in all_assessments if is_within_org_scope(a.org_path, target_path)]
+    scoped = [
+        a for a in all_assessments
+        if is_within_org_scope(a.org_path, target_path)
+        and (cycle is None or a.cycle_id == cycle or a.cycle_label == cycle)
+    ]
 
     by_lang: dict[str, list[AssessmentModel]] = {}
     for a in scoped:
@@ -1455,7 +1881,7 @@ def api_aggregate_analytics(
     }
 
 
-# ---------------- CHILD PRIVACY, CONSENT & AUDIT LEDGER (MOD-11) ----------------
+# ---------------- CHILD PRIVACY, CONSENT & AUDIT LEDGER (MOD-11 + SP-10 + SP-14) ----------------
 
 
 class ConsentCreatePayload(BaseModel):
@@ -1463,6 +1889,7 @@ class ConsentCreatePayload(BaseModel):
     guardian_type: str = "parent_or_guardian"
     scopes: list[str] = Field(default_factory=lambda: ["scores_only"])
     notice_lang: str = "hi-IN"
+    informed_via: str = "ptm_in_person"
 
 
 @app.post("/v1/consents")
@@ -1472,6 +1899,7 @@ def api_record_consent(
     caller: CallerContext = Depends(get_caller),
 ):
     cid = f"con-{uuid.uuid4().hex[:10]}"
+    now_s = now_iso()
     entry = ConsentModel(
         id=cid,
         student_id=payload.student_id,
@@ -1479,7 +1907,9 @@ def api_record_consent(
         guardian_type=payload.guardian_type,
         scopes_json=json.dumps(payload.scopes),
         notice_lang=payload.notice_lang,
-        granted_at=now_iso(),
+        informed_via=payload.informed_via,
+        informed_at=now_s,
+        granted_at=now_s,
     )
     db.add(entry)
     stu = db.get(StudentModel, payload.student_id)
@@ -1491,10 +1921,10 @@ def api_record_consent(
         "CONSENT_RECORDED",
         "student",
         payload.student_id,
-        {"consent_id": cid, "scopes": payload.scopes, "lang": payload.notice_lang},
+        {"consent_id": cid, "scopes": payload.scopes, "lang": payload.notice_lang, "informed_via": payload.informed_via},
     )
     db.commit()
-    return {"consent_id": cid, "scopes": payload.scopes}
+    return {"consent_id": cid, "scopes": payload.scopes, "informed_via": payload.informed_via}
 
 
 @app.delete("/v1/students/{student_id}/data")
@@ -1507,41 +1937,20 @@ def api_delete_student_data(
     if not stu or not is_within_org_scope(stu.org_path, caller.org_path):
         raise HTTPException(status_code=404, detail="Student not found in authorized school scope")
 
-    asm_ids = db.scalars(
-        select(AssessmentModel.id).where(AssessmentModel.student_id == student_id)
-    ).all()
-    db.execute(delete(AssessmentEventModel).where(AssessmentEventModel.assessment_id.in_(asm_ids)))
-    db.execute(delete(AssessmentModel).where(AssessmentModel.student_id == student_id))
-
-    consents = db.scalars(select(ConsentModel).where(ConsentModel.student_id == student_id)).all()
-    for c in consents:
-        c.revoked_at = now_iso()
-
-    student_ref = stu.student_ref
-    db.delete(stu)
-
-    append_audit_log(
-        db,
-        caller.user_id,
-        "STUDENT_DATA_PURGED",
-        "student",
-        student_ref,
-        {"deleted_assessments": len(asm_ids)},
-    )
+    res = purge_single_student_cascade(db, stu, caller.user_id, reason="direct_purge_request")
     db.commit()
-    return {
-        "purged": True,
-        "student_ref": student_ref,
-        "deleted_assessments": len(asm_ids),
-        "audio_purged": True,
-    }
+    return res
 
 
 @app.get("/v1/audit/logs")
 def api_list_audit_logs(
     limit: int = Query(default=25, le=100),
     db: Session = Depends(get_db),
+    caller: CallerContext = Depends(get_caller),
 ):
+    if caller.is_authenticated and caller.role not in ("head_teacher", "state_admin"):
+        raise HTTPException(status_code=403, detail="Audit log viewer is restricted to the Head Teacher")
+
     rows = db.scalars(select(AuditLogModel).order_by(AuditLogModel.seq.desc()).limit(limit)).all()
     verification = verify_audit_chain(db)
     return {
