@@ -6,6 +6,8 @@ services:
     ports:
       - "8000:8000"
     environment:
+      - APP_MODE=${APP_MODE:-demo}
+      - JWT_SECRET=${JWT_SECRET:-vaaninipun-docker-standalone-secret-2026}
       - DATABASE_URL=${DATABASE_URL:-sqlite:////data/app.db}
       - AUDIO_RETENTION_DAYS=${AUDIO_RETENTION_DAYS:-0}
       - ASR_PROVIDER=${ASR_PROVIDER:-webspeech}

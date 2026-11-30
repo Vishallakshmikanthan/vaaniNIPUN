@@ -3,8 +3,10 @@
 <div align="center">
 
 **Team VibeSync** · *Build for Bharat — Inclusive Education Track (Voice-First Prototype & Full Classroom Stack)*  
-**Starts in Zero Keys (`docker compose up --build` or `npm run dev:web`) · 18 Indian Languages · Offline-First PWA + Windows `.exe` + Android `.apk`**
+**Starts in Zero Keys (`docker compose up` or `npm run dev:web`) · 18 Indian Languages · Cloud (`vaaninipun.vercel.app`) + Windows `.exe` + Android `.apk`**
 
+[![Live Deployment](https://img.shields.io/badge/Live_Web_App-vaaninipun.vercel.app-000000.svg?logo=vercel)](https://vaaninipun.vercel.app)
+[![Database](https://img.shields.io/badge/Cloud_Database-Neon_Serverless_PostgreSQL-00E599.svg?logo=postgresql)](https://neon.tech)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0B6BCB.svg)](LICENSE)
 [![Engine](https://img.shields.io/badge/Isomorphic_Engine-Python_3.12_%2B_TypeScript_5-FF4F1F.svg)](packages/engine/vaani_engine/scorer.py)
 [![Languages](https://img.shields.io/badge/Indian_Language_Packs-18_Scheduled_%2B_Tribal_MLE-15803D.svg)](packs/)
@@ -346,11 +348,30 @@ VaaniNIPUN enforces an automated CI hygiene gate ([`scripts/check_alignment_hygi
 
 VaaniNIPUN starts immediately **with zero secret API keys and no `.env` file required**.
 
+### Option 0 — Instant Live Cloud Production (`https://vaaninipun.vercel.app`)
+
+| Component | Provider / Platform | Production URL & Status |
+| :--- | :--- | :--- |
+| **Frontend Web App** | **Vercel** (Edge CDN + React 18 PWA) | [**https://vaaninipun.vercel.app**](https://vaaninipun.vercel.app) (`200 OK`) |
+| **Backend API** | **Vercel** (FastAPI Serverless Python 3.12) | [**https://vaaninipun.vercel.app/readyz**](https://vaaninipun.vercel.app/readyz) (`ready`) |
+| **Cloud Database** | **Neon Serverless PostgreSQL** | `ep-cold-shadow-biwbucnj` (`aws-ap-southeast-1`, 18 packs & 21 students seeded) |
+
+- **Instant Demo Sign-In Accounts (`APP_MODE=demo`):**
+  - **Head Teacher:** `headmaster` · Password: **`Vaani@2026`**
+  - **Class 3-A Teacher:** `sunita` · Password: **`Vaani@2026`**
+  - **Class 2-B Teacher:** `ravi` · Password: **`Vaani@2026`**
+  - **Block Resource Person (BRP):** `brp_mishra` · Password: **`Vaani@2026`**
+
 ### Option A — One-Command Docker Stack (`http://localhost:3000`)
+
+> **Zero-Key Docker Contract:** The app must start with `docker compose up` and show its main screen even without a `.env` file or real keys. A feature that needs a key can simply show *"key not set"*.
+
 ```bash
 docker compose up --build
 ```
-*(For production PostgreSQL 16 `ltree` RLS + Redis worker profile: `docker compose --profile prod up --build` with `APP_MODE=production` and a strong `JWT_SECRET`.)*
+- Starts the FastAPI API service (`http://localhost:8000`) and the React + Vite Web Studio (`http://localhost:3000`) simultaneously.
+- Defaults automatically to local SQLite in `/data/app.db` with seeded demo schools and classes. Any optional speech provider lacking cloud credentials honestly displays **`Key not set`** in the ASR Governance panel.
+- *(For production PostgreSQL 16 `ltree` RLS + Redis worker profile: `docker compose --profile prod up --build` with `APP_MODE=production` and a strong `JWT_SECRET`.)*
 
 ### Option B — Local Native Development (Python + Node.js)
 ```bash

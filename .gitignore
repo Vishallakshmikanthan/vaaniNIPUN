@@ -67,6 +67,14 @@ data/
 uploads/
 recordings/
 
+# Video & Media
+*.mp4
+*.edl
+*.fcpxml
+*.srt
+*.mov
+*.avi
+
 # IDE / OS
 .DS_Store
 Thumbs.db
@@ -75,3 +83,6 @@ WhatsApp Image*.jpeg
 .vscode/
 *.sublime-project
 *.sublime-workspace
+
+.vercel
+.env*

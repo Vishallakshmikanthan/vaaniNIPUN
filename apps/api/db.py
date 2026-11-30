@@ -59,6 +59,15 @@ def _resolve_db_url() -> str:
             local_data = Path(__file__).resolve().parents[2] / "data"
             local_data.mkdir(parents=True, exist_ok=True)
             return f"sqlite:///{(local_data / 'app.db').as_posix()}"
+        if raw.startswith("postgresql://"):
+            try:
+                import psycopg  # noqa: F401
+            except ImportError:
+                try:
+                    import psycopg2  # noqa: F401
+                    return raw.replace("postgresql://", "postgresql+psycopg2://", 1)
+                except ImportError:
+                    pass
         return raw
     local_data = Path(__file__).resolve().parents[2] / "data"
     local_data.mkdir(parents=True, exist_ok=True)
